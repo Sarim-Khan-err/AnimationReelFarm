@@ -54,8 +54,8 @@ async function readJson(req) {
 }
 
 export function createServer({ folder, voicebox = 'http://127.0.0.1:17493' }) {
-  const send = (res, status, type, body) => {
-    res.writeHead(status, { ...HEADERS, 'Content-Type': type });
+  const send = (res, status, type, body, more) => {
+    res.writeHead(status, { ...HEADERS, 'Content-Type': type, ...more });
     res.end(body);
   };
   const json = (res, status, value) => send(res, status, TYPES['.json'], JSON.stringify(value));
@@ -97,7 +97,14 @@ export function createServer({ folder, voicebox = 'http://127.0.0.1:17493' }) {
       const bad = error instanceof URIError;
       return json(res, bad ? 400 : 404, { error: bad ? 'bad address' : 'not found' });
     }
-    send(res, 200, TYPES[path.extname(file)] || 'application/octet-stream', fs.readFileSync(file));
+    const type = TYPES[path.extname(file)] || 'application/octet-stream';
+    const body = fs.readFileSync(file);
+    // Safari plays a sound only when it can ask for a part of the file.
+    const [, from, to] = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range) ?? [];
+    const last = Math.min(Number(to || Infinity), body.length - 1);
+    if (!from || from > last) return send(res, 200, type, body, { 'Accept-Ranges': 'bytes' });
+    const range = { 'Accept-Ranges': 'bytes', 'Content-Range': `bytes ${Number(from)}-${last}/${body.length}` };
+    send(res, 206, type, body.subarray(Number(from), last + 1), range);
   });
 }
 

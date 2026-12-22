@@ -103,3 +103,19 @@ test('refuses other websites, bad input and files outside the page folder', asyn
   assert.equal((await fetch(`${url}/..%2Fsecret.txt`)).status, 404);
   assert.equal((await fetch(`${url}/%E0%A4%A`)).status, 400);
 });
+
+test('answers a request for part of a sound, as Safari asks for it', async (t) => {
+  const url = await start(t, 'http://127.0.0.1:9');
+  const part = async (range) => {
+    const answer = await fetch(url, { headers: { range } });
+    return [answer.status, answer.headers.get('content-range'), await answer.text()];
+  };
+  assert.deepEqual(await part('bytes=0-1'), [206, 'bytes 0-1/12', '<h']);
+  assert.deepEqual(await part('bytes=7-'), [206, 'bytes 7-11/12', '</h1>']);
+  assert.deepEqual(await part('bytes=4-999'), [206, 'bytes 4-11/12', 'box</h1>']);
+  assert.deepEqual(
+    await part('bytes=99-'),
+    [200, null, '<h1>box</h1>'],
+    'a part that is not there gives the whole file',
+  );
+});
