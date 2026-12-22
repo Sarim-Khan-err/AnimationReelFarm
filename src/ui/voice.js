@@ -65,9 +65,9 @@ export function startVoice({ script, onChange }) {
     else if (voice?.kind === OWN) note.replaceChildren('Your reel uses ', element('bdi', {}, voice.name), '.');
     else if (voice && !reel.canRead({ text: script(), voice })) note.textContent = wordsFor({ code: 'NOT_ENGLISH' });
     else if (voice?.kind === 'builtin') {
-      const size = able.saved ? 'Voice model saved in this browser.' : `Downloads ${able.megabytes} MB on first use.`;
-      const speed = able.fast ? 'If graphics fail, the CPU model needs 178 MB.' : 'May be slow on this device.';
-      note.textContent = `Free. ${size} ${speed}`;
+      const size = able.saved ? 'Already saved in this browser' : `Downloads ${able.megabytes} MB the first time`;
+      const speed = able.fast ? '. Some computers need 178 MB more.' : ', and is slow on this device.';
+      note.textContent = `Free. ${size}${speed}`;
     } else note.textContent = DEMO ? 'The voice works in the full app. This demo file has music only.' : '';
   }
   async function fill() {

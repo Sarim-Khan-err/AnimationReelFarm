@@ -154,6 +154,8 @@ test('a free voice loads only on request and reuses its files on the next visit'
     await expect(page.locator('#voice')).toHaveValue('');
     await page.locator('#voice').selectOption('builtin/af_bella');
     await expect(page.locator('#voicenote')).toContainText(visit === 1 ? '178 MB' : 'saved in this browser');
+    // The main screen never uses these words. The list is a rule in the product plan.
+    expect(await page.locator('main').innerText()).not.toMatch(/\b(API|model|CPU|WebGPU|codec|render|token)s?\b/i);
     expect(loaded).toHaveLength(visit - 1);
     await page.getByRole('radio', { name: 'Paper' }).click();
     await page.locator('#script').fill('Hello.');

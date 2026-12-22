@@ -39,6 +39,7 @@ body:not([data-state='done']) h1 {
 }
 .go .link {
   font-size: 14px;
+  min-height: 24px; /* big enough to tap */
   padding: 0;
   white-space: nowrap;
 }

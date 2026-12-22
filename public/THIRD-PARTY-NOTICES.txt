@@ -304,7 +304,8 @@ NOTES  ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ==============================================================================
 Kokoro 82M voice model and transformers.js 4.3.2
 https://huggingface.co/hexgrad/Kokoro-82M and https://github.com/huggingface/transformers.js
-Not part of this site. The browser downloads them from Hugging Face and jsDelivr when a person picks a voice.
+The model and the library are not part of this site. The browser downloads them from Hugging Face and jsDelivr when a
+person makes a reel with a built-in voice. The short voice samples in voices/ were made with Kokoro.
 ==============================================================================
 
 Apache License 2.0. The full text is in the next section.
