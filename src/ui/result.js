@@ -28,7 +28,11 @@ export function startResult({ box, voice, video, music }) {
       if ($('#say').textContent === MUTED) say(READY);
     },
   });
-  const scenes = startScenes({ onJump: (i) => play(board.scenes[i].start), onPicture: changePicture });
+  const scenes = startScenes({
+    onJump: (i) => play(board.scenes[i].start),
+    onPicture: changePicture,
+    propsOf: (i) => board.scenes[i].props,
+  });
   const what = () => ({
     board,
     look: film ? 'film' : look,

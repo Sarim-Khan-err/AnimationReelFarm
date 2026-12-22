@@ -4,7 +4,8 @@ import { $, element, icon } from './page.js';
 
 const plain = (name) => name.replaceAll('-', ' ');
 
-export function startScenes({ onJump, onPicture }) {
+// propsOf answers the pictures that a scene has right now. The rows are drawn again only after new art has loaded.
+export function startScenes({ onJump, onPicture, propsOf }) {
   const list = $('#scenes');
   let shown = -1;
   let history;
@@ -22,12 +23,12 @@ export function startScenes({ onJump, onPicture }) {
         scene.props.forEach((p, slot) => {
           const change = element('button', { className: 'pic' }, icon(p.icon), 'Change');
           change.setAttribute('aria-label', `Change the ${plain(p.icon)} picture`);
-          change.addEventListener('click', () => search(item, i, slot, scene.props));
+          change.addEventListener('click', () => search(item, i, slot));
           row.append(change);
         });
         if (scene.props.length < 2) {
           const add = element('button', { className: 'pic' }, icon('plus'), 'Add a picture');
-          add.addEventListener('click', () => search(item, i, scene.props.length, scene.props));
+          add.addEventListener('click', () => search(item, i, scene.props.length));
           row.append(add);
         }
         const { undo, redo } = history[i];
@@ -38,7 +39,7 @@ export function startScenes({ onJump, onPicture }) {
           button.onclick = () => {
             if (!from.length) return;
             const { slot, restore } = from.pop();
-            to.push({ slot, restore: scene.props });
+            to.push({ slot, restore: propsOf(i) });
             onPicture(i, { slot, restore });
           };
           row.append(button);
@@ -52,7 +53,7 @@ export function startScenes({ onJump, onPicture }) {
     if (restore) list.children[focus[0]]?.querySelectorAll('.pic')[focus[1]]?.focus();
   }
 
-  function search(item, scene, slot, props) {
+  function search(item, scene, slot) {
     $('.find')?.remove();
     const field = element('input', { type: 'search', placeholder: 'Search pictures, like rocket or dog' });
     field.setAttribute('aria-label', 'Search pictures');
@@ -64,6 +65,7 @@ export function startScenes({ onJump, onPicture }) {
           const hit = element('button', { title: plain(name) }, icon(name));
           hit.setAttribute('aria-label', plain(name));
           hit.onclick = () => {
+            const props = propsOf(scene);
             if (props[slot]?.icon !== name) {
               const { undo, redo } = history[scene];
               undo.push({ slot, restore: props });

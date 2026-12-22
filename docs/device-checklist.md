@@ -1,6 +1,6 @@
 # Try AnimationReelFarm on a real device
 
-Use v0.2.0 or newer for these checks. The guide first appeared in v0.2.0. Try the web build in Safari on an iPhone and a Mac, then Chrome on Android. Repeat on a computer with the desktop build from the same source. Record the device, browser version, build and any step that fails.
+Use v0.2.1 or newer for these checks. Try the web build in Safari on an iPhone and a Mac, then Chrome on Android. Repeat on a computer with the desktop build from the same source. Record the device, browser version, build and any step that fails.
 
 Open a new tab. Rotate the phone or resize the window. All eight steps should fit without scrolling sideways. The first five should be available right away. Check that the full settings view lets you make a reel directly, then select **Script** to try the guide.
 
@@ -18,7 +18,7 @@ Open a new tab. Rotate the phone or resize the window. All eight steps should fi
 ## Check the downloads
 
 - Swap a picture, add a second one, then use **Undo** and **Redo** on that scene. A change in another scene should stay in place.
-- Drag the slider or use the arrow keys to pause on a frame. Download **Cover image** and check that the 1080 × 1920 PNG matches the paused frame. Try a frame with captions and one without.
+- Drag the slider to pause on a frame, then press the arrow keys. Each press should move one frame. Download **Cover image** and check that the 1080 × 1920 PNG matches the paused frame. Try a frame with captions and one without.
 - Turn off **Show captions in the video**. Save the video and **Captions**. Open the SRT alongside the video in a player that supports subtitles. Check that each line follows the scene changes and that toggling the player’s subtitles hides all captions.
 - When the voice is ready, save **Voice only**. Check the pauses against the video. The WAV should contain no music or effects.
 

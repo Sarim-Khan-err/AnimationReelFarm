@@ -260,6 +260,20 @@ test('Get more voices explains Voicebox and copies the command', async ({ page, 
   await expect(button(page, 'Get more voices')).toBeFocused();
 });
 
+test('undo goes back one real change when a picture is chosen twice before it has loaded', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page, 'The dog runs. A cat sleeps.');
+  await make(page);
+  const first = page.locator('#scenes li').first();
+  await button(first, 'Change the dog picture').click();
+  await page.getByLabel('Search pictures').fill('rocket');
+  await button(page, 'rocket').evaluate((hit) => (hit.click(), hit.click()));
+  const undo = button(first, 'Undo picture change in scene 1');
+  await undo.click();
+  await expect(button(first, 'Change the dog picture')).toBeVisible();
+  await expect(undo).toHaveCount(0);
+});
+
 test('undo and redo change only the selected scene, including an added picture', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page, 'The dog runs. A cat sleeps.');

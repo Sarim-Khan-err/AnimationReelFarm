@@ -2,6 +2,10 @@
 import * as reel from '../conductor.js';
 import { $, screen } from './page.js';
 
+// How many frames each key moves. The slider's own step is too small to see, and its Page Up is a tenth of the reel.
+const FPS = 30;
+const KEYS = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: FPS, PageDown: -FPS };
+
 export function timeLabel(seconds) {
   return Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
 }
@@ -35,6 +39,13 @@ export function startTimeline({ player, what, busy, pause, scenes }) {
     if (busy()) return;
     pause(seek.valueAsNumber);
     refresh();
+  });
+  seek.addEventListener('keydown', (event) => {
+    const move = KEYS[event.key];
+    if (!move || event.altKey || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    seek.valueAsNumber = (Math.round(seek.valueAsNumber * FPS) + move) / FPS;
+    seek.dispatchEvent(new Event('input'));
   });
   toggle.onclick = () => canvas.click();
   function showPlaying(playing) {

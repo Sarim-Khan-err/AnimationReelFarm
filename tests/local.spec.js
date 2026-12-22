@@ -182,10 +182,10 @@ test('a paused cover stays in the chosen scene after narration changes the timin
   await expect(page.locator('#scenes li').nth(1)).toHaveClass(/on/);
   await expect(seek).toHaveAttribute('aria-valuetext', /^3\.60 of/);
   await seek.press('ArrowRight');
-  await expect(seek).toHaveAttribute('aria-valuetext', /^3\.61 of/);
+  await expect(seek).toHaveAttribute('aria-valuetext', /^3\.63 of/);
   finishVoice(200);
   await expect(say(page)).toHaveText('Your reel is ready.');
-  await expect.poll(() => seek.evaluate((v) => v.valueAsNumber)).toBeCloseTo(9.7, 1);
+  await expect.poll(() => seek.evaluate((v) => v.valueAsNumber)).toBeCloseTo(9.76, 1);
   await expect(page.locator('#scenes li').nth(1)).toHaveClass(/on/);
   await expect(button(page, 'Play the reel')).toBeVisible();
 });

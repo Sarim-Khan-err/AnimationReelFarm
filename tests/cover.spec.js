@@ -34,6 +34,15 @@ test('every browser: scrubbing pauses the reel and the cover matches the chosen 
   const data = fs.readFileSync(await cover.path());
   expect([data.readUInt32BE(16), data.readUInt32BE(20)]).toEqual([1080, 1920]);
   expect(data.equals(Buffer.from(clean, 'base64'))).toBe(true);
+  // One press of an arrow key is one frame of the video, and Page Up is one second.
+  const at = () => slider.evaluate((el) => el.valueAsNumber);
+  expect(await at()).toBe(1);
+  await slider.press('ArrowRight');
+  await slider.press('ArrowRight');
+  await slider.press('ArrowRight');
+  expect(await at()).toBe(1.1);
+  await slider.press('ArrowLeft');
+  expect(await at()).toBe(1.07);
   await slider.press('End');
   await expect(page.locator('#cover')).toBeEnabled();
   expect((await pixels(page)) === clean).toBe(false);
