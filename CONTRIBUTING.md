@@ -59,7 +59,7 @@ This rewrites **all** 2D strips in `tests/frames/`. Inspect the images, keep onl
 | `npm test`                          | Runs the Node.js tests, including the module boundaries.                                                          |
 | `npm run test:browser`              | Builds both editions and runs Playwright. Keep `PW_CHANNEL=chrome` set. Tests use stand-ins for online providers. |
 
-The local preview has changes beyond v0.1.0. Check both builds from the same working copy. In each one, start at **Script** and go through **Style**, **Voice**, **Music**, **Create**, **Watch**, **Edit** and **Export**. Try **Back** and **All settings**. Check that the choices survive the switch. See the [device checklist](docs/device-checklist.md) for playback, sharing and keyboard checks.
+Check both builds from the same working copy. In each one, start at **Script** and go through **Style**, **Voice**, **Music**, **Create**, **Watch**, **Edit** and **Export**. Try **Back** and **All settings**. Check that the choices survive the switch. See the [device checklist](docs/device-checklist.md) for playback, sharing and keyboard checks.
 
 Both builds offer free English narration. **Preview voice** plays a clip from `public/voices/`. Only making a reel with a built-in voice should request the model. The web build needs the voice worker and dictionary, but should have no Voicebox requests, account fields or paid video controls. The [Pages tests](tests/pages.spec.js) use a mock model. For a real download, check the [sizes and cache behavior](docs/speed.md#built-in-voices) first.
 
@@ -69,10 +69,10 @@ Stop each server with Ctrl+C when you're done. For a change to the page, include
 
 The local Pages preview uses the ZIP in `pages/`. The published site links to the latest GitHub release, so publish the desktop app first.
 
-1. In GitHub Actions, select **Draft desktop release** ([release.yml](.github/workflows/release.yml)) and choose **Run workflow**. This manual workflow (`workflow_dispatch`) takes the version in `package.json` with a leading `v`. For example, enter `v0.1.0` for `0.1.0`.
+1. In GitHub Actions, select **Draft desktop release** ([release.yml](.github/workflows/release.yml)) and choose **Run workflow**. This manual workflow (`workflow_dispatch`) takes the version in `package.json` with a leading `v`. For example, enter `v0.2.0` for `0.2.0`.
 2. Wait for all three runners to extract the same ZIP and start the app using the Windows, macOS and Linux launchers. Resolve any failures before releasing.
 3. Review the draft release, including its tag, notes, `AnimationReelFarm-local.zip` and `SHA256SUMS`. Publish it manually as the latest release and check that both download links work.
-4. Run **publish site** ([pages.yml](.github/workflows/pages.yml)) from the same code. On the published site, choose **Desktop version** and check that **Download ZIP** gets the release you just published.
+4. For a Pages deployment, run **publish site** ([pages.yml](.github/workflows/pages.yml)) from the same code. On the published site, choose **Desktop version** and check that **Download ZIP** gets the release you just published.
 
 ## Where the code lives
 

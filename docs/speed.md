@@ -27,7 +27,7 @@ With outside requests blocked, Chrome opened 30 seconds of test audio in MP3, M4
 
 ## Built-in voices
 
-The v0.1.0 desktop app has three free English voices. In the unreleased local preview, Bella, Fenrir and Emma work in both the desktop and web builds. **Preview voice** plays a small MP3 bundled with the app. Choosing a voice or playing its sample doesn't start the model download.
+Both the desktop and web builds offer three free English voices in v0.2.0. Choose Bella, Fenrir or Emma. **Preview voice** plays a small MP3 bundled with the app. Choosing a voice or playing its sample doesn't start the model download.
 
 ### The first narrated reel
 
@@ -40,7 +40,7 @@ Pressing **Make my reel** with a built-in voice starts the download if the model
 
 If WebGPU fails during startup, the browser can switch to the CPU and download the 178 MB model as well. On our connection the CPU model alone took about six and a half minutes to download.
 
-Switching from Bella to Emma can fetch a small file for Emma. Both voices use the same model, as does Fenrir. The preview checks the browser cache for the model it expects to use. Even when the model is there, the browser may still need other files from the internet.
+Switching from Bella to Emma can fetch a small file for Emma. Both voices use the same model, as does Fenrir. The app checks the browser cache for the model it expects to use. Even when the model is there, the browser may still need other files from the internet.
 
 The cache belongs to one browser profile and one site. The web app and `localhost` have separate caches. Changing the port on `localhost` also gives you a separate cache. Private browsing can limit storage. Clearing site data or running low on space can remove the files.
 

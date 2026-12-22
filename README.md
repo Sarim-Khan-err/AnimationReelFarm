@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/imagine-art/AnimationReelFarm/releases/tag/v0.1.0"><img src="https://img.shields.io/badge/release-v0.1.0-7046db" alt="Release v0.1.0"></a>
+  <a href="https://github.com/imagine-art/AnimationReelFarm/releases/tag/v0.2.0"><img src="https://img.shields.io/badge/release-v0.2.0-7046db" alt="Release v0.2.0"></a>
   <a href="https://github.com/imagine-art/AnimationReelFarm/actions/workflows/test.yml"><img src="https://github.com/imagine-art/AnimationReelFarm/actions/workflows/test.yml/badge.svg?branch=main" alt="CI tests on main"></a>
   <a href="https://github.com/imagine-art/AnimationReelFarm/actions/workflows/release.yml"><img src="https://github.com/imagine-art/AnimationReelFarm/actions/workflows/release.yml/badge.svg?branch=main" alt="Windows, macOS and Linux release checks"></a>
   <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-22.12%2B-377a41" alt="Node.js 22.12 or newer"></a>
@@ -24,7 +24,7 @@
 
 AnimationReelFarm is a free text-to-video editor for vertical videos, including Reels and YouTube Shorts. It picks pictures for each line, animates them and times the captions. You can swap a picture while the preview plays. All six looks work without an account or API key.
 
-The download above is **v0.1.0**. The guide shown here, built-in voices on the web and separate downloads for captions, covers and narration are in the **unreleased preview**. To try them, [run this working copy from source](#start-from-source).
+**New in v0.2.0** · Follow the eight-step guide, preview voices and music, and undo picture changes one scene at a time. Save the video with or without captions, then download the cover, subtitles and narration separately.
 
 ## Run it on your computer
 
@@ -55,7 +55,7 @@ Leave the script box empty and press **Make my reel**. You'll get a short explan
 
 For your own reel, paste a few sentences or choose **Help me write one**. Give each line something to draw. "A cat taps a mug" works better than "Something happened."
 
-### Try the guide in the local preview
+### Make a reel in eight steps
 
 Both the web and desktop builds open with all the settings together. Select **Script** to work through them one at a time. **All settings** takes you back to the full view.
 
@@ -93,7 +93,7 @@ These are smaller MP4 copies of reels we made with the built-in voices. [Get the
 
 ## Your audio and video
 
-Bella, Fenrir and Emma are free English voices. They're available in the v0.1.0 desktop app and in both preview builds. In the preview, **Preview voice** plays a short MP3 that comes with the app. It won't read your script or download the voice model.
+Bella, Fenrir and Emma are free English voices. They're available in the desktop app and the web build. **Preview voice** plays a short MP3 that comes with the app. It won't read your script or download the voice model.
 
 The first time you press **Make my reel** with a built-in voice, your browser gets code from jsDelivr and voice files from Hugging Face. The model is about 86 MB with compatible WebGPU graphics or 178 MB on the CPU. If the graphics version fails, the browser may download the CPU model too. Your device reads the script.
 
@@ -109,7 +109,7 @@ Toy and Clay need WebGL 2. Try Paper if your device struggles with 3D. See [the 
 
 The web version keeps your script, recording and video on your device. It has no account fields or analytics. The desktop version can also run offline with music or your recording.
 
-**A remix link contains your script.** Anyone with it can read the words, see your look and picture changes and edit a copy. Preview links also keep your music setting, including **No music**. Older links use **Match the style**. Links leave out the voice choice and recording. Send the saved video if you want someone else to hear your narration. A `localhost` link only works on your computer while the app is running.
+**A remix link contains your script.** Anyone with it can read the words, see your look and picture changes and edit a copy. Links also keep your music setting, including **No music**. Older links use **Match the style**. Links leave out the voice choice and recording. Send the saved video if you want someone else to hear your narration. A `localhost` link only works on your computer while the app is running.
 
 ### Extras in the desktop version
 
@@ -123,7 +123,7 @@ Online services may charge your account. The editor keeps API keys in the tab's 
 
 ## Start from source
 
-With Node.js 22.12 or newer installed, open a terminal in the project folder. The `source/` folder in a release ZIP contains that release's code. Use the local working copy for the unreleased preview.
+With Node.js 22.12 or newer installed, open a terminal in the repository root or the `source/` folder inside the extracted desktop ZIP.
 
 ```sh
 npm ci

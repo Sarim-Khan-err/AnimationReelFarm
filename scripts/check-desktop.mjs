@@ -18,6 +18,9 @@ for (const file of [
   'LICENSE',
   'README.txt',
   'source/src/main.js',
+  'source/src/ui/guide.js',
+  'source/src/modules/save/subtitles.js',
+  'source/src/modules/save/narration.js',
   'source/vite.config.js',
   'source/scripts/copy-voice.mjs',
 ])
@@ -49,18 +52,36 @@ try {
   async function check(file) {
     const response = await fetch(base + file, { signal, redirect: 'error' });
     assert.equal(response.status, 200, file);
+    if (file.endsWith('.mp3')) assert.equal(response.headers.get('content-type'), 'audio/mpeg', file);
     const bytes = Buffer.from(await response.arrayBuffer());
     assert(bytes.length && bytes.equals(read('dist/' + (file || 'index.html'))), file || 'editor');
     return bytes.toString();
   }
   const html = await check('');
-  for (const id of ['script', 'make', 'voice', 'film']) assert(html.includes(`id="${id}"`), id);
+  const controls = [
+    'steps',
+    'script',
+    'voice',
+    'music',
+    'make',
+    'film',
+    'seek',
+    'captions',
+    'cover',
+    'subtitles',
+    'narration',
+    'save',
+  ];
+  for (const id of controls) assert(html.includes(`id="${id}"`), id);
   for (const type of ['js', 'css']) {
     const asset = html.match(new RegExp(`"\\./(assets/index-[\\w-]+\\.${type})"`));
     assert(asset, `Missing ${type} entry`);
     await check(asset[1]);
   }
+  await check('cores-worker.js');
   await check('headtts/modules/worker-tts.mjs');
+  await check('headtts/dictionaries/en-us.txt');
+  for (const sample of ['af_bella', 'am_fenrir', 'bf_emma']) await check(`voices/${sample}.mp3`);
   console.log(`${name} served AnimationReelFarm v${pkg.version} at ${base}`);
 } finally {
   if (server.pid && server.exitCode === null && server.signalCode === null) {
