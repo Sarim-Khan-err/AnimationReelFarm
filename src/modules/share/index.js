@@ -19,18 +19,25 @@ export async function toLink({ script, look, swaps }) {
 }
 
 export async function fromLink(hash) {
-  if (!/^#r=[A-Za-z0-9_-]+$/.test(hash)) return null;
+  if (!/^#r=[A-Za-z0-9_-]+$/.test(hash) || hash.length > 4 * LONGEST + START.length) return null;
   try {
-    return check(JSON.parse(await unpack(hash.slice(START.length))));
+    const binary = atob(hash.slice(START.length).replaceAll('-', '+').replaceAll('_', '/'));
+    const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+    const reel = check(JSON.parse(await unpack(bytes)));
+    if (!reel) return null;
+    // Some decoders silently ignore extra bytes. A complete stream must need its final byte.
+    const extra = await unpack(bytes.subarray(0, -1)).then(
+      () => true,
+      () => false,
+    );
+    return extra ? null : reel;
   } catch {
     return null;
   }
 }
 
 // Stops as soon as the text is too long, so a tiny link cannot fill the memory.
-async function unpack(code) {
-  const binary = atob(code.replaceAll('-', '+').replaceAll('_', '/'));
-  const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+async function unpack(bytes) {
   const reader = new Blob([bytes])
     .stream()
     .pipeThrough(new DecompressionStream('deflate-raw'))

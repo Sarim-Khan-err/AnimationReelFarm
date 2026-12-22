@@ -1,6 +1,12 @@
+<p align="center"><img src="public/mark.svg" width="88" height="88" alt="AnimationReelFarm logo"></p>
+
 <h1 align="center">AnimationReelFarm</h1>
 
-<p align="center">Paste a script. Get an animated reel.<br>Make a vertical video with captions and music in your browser. All six looks are free, with no sign-up.</p>
+<p align="center">Paste a script. Make an animated reel with captions and music right in your browser.<br>All six looks are free. No sign-up.</p>
+
+<p align="center">
+  <a href="https://github.com/imagine-art/AnimationReelFarm/actions/workflows/test.yml"><img src="https://github.com/imagine-art/AnimationReelFarm/actions/workflows/test.yml/badge.svg?branch=main" alt="CI tests on main"></a>
+</p>
 
 <p align="center">
   <a href="docs/reels/clay.mp4"><img src="docs/demo.gif" width="760" alt="A script about an octopus goes into the box. The Clay reel rises out of it, with captions and pictures you can change."></a>
