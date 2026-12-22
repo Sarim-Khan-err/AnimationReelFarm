@@ -368,6 +368,8 @@ test.describe('with the helper for several processor cores', () => {
     page.on('load', () => loads.push(page.url()));
     await page.getByText('Authorize').click();
     await expect(white(page)).toHaveText(['Write it for me']);
+    // The button can be there before the page has finished loading, by seconds on a slow computer.
+    await expect.poll(() => loads.length).toBeGreaterThan(0);
     await page.waitForTimeout(2000);
     expect(loads).toHaveLength(1);
     await press(page, 'Write it for me');
