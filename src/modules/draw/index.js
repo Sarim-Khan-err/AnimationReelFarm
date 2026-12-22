@@ -9,7 +9,7 @@ import { ageOf, frameOf, sideOf, spotsOf } from './spots.js';
 import { lerp, trace } from './pen.js';
 import { figure } from './figure.js';
 import { pixelBg, quantize } from './pixel.js';
-import { captions, fontOf } from './captions.js';
+import { captions as drawCaptions, fontOf } from './captions.js';
 import { sceneAt } from './scene-at.js';
 import { sketchBg, sketchProp } from './sketch.js';
 import { mouthAt } from './speaking.js';
@@ -377,11 +377,12 @@ export async function prepare(board, looks = []) {
   lastFrame.key = null;
 }
 
-// Puts the captions of a storyboard over a picture that was made somewhere else, such as a frame of an AI clip.
-export function drawOver(ctx, board, picture, t) {
+// Draws a frame of an AI clip, optionally with the storyboard's captions.
+export function drawOver(ctx, board, picture, t, { captions = true } = {}) {
   if (picture) ctx.drawImage(picture, 0, 0, W, H);
+  if (!captions) return;
   const scene = board.scenes[sceneAt(board, t)];
-  captions(ctx, 'film', STYLES.film, scene.words, t - scene.start);
+  drawCaptions(ctx, 'film', STYLES.film, scene.words, t - scene.start);
 }
 
 // One quiet line under the picture. The conductor draws it over the last moments of a reel, in any look.
@@ -408,8 +409,8 @@ export function drawEndLine(ctx, S) {
 const page = () => Object.assign(document.createElement('canvas'), { width: W, height: H });
 const lastFrame = { key: null, board: null };
 let nextFrame;
-// small: true is for thumbnails. No captions, no transitions, and 3D at a small size.
-export function draw(ctx, board, S, t, { small = false } = {}) {
+// Thumbnails skip transitions and captions. Full-size frames can omit captions independently.
+export function draw(ctx, board, S, t, { small = false, captions = true } = {}) {
   const i = sceneAt(board, t);
   const scene = board.scenes[i];
   const k = (t - scene.start) / LENGTH[S];
@@ -428,5 +429,5 @@ export function draw(ctx, board, S, t, { small = false } = {}) {
     ctx.drawImage(nextFrame, 0, 0, W, H);
     transition(ctx, lastFrame.canvas, nextFrame, S, i, clamp(k));
   }
-  if (!small) captions(ctx, S, STYLES[S], scene.words, t - scene.start);
+  if (!small && captions) drawCaptions(ctx, S, STYLES[S], scene.words, t - scene.start);
 }

@@ -25,9 +25,28 @@ We extracted the ZIP into a folder with spaces in its name and started it with t
 
 With outside requests blocked, Chrome opened 30 seconds of test audio in MP3, M4A and WAV formats. We used tones with pauses every three seconds. All six scene checks passed for each file. The WAV export took 72 seconds on a repeat run after an earlier attempt timed out under heavy load. The MP4 had 900 frames, 30.016 seconds of audio and a loudness of −14.0 LUFS.
 
-## Built-in voices in the local edition
+## Built-in voices
 
-The website offers music or a recording you supply. The local edition also has built-in voices. Chrome does not offer WebGPU on this laptop, so the voice runs on the processor.
+The v0.1.0 desktop app has three free English voices. In the unreleased local preview, Bella, Fenrir and Emma work in both the desktop and web builds. **Preview voice** plays a small MP3 bundled with the app. Choosing a voice or playing its sample doesn't start the model download.
+
+### The first narrated reel
+
+Pressing **Make my reel** with a built-in voice starts the download if the model isn't already available. Your browser gets the runtime from jsDelivr and the model and voice files from Hugging Face. Speech runs on your device.
+
+| How the browser runs the model | Approximate model download |
+| ------------------------------ | -------------------------: |
+| WebGPU with `shader-f16`       |                      86 MB |
+| CPU using WebAssembly          |                     178 MB |
+
+If WebGPU fails during startup, the browser can switch to the CPU and download the 178 MB model as well. On our connection the CPU model alone took about six and a half minutes to download.
+
+Switching from Bella to Emma can fetch a small file for Emma. Both voices use the same model, as does Fenrir. The preview checks the browser cache for the model it expects to use. Even when the model is there, the browser may still need other files from the internet.
+
+The cache belongs to one browser profile and one site. The web app and `localhost` have separate caches. Changing the port on `localhost` also gives you a separate cache. Private browsing can limit storage. Clearing site data or running low on space can remove the files.
+
+### Speech timing
+
+We measured the desktop app on the laptop above. Chrome didn't offer WebGPU there, so these times are for the CPU. They exclude the model download.
 
 | How the voice runs      | Work for one second of speech | Measured over             |
 | ----------------------- | ----------------------------: | ------------------------- |
@@ -36,11 +55,9 @@ The website offers music or a recording you supply. The local edition also has b
 
 Each way was measured once. At that speed, a script with 30 seconds of speech takes about two and a half minutes with one core and about 80 seconds with several. The reel plays with music while the voice is being made.
 
-In an earlier build we timed three sentences from pressing Make my reel to hearing the voice, with the voice already in the browser cache. It took 44 seconds with one core and 31, 33 and 36 seconds with several. Starting the voice takes about the same time either way.
+In an earlier build we timed three sentences from pressing **Make my reel** to hearing the voice, with the model already in the browser cache. It took 44 seconds with one core and 31, 33 and 36 seconds with several. Those times include about 4 seconds to start the voice in either case.
 
 We also ran Bella on three sentences in the extracted local edition. With the large model cached, the page reported the reel ready after 122 seconds. Chrome started three WebAssembly workers for the model. Several other browser tests were running on the same laptop throughout this run.
-
-The first use also downloads the voice. On a computer like this one that is 178 MB, which took about six and a half minutes on our connection. In the earlier test the voice started in about 4 seconds with the model in the browser cache. Even with the model cached, a voice may still need small files from the internet.
 
 ## Not measured
 

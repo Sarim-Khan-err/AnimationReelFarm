@@ -1,16 +1,18 @@
 // Job: turn a reel into a link and back.
-// In:  { script, look, swaps: [[scene, slot, picture], ...] }. A null in slot 1 removes the second picture.
+// In:  { script, look, swaps: [[scene, slot, picture], ...], mood }. A null in slot 1 removes the second picture.
 // Out: '#r=...', the part of an address that browsers never send to a server
-// The link holds { v: 1, t: script, l: look, s: swaps } as JSON, squeezed with deflate-raw and written as base64url.
+// The link holds { v: 1, t: script, l: look, s: swaps, m: mood } as JSON, squeezed with deflate-raw and written as base64url.
+// A missing m matches the music to the look, as in the first version of these links.
 // Anyone can write a link, so fromLink trusts nothing and answers null for anything it does not expect.
 const START = '#r=';
 const LONGEST = 20_000; // characters after unpacking
 const NAME = /^[a-z0-9-]{1,60}$/;
 const MOST_SCENES = 40;
 const SLOTS = 2;
+const MOODS = ['auto', 'curious', 'calm', 'quest', 'none'];
 
-export async function toLink({ script, look, swaps }) {
-  const text = JSON.stringify({ v: 1, t: script, l: look, s: swaps });
+export async function toLink({ script, look, swaps, mood }) {
+  const text = JSON.stringify({ v: 1, t: script, l: look, s: swaps, m: mood === 'auto' ? undefined : mood });
   const packed = new Blob([text]).stream().pipeThrough(new CompressionStream('deflate-raw'));
   const bytes = new Uint8Array(await new Response(packed).arrayBuffer());
   let binary = '';
@@ -55,7 +57,7 @@ async function unpack(bytes) {
   }
 }
 
-function check({ v, t: script, l: look, s: swaps }) {
+function check({ v, t: script, l: look, s: swaps, m: mood }) {
   const whole = (n, below) => Number.isInteger(n) && n >= 0 && n < below;
   const name = (text) => typeof text === 'string' && NAME.test(text);
   const swap = (s) =>
@@ -69,8 +71,10 @@ function check({ v, t: script, l: look, s: swaps }) {
     typeof script === 'string' &&
     script.trim() !== '' &&
     name(look) &&
+    (mood === undefined || MOODS.includes(mood)) &&
     Array.isArray(swaps) &&
     swaps.length <= MOST_SCENES * SLOTS &&
     swaps.every(swap);
-  return good ? { script, look, swaps } : null;
+  if (!good) return null;
+  return mood === undefined ? { script, look, swaps } : { script, look, swaps, mood };
 }

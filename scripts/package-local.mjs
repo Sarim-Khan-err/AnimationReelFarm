@@ -22,6 +22,10 @@ For offline use, paste a script, choose No voice or Use my own audio, and
 pick a drawn look. Built-in voices need a download. If you have Voicebox,
 start it before opening the page to see its voices in the menu.
 
+Choose Script for the step-by-step guide or press Make my reel to try the example.
+In Export, drag the slider to pick a cover. You can save that frame as a PNG,
+timed captions as an SRT file, and any narration as a separate WAV file.
+
 The source folder contains the complete editor, assets, tests and build scripts.
 To change the app, open a terminal in source, run npm ci and then npm run dev.
 Run npm run local there to build and start your own version with Voicebox.

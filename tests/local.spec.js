@@ -14,18 +14,19 @@ const VOICES = [
 ];
 const BUILTIN = ['No voice, music only', 'Bella', 'Fenrir', 'Emma, British'];
 
-// One second of sound as a WAV file, 24 kHz and one channel, like the ones from Voicebox.
-function tone() {
+// A WAV file, 24 kHz and one channel, like the ones from Voicebox.
+function tone(seconds) {
   const rate = 24000;
-  const wav = Buffer.alloc(44 + rate * 2);
+  const frames = rate * seconds;
+  const wav = Buffer.alloc(44 + frames * 2);
   wav.write('RIFF', 0);
-  wav.writeUInt32LE(36 + rate * 2, 4);
+  wav.writeUInt32LE(36 + frames * 2, 4);
   wav.write('WAVEfmt ', 8);
   for (const [at, value] of [
     [16, 16],
     [24, rate],
     [28, rate * 2],
-    [40, rate * 2],
+    [40, frames * 2],
   ])
     wav.writeUInt32LE(value, at);
   for (const [at, value] of [
@@ -36,7 +37,7 @@ function tone() {
   ])
     wav.writeUInt16LE(value, at);
   wav.write('data', 36);
-  for (let i = 0; i < rate; i++) wav.writeInt16LE(Math.round(Math.sin(i / 12) * 9000), 44 + i * 2);
+  for (let i = 0; i < frames; i++) wav.writeInt16LE(Math.round(Math.sin(i / 12) * 9000), 44 + i * 2);
   return wav;
 }
 const listen = (server) => new Promise((done) => server.listen(0, '127.0.0.1', () => done(server.address().port)));
@@ -46,16 +47,16 @@ function stop(server) {
 }
 
 // answer(n) decides what happens to the n-th line: a number, or 'close' for an app that is closed at that moment.
-async function openVoicebox({ answer = () => 200 } = {}) {
+async function openVoicebox({ answer = () => 200, seconds = 1 } = {}) {
   const asked = [];
   const server = http.createServer(async (req, res) => {
     if (req.url === '/v1/audio/voices') return res.end(JSON.stringify({ object: 'list', data: VOICES }));
     let body = '';
     for await (const chunk of req) body += chunk;
     asked.push(JSON.parse(body));
-    const status = answer(asked.length);
+    const status = await answer(asked.length);
     if (status === 'close') return stop(server);
-    if (status === 200) return res.end(tone());
+    if (status === 200) return res.end(tone(seconds));
     res.writeHead(status, { 'Content-Type': 'application/json' });
     res.end('{"error":{"message":"The model for \'tts-1\' is not downloaded yet.","code":"model_not_downloaded"}}');
   });
@@ -111,6 +112,103 @@ test('the first chance to save already says the voice is missing', async ({ page
   await page.evaluate(() => window.continueMix());
   await expect.poll(() => box.asked.length).toBe(LINES.length);
   await expect(button(page, 'Save video')).toBeVisible();
+});
+
+async function waitForVoice(page, seconds = 1) {
+  const voice = Promise.withResolvers();
+  const box = await openVoicebox({ answer: () => voice.promise, seconds });
+  await openLocal(page, box);
+  await make(page, 'local/kokoro:af_heart');
+  await expect.poll(() => box.asked.length).toBe(1);
+  await button(page, 'Pause the reel').click();
+  return voice.resolve;
+}
+
+test.describe('saving while waiting for Voicebox', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+  for (const status of [200, 400]) {
+    test(`a paused early save stays paused when Voicebox returns ${status} during export`, async ({ page }) => {
+      const finishVoice = await waitForVoice(page);
+      await page.evaluate(() => {
+        navigator.canShare = () => true;
+        // Hold only the next render (the export mix). Release it after the voice has answered.
+        const original = OfflineAudioContext.prototype.startRendering;
+        OfflineAudioContext.prototype.startRendering = async function () {
+          OfflineAudioContext.prototype.startRendering = original;
+          await new Promise((done) => (window.finishMix = done));
+          return original.call(this);
+        };
+        const decode = OfflineAudioContext.prototype.decodeAudioData;
+        window.decoded = 0;
+        OfflineAudioContext.prototype.decodeAudioData = async function (bytes) {
+          const result = await decode.call(this, bytes);
+          window.decoded++;
+          return result;
+        };
+      });
+      const download = page.waitForEvent('download');
+      await button(page, 'Save without the voice').click();
+      await page.waitForFunction(() => window.finishMix !== undefined);
+      const response = page.waitForResponse('**/local/voice');
+      finishVoice(status);
+      await (await response).finished();
+      if (status === 200) await page.waitForFunction((count) => window.decoded >= count, LINES.length);
+      await page.evaluate(() => window.finishMix());
+      await download;
+      await expect(say(page)).toContainText(status === 200 ? 'without narration' : 'The voice did not load');
+      await expect(button(page, 'Play the reel')).toBeVisible();
+      await expect(button(page, 'Save video')).toBeVisible();
+      if (status !== 200) return;
+      await expect(page.locator('#share')).toBeHidden();
+
+      // The new one-second recording moves the second cut from 2.4 to 1.6 seconds.
+      await page.evaluate(() => {
+        const start = AudioBufferSourceNode.prototype.start;
+        AudioBufferSourceNode.prototype.start = function (...args) {
+          if (this.context instanceof AudioContext) window.jumpedTo ??= args[1];
+          return start.apply(this, args);
+        };
+      });
+      await page.locator('#scenes .line').nth(1).click();
+      await expect.poll(() => page.evaluate(() => window.jumpedTo ?? 0)).toBeCloseTo(1.6, 1);
+    });
+  }
+});
+
+test('a paused cover stays in the chosen scene after narration changes the timing', async ({ page }) => {
+  const finishVoice = await waitForVoice(page, 6);
+  const seek = page.locator('#seek');
+  await seek.fill('3.60');
+  await expect(page.locator('#scenes li').nth(1)).toHaveClass(/on/);
+  await expect(seek).toHaveAttribute('aria-valuetext', /^3\.60 of/);
+  await seek.press('ArrowRight');
+  await expect(seek).toHaveAttribute('aria-valuetext', /^3\.61 of/);
+  finishVoice(200);
+  await expect(say(page)).toHaveText('Your reel is ready.');
+  await expect.poll(() => seek.evaluate((v) => v.valueAsNumber)).toBeCloseTo(9.7, 1);
+  await expect(page.locator('#scenes li').nth(1)).toHaveClass(/on/);
+  await expect(button(page, 'Play the reel')).toBeVisible();
+});
+
+test('a scene cut by the 3-minute narration limit keeps its picture when narration is removed', async ({ page }) => {
+  const finishVoice = await waitForVoice(page, 61);
+  const last = page.locator('#scenes li').nth(2);
+  await last.locator('.pic').first().click();
+  await page.getByLabel('Search pictures').fill('rocket');
+  await button(page, 'rocket').click();
+  await expect(button(last, 'Change the rocket picture')).toBeVisible();
+  await button(last, 'Change the rocket picture').click();
+  await expect(page.getByLabel('Search pictures')).toBeFocused();
+  finishVoice(200);
+  await expect(say(page)).toContainText('3 minutes');
+  await expect(page.locator('#scenes li')).toHaveCount(2);
+  await expect(page.locator('#scenes .line').last()).toBeFocused();
+  await expect(button(page, 'Play the reel')).toBeVisible();
+  await button(page, 'Change the words').click();
+  await page.locator('#voice').selectOption('');
+  await button(page, 'Make my reel').click();
+  await expect(page.locator('#scenes li')).toHaveCount(3);
+  await expect(button(last, 'Change the rocket picture')).toBeVisible();
 });
 
 test('when Voicebox is closed halfway, the page says so and the reel is still saved', async ({ page }) => {

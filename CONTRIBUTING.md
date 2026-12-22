@@ -15,7 +15,7 @@ npm ci
 npm run dev
 ```
 
-Choose **No voice, music only** while drawing. Later, try **Use my own audio** with a short recording to check when the character starts speaking.
+Leave **No voice, music only** selected while drawing. Try **Use my own audio** with a short recording to check when the character starts speaking. Choose **No music** to hear the voice and picture effects on their own.
 
 ### Give the look a name and draw it
 
@@ -55,9 +55,13 @@ This rewrites **all** 2D strips in `tests/frames/`. Inspect the images, keep onl
 | `npm run local`                     | Builds the full app and starts the local helper with Voicebox support.                                            |
 | `npm run build:pages`               | Builds the full app, the public site in `pages/` and its `AnimationReelFarm-local.zip` download.                  |
 | `npm run build:github`              | Builds the site in `pages/` with a link to the latest GitHub release. Use this to check the published layout.     |
-| `npm run preview -- --outDir pages` | Opens a local preview server for the public site. Try the manual script helper, music and your own recording.     |
+| `npm run preview -- --outDir pages` | Serves the web build in `pages/`. Try the guide, voice samples, music and your own recording.                     |
 | `npm test`                          | Runs the Node.js tests, including the module boundaries.                                                          |
 | `npm run test:browser`              | Builds both editions and runs Playwright. Keep `PW_CHANNEL=chrome` set. Tests use stand-ins for online providers. |
+
+The local preview has changes beyond v0.1.0. Check both builds from the same working copy. In each one, start at **Script** and go through **Style**, **Voice**, **Music**, **Create**, **Watch**, **Edit** and **Export**. Try **Back** and **All settings**. Check that the choices survive the switch. See the [device checklist](docs/device-checklist.md) for playback, sharing and keyboard checks.
+
+Both builds offer free English narration. **Preview voice** plays a clip from `public/voices/`. Only making a reel with a built-in voice should request the model. The web build needs the voice worker and dictionary, but should have no Voicebox requests, account fields or paid video controls. The [Pages tests](tests/pages.spec.js) use a mock model. For a real download, check the [sizes and cache behavior](docs/speed.md#built-in-voices) first.
 
 Stop each server with Ctrl+C when you're done. For a change to the page, include screenshots at 390 and 1280 pixels wide. For a new look, include a short sample and its script. Say which browsers you tried and what you couldn't check.
 
@@ -81,7 +85,7 @@ The local Pages preview uses the ZIP in `pages/`. The published site links to th
 | `draw`                       | Draws previews, transitions and captions for playback and export.                             |
 | `voice`, `sound`             | Read or align speech and mix it with music and effects.                                       |
 | `clips`                      | Handles optional ImagineArt video in the local app.                                           |
-| `save`, `share`              | Encode a video or pack the script, look and picture changes into a link.                      |
+| `save`, `share`              | Encode a video or pack the script, look, picture changes and music setting into a link.       |
 
 ## Artwork and dependencies
 

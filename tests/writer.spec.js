@@ -235,18 +235,20 @@ for (const [what, reply, words] of [
 test('no answer in 60 seconds, and closing the dialog stops the writing', async ({ page }) => {
   await page.clock.install();
   let finish;
-  await pretendWriter(page, 'api.deepseek.com', () => new Promise((done) => (finish = done)));
+  const sent = await pretendWriter(page, 'api.deepseek.com', () => new Promise((done) => (finish = done)));
   await open(page);
   await useDeepSeek(page);
   await press(page, 'Write it for me');
   await expect(page.locator('#writersay')).toHaveText('Writing your script');
   await expect(page.getByRole('button', { name: 'Write it for me' })).toBeDisabled();
-  await page.clock.runFor(61_000);
+  await expect.poll(() => sent.length).toBe(1);
+  await page.clock.fastForward(61_000); // skip the preview frames while the request times out
   await expect(page.locator('#writersay')).toHaveText(BUSY);
   finish('lost');
 
   await press(page, 'Write it for me');
   await expect(page.locator('#writersay')).toHaveText('Writing your script');
+  await expect.poll(() => sent.length).toBe(2);
   await page.keyboard.press('Escape');
   await expect(dialog(page)).toBeHidden();
   finish(ANSWER);
@@ -269,6 +271,7 @@ for (const folder of ['/', '/AnimationReelFarm/', '/AnimationReelFarm/index.html
     await page.keyboard.press('Escape');
     await page.getByRole('radio', { name: 'Stickman' }).click();
     await page.locator('#voice').selectOption({ label: 'Emma, British' });
+    await page.locator('#music').selectOption('none');
     await press(page, 'Help me write one');
     await goToOpenRouter(page);
     expect(seen.asked[0].callback_url).toBe(baseURL + folder);
@@ -277,11 +280,16 @@ for (const folder of ['/', '/AnimationReelFarm/', '/AnimationReelFarm/index.html
 
     await expect(white(page)).toHaveText(['Write it for me']);
     expect(page.url()).toBe(baseURL + folder);
+    // The dialog opens while the code exchange is still in flight.
+    await expect.poll(() => seen.codes.length).toBe(1);
     const { code, code_verifier: verifier } = seen.codes[0];
     expect(code).toBe('one-time-code');
     expect(createHash('sha256').update(verifier).digest('base64url')).toBe(seen.asked[0].code_challenge);
     await expect(script(page)).toHaveValue(MINE);
     await expect(page.locator('#voice')).toHaveValue('builtin/bf_emma');
+    await expect(page.locator('#music')).toHaveValue('none');
+    await expect(page.locator('#sample')).toBeDisabled();
+    await expect(page.locator('#voice option[value=""]')).toHaveText('No voice');
     await expect(page.getByLabel('What is it about?')).toHaveValue('coffee');
     await expect(page.locator('#looks [aria-checked=true]')).toHaveText('Stickman');
     await expect(page.locator('#account')).toBeHidden();
@@ -491,13 +499,14 @@ test('an invalid draft cannot break the box on the way back from OpenRouter', as
   expect(errors).toEqual([]);
 });
 
-test('a remix keeps one chosen picture when the original line had two', async ({ page, context }) => {
+test('a remix keeps the music and one chosen picture when the original line had two', async ({ page, context }) => {
   await pretendWriter(page, 'api.deepseek.com', (n) => (n === 1 ? 'Coffee has a fake key.' : '[["brain"]]'));
   await open(page);
   await useDeepSeek(page);
   await press(page, 'Write it for me');
   await press(page, 'Use this script');
   await page.getByRole('radio', { name: 'Pixel' }).click();
+  await page.locator('#music').selectOption('calm');
   await makeReel(page);
   await expect(icons(page, 0)).toHaveAttribute('aria-label', 'Change the brain picture');
   await page.evaluate(() => {
@@ -509,6 +518,7 @@ test('a remix keeps one chosen picture when the original line had two', async ({
   const friend = await context.newPage();
   await friend.goto(await page.evaluate(() => window.copiedLink));
   await press(friend, 'Make your own');
+  await expect(friend.locator('#music')).toHaveValue('calm');
   await friend.locator('#voice').selectOption('');
   await makeReel(friend);
   await expect(icons(friend, 0)).toHaveCount(1, { timeout: 2500 });

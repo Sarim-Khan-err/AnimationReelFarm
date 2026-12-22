@@ -20,7 +20,8 @@ test('GitHub Pages links to the release in the publishing repository and carries
   );
   assert.ok(html.includes('https://example.github.io/film/social.png'));
   assert.ok(html.includes("connect-src 'self' blob: data:"));
-  assert.doesNotMatch(html, /type="password"|id="film"/);
-  for (const item of ['AnimationReelFarm-local.zip', 'headtts', 'cores-worker.js'])
-    assert.equal(fs.existsSync(path.join(out, item)), false, item);
+  assert.doesNotMatch(html, /type="password"|id="film"|api\.imagine\.art|openrouter\.ai|api\.deepseek\.com/);
+  assert.equal(fs.existsSync(path.join(out, 'AnimationReelFarm-local.zip')), false);
+  for (const item of ['headtts/modules/worker-tts.mjs', 'headtts/dictionaries/en-us.txt', 'cores-worker.js'])
+    assert.ok(fs.statSync(path.join(out, item)).size, item);
 });

@@ -7,7 +7,7 @@ import { wordsFor } from './words.js';
 const IN_BROWSER = 'This uses the AI built into your browser. It is free and private.';
 const FIRST_TIME = 'Your browser will download its AI first. This happens once.';
 
-export function startWriter({ box, voice }) {
+export function startWriter({ box, voice, music }) {
   const dialog = $('#writer');
   const topic = $('#topic');
   const answer = $('#answer');
@@ -171,7 +171,7 @@ export function startWriter({ box, voice }) {
     try {
       const address = await reel.connect({ back: location.origin + location.pathname });
       const { board, look } = box;
-      pack({ script: $('#script').value, board, look, voice: $('#voice').value, topic: topic.value });
+      pack({ script: $('#script').value, board, look, voice: $('#voice').value, mood: music.mood, topic: topic.value });
       location.assign(address);
     } catch (error) {
       explain(error);
@@ -186,6 +186,7 @@ export function startWriter({ box, voice }) {
       box.pick(work.look);
       box.setScript(work.script);
       voice.restore(work.voice);
+      music.restore(work.mood);
       topic.value = work.topic ?? '';
       refresh();
       openDialog(dialog);

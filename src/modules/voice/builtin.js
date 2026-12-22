@@ -10,8 +10,18 @@ let engine;
 let current;
 let listener = () => {}; // the last caller, so that someone who starts again during the download still sees it move
 const here = (path) => new URL(`headtts/${path}`, document.baseURI).href; // filled by scripts/copy-voice.mjs
+const LINE_LIMIT = 180_000; // Give a slow processor the same three minutes as startup.
 
-async function start(voice, fast) {
+function discard(tts) {
+  if (!tts.ww) return;
+  tts.ww.terminate();
+  tts.ww = null;
+  tts.clear(); // resolve pending lines with an error instead of leaving the reel waiting forever
+  tts.settings.audioCtx.close().catch(() => {});
+  engine = current = undefined;
+}
+
+async function start(fast) {
   const tts = new HeadTTS({
     // The library tries WebGPU whenever the browser has it, even on a computer with no chip for it. It then downloads
     // a voice that cannot start, and after that the right one. So it only hears about WebGPU when that will work.
@@ -19,23 +29,32 @@ async function start(voice, fast) {
     dtypeWebgpu: 'q8f16', // 86 MB
     dtypeWasm: 'uint8', // 178 MB
     languages: ['en-us'],
-    voices: [voice],
     audioCtx: new AudioContext(),
     workerModule: here('modules/worker-tts.mjs'),
     dictionaryURL: here('dictionaries/'),
     transformersModule: new URL(modelLibrary, document.baseURI).href,
   });
-  await connectPatiently(
-    tts,
-    downloadProgress((k) => listener(k)),
-  );
+  try {
+    await connectPatiently(
+      tts,
+      downloadProgress((k) => listener(k)),
+    );
+  } catch (error) {
+    tts.settings.audioCtx.close().catch(() => {});
+    throw error;
+  }
+  // HeadTTS normally reconnects automatically but leaves the failed line pending.
+  tts.ww.onerror = (event) => {
+    event.preventDefault();
+    discard(tts);
+  };
   return tts;
 }
 
 // Returns a function that reads one line.
 export async function open({ voice, fast, onProgress, signal }) {
   listener = onProgress;
-  engine ??= start(voice, fast).catch((error) => {
+  engine ??= start(fast).catch((error) => {
     engine = undefined; // so the next press tries again
     throw error;
   });
@@ -46,7 +65,15 @@ export async function open({ voice, fast, onProgress, signal }) {
     current = voice;
   }
   return async (text) => {
-    const messages = await tts.synthesize({ input: text });
+    if (!tts.ww) throw new Error('Voice worker stopped');
+    const timer = setTimeout(() => discard(tts), LINE_LIMIT);
+    let messages;
+    try {
+      messages = await tts.synthesize({ input: text });
+    } finally {
+      clearTimeout(timer);
+    }
+    if (!tts.ww) throw new Error('Voice worker stopped');
     const parts = messages.filter((m) => m.type === 'audio').map((m) => m.data);
     if (!parts.length)
       throw new Error(messages.find((m) => m.type === 'error')?.data?.error ?? 'The voice said nothing');

@@ -4,14 +4,15 @@ import { expect, test } from '@playwright/test';
 test.use({ serviceWorkers: 'allow' }); // every other test runs without the helper
 
 const isolated = (page) => page.evaluate(() => crossOriginIsolated);
-async function countLoads(page, { features = null, wait = 0 } = {}) {
+async function countLoads(page, { features = null, defer = false } = {}) {
   await page.addInitScript(
-    ([features, wait]) => {
+    ([features, defer]) => {
       const answer = features && { features: new Set(features) };
-      const requestAdapter = () => new Promise((done) => setTimeout(done, wait, answer));
+      const pending = defer && new Promise((done) => (window.finishProbe = () => done(answer)));
+      const requestAdapter = () => pending || new Promise((done) => setTimeout(done, 0, answer));
       Object.defineProperty(navigator, 'gpu', { value: { requestAdapter } });
     },
-    [features, wait],
+    [features, defer],
   );
   const loads = [];
   page.on('load', () => loads.push(page.url()));
@@ -47,10 +48,12 @@ test('a first visit gets several cores after one more load, and a second visit h
 });
 
 test('a script that someone has started is never lost', async ({ page }) => {
-  const loads = await countLoads(page, { wait: 1200 }); // the page is still finding out what the computer can do
+  const loads = await countLoads(page, { defer: true });
   await page.goto('/');
+  await page.waitForFunction(() => window.ready);
   await page.getByLabel('Your script').fill('My own words.');
-  await page.waitForTimeout(2500);
+  await page.evaluate(() => window.finishProbe());
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
   expect(loads).toHaveLength(1);
   await expect(page.getByLabel('Your script')).toHaveValue('My own words.');
 });

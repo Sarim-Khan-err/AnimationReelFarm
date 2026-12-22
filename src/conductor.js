@@ -28,6 +28,8 @@ import {
 } from './modules/writer/index.js';
 
 export const FRAME = { width: W, height: H };
+export { subtitles } from './modules/save/subtitles.js';
+export { narration } from './modules/save/narration.js';
 export {
   canDraw,
   canRead,
@@ -87,10 +89,12 @@ function follow(board, clips) {
   return { board: spoken, clips: clips.slice(0, spoken.scenes.length), seconds: timing.duration };
 }
 
-// Swaps one picture, or adds it when the slot is empty. Changes the board it is given.
-export async function setPicture(board, index, slot, icon) {
-  board.scenes[index] = timedScene(putPicture({ scene: board.scenes[index], index, slot, icon }));
-  loadPictures([icon]);
+// Reapply picture timing even for Undo. A voice may have changed the scene's length since the edit.
+export async function setPicture(board, index, { slot, icon, restore }) {
+  const scene = board.scenes[index];
+  const next = restore ? { ...scene, props: restore } : putPicture({ scene, index, slot, icon });
+  board.scenes[index] = timedScene(next);
+  loadPictures(picturesIn([next]));
   await prepare(board);
 }
 
@@ -126,7 +130,7 @@ export function readDraft(value) {
 }
 
 // Only the pictures that the person changed go into the link. The rest follows from the words.
-export function makeLink({ script, look, board }) {
+export function makeLink({ script, look, board, mood }) {
   const own = makeBoard(script).board;
   const swaps = board.scenes.flatMap((scene, i) => {
     const original = own.scenes[i];
@@ -137,22 +141,22 @@ export function makeLink({ script, look, board }) {
     if (original.props.length > scene.props.length) changes.push([i, 1, null]);
     return changes;
   });
-  return toLink({ script: script.slice(0, LONGEST_IN_LINK), look, swaps });
+  return toLink({ script: script.slice(0, LONGEST_IN_LINK), look, swaps, mood });
 }
 const LONGEST_IN_LINK = 12_000; // letters. A reel uses 4,000 at most
 
-// '#r=...' => { script, look, board }, or null when anything in the link is damaged or unknown.
+// '#r=...' => { script, look, board, mood }, or null when anything in the link is damaged or unknown.
 export async function openLink(hash) {
   const link = await fromLink(hash);
   if (!link || !Object.hasOwn(TURN, link.look) || !link.swaps.every(([, , name]) => name === null || hasPicture(name)))
     return null;
-  const { script, look, swaps } = link;
+  const { script, look, swaps, mood = 'auto' } = link;
   const { board } = makeBoard(script);
   for (const [index, slot, icon] of swaps)
     if (board.scenes[index])
       board.scenes[index] = timedScene(putPicture({ scene: board.scenes[index], index, slot, icon }));
   loadPictures(picturesIn(board.scenes));
-  return checkBoard(board).ok ? { script, look, board } : null;
+  return checkBoard(board).ok ? { script, look, board, mood } : null;
 }
 
 // ---------- one frame ----------
@@ -160,16 +164,16 @@ const END = 1.5; // seconds that the closing line shows
 function closing(ctx, board, look, t, endLine) {
   if (endLine && t >= board.duration - END) drawEndLine(ctx, look);
 }
-export function drawFrame(ctx, board, look, t, { small, endLine } = {}) {
-  draw(ctx, board, look, t, { small });
+export function drawFrame(ctx, board, look, t, { small, endLine, captions } = {}) {
+  draw(ctx, board, look, t, { small, captions });
   closing(ctx, board, look, t, endLine);
 }
-export async function drawFilm(ctx, board, film, t, { endLine } = {}) {
+export async function drawFilm(ctx, board, film, t, { endLine, captions } = {}) {
   const at = Math.max(
     0,
     film.shots.findLastIndex((s) => t >= s.start),
   );
-  drawOver(ctx, board, await film.frame(at, t - film.shots[at].start), t);
+  drawOver(ctx, board, await film.frame(at, t - film.shots[at].start), t, { captions });
   closing(ctx, board, 'film', t, endLine);
 }
 
@@ -198,17 +202,19 @@ const effectsOf = (board, look) =>
         ...s.props.map((p, n) => ({ at: s.start + (p.start ?? 0.25 + n * 0.35), kind: ENTER[p.motion] ?? 'pop' })),
       ]);
 
-export async function soundtrack(board, look, clips = []) {
-  const music = await makeMusic({ seconds: board.duration, mood: look === 'pixel' ? 'quest' : 'curious' });
+export const musicSample = (look, mood) => makeMusic({ seconds: 6, look, mood });
+
+export async function soundtrack(board, look, clips = [], mood = 'auto') {
+  const music = await makeMusic({ seconds: board.duration, look, mood });
   const voice = clips.map((clip, i) => ({ at: board.scenes[i].speakAt, audio: clip.audio }));
   return mix({ seconds: board.duration, music, voice, effects: effectsOf(board, look) });
 }
 
 // Answers { blob, name }. The name comes from the first words, with plain letters only.
-export async function saveReel({ board, look, clips, film, endLine, onProgress, signal }) {
+export async function saveReel({ board, look, clips, mood, film, endLine, captions, onProgress, signal }) {
   const [{ saveVideo }, audio] = await Promise.all([
     import('./modules/save/index.js'),
-    soundtrack(board, look, clips),
+    soundtrack(board, look, clips, mood),
     film ? null : prepare(board, [look]),
   ]);
   signal?.throwIfAborted();
@@ -218,13 +224,15 @@ export async function saveReel({ board, look, clips, film, endLine, onProgress, 
     fps: FPS,
     audio,
     drawFrame: (ctx, t) =>
-      film ? drawFilm(ctx, board, film, t, { endLine }) : drawFrame(ctx, board, look, t, { endLine }),
+      film
+        ? drawFilm(ctx, board, film, t, { endLine, captions })
+        : drawFrame(ctx, board, look, t, { endLine, captions }),
     onProgress,
     signal,
   });
   return { blob, name: `${fileName(board.scenes[0].line)}.${extension}` };
 }
-const fileName = (line) =>
+export const fileName = (line) =>
   [
     'animationreelfarm',
     ...(line

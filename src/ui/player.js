@@ -58,8 +58,8 @@ export function makePlayer({ onSound }) {
       since = now();
       sing();
     },
-    pause() {
-      from = time();
+    pause(at = time()) {
+      from = at;
       since = null;
       hush();
     },

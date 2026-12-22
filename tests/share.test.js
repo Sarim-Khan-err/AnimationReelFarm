@@ -26,6 +26,14 @@ test('a link brings back the same words, look and swapped pictures', async () =>
 test('the format is the one in the documents, so old links keep working', async () => {
   const link = await pack({ v: 1, t: 'The dog ran home.', l: 'toy', s: [[0, 0, 'cat']] });
   assert.deepEqual(await fromLink(link), { script: 'The dog ran home.', look: 'toy', swaps: [[0, 0, 'cat']] });
+  assert.equal(await toLink({ ...REEL, mood: 'auto' }), await toLink(REEL));
+});
+
+test('remix links preserve the selected track, including no music', async () => {
+  for (const mood of ['curious', 'calm', 'quest', 'none']) {
+    const reel = { ...REEL, mood };
+    assert.deepEqual(await fromLink(await toLink(reel)), reel);
+  }
 });
 
 test('cut, random and empty links give nothing', async () => {
@@ -64,6 +72,9 @@ test('a link with the wrong shape gives nothing', async () => {
     { ...good, t: '   ' },
     { ...good, l: ['toy'] },
     { ...good, l: 'to y' },
+    { ...good, m: ['calm'] },
+    { ...good, m: null },
+    { ...good, m: 'unknown' },
     { ...good, s: 'x' },
     { ...good, s: [[0, 0]] },
     { ...good, s: [[-1, 0, 'cat']] },

@@ -47,7 +47,7 @@ export function startAiVideo({ board, onUse }) {
     if (!key.value.trim()) return key.focus();
     onUse();
     dialog.close();
-    $('#make').focus();
+    (document.body.classList.contains('guided') ? $('#next') : $('#make')).focus();
     if (e.currentTarget === retry) $('#make').click();
   }
   $('#usefilm').addEventListener('click', use);

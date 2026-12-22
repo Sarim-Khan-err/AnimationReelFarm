@@ -49,6 +49,8 @@ test('every browser: a reel plays, and is saved or the page says why not', async
   await expect.poll(() => picture(page)).not.toBe(before);
   const download = page.waitForEvent('download').catch(() => null);
   await button(page, 'Save video').click();
+  // Encoding in software can outlast the default 30s assertion timeout, especially on a shared runner.
+  await expect(page.locator('#save')).toHaveAttribute('aria-disabled', 'false', { timeout: 75_000 });
   await expect(page.locator('#say')).toHaveText(
     new RegExp(`^(Saved to your downloads\\..*|Saved .* WebM.*|${NO_SAVE})$`),
   );

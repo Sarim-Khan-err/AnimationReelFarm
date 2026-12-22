@@ -1,18 +1,18 @@
 // Screens 2 and 3. The box makes the reel, then the reel plays above it and can be changed, saved and shared.
 import * as reel from '../conductor.js';
 import { LOOKS } from './box.js';
-import { $, PAGES, announceProgress, copy, element, face, screen, show, still, wait } from './page.js';
+import { $, PAGES, announceProgress, face, screen, show, still, wait } from './page.js';
 import { makePlayer } from './player.js';
-import { startSaving } from './saving.js';
-import { startScenes } from './scenes.js';
+import { startLink, startSaving } from './saving.js';
+import { startScenes, startLooks } from './scenes.js';
+import { startTimeline } from './timeline.js';
 import { wordsFor } from './words.js';
 
 const READY = 'Your reel is ready.';
 const MUTED = 'Click or tap for sound.';
 const A_WHILE = 60_000; // milliseconds before the page says that the voice is slow
 
-export function startResult({ box, voice, video }) {
-  const pen = $('#reel').getContext('2d');
+export function startResult({ box, voice, video, music }) {
   let job = new AbortController(); // everything that belongs to the reel being made. Leaving the reel cancels it
   let board;
   let look;
@@ -20,21 +20,32 @@ export function startResult({ box, voice, video }) {
   let film; // the AI video, when there is one
   let reading = false; // true while the voice is being made
   let starting; // the mix that should start playback, unless someone jumps to a line or pauses first
-  let link = '';
-  let fresh = true; // true when the picture must be drawn again even though the reel is paused
+  const updateLink = startLink();
+  let selection = 0;
 
   const player = makePlayer({
     onSound() {
       if ($('#say').textContent === MUTED) say(READY);
     },
   });
-  const scenes = startScenes({ onJump: (t) => play(t), onPicture: changePicture });
+  const scenes = startScenes({ onJump: (i) => play(board.scenes[i].start), onPicture: changePicture });
+  const what = () => ({
+    board,
+    look: film ? 'film' : look,
+    clips,
+    film,
+    mood: music.mood,
+    endLine: $('#endline').checked,
+    captions: $('#captions').checked,
+  });
+  const timeline = startTimeline({ player, what, busy: () => saving.busy, pause, scenes });
   const saving = startSaving({
-    what: () => ({ board, look: film ? 'film' : look, clips, film, endLine: $('#endline').checked }),
+    what,
     waiting: () => reading,
     say,
     onStart: pause,
-    onEnd: startPlaying,
+    onEnd: (resume) => (resume ? startPlaying() : sound()),
+    narrator: () => voice.chosen?.name,
   });
 
   // Shows a line of status. Screen readers hear it too, except for the small steps of a percentage.
@@ -57,6 +68,7 @@ export function startResult({ box, voice, video }) {
   }
   function stop() {
     job.abort();
+    $('#save').disabled = false;
     starting = null;
     saving.cancel();
     player.close();
@@ -82,9 +94,9 @@ export function startResult({ box, voice, video }) {
       if (signal.aborted) return;
     }
     // Save is already available while open() mixes the music.
-    reading = !PAGES && Boolean(voice.chosen && !clips);
+    reading = Boolean(voice.chosen && !clips);
     await open(note);
-    if (!PAGES && reading && !signal.aborted) await read(signal);
+    if (reading && !signal.aborted) await read(signal);
   }
   // Voice first, because the clips must be as long as the words. Then the price, the person's yes, and the clips.
   async function makeFilm(signal) {
@@ -124,7 +136,7 @@ export function startResult({ box, voice, video }) {
     $('#transcript').textContent = guest ? board.scenes.map((scene) => scene.line).join(' ') : '';
     $(guest ? '#own' : '#save').focus({ preventScroll: true });
     if (guest && still.matches) {
-      $('#pause').setAttribute('aria-label', 'Play the reel');
+      timeline.showPlaying(false);
       return sound();
     }
     await startPlaying();
@@ -145,10 +157,11 @@ export function startResult({ box, voice, video }) {
     const made = await reel.addVoice(board, chosen, { signal, onProgress });
     signal.throwIfAborted();
     ({ board, clips } = made);
-    return undefined;
+    if (made.seconds > 180) return 'The narration runs over 3 minutes. Only the part that fits will be saved.';
   }
   // The reel already plays with music. When the voice is ready it starts again with the voice in it.
   async function read(signal) {
+    const previous = board;
     let note;
     try {
       note = await speak(signal);
@@ -159,20 +172,21 @@ export function startResult({ box, voice, video }) {
     }
     if (signal.aborted) return;
     reading = false;
-    saving.label();
-    if (saving.busy) return; // the new sound joins when the save is done
-    if (note) return say(note);
-    if (!clips) return;
-    say(READY);
-    scenes.fill({ board, pictures: true });
-    await startPlaying();
+    if (clips) {
+      timeline.retime(previous, board);
+      scenes.retime(board.scenes.length);
+      changed();
+    }
+    if (saving.voiceSettled(note)) return;
+    say(note ?? READY);
+    if (clips) await (player.playing || starting ? startPlaying() : sound());
   }
 
   // ---------- playing ----------
-  const sound = () => player.load(reel.soundtrack(board, film ? 'film' : look, clips)).catch(console.error);
+  const sound = () => player.load(reel.soundtrack(board, film ? 'film' : look, clips, music.mood)).catch(console.error);
   async function startPlaying() {
     const mix = (starting = sound());
-    $('#pause').setAttribute('aria-label', 'Pause the reel');
+    timeline.showPlaying(true);
     await mix;
     if (starting === mix) play(0);
   }
@@ -180,91 +194,67 @@ export function startResult({ box, voice, video }) {
     if (screen() !== 'done' || saving.busy) return;
     starting = null;
     player.play(at);
-    $('#pause').setAttribute('aria-label', 'Pause the reel');
+    timeline.showPlaying(true);
   }
-  function pause() {
+  function pause(at) {
+    const resume = Boolean(player.playing || starting);
     starting = null;
-    player.pause();
-    $('#pause').setAttribute('aria-label', 'Play the reel');
+    player.pause(at);
+    timeline.showPlaying(false);
+    return resume;
   }
   $('#pause').addEventListener('click', () => {
     if (saving.busy) return;
     if (player.playing || starting) pause();
     else play();
   });
-  let drawing = false;
-  async function draw() {
-    requestAnimationFrame(draw);
-    if (document.hidden || screen() !== 'done' || saving.busy || drawing || !(player.playing || fresh)) return;
-    if (player.time() >= board.duration) player.play(0);
-    const t = Math.min(player.time(), board.duration - 0.02);
-    const options = { endLine: $('#endline').checked };
-    fresh = false;
-    drawing = true;
-    try {
-      if (film) await reel.drawFilm(pen, board, film, t, options);
-      else reel.drawFrame(pen, board, look, t, options);
-    } catch (error) {
-      console.error(error);
-    }
-    drawing = false;
-    scenes.mark(reel.sceneAt(board, t));
-  }
-  requestAnimationFrame(draw);
-
   // ---------- changing ----------
-  const swap = new Map(
-    LOOKS.map(({ id, name }) => {
-      const button = element('button', { onclick: () => change(id) }, name);
-      $('#swap').append(button);
-      return [id, button];
-    }),
-  );
+  const showLook = startLooks(LOOKS, change);
   function choose(id) {
     look = id;
     if (!film) box.pick(id);
-    for (const [name, button] of swap) button.setAttribute('aria-pressed', String(name === id));
+    showLook(id);
   }
   async function change(id) {
     const { signal } = job;
+    const mine = ++selection;
+    $('#save').disabled = true;
     try {
       await reel.prepare(board, [id]);
     } catch (error) {
+      if (signal.aborted || mine !== selection) return;
       console.error(error);
       return say(wordsFor(error, 'LOOK_FAILED'));
+    } finally {
+      if (!signal.aborted && mine === selection) $('#save').disabled = false;
     }
-    if (signal.aborted || saving.busy) return;
+    if (signal.aborted || mine !== selection || saving.busy) return;
     choose(id);
     changed();
     await sound();
   }
-  async function changePicture(scene, slot, name) {
-    await reel.setPicture(board, scene, slot, name);
-    scenes.fill({ board, pictures: true, focus: [scene, slot] });
+  async function changePicture(scene, edit) {
+    const { signal } = job;
+    await reel.setPicture(board, scene, edit);
+    if (signal.aborted || scene >= board.scenes.length) return;
+    scenes.fill({ board, pictures: true, focus: [scene, edit.slot] });
     changed();
     await sound();
   }
-  $('#endline').addEventListener('change', () => changed());
+  $('#endline').addEventListener('change', changed);
+  $('#captions').addEventListener('change', changed);
 
   // A finished file and the link belong to the reel as it was, so both are made again.
   function changed() {
-    fresh = true;
+    timeline.refresh();
     saving.forget();
-    if (!film) reel.makeLink({ script: box.script, look, board }).then((hash) => (link = hash));
+    if (!film) updateLink({ script: box.script, look, board: box.draft(board), mood: music.mood });
   }
-  const offerLink = () => face($('#link'), 'Copy a link to this reel', 'link');
-  offerLink();
-  $('#link').addEventListener('click', async () => {
-    const worked = await copy(location.href.split('#')[0] + link);
-    if (worked) face($('#link'), 'Link copied', 'check');
-    else face($('#link'), 'This browser did not allow copying');
-    setTimeout(offerLink, 3000);
-  });
 
   // ---------- leaving ----------
   function leave() {
     stop();
-    box.board = board; // keeps the swapped pictures
+    box.board = box.draft(board);
     document.body.classList.remove('guest', 'film');
     box.open();
   }
@@ -287,6 +277,8 @@ export function startResult({ box, voice, video }) {
     async openLink(hash) {
       const shared = await reel.openLink(hash);
       if (!shared) return false;
+      music.restore(shared.mood);
+      $('#captions').checked = true;
       begin();
       box.setScript(shared.script);
       ({ board, look } = shared);

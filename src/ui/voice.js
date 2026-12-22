@@ -1,6 +1,6 @@
 // The voice menu, the note under it, the person's own audio and the "Get more voices" dialog.
 import * as reel from '../conductor.js';
-import { $, PAGES, copy, element, openDialog } from './page.js';
+import { $, PAGES, copy, element, openDialog, screen } from './page.js';
 import { wordsFor } from './words.js';
 
 const COMMAND = 'node local/server.mjs';
@@ -22,35 +22,70 @@ export function startVoice({ script, onChange }) {
   let opened = true; // a promise while a file is being opened. It answers whether that worked
 
   const chosen = () => choices.get(used);
+  // These short clips come from our example reels. No model is needed to hear a voice.
+  const preview = $('#hear-voice');
+  let sample;
+  function stopSample() {
+    sample?.pause();
+    sample = null;
+    preview.textContent = 'Preview voice';
+  }
+  preview.addEventListener('click', async () => {
+    if (sample) return stopSample();
+    const audio = new Audio(`${import.meta.env.BASE_URL}voices/${chosen().id}.mp3`);
+    sample = audio;
+    preview.textContent = 'Stop preview';
+    audio.onended = () => {
+      if (sample === audio) stopSample();
+    };
+    try {
+      await audio.play();
+    } catch {
+      if (sample !== audio) return;
+      stopSample();
+      note.textContent = 'Could not play the preview. You can still use this voice.';
+    }
+  });
+  window.addEventListener('pagehide', stopSample);
+  document.addEventListener('reelscreen', stopSample);
+  document.addEventListener('visibilitychange', () => document.hidden && stopSample());
   function use(id) {
+    stopSample();
     used = menu.value = id;
     turn++;
     opened = true;
     onChange(); // the reel follows the length of someone's own audio, so it is timed again. This also calls explain()
+    document.dispatchEvent(new Event('voiceopened'));
   }
   function explain() {
     const voice = chosen();
+    preview.hidden = voice?.kind !== 'builtin' || opened !== true;
     $('#otherfile').hidden = voice?.kind !== OWN;
     if (opened !== true) note.textContent = 'Opening your file';
     else if (voice?.kind === OWN) note.replaceChildren('Your reel uses ', element('bdi', {}, voice.name), '.');
     else if (voice && !reel.canRead({ text: script(), voice })) note.textContent = wordsFor({ code: 'NOT_ENGLISH' });
-    else if (voice?.kind === 'builtin')
-      note.textContent = `Free. Downloads ${able.megabytes} MB the first time${able.fast ? '' : ', and is slow on this device'}.`;
-    else note.textContent = DEMO ? 'The voice works in the full app. This demo file has music only.' : '';
+    else if (voice?.kind === 'builtin') {
+      const size = able.saved ? 'Voice model saved in this browser.' : `Downloads ${able.megabytes} MB on first use.`;
+      const speed = able.fast ? 'If graphics fail, the CPU model needs 178 MB.' : 'May be slow on this device.';
+      note.textContent = `Free. ${size} ${speed}`;
+    } else note.textContent = DEMO ? 'The voice works in the full app. This demo file has music only.' : '';
   }
   async function fill() {
-    if (PAGES || DEMO) return explain();
-    const [list, can] = await Promise.all([reel.voices(), reel.canSpeak()]);
+    if (DEMO) return explain();
+    const [list, can] = await Promise.all([reel.voices({ local: !PAGES }), reel.canSpeak()]);
     able = can;
     for (const voice of list) {
       const id = `${voice.kind}/${voice.id}`;
       choices.set(id, voice);
       menu.add(new Option(voice.name, id), $(`option[value=${OWN}]`, menu)); // someone's own audio stays the last choice
     }
-    const phone = matchMedia('(pointer: coarse)').matches;
-    if (able.fast && !phone && !navigator.connection?.saveData && !touched) used = menu.value = `builtin/${list[0].id}`;
     explain();
   }
+  document.addEventListener('reelscreen', async () => {
+    if (screen() !== 'write' || chosen()?.kind !== 'builtin') return;
+    able = await reel.canSpeak();
+    if (chosen()?.kind === 'builtin') explain();
+  });
   menu.addEventListener('change', () => {
     touched = true;
     if (menu.value !== OWN) return use(menu.value);
@@ -68,26 +103,29 @@ export function startVoice({ script, onChange }) {
   }
   function open(file) {
     if (!file) return;
+    stopSample();
     touched = true;
     dialog.close();
     const mine = ++turn;
     opened = reel.openOwnAudio(file).then(
       (audio) => {
-        if (mine !== turn) return true;
+        if (mine !== turn) return false;
         choices.set(OWN, { kind: OWN, audio, name: short(file.name) });
         use(OWN);
         return true;
       },
       (error) => {
-        if (mine !== turn) return true;
+        if (mine !== turn) return false;
         console.error(error);
         opened = true;
         explain();
         note.textContent = wordsFor(error, 'AUDIO_UNREADABLE');
+        document.dispatchEvent(new Event('voiceerror'));
         return false;
       },
     );
     explain();
+    document.dispatchEvent(new Event('voiceopening'));
   }
   picker.addEventListener('change', () => {
     open(picker.files[0]);
@@ -112,6 +150,7 @@ export function startVoice({ script, onChange }) {
 
   return {
     explain,
+    stopSample,
     // Puts back the choice from before a trip to another page, once the menu is full.
     restore: (id) =>
       filled.then(() => {

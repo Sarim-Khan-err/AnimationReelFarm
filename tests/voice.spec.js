@@ -16,19 +16,20 @@ const LIBRARY = `
     },
   };`;
 
-// This one has its files at once, is then busy for 12 seconds, as a slow computer is, and says when it is asked to speak.
+// A slow first startup followed by a failed inference. A fresh worker succeeds on retry.
 const SLOW_LIBRARY = `
   export const LogLevel = {}, env = {}, Tensor = class {};
   export const AutoTokenizer = { from_pretrained: async () => () => ({ input_ids: { size: 9 } }) };
   export const StyleTextToSpeech2Model = {
     from_pretrained: async (name, { progress_callback }) => {
       progress_callback({ status: 'progress', file: 'model', loaded: 178e6, total: 178e6 });
-      await fetch('https://huggingface.co/asked/started');
-      const end = performance.now() + 12000;
+      const first = (await (await fetch('https://huggingface.co/asked/started')).text()) === '1';
+      const end = performance.now() + (first ? 12000 : 0);
       while (performance.now() < end);
       return async () => {
         await fetch('https://huggingface.co/asked/spoken');
-        throw new Error('stop here');
+        if (first) throw new Error('simulated inference failure');
+        return { waveform: { data: new Float32Array(24000) }, durations: { data: new Array(64).fill(2) } };
       };
     },
   };`;
@@ -46,10 +47,12 @@ async function filesAsked(page, adapter, { library = LIBRARY, files = 1 } = {}) 
   await page.route('https://huggingface.co/**', (r) => {
     const { pathname } = new URL(r.request().url());
     if (pathname.startsWith('/asked/')) asked.push(decodeURIComponent(pathname.slice('/asked/'.length)));
+    if (pathname === '/asked/started') return r.fulfill({ headers, body: String(asked.length) });
     return r.fulfill({ headers, body: Buffer.alloc(510 * 256 * 4) }); // the size of a real voice file
   });
   await page.goto('/');
   await expect(page.locator('#voice option')).toHaveCount(5);
+  await expect(page.locator('#voice')).toHaveValue('');
   await page.locator('#voice').selectOption('builtin/af_bella');
   const promised = await page.locator('#voicenote').textContent();
   await page.getByRole('radio', { name: 'Paper' }).click();
@@ -77,7 +80,13 @@ test('a graphics chip that cannot run the small voice gets the other one', async
   expect(asked[0]).toBe('wasm/model_uint8');
 });
 
-test('a slow computer gets the time it needs to start the voice', async ({ page }) => {
+test('a slow computer gets time to start and can retry a failed read without reloading', async ({ page }) => {
   const { asked } = await filesAsked(page, null, { library: SLOW_LIBRARY, files: 2 });
   expect(asked.slice(0, 2)).toEqual(['started', 'spoken']); // started once, not given up on and started again
+  await expect(page.locator('#say')).toContainText('The voice did not load');
+  await expect(page.locator('#save')).toHaveText('Save video');
+  await page.locator('#again').click();
+  await page.locator('#make').click();
+  await expect(page.locator('#say')).toHaveText('Your reel is ready.');
+  expect(asked).toEqual(['started', 'spoken', 'started', 'spoken']);
 });

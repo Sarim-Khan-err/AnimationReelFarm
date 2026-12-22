@@ -17,14 +17,25 @@ const BUILTIN = [
   { kind: 'builtin', id: 'am_fenrir', name: 'Fenrir' },
   { kind: 'builtin', id: 'bf_emma', name: 'Emma, British' },
 ];
-export const voices = async () => [...BUILTIN, ...(await voicesLocal())];
+export const voices = async ({ local = true } = {}) => [...BUILTIN, ...(local ? await voicesLocal() : [])];
+
+// Transformers.js stores the model under its original URL. Check that actual entry, since storage can be cleared.
+const MODELS = 'https://huggingface.co/met4citizen/Kokoro-82M-v1.0-ONNX-HeadTTS/resolve/main/onnx/';
+async function savedModel(fast) {
+  try {
+    const url = MODELS + (fast ? 'model_q8f16.onnx' : 'model_uint8.onnx');
+    return Boolean((await globalThis.caches?.match(url, { cacheName: 'transformers-cache' }))?.ok);
+  } catch {
+    return false; // private browsing may block inspection
+  }
+}
 
 // What this device can do. The built-in voice is quick with WebGPU and slow without it.
 // A browser can have WebGPU while the computer has no chip for it, or one that lacks the small numbers our voice uses.
 export async function canSpeak() {
   const adapter = await navigator.gpu?.requestAdapter().catch(() => null);
   const fast = Boolean(adapter?.features.has('shader-f16'));
-  return { fast, megabytes: fast ? 86 : 178 };
+  return { fast, megabytes: fast ? 86 : 178, saved: await savedModel(fast) };
 }
 
 const spoken = new Map(); // finished lines from the last script, so an unchanged line is never read twice

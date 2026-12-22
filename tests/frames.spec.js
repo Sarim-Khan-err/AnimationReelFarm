@@ -31,8 +31,38 @@ test.beforeEach(async ({ page }) => {
       drawFrame(ctx, { ...board, scenes }, look, scene.start + scene.dur * 0.74);
       return ctx;
     };
+    window.board = board;
     window.scene = board.scenes[0];
   }, LOOKS);
+});
+
+test('turning off captions leaves the picture and closing credit intact in every look and film', async ({ page }) => {
+  for (const look of [...LOOKS, 'film']) {
+    const changes = await page.evaluate(async (look) => {
+      const { drawFrame, drawFilm } = await import('/src/conductor.js');
+      const ctx = new OffscreenCanvas(1080, 1920).getContext('2d', { willReadFrequently: true });
+      const still = new OffscreenCanvas(1080, 1920);
+      still.getContext('2d').fillRect(0, 0, 1080, 1920);
+      const film = { shots: [{ start: 0 }], frame: () => still };
+      const t = board.duration - 0.5;
+      const sample = async (options) => {
+        ctx.clearRect(0, 0, 1080, 1920);
+        if (look === 'film') await drawFilm(ctx, board, film, t, options);
+        else drawFrame(ctx, board, look, t, options);
+        return new Uint32Array(ctx.getImageData(0, 0, 1080, 1920).data.buffer);
+      };
+      const normal = await sample({ endLine: true });
+      const clean = await sample({ endLine: true, captions: false });
+      const plain = await sample({ endLine: false, captions: false });
+      const split = 1080 * 600;
+      return {
+        captionsRemoved: normal.subarray(0, split).some((p, i) => p !== clean[i]),
+        pictureRetained: normal.subarray(split).every((p, i) => p === clean[i + split]),
+        creditIndependent: clean.subarray(split).some((p, i) => p !== plain[i + split]),
+      };
+    }, look);
+    expect(changes, look).toEqual({ captionsRemoved: true, pictureRetained: true, creditIndependent: true });
+  }
 });
 
 test('redrawing the same moment after another scene gives the very same pixels in every look', async ({ page }) => {

@@ -17,12 +17,14 @@
 </p>
 
 <p align="center">
-  <a href="docs/reels/clay.mp4"><img src="docs/demo.gif" width="760" alt="An octopus script becomes a Clay animation. The editor plays the reel and lets you change its pictures."></a>
+  <a href="docs/reels/clay.mp4"><img src="docs/demo.gif" width="760" alt="An octopus script becomes a Clay reel. The editor switches to Pixel and drags the slider to choose a cover."></a>
 </p>
 
 <p align="center"><a href="docs/reels/clay.mp4">Watch with sound</a> · <a href="#six-looks">See all six looks</a> · <a href="#start-from-source">Run from source</a></p>
 
 AnimationReelFarm is a free text-to-video editor for vertical videos, including Reels and YouTube Shorts. It picks pictures for each line, animates them and times the captions. You can swap a picture while the preview plays. All six looks work without an account or API key.
+
+The download above is **v0.1.0**. The guide shown here, built-in voices on the web and separate downloads for captions, covers and narration are in the **unreleased preview**. To try them, [run this working copy from source](#start-from-source).
 
 ## Run it on your computer
 
@@ -53,11 +55,32 @@ Leave the script box empty and press **Make my reel**. You'll get a short explan
 
 For your own reel, paste a few sentences or choose **Help me write one**. Give each line something to draw. "A cat taps a mug" works better than "Something happened."
 
-Pick a look and press **Make my reel**. Click a line to jump to it. If a picture doesn't fit, click it and search for a better one. You can turn off the closing credit before you press **Save video**.
+### Try the guide in the local preview
+
+Both the web and desktop builds open with all the settings together. Select **Script** to work through them one at a time. **All settings** takes you back to the full view.
+
+| Step      | What to do                                                                                                                                                |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1. Script | Type a short sentence for each scene or choose **Use an example**.                                                                                        |
+| 2. Style  | Pick a look. You can change it during playback.                                                                                                           |
+| 3. Voice  | Preview a free English voice, add your own recording or skip narration.                                                                                   |
+| 4. Music  | Keep **Match the style** or choose **Curious**, **Calm** or **Quest**. **Play sample** plays six seconds. **No music** keeps narration and sound effects. |
+| 5. Create | Select a row to change it, then press **Make my reel**.                                                                                                   |
+| 6. Watch  | Tap the reel to pause or resume. If you chose a voice, the reel starts again when the narration is ready.                                                 |
+| 7. Edit   | Jump to a line and swap a picture. Use **Undo** or **Redo** on that line to compare versions. You can turn off the closing credit too.                    |
+| 8. Export | Press **Save video** and keep the tab open until the download starts.                                                                                     |
+
+### Save the parts you need
+
+In **Export**, drag the slider under your reel to pause on a frame. Select **Cover image** to save that frame as a 1080 × 1920 PNG.
+
+For a video you can caption in another editor, switch off **Show captions in the video** before you save. **Captions** downloads an editable SRT file with the same base name as your video. Wait for any narration to finish so the timing matches.
+
+**Voice only** saves a 48 kHz WAV with the pauses from your video. It leaves out the music and sound effects. The button appears when a voice or recording is ready.
 
 ## Six looks
 
-These are smaller MP4 copies of reels we made with the desktop voices. [Get the exact scripts and fact sources](docs/reels/README.md) to make your own versions.
+These are smaller MP4 copies of reels we made with the built-in voices. [Get the exact scripts and fact sources](docs/reels/README.md) to make your own versions.
 
 | Look     | Reel                                                              | Voice  |
 | -------- | ----------------------------------------------------------------- | ------ |
@@ -70,7 +93,13 @@ These are smaller MP4 copies of reels we made with the desktop voices. [Get the 
 
 ## Your audio and video
 
-Both versions work with music or your own recording. Choose **Use my own audio** for an MP3, WAV or M4A up to 50 MB and three minutes long. The editor estimates caption timing from pauses and word lengths. Read the script as written and pause briefly between sentences.
+Bella, Fenrir and Emma are free English voices. They're available in the v0.1.0 desktop app and in both preview builds. In the preview, **Preview voice** plays a short MP3 that comes with the app. It won't read your script or download the voice model.
+
+The first time you press **Make my reel** with a built-in voice, your browser gets code from jsDelivr and voice files from Hugging Face. The model is about 86 MB with compatible WebGPU graphics or 178 MB on the CPU. If the graphics version fails, the browser may download the CPU model too. Your device reads the script.
+
+All three voices share the model. The browser can reuse it in the same profile on the same site. Switching between the web and desktop apps, clearing site data or running low on storage can mean another download. [More on voice speed and caching](docs/speed.md#built-in-voices).
+
+For a recording, choose **Use my own audio** and select an MP3, WAV or M4A up to 50 MB and three minutes long. The editor estimates caption timing from pauses and word lengths. Read the script as written and pause briefly between sentences.
 
 Reels run up to three minutes at 1080 × 1920 and 30 frames per second. The editor tries MP4 first, then WebM. If you can't save either format, try desktop Chrome. We verified MP4 export in Chrome on Linux.
 
@@ -80,22 +109,21 @@ Toy and Clay need WebGL 2. Try Paper if your device struggles with 3D. See [the 
 
 The web version keeps your script, recording and video on your device. It has no account fields or analytics. The desktop version can also run offline with music or your recording.
 
-**A remix link contains your script.** Anyone with it can read the words, see your picture choices and change the reel. A `localhost` link only works on your computer while the app is running. The link leaves out audio, so send the saved video if you want someone else to hear your narration.
+**A remix link contains your script.** Anyone with it can read the words, see your look and picture changes and edit a copy. Preview links also keep your music setting, including **No music**. Older links use **Match the style**. Links leave out the voice choice and recording. Send the saved video if you want someone else to hear your narration. A `localhost` link only works on your computer while the app is running.
 
 ### Extras in the desktop version
 
-| When you choose                                   | What happens                                                                                                                                                |
-| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bella, Fenrir or Emma                             | Your computer reads the English script. It first downloads code from jsDelivr and a model from Hugging Face, about 86 or 178 MB depending on your hardware. |
-| [Voicebox](https://github.com/jamiepine/voicebox) | Open Voicebox and reload the editor to see its voices. The local helper passes it one line at a time. Only use voices you have permission to use.           |
-| OpenRouter or DeepSeek                            | The service gets your topic. The editor sends the script it wrote back to the same service to pick pictures.                                                |
-| ImagineArt video                                  | The editor sends scene descriptions that include your script to ImagineArt. It shows a price and asks before spending credits.                              |
+| When you choose                                   | What happens                                                                                                                                      |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Voicebox](https://github.com/jamiepine/voicebox) | Open Voicebox and reload the editor to see its voices. The local helper passes it one line at a time. Only use voices you have permission to use. |
+| OpenRouter or DeepSeek                            | The service gets your topic. The editor sends the script it wrote back to the same service to pick pictures.                                      |
+| ImagineArt video                                  | The editor sends scene descriptions that include your script to ImagineArt. It shows a price and asks before spending credits.                    |
 
 Online services may charge your account. The editor keeps API keys in the tab's memory. We tested the connections with simulated accounts and a Voicebox stand-in. Real sign-in, paid clips and the Voicebox app still need testing.
 
 ## Start from source
 
-With Node.js 22.12 or newer installed, open a terminal in the repository or the extracted `source/` folder.
+With Node.js 22.12 or newer installed, open a terminal in the project folder. The `source/` folder in a release ZIP contains that release's code. Use the local working copy for the unreleased preview.
 
 ```sh
 npm ci
@@ -116,4 +144,4 @@ The static preview in `pages/` includes its own desktop ZIP. The full app goes i
 
 Built by [ImagineArt](https://github.com/imagine-art) and licensed under [Apache 2.0](LICENSE).
 
-Thanks to Kay Lousberg for the KayKit characters and sets, and to the people behind collage-motion, Tabler Icons, three.js, Rough.js and gl-transitions. The desktop voices use Kokoro through HeadTTS. Mediabunny saves the video. See [third-party notices](public/THIRD-PARTY-NOTICES.txt) for the full credits and licenses.
+Thanks to Kay Lousberg for the KayKit characters and sets, and to the people behind collage-motion, Tabler Icons, three.js, Rough.js and gl-transitions. The built-in voices use Kokoro through HeadTTS. Mediabunny saves the video. See [third-party notices](public/THIRD-PARTY-NOTICES.txt) for the full credits and licenses.

@@ -10,6 +10,7 @@ export const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 export const screen = () => document.body.dataset.state;
 export function show(name) {
   document.body.dataset.state = name;
+  document.dispatchEvent(new Event('reelscreen'));
   if (name === 'making') $('#say').focus({ preventScroll: true });
 }
 

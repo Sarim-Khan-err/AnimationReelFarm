@@ -259,3 +259,36 @@ test('Get more voices explains Voicebox and copies the command', async ({ page, 
   await page.keyboard.press('Escape');
   await expect(button(page, 'Get more voices')).toBeFocused();
 });
+
+test('undo and redo change only the selected scene, including an added picture', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await open(page, 'The dog runs. A cat sleeps.');
+  await make(page);
+  const first = page.locator('#scenes li').first();
+  const second = page.locator('#scenes li').last();
+  const picture = (scope, name) => button(scope, 'Change the ' + name + ' picture');
+  const undo = button(first, 'Undo picture change in scene 1');
+  const redo = button(first, 'Redo picture change in scene 1');
+  const choose = async (target, name) => {
+    await target.click();
+    await page.getByLabel('Search pictures').fill(name);
+    await button(page, name).click();
+  };
+  await choose(picture(first, 'dog'), 'rocket');
+  await choose(button(first, 'Add a picture'), 'heart');
+  await choose(picture(second, 'cat'), 'clock');
+  await undo.click();
+  await expect(button(first, 'Add a picture')).toBeFocused();
+  await expect(picture(first, 'rocket')).toBeVisible();
+  await undo.click();
+  await expect(picture(first, 'dog')).toBeFocused();
+  await expect(undo).toHaveCount(0);
+  await redo.click();
+  await expect(picture(first, 'rocket')).toBeVisible();
+  await redo.click();
+  await expect(picture(first, 'heart')).toBeVisible();
+  await undo.click();
+  await choose(button(first, 'Add a picture'), 'clock');
+  await expect(redo).toHaveCount(0);
+  await expect(picture(second, 'clock')).toBeVisible();
+});

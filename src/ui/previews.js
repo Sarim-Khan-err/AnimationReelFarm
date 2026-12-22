@@ -76,6 +76,7 @@ export function startPreviews({ tiles, board, onSlow }) {
     if (last) measure(now - last);
     last = 0;
     if (document.hidden || screen() !== 'write') return;
+    if (document.body.classList.contains('guided') && document.body.dataset.current !== 'style') return;
     if (paperFor !== board()) {
       paperFor = board();
       reel.prepare(paperFor).then(again);

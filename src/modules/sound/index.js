@@ -1,5 +1,5 @@
 // Job: make the sound of the reel.
-// makeMusic  In: { seconds, mood: 'curious' | 'calm' | 'quest' }   Out: AudioBuffer. Written in code, no rights to clear.
+// makeMusic  In: { seconds, look, mood }   Out: AudioBuffer, or null for no music.
 // mix        In: { seconds, music, voice: [{ at, audio }], effects: [{ at, kind }] }   Out: AudioBuffer at -14 LUFS
 // Both are stereo, 48 kHz. Same input, same sound.
 import { master } from './limiter.js';
@@ -47,7 +47,9 @@ export async function mix({ seconds, music, voice = [], effects: list = [] }) {
   return out;
 }
 
-export async function makeMusic({ seconds, mood = 'curious' }) {
+export async function makeMusic({ seconds, look, mood = 'auto' }) {
+  if (mood === 'none') return null;
+  if (mood === 'auto') mood = look === 'pixel' ? 'quest' : 'curious';
   const rate = 48000;
   const M = {
     curious: [96, [0, 5, 3, 4], 'triangle'],

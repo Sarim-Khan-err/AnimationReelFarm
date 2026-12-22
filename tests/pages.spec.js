@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 
 let server;
 const origin = 'http://127.0.0.1:41739';
+test.describe.configure({ mode: 'default' }); // both tests use the same preview port
 test.beforeAll(async () => {
   const { preview } = await import('vite');
   server = await preview({
@@ -57,11 +58,22 @@ test('the public site makes, saves and remixes reels without an account or a voi
   await page.waitForFunction(() => window.ready);
   const button = (name) => page.getByRole('button', { name, exact: true });
   const policy = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');
-  expect(policy.split(';').map((line) => line.trim())).toContain("connect-src 'self' blob: data:");
-  expect(policy.split(';').map((line) => line.trim())).toContain("script-src 'self' 'wasm-unsafe-eval'");
+  const rules = policy.split(';').map((line) => line.trim());
+  expect(rules).toContain(
+    "connect-src 'self' blob: data: https://huggingface.co https://*.hf.co https://cdn.jsdelivr.net",
+  );
+  expect(rules).toContain(
+    "script-src 'self' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2",
+  );
   await expect(page.locator('input[type=password], #film, #studio, #account')).toHaveCount(0);
   await expect(page.getByRole('radio')).toHaveCount(6);
-  await expect(page.locator('#voice option')).toHaveText(['No voice, music only', 'Use my own audio']);
+  await expect(page.locator('#voice option')).toHaveText([
+    'No voice, music only',
+    'Bella',
+    'Fenrir',
+    'Emma, British',
+    'Use my own audio',
+  ]);
   await expect(page.locator('#voice')).toHaveValue('');
   await checkWidths(page, 'the box');
   await page.locator('#morevoices').click();
@@ -104,4 +116,57 @@ test('the public site makes, saves and remixes reels without an account or a voi
   await button('Make my reel').click();
   await expect(button('Save video')).toBeVisible();
   expect(issues).toEqual([]);
+});
+
+test('a free voice loads only on request and reuses its files on the next visit', async ({ page, context }) => {
+  const unexpected = [];
+  const loaded = [];
+  const headers = { 'access-control-allow-origin': '*' };
+  const voice = 'https://huggingface.co/met4citizen/Kokoro-82M-v1.0-ONNX-HeadTTS/resolve/main/voices/af_bella.bin';
+  const library = 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2';
+  // Run the production worker and dictionary. Stand in for inference with one second of silence.
+  const runtime = `
+    export const LogLevel = {}, env = {}, Tensor = class {};
+    export const AutoTokenizer = { from_pretrained: async () => () => ({ input_ids: { size: 9 } }) };
+    export const StyleTextToSpeech2Model = {
+      from_pretrained: async () => async () => ({
+        waveform: { data: new Float32Array(24000) },
+        durations: { data: new Array(64).fill(2) },
+      }),
+    };
+  `;
+  await context.route(/^https?:/, (route) => {
+    const url = route.request().url();
+    if (url.startsWith(origin + '/') && !url.startsWith(origin + '/local/')) return route.continue();
+    if (url === library) return route.fulfill({ headers, contentType: 'text/javascript', body: runtime });
+    if (url === voice) {
+      loaded.push(url);
+      return route.fulfill({ headers, body: Buffer.alloc(510 * 256 * 4) });
+    }
+    unexpected.push(url);
+    return route.abort();
+  });
+  await page.addInitScript(() => Object.defineProperty(navigator, 'gpu', { value: undefined }));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const visit of [1, 2]) {
+    await page.goto(origin);
+    await page.waitForFunction(() => window.ready);
+    await expect(page.locator('#voice')).toHaveValue('');
+    await page.locator('#voice').selectOption('builtin/af_bella');
+    await expect(page.locator('#voicenote')).toContainText(visit === 1 ? '178 MB' : 'saved in this browser');
+    expect(loaded).toHaveLength(visit - 1);
+    await page.getByRole('radio', { name: 'Paper' }).click();
+    await page.locator('#script').fill('Hello.');
+    await page.locator('#make').click();
+    await expect(page.locator('#say')).toHaveText('Your reel is ready.');
+    expect(loaded).toEqual([voice]);
+    expect(unexpected).toEqual([]);
+    // Stand in for the cache entry created by Transformers.js after it loads the large model.
+    if (visit === 1)
+      await page.evaluate(async () => {
+        const cache = await caches.open('transformers-cache');
+        const root = 'https://huggingface.co/met4citizen/Kokoro-82M-v1.0-ONNX-HeadTTS/resolve/main/onnx/';
+        await cache.put(root + 'model_uint8.onnx', new Response('mock'));
+      });
+  }
 });

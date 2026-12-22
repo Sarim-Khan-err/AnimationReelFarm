@@ -1,7 +1,6 @@
 import { fileURLToPath } from 'node:url';
-import { cpSync } from 'node:fs';
-import { basename } from 'node:path';
 import { defineConfig } from 'vite';
+import { copyVoice } from './scripts/copy-voice.mjs';
 
 const at = (p) => fileURLToPath(new URL(p, import.meta.url));
 
@@ -14,20 +13,24 @@ function editions() {
     config(_, { mode }) {
       github = mode === 'github';
       pages = github || mode === 'pages';
-      if (pages) return { build: { copyPublicDir: false } };
-    },
-    load(id) {
-      // Keep the optional worker and model loader out of the static bundle, including lazy chunks.
-      if (pages && id.endsWith('/modules/voice/builtin.js')) return 'export const open = () => {};';
     },
     transformIndexHtml: {
       order: 'pre',
       handler(html) {
-        const page = html.replace(/<!-- (local|pages) -->([\s\S]*?)<!-- end -->/g, (_, edition, content) =>
-          (edition === 'pages') === pages ? content : '',
-        );
+        const page = html
+          .replace(/<!-- (local|pages) -->([\s\S]*?)<!-- end -->/g, (_, edition, content) =>
+            (edition === 'pages') === pages ? content : '',
+          )
+          // The voice worker imports this pinned module. Its runtime builds a JS module in memory.
+          .replace(
+            "script-src 'self' 'wasm-unsafe-eval'",
+            "script-src 'self' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2",
+          );
         if (pages) {
-          const free = page.replace(/connect-src [^";]+/, "connect-src 'self' blob: data:");
+          const free = page.replace(
+            /connect-src [^";]+/,
+            "connect-src 'self' blob: data: https://huggingface.co https://*.hf.co https://cdn.jsdelivr.net",
+          );
           if (!github) return free;
           // The published site points to the tested release. A local preview carries its own ZIP.
           const repo = process.env.GITHUB_REPOSITORY || 'imagine-art/AnimationReelFarm';
@@ -41,19 +44,12 @@ function editions() {
             .replace('https://imagine-art.github.io/AnimationReelFarm/social.png', `${site}/social.png`)
             .replace('./AnimationReelFarm-local.zip', `${url}/releases/latest/download/AnimationReelFarm-local.zip`);
         }
-        // The local voice worker imports this pinned module. Its runtime builds a JS module in memory.
-        return page.replace(
-          "script-src 'self' 'wasm-unsafe-eval'",
-          "script-src 'self' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2",
-        );
+        return page;
       },
     },
     writeBundle({ dir }) {
-      if (pages)
-        cpSync(at('./public'), dir, {
-          recursive: true,
-          filter: (file) => !['headtts', 'cores-worker.js'].includes(basename(file)),
-        });
+      // A standalone Pages build starts from a fresh checkout without npm's local prebuild step.
+      if (pages) copyVoice(dir);
     },
   };
 }
