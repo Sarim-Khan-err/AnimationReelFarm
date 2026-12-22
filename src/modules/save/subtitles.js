@@ -3,8 +3,8 @@ const ms = (seconds) => Math.round(seconds * 1000);
 const stamp = (time) => new Date(time).toISOString().slice(11, 23).replace('.', ',');
 const WIDTH = 40;
 
-// Escape formatting after wrapping so an entity never breaks across two lines.
-const plain = (text) => text.replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('{\\', '｛\\');
+// Players read < and {\ as formatting, and SRT has no way to escape them. These wide letters look the same.
+const plain = (text) => text.replaceAll('<', '＜').replaceAll('>', '＞').replaceAll('{\\', '｛\\');
 
 function pieces({ text, start, end }) {
   text = text.replace(/[\s\p{Cc}]+/gu, ' ').trim();

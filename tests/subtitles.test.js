@@ -70,3 +70,8 @@ test('script formatting and blank lines cannot introduce extra subtitle cues', (
   assert.equal(srt.trim().split('\n\n').length, 1);
   assert.doesNotMatch(srt, /[<\r]/);
 });
+
+test('arrows and hearts look the same in the subtitles as in the video', () => {
+  const words = [{ text: 'I <3 it -> yes', start: 0, end: 2 }];
+  assert.match(subtitles({ duration: 2, scenes: [{ start: 0, dur: 2, words }] }), /^I ＜3 it -＞ yes$/m);
+});
