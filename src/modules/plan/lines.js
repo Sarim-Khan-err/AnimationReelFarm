@@ -69,7 +69,8 @@ function endsHere(text, match, to) {
   if (!/\s/.test(text[to])) return isCapital(after) && isSmall(text[match.index - 1] ?? ''); // "home.The", not "3.5" or "site.com"
   if (isSmall(after) && (/["'”’»)\]]$/u.test(mark) || /^(\.{2,}|…)/.test(mark))) return false; // "Really?" she asked.
   if (mark !== '.') return true;
-  const word = text.slice(0, match.index).match(/[^\s("'“‘]*$/u)[0];
+  // The words that matter are short. Looking further back would make a very long word take minutes.
+  const word = text.slice(Math.max(0, match.index - 20), match.index).match(/[^\s("'“‘]*$/u)[0];
   if (NEVER_LAST.has(word.toLowerCase())) return false;
   if (RARELY_LAST.has(word.toLowerCase())) return isCapital(after);
   if (word.toLowerCase() === 'no') return !/\d/.test(after); // "No. 5"

@@ -64,3 +64,10 @@ test('changing a picture leaves the rest as it was', () => {
   assert.deepEqual(next, { ...scene, props: [props[0], { ...props[1], icon: 'cow' }] });
   assert.equal(scene.props[1].icon, 'dog', 'the old scene is not touched');
 });
+
+test('a script made to be slow is still split at once', () => {
+  // This fits in a link of about 100 letters, and it used to freeze the page of whoever opened that link.
+  const started = performance.now();
+  linesOf('a'.repeat(5000) + ' ' + 'X1. '.repeat(700));
+  assert.ok(performance.now() - started < 1000);
+});
