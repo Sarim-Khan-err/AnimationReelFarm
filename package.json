@@ -1,8 +1,8 @@
 {
   "name": "animationreelfarm",
   "version": "0.1.0",
-  "description": "Paste a script and make an animated reel in your browser. The local edition includes built-in voices and Voicebox support.",
-  "homepage": "https://imagine-art.github.io/AnimationReelFarm/",
+  "description": "Turn a script into an animated reel with captions and music, right in your browser.",
+  "homepage": "https://github.com/imagine-art/AnimationReelFarm#readme",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/imagine-art/AnimationReelFarm.git"

@@ -1,22 +1,49 @@
-<p align="center"><img src="public/mark.svg" width="88" height="88" alt="AnimationReelFarm logo"></p>
+<h1 align="center">AnimationReelFarm <img src="public/mark.svg" width="28" height="28" alt=""></h1>
 
-<h1 align="center">AnimationReelFarm</h1>
+<p align="center">Turn a script into an animated reel with captions and music, right in your browser.</p>
 
-<p align="center">Paste a script. Make an animated reel with captions and music right in your browser.<br>All six looks are free. No sign-up.</p>
+<p align="center">
+  <a href="https://github.com/imagine-art/AnimationReelFarm/releases/latest/download/AnimationReelFarm-local.zip"><strong>Download for Windows, macOS or Linux</strong></a> · <a href="#run-it-on-your-computer">Setup</a> · <a href="https://github.com/imagine-art/AnimationReelFarm/releases/latest">Release notes</a>
+</p>
 
 <p align="center">
   <a href="https://github.com/imagine-art/AnimationReelFarm/actions/workflows/test.yml"><img src="https://github.com/imagine-art/AnimationReelFarm/actions/workflows/test.yml/badge.svg?branch=main" alt="CI tests on main"></a>
 </p>
 
 <p align="center">
-  <a href="docs/reels/clay.mp4"><img src="docs/demo.gif" width="760" alt="A script about an octopus goes into the box. The Clay reel rises out of it, with captions and pictures you can change."></a>
+  <a href="docs/reels/clay.mp4"><img src="docs/demo.gif" width="760" alt="An octopus script becomes a Clay animation. The editor plays the reel and lets you change its pictures."></a>
 </p>
 
-<p align="center"><a href="docs/reels/clay.mp4">Watch the octopus reel with sound</a> · <a href="#run-it-on-your-computer">Run it on your computer</a> · <a href="#six-looks">See all six looks</a></p>
+<p align="center"><a href="docs/reels/clay.mp4">Watch with sound</a> · <a href="#six-looks">See all six looks</a> · <a href="#start-from-source">Run from source</a></p>
+
+AnimationReelFarm is a free text-to-video editor for vertical videos, including Reels and YouTube Shorts. It picks pictures for each line, animates them and times the captions. You can swap a picture while the preview plays. All six looks work without an account or API key.
+
+## Run it on your computer
+
+1. Install [Node.js](https://nodejs.org/) 22.12 or newer.
+2. [Download the desktop ZIP](https://github.com/imagine-art/AnimationReelFarm/releases/latest/download/AnimationReelFarm-local.zip) and extract the whole folder. On the [release page](https://github.com/imagine-art/AnimationReelFarm/releases/latest), the file is called `AnimationReelFarm-local.zip`.
+3. Open the `AnimationReelFarm` folder and start the app.
+
+| System  | How to start                                                 |
+| ------- | ------------------------------------------------------------ |
+| Windows | Double-click `Start Windows.cmd`.                            |
+| macOS   | Double-click `Start Mac.command`.                            |
+| Linux   | Open a terminal in the folder and run `sh "Start Linux.sh"`. |
+
+Keep the terminal open while you edit. Press Ctrl+C to stop the app. If the launcher doesn't open your browser, run `node local/server.mjs` from the extracted folder.
+
+The ZIP includes the app and its source code. The [release checks](https://github.com/imagine-art/AnimationReelFarm/actions/workflows/release.yml) extract it and start the app on Windows, macOS and Linux. You can edit the project in `source/`.
+
+<details>
+<summary>Check the download</summary>
+
+Save [SHA256SUMS](https://github.com/imagine-art/AnimationReelFarm/releases/latest/download/SHA256SUMS) beside the ZIP from the same release. Run `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS. In Windows PowerShell, run `Get-FileHash .\AnimationReelFarm-local.zip -Algorithm SHA256` and compare the hash with the one in `SHA256SUMS`.
+
+</details>
 
 ## Make your first reel
 
-Leave the script blank and press **Make my reel**. You'll get a short explanation of why coffee wakes you up. Switch from Toy to Paper while it plays to see the same story in a different style.
+Leave the script box empty and press **Make my reel**. You'll get a short explanation of why coffee wakes you up. Switch from Toy to Paper while it plays to see the same story in a different style.
 
 For your own reel, paste a few sentences or choose **Help me write one**. Give each line something to draw. "A cat taps a mug" works better than "Something happened."
 
@@ -34,38 +61,6 @@ These are smaller MP4 copies of reels we made with the desktop voices. [Get the 
 | Cartoon  | [Why do cats knock things off tables?](docs/reels/cartoon.mp4)    | Emma   |
 | Stickman | [Why does thunder come after lightning?](docs/reels/stickman.mp4) | Fenrir |
 | Pixel    | [What if the moon vanished tonight?](docs/reels/pixel.mp4)        | Emma   |
-
-## Run it on your computer
-
-Install [Node.js](https://nodejs.org/) 22.12 or newer. Windows, macOS and Linux all use the same [desktop ZIP](https://github.com/imagine-art/AnimationReelFarm/releases/latest/download/AnimationReelFarm-local.zip). In the web version, choose **Desktop version** and then **Download ZIP**. Until the first GitHub release, use the [source instructions](#start-from-source) below.
-
-Extract the whole ZIP and open the `AnimationReelFarm` folder. It includes a ready-to-run app and the editable project in `source/`.
-
-| System  | How to start                                                 |
-| ------- | ------------------------------------------------------------ |
-| Windows | Double-click `Start Windows.cmd`.                            |
-| macOS   | Double-click `Start Mac.command`.                            |
-| Linux   | Open a terminal in the folder and run `sh "Start Linux.sh"`. |
-
-If the launcher doesn't open the app, run `node local/server.mjs` in the extracted folder. We tested the launcher locally on Linux. Windows and macOS still need a hands-on check.
-
-<details>
-<summary>Check the download</summary>
-
-Save [SHA256SUMS](https://github.com/imagine-art/AnimationReelFarm/releases/latest/download/SHA256SUMS) beside the ZIP from the same release. Run `sha256sum -c SHA256SUMS` on Linux or `shasum -a 256 -c SHA256SUMS` on macOS. In Windows PowerShell, run `Get-FileHash .\AnimationReelFarm-local.zip -Algorithm SHA256` and compare the hash with the one in `SHA256SUMS`.
-
-</details>
-
-### Start from source
-
-Run these commands in the project folder.
-
-```sh
-npm ci
-npm run local
-```
-
-The editor opens in your browser. Keep the terminal open while you work. Press Ctrl+C to stop it.
 
 ## Your audio and video
 
@@ -92,9 +87,16 @@ The web version keeps your script, recording and video on your device. It has no
 
 Online services may charge your account. The editor keeps API keys in the tab's memory. We tested the connections with simulated accounts and a Voicebox stand-in. Real sign-in, paid clips and the Voicebox app still need testing.
 
-## Work on the code
+## Start from source
 
-After `npm ci`, run `npm run dev` and open the address Vite prints. Run `npm test` for the logic tests. On Linux or macOS, install the `zip` and `unzip` commands for packaging and tests.
+With Node.js 22.12 or newer installed, open a terminal in the repository or the extracted `source/` folder.
+
+```sh
+npm ci
+npm run local
+```
+
+To edit the app, run `npm run dev` and open the local address Vite prints. Run `npm test` for the logic and packaging checks. On Linux or macOS, install the `zip` and `unzip` commands for packaging and tests.
 
 ```sh
 PW_CHANNEL=chrome npm run test:browser
@@ -102,10 +104,10 @@ npm run build:pages
 npm run preview -- --outDir pages
 ```
 
-The local preview uses the ZIP in `pages/`. A published Pages site links to the latest GitHub release. The full app goes in `dist/`. See [Contributing](CONTRIBUTING.md) for browser setup and [how to add a look](CONTRIBUTING.md#add-a-look). For a security issue, follow [the reporting guide](SECURITY.md).
+The static preview in `pages/` includes its own desktop ZIP. The full app goes in `dist/`. See [Contributing](CONTRIBUTING.md) for browser setup and [how to add a look](CONTRIBUTING.md#add-a-look). For a security issue, follow [the reporting guide](SECURITY.md).
 
 ## Credits and license
 
-Open source by [ImagineArt](https://github.com/imagine-art) under [Apache 2.0](LICENSE).
+Built by [ImagineArt](https://github.com/imagine-art) and licensed under [Apache 2.0](LICENSE).
 
 Thanks to Kay Lousberg for the KayKit characters and sets, and to the people behind collage-motion, Tabler Icons, three.js, Rough.js and gl-transitions. The desktop voices use Kokoro through HeadTTS. Mediabunny saves the video. See [third-party notices](public/THIRD-PARTY-NOTICES.txt) for the full credits and licenses.
