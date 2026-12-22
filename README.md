@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/imagine-art/AnimationReelFarm/releases/tag/v0.2.0"><img src="https://img.shields.io/badge/release-v0.2.0-7046db" alt="Release v0.2.0"></a>
+  <a href="https://github.com/imagine-art/AnimationReelFarm/releases/tag/v0.2.1"><img src="https://img.shields.io/badge/release-v0.2.1-7046db" alt="Release v0.2.1"></a>
   <a href="https://github.com/imagine-art/AnimationReelFarm/actions/workflows/test.yml"><img src="https://github.com/imagine-art/AnimationReelFarm/actions/workflows/test.yml/badge.svg?branch=main" alt="CI tests on main"></a>
   <a href="https://github.com/imagine-art/AnimationReelFarm/actions/workflows/release.yml"><img src="https://github.com/imagine-art/AnimationReelFarm/actions/workflows/release.yml/badge.svg?branch=main" alt="Windows, macOS and Linux release checks"></a>
   <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-22.12%2B-377a41" alt="Node.js 22.12 or newer"></a>
@@ -24,7 +24,7 @@
 
 AnimationReelFarm is a free text-to-video editor for vertical videos, including Reels and YouTube Shorts. It picks pictures for each line, animates them and times the captions. You can swap a picture while the preview plays. All six looks work without an account or API key.
 
-**New in v0.2.0** · Follow the eight-step guide, preview voices and music, and undo picture changes one scene at a time. Save the video with or without captions, then download the cover, subtitles and narration separately.
+**New in v0.2.0** · Follow the eight-step guide, preview voices and music, and undo picture changes one scene at a time. Save the video with or without captions, then download the cover, subtitles and narration separately. **v0.2.1** fixes a share link that could freeze the page, along with smaller faults in subtitles, undo and keyboard control.
 
 ## Run it on your computer
 
@@ -72,7 +72,7 @@ Both the web and desktop builds open with all the settings together. Select **Sc
 
 ### Save the parts you need
 
-In **Export**, drag the slider under your reel to pause on a frame. Select **Cover image** to save that frame as a 1080 × 1920 PNG.
+In **Export**, drag the slider under your reel to pause on a frame. The arrow keys move it one frame at a time, and Page Up and Page Down move it one second. Select **Cover image** to save that frame as a 1080 × 1920 PNG.
 
 For a video you can caption in another editor, switch off **Show captions in the video** before you save. **Captions** downloads an editable SRT file with the same base name as your video. Wait for any narration to finish so the timing matches.
 
