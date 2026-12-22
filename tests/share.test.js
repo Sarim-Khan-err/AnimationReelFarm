@@ -1,0 +1,88 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { fromLink, toLink } from '../src/modules/share/index.js';
+
+const REEL = {
+  script: 'Why does coffee wake you up? چائے کیوں؟ It costs 3.5 dollars.',
+  look: 'clay',
+  swaps: [
+    [0, 1, 'mug'],
+    [2, 0, 'coin'],
+  ],
+};
+// Packs any value the way a link does, so a test can make links the page would never make.
+async function pack(value) {
+  const text = typeof value === 'string' ? value : JSON.stringify(value);
+  const stream = new Blob([text]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+  return `#r=${Buffer.from(await new Response(stream).arrayBuffer()).toString('base64url')}`;
+}
+
+test('a link brings back the same words, look and swapped pictures', async () => {
+  const link = await toLink(REEL);
+  assert.match(link, /^#r=[A-Za-z0-9_-]+$/);
+  assert.deepEqual(await fromLink(link), REEL);
+});
+
+test('the format is the one in the documents, so old links keep working', async () => {
+  const link = await pack({ v: 1, t: 'The dog ran home.', l: 'toy', s: [[0, 0, 'cat']] });
+  assert.deepEqual(await fromLink(link), { script: 'The dog ran home.', look: 'toy', swaps: [[0, 0, 'cat']] });
+});
+
+test('cut, random and empty links give nothing', async () => {
+  const link = await toLink(REEL);
+  for (const bad of [
+    '',
+    '#',
+    '#r=',
+    '#r=AAAA',
+    '#r=%%%',
+    '#x=1',
+    link.slice(0, -9),
+    `${link}zzzz`,
+    link.replace('#r=', '#q='),
+  ])
+    assert.equal(await fromLink(bad), null, bad);
+});
+
+test('a link that unpacks to more than 20,000 characters gives nothing', async () => {
+  assert.equal(await fromLink(await pack({ v: 1, t: 'a'.repeat(21_000), l: 'toy', s: [] })), null);
+  const large = await pack(' '.repeat(60_000_000));
+  const started = performance.now();
+  assert.equal(await fromLink(large), null);
+  assert.ok(performance.now() - started < 3000, 'unpacking stops early');
+});
+
+test('a link with the wrong shape gives nothing', async () => {
+  const good = { v: 1, t: 'Hello there.', l: 'toy', s: [] };
+  assert.ok(await fromLink(await pack(good)));
+  const wrong = [
+    null,
+    [],
+    'text',
+    { ...good, v: 2 },
+    { ...good, t: 5 },
+    { ...good, t: '   ' },
+    { ...good, l: ['toy'] },
+    { ...good, l: 'to y' },
+    { ...good, s: 'x' },
+    { ...good, s: [[0, 0]] },
+    { ...good, s: [[-1, 0, 'cat']] },
+    { ...good, s: [[0.5, 0, 'cat']] },
+    { ...good, s: [[40, 0, 'cat']] },
+    { ...good, s: [[0, 2, 'cat']] },
+    { ...good, s: [[0, 0, '<b>']] },
+    { ...good, s: Array.from({ length: 81 }, () => [0, 0, 'cat']) },
+  ];
+  for (const value of wrong) assert.equal(await fromLink(await pack(value)), null, JSON.stringify(value)?.slice(0, 60));
+});
+
+test('words that look like code come back as the same plain words', async () => {
+  const script = '<img src=x onerror=alert(1)> Buy now.';
+  assert.equal((await fromLink(await toLink({ script, look: 'toy', swaps: [] }))).script, script);
+});
+
+test('only the second picture can be removed by a remix', async () => {
+  const reel = { ...REEL, swaps: [[0, 1, null]] };
+  assert.deepEqual(await fromLink(await toLink(reel)), reel);
+  assert.equal(await fromLink(await toLink({ ...reel, swaps: [[0, 0, null]] })), null);
+});

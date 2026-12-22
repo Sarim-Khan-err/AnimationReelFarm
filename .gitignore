@@ -1,0 +1,42 @@
+node_modules/
+dist/
+/pages/
+test-results/
+playwright-report/
+*.tgz
+
+# Local development settings
+.agents/
+.aws/
+.claude/
+.codex/
+skills-lock.json
+
+# Private planning files. Never publish these.
+build-pack/
+public/headtts/
+demo-dist/
+
+# Keys and passwords. None are needed to build this project.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+credentials*.json
+secrets*
+
+# Local project notes
+CLAUDE.md
+CLAUDE.local.md
+.mcp.json
+
+# Finished reels, recordings and logs
+/reels/
+*.log
+.DS_Store
+.vscode/
+.idea/

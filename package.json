@@ -1,0 +1,60 @@
+{
+  "name": "animationreelfarm",
+  "version": "0.1.0",
+  "description": "Paste a script and make an animated reel in your browser. The local edition includes built-in voices and Voicebox support.",
+  "homepage": "https://imagine-art.github.io/AnimationReelFarm/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/imagine-art/AnimationReelFarm.git"
+  },
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "bin": {
+    "animationreelfarm": "local/server.mjs"
+  },
+  "files": [
+    "dist",
+    "local",
+    "LICENSE"
+  ],
+  "scripts": {
+    "get-sources": "node scripts/get-sources.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "build:pages": "npm run build && vite build --mode pages --outDir pages && node scripts/package-local.mjs",
+    "build:github": "vite build --mode github --outDir pages",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "playwright test",
+    "pictures": "node scripts/build-pictures.mjs",
+    "format": "prettier --write src tests scripts local",
+    "local": "npm run build && node local/server.mjs",
+    "predev": "node scripts/copy-voice.mjs",
+    "prebuild": "node scripts/copy-voice.mjs",
+    "prepack": "npm run build",
+    "models": "node scripts/build-models.mjs ../reference",
+    "demo": "vite build --config vite.demo.config.js"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@imagineartofficial/sdk": "^0.1.0",
+    "@mediabunny/aac-encoder": "1.66.8",
+    "@met4citizen/headtts": "^2.0.0",
+    "@playwright/test": "^1.66.1",
+    "@tabler/icons": "3.61.0",
+    "gl-transitions": "^3.8.0",
+    "mediabunny": "1.66.8",
+    "meshoptimizer": "^1.3.0",
+    "prettier": "^3.10.3",
+    "roughjs": "^4.6.6",
+    "three": "^0.188.0",
+    "vite": "^8.4.5",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

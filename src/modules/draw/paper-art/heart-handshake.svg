@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 280">
+  <!-- Two people shake hands under a red heart. -->
+  <g id="heart">
+    <polygon points="150,122 94,68 92,34 116,14 140,20 150,36 162,18 188,14 208,36 204,68" fill="red" data-shadow="2"/>
+    <polygon points="106,42 118,28 132,32 120,50 110,56" fill="pink" data-shadow="0" data-rim="0"/>
+  </g>
+  <g id="right">
+    <polygon points="288,146 246,132 220,212 282,240" fill="orange" data-shadow="2"/>
+    <polygon points="252,128 226,120 200,204 226,214" fill="white"/>
+    <polygon points="228,130 172,116 118,138 84,170 102,190 138,180 174,202 212,200" fill="skin-dark" data-shadow="2"/>
+  </g>
+  <g id="left">
+    <polygon points="12,146 54,132 82,212 18,240" fill="blue" data-shadow="2"/>
+    <polygon points="48,128 74,120 102,206 76,216" fill="white"/>
+    <polygon points="74,132 126,122 208,158 230,182 218,198 198,194 206,214 184,224 170,212 168,230 146,234 132,220 120,232 100,224 88,202" fill="skin-light" data-shadow="2"/>
+    <line x1="170" y1="172" x2="202" y2="196" stroke="skin-medium" stroke-width="6" data-shadow="0" data-rim="0"/>
+    <line x1="146" y1="184" x2="174" y2="214" stroke="skin-medium" stroke-width="6" data-shadow="0" data-rim="0"/>
+    <line x1="120" y1="194" x2="136" y2="220" stroke="skin-medium" stroke-width="6" data-shadow="0" data-rim="0"/>
+    <polygon points="190,120 136,134 114,160 126,174 150,162 200,148" fill="skin-dark"/>
+  </g>
+</svg>

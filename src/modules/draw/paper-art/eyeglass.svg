@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 170">
+  <!-- Glasses with a red frame. -->
+  <g id="glasses">
+    <polygon points="14,40 34,34 60,56 54,72" fill="brick" data-rim="0"/>
+    <polygon points="326,40 306,34 280,56 286,72" fill="brick" data-rim="0"/>
+    <ellipse cx="98" cy="92" rx="54" ry="50" fill="sky" data-rim="0"/>
+    <ellipse cx="242" cy="92" rx="54" ry="50" fill="sky" data-rim="0"/>
+    <polygon points="70,104 100,54 116,56 82,114" fill="white" data-rim="0" data-shadow="0"/>
+    <polygon points="214,104 244,54 260,56 226,114" fill="white" data-rim="0" data-shadow="0"/>
+    <path d="M150 88 C158 70 182 70 190 88" stroke="red" stroke-width="16" data-rim="0"/>
+    <ellipse cx="98" cy="92" rx="58" ry="54" stroke="red" stroke-width="18" data-shadow="2"/>
+    <ellipse cx="242" cy="92" rx="58" ry="54" stroke="red" stroke-width="18" data-shadow="2"/>
+  </g>
+</svg>

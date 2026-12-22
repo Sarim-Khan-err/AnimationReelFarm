@@ -1,0 +1,101 @@
+name: Draft desktop release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version from package.json prefixed with v, for example v0.1.0'
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Check the requested version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          expected="v$(node -p "require('./package.json').version")"
+          if [[ ! "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ || "$VERSION" != "$expected" ]]; then
+            echo "::error::Enter $expected to match package.json."
+            exit 1
+          fi
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:pages
+      - name: Record the ZIP checksum
+        working-directory: pages
+        run: sha256sum AnimationReelFarm-local.zip > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop
+          if-no-files-found: error
+          path: |
+            pages/AnimationReelFarm-local.zip
+            pages/SHA256SUMS
+
+  check:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: desktop
+      - if: runner.os == 'Windows'
+        run: Expand-Archive -LiteralPath AnimationReelFarm-local.zip -DestinationPath "Desktop check"
+      - if: runner.os == 'macOS'
+        run: ditto -x -k AnimationReelFarm-local.zip "Desktop check"
+      - if: runner.os == 'Linux'
+        run: unzip -q AnimationReelFarm-local.zip -d "Desktop check"
+      - name: Check the extracted app
+        run: node scripts/check-desktop.mjs "Desktop check/AnimationReelFarm"
+
+  draft:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: desktop
+      - run: sha256sum --check SHA256SUMS
+      - name: Create a draft for review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          gh release create "$VERSION" AnimationReelFarm-local.zip SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft \
+            --title "AnimationReelFarm $VERSION" --notes-file - <<'NOTES'
+          Download `AnimationReelFarm-local.zip` for Windows, macOS or Linux. It includes the prebuilt app and its source code.
+
+          Install Node.js 22.12 or newer, extract the whole ZIP and open the `AnimationReelFarm` folder.
+
+          - On Windows, double-click `Start Windows.cmd`.
+          - On macOS, double-click `Start Mac.command`.
+          - On Linux, open a terminal in the folder and run `sh "Start Linux.sh"`.
+
+          You can also run `node local/server.mjs` from that folder on any of these systems.
+          Keep the terminal open while you edit. Press Ctrl+C to stop the app.
+          NOTES

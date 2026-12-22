@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+  <!-- A sticking plaster. Two rows of tiny holes show either side of a quilted pad. -->
+  <g id="plaster" transform="rotate(-40 150 150)">
+    <path d="M34 96 L264 94 Q304 98 304 146 L302 158 Q299 206 262 206 L34 204 Q-4 202 -4 151 Q-4 97 34 96 Z" fill="orange" data-shadow="2"/>
+    <path d="M22 112 L270 107 Q293 111 301 140 L300 164 Q298 184 282 188 L22 190 Q-2 186 -3 146 Q-2 125 22 112 Z" fill="skin-light" data-rim="0" data-shadow="0"/>
+    <polygon points="103,104 200,102 198,196 102,194" fill="cream" data-shadow="2"/>
+    <polygon points="110,111 192,110 190,187 111,187" fill="white" data-crease="2" data-shadow="0"/>
+    <polygon points="151,175 121,144 123,132 133,126 143,126 151,136 162,126 174,128 181,138 178,148" fill="red"/>
+    <circle cx="34" cy="148" r="6" fill="brown" data-rim="0"/>
+    <circle cx="75" cy="130" r="6" fill="brown" data-rim="0"/>
+    <circle cx="74" cy="170" r="6" fill="brown" data-rim="0"/>
+    <circle cx="264" cy="148" r="6" fill="brown" data-rim="0"/>
+    <circle cx="224" cy="128" r="6" fill="brown" data-rim="0"/>
+    <circle cx="224" cy="168" r="6" fill="brown" data-rim="0"/>
+  </g>
+</svg>

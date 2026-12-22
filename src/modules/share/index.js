@@ -1,0 +1,69 @@
+// Job: turn a reel into a link and back.
+// In:  { script, look, swaps: [[scene, slot, picture], ...] }. A null in slot 1 removes the second picture.
+// Out: '#r=...', the part of an address that browsers never send to a server
+// The link holds { v: 1, t: script, l: look, s: swaps } as JSON, squeezed with deflate-raw and written as base64url.
+// Anyone can write a link, so fromLink trusts nothing and answers null for anything it does not expect.
+const START = '#r=';
+const LONGEST = 20_000; // characters after unpacking
+const NAME = /^[a-z0-9-]{1,60}$/;
+const MOST_SCENES = 40;
+const SLOTS = 2;
+
+export async function toLink({ script, look, swaps }) {
+  const text = JSON.stringify({ v: 1, t: script, l: look, s: swaps });
+  const packed = new Blob([text]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+  const bytes = new Uint8Array(await new Response(packed).arrayBuffer());
+  let binary = '';
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return START + btoa(binary).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+}
+
+export async function fromLink(hash) {
+  if (!/^#r=[A-Za-z0-9_-]+$/.test(hash)) return null;
+  try {
+    return check(JSON.parse(await unpack(hash.slice(START.length))));
+  } catch {
+    return null;
+  }
+}
+
+// Stops as soon as the text is too long, so a tiny link cannot fill the memory.
+async function unpack(code) {
+  const binary = atob(code.replaceAll('-', '+').replaceAll('_', '/'));
+  const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+  const reader = new Blob([bytes])
+    .stream()
+    .pipeThrough(new DecompressionStream('deflate-raw'))
+    .pipeThrough(new TextDecoderStream('utf-8', { fatal: true }))
+    .getReader();
+  let text = '';
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return text;
+    text += value;
+    if (text.length > LONGEST) {
+      reader.cancel().catch(() => {});
+      throw new Error('too long');
+    }
+  }
+}
+
+function check({ v, t: script, l: look, s: swaps }) {
+  const whole = (n, below) => Number.isInteger(n) && n >= 0 && n < below;
+  const name = (text) => typeof text === 'string' && NAME.test(text);
+  const swap = (s) =>
+    Array.isArray(s) &&
+    s.length === 3 &&
+    whole(s[0], MOST_SCENES) &&
+    whole(s[1], SLOTS) &&
+    (name(s[2]) || (s[1] === 1 && s[2] === null));
+  const good =
+    v === 1 &&
+    typeof script === 'string' &&
+    script.trim() !== '' &&
+    name(look) &&
+    Array.isArray(swaps) &&
+    swaps.length <= MOST_SCENES * SLOTS &&
+    swaps.every(swap);
+  return good ? { script, look, swaps } : null;
+}

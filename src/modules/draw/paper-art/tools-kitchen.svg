@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 270">
+  <!-- Plate between a fork and a knife. -->
+  <g id="plate">
+    <circle cx="166" cy="138" r="102" fill="white" data-shadow="2"/>
+    <circle cx="166" cy="138" r="70" fill="cream"/>
+  </g>
+  <g id="fork">
+    <polygon points="20,24 29,24 31,78 36,78 37,24 47,24 48,78 53,78 55,24 64,24 66,92 52,116 54,244 32,246 32,116 18,92" fill="silver" data-shadow="2"/>
+    <polygon points="33,150 53,149 55,246 31,248" fill="red" data-rim="0"/>
+  </g>
+  <g id="knife">
+    <path d="M280 20 C304 34 312 80 306 146 L278 148 Z" fill="silver" data-shadow="2"/>
+    <polygon points="277,142 307,140 306,246 280,248" fill="red"/>
+  </g>
+</svg>

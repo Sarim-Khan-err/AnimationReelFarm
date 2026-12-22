@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 300">
+  <!-- Head of a brown dog with hanging ears, its tongue out and a red collar. -->
+  <g id="dog">
+    <polygon points="82,214 206,212 224,284 66,286" fill="kraft"/>
+    <polygon points="74,228 214,226 218,254 70,256" fill="red" data-rim="0"/>
+    <circle cx="146" cy="260" r="15" fill="yellow" data-cut="smooth"/>
+    <path d="M144 26 C200 24 226 62 222 124 C222 190 192 232 144 232 C96 232 68 190 68 126 C64 62 92 26 144 26 Z" fill="kraft" data-shadow="2"/>
+    <polygon points="126,28 164,28 160,120 176,164 112,164 130,120" fill="cream" data-rim="0" data-shadow="0"/>
+    <polygon points="98,38 60,42 24,84 14,150 36,176 62,160 80,104" fill="brown" data-shadow="2"/>
+    <polygon points="190,38 230,42 264,84 276,150 252,176 228,160 208,104" fill="brown" data-shadow="2"/>
+    <circle cx="104" cy="112" r="12" fill="black" data-cut="smooth" data-rim="0"/>
+    <circle cx="184" cy="112" r="12" fill="black" data-cut="smooth" data-rim="0"/>
+    <polygon points="126,196 164,196 162,232 146,242 130,232" fill="pink" data-rim="0"/>
+    <path d="M144 148 C182 140 202 164 194 188 C186 208 158 208 144 196 C130 208 102 208 94 188 C86 164 106 140 144 148 Z" fill="cream" data-rim="0"/>
+    <polygon points="118,144 170,143 162,166 145,176 127,167" fill="black" data-rim="0"/>
+  </g>
+</svg>

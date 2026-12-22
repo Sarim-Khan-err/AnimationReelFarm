@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 220">
+  <!-- Red car from the side. -->
+  <g id="car">
+    <polygon points="92,92 134,30 238,26 290,90" fill="brick" data-shadow="2"/>
+    <polygon points="112,88 142,44 184,42 184,88" fill="sky" data-rim="0"/>
+    <polygon points="196,42 230,40 266,88 196,88" fill="sky" data-rim="0"/>
+    <polygon points="20,106 44,88 294,84 346,102 362,128 358,166 22,170" fill="red" data-shadow="2"/>
+    <polygon points="20,138 360,134 358,150 22,154" fill="brick" data-rim="0" data-shadow="0"/>
+    <polygon points="330,106 348,108 356,126 332,126" fill="yellow" data-rim="0"/>
+    <polygon points="20,110 34,108 34,130 20,130" fill="orange" data-rim="0"/>
+    <polygon points="200,104 226,103 226,111 200,112" fill="silver" data-rim="0" data-shadow="0"/>
+    <circle cx="94" cy="168" r="36" fill="black" data-shadow="2"/>
+    <circle cx="286" cy="166" r="36" fill="black" data-shadow="2"/>
+    <circle cx="94" cy="168" r="17" fill="silver" data-cut="smooth" data-rim="0"/>
+    <circle cx="286" cy="166" r="17" fill="silver" data-cut="smooth" data-rim="0"/>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 270">
+  <!-- Brain from the side: pink folds, a darker small brain at the back and the stem. -->
+  <g id="back">
+    <polygon points="164,176 200,172 214,244 192,254 178,240" fill="#C8697C" data-shadow="2"/>
+    <path d="M176 188 C186 160 262 158 264 186 C264 214 236 226 214 222 C190 218 172 208 176 188 Z" fill="#C8697C" data-shadow="2"/>
+    <path d="M196 200 C214 208 238 204 254 192" stroke="#A14C60" stroke-width="6" data-shadow="0" data-rim="0"/>
+  </g>
+  <g id="brain">
+    <path d="M36 152 C10 134 16 98 42 90 C38 58 76 38 102 52 C118 22 166 20 182 46 C214 30 252 52 252 86 C286 98 290 144 262 158 C260 184 226 194 204 180 C182 198 144 194 132 178 C106 194 66 186 62 164 C50 164 40 160 36 152 Z" fill="pink" data-shadow="2"/>
+    <path d="M42 90 C38 58 76 38 102 52 C96 78 72 80 62 104 C54 104 46 98 42 90 Z" fill="#EDB2BB" data-shadow="0" data-rim="0"/>
+    <path d="M182 46 C214 30 252 52 252 86 C232 90 224 72 204 76 C190 74 182 62 182 46 Z" fill="#EDB2BB" data-shadow="0" data-rim="0"/>
+    <path d="M44 126 C62 104 86 112 84 134" stroke="#B4566B" stroke-width="8" data-shadow="0" data-rim="0"/>
+    <path d="M102 54 C92 78 122 82 116 106 C112 128 142 132 154 114" stroke="#B4566B" stroke-width="8" data-shadow="0" data-rim="0"/>
+    <path d="M144 38 C138 58 162 62 160 82" stroke="#B4566B" stroke-width="8" data-shadow="0" data-rim="0"/>
+    <path d="M182 48 C178 74 206 70 206 92 C206 110 190 112 186 124" stroke="#B4566B" stroke-width="8" data-shadow="0" data-rim="0"/>
+    <path d="M252 88 C234 92 228 112 244 128" stroke="#B4566B" stroke-width="8" data-shadow="0" data-rim="0"/>
+    <path d="M62 162 C86 144 116 162 142 150 C168 138 196 146 206 178" stroke="#A14C60" stroke-width="9" data-shadow="0" data-rim="0"/>
+  </g>
+</svg>

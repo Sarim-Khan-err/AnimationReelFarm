@@ -1,0 +1,90 @@
+# Contributing to AnimationReelFarm
+
+## Add a look
+
+Try the line "The dog ran home." What would the dog look like in a woodcut? How would it move if the scene were made of felt?
+
+A look draws the same script in a different style. A rough sketch and a sentence about how it moves are enough to [propose a look](.github/ISSUE_TEMPLATE/new-look.md). If you're writing the code, start with a 2D look like Cartoon. You can reuse the camera moves, caption timing and picture placement.
+
+### Run the app
+
+Use Node.js 22.12 or newer with npm. Run these commands from the repository root and open the address Vite prints.
+
+```sh
+npm ci
+npm run dev
+```
+
+Choose **No voice, music only** while drawing. Later, try **Use my own audio** with a short recording to check when the character starts speaking.
+
+### Give the look a name and draw it
+
+Pick a short ID such as `woodcut`. Links save this ID, so keep it stable. Use up to 60 lowercase letters, digits or hyphens.
+
+1. Add the ID to `FLAT` in [tests/frames.spec.js](tests/frames.spec.js). Run the frame tests below to see what the new look needs to do.
+2. Put your drawing code in `src/modules/draw/`. Follow [cartoon.js](src/modules/draw/cartoon.js) for the background and character. In [draw/index.js](src/modules/draw/index.js), add the colours and caption settings to `STYLES`, then call your drawing functions from `setting()` and `picture()`. Check `prop()` if the pictures need a different treatment.
+3. Choose a transition and its duration in seconds in `EFFECTS` and `LENGTH` in [transitions.js](src/modules/draw/transitions.js). Add a matching sound to `TURN` in [conductor.js](src/conductor.js). The app also checks that table when it opens a shared link.
+4. Add the ID and display name to `NAMES` in [box.js](src/ui/box.js). The preview tiles and the buttons beside the finished reel use that list. Check the extra row at phone width and update tests that list or count the looks.
+
+The canvas is 1080 by 1920. The same moment must look identical when the viewer jumps back to it or saves the video. Use the supplied time and scene data. Load any assets in `prepare()` before drawing. Keep the clock, network requests and `Math.random()` out of frame drawing.
+
+### Check the frames
+
+The browser tests need Chrome and the `zip` command for the desktop download. If Chrome is missing, install it with `npx playwright install chrome`. These examples use a POSIX shell.
+
+```sh
+export PW_CHANNEL=chrome
+npm run test:browser -- tests/frames.spec.js
+```
+
+In PowerShell, set `$env:PW_CHANNEL = "chrome"` before running the npm command.
+
+Once the motion and timing look right, generate the five reference frames for your 2D look.
+
+```sh
+RENEW_FRAMES=1 npm run test:browser -- tests/frames.spec.js
+```
+
+This rewrites **all** 2D strips in `tests/frames/`. Inspect the images, keep only intentional changes and rerun the tests with `RENEW_FRAMES` unset. Check a scene with two pictures, a scene with none and a line long enough to wrap. Save the reel, then open its copied link in a new tab and check that the look survived.
+
+## Check both builds
+
+| Command                             | What to check                                                                                                     |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `npm run build`                     | Builds the full app in `dist/`.                                                                                   |
+| `npm run local`                     | Builds the full app and starts the local helper with Voicebox support.                                            |
+| `npm run build:pages`               | Builds the full app, the public site in `pages/` and its `AnimationReelFarm-local.zip` download.                  |
+| `npm run build:github`              | Builds the site in `pages/` with a link to the latest GitHub release. Use this to check the published layout.     |
+| `npm run preview -- --outDir pages` | Opens a local preview server for the public site. Try the manual script helper, music and your own recording.     |
+| `npm test`                          | Runs the Node.js tests, including the module boundaries.                                                          |
+| `npm run test:browser`              | Builds both editions and runs Playwright. Keep `PW_CHANNEL=chrome` set. Tests use stand-ins for online providers. |
+
+Stop each server with Ctrl+C when you're done. For a change to the page, include screenshots at 390 and 1280 pixels wide. For a new look, include a short sample and its script. Say which browsers you tried and what you couldn't check.
+
+## Release the desktop app and update Pages
+
+The local Pages preview uses the ZIP in `pages/`. The published site links to the latest GitHub release, so publish the desktop app first.
+
+1. In GitHub Actions, select **Draft desktop release** ([release.yml](.github/workflows/release.yml)) and choose **Run workflow**. This manual workflow (`workflow_dispatch`) takes the version in `package.json` with a leading `v`. For example, enter `v0.1.0` for `0.1.0`.
+2. Wait for all three runners to extract the same ZIP and start the app using the Windows, macOS and Linux launchers. Resolve any failures before releasing.
+3. Review the draft release, including its tag, notes, `AnimationReelFarm-local.zip` and `SHA256SUMS`. Publish it manually as the latest release and check that both download links work.
+4. Run **publish site** ([pages.yml](.github/workflows/pages.yml)) from the same code. On the published site, choose **Desktop version** and check that **Download ZIP** gets the release you just published.
+
+## Where the code lives
+
+[src/main.js](src/main.js) starts the controls in [src/ui/](src/ui/). They call [src/conductor.js](src/conductor.js), which passes data between the folders in [src/modules/](src/modules/). Each module can import files within its own folder. Keep calls between modules in the conductor.
+
+| Module                       | Job                                                                                           |
+| ---------------------------- | --------------------------------------------------------------------------------------------- |
+| `writer`                     | Builds a writing prompt and cleans the answer. The local app also supports one-click writing. |
+| `plan`, `pictures`, `timing` | Turn sentences into scenes, choose pictures and time the words.                               |
+| `draw`                       | Draws previews, transitions and captions for playback and export.                             |
+| `voice`, `sound`             | Read or align speech and mix it with music and effects.                                       |
+| `clips`                      | Handles optional ImagineArt video in the local app.                                           |
+| `save`, `share`              | Encode a video or pack the script, look and picture changes into a link.                      |
+
+## Artwork and dependencies
+
+Use your own work or include the source and license of anything you bring in. The project accepts MIT, Apache-2.0, BSD, ISC, OFL and CC0, plus unmodified MPL-2.0 packages. Add the required credits to [the notices](public/THIRD-PARTY-NOTICES.txt) in the same change. Leave `vendor/` untouched and discuss new dependencies before adding them.
+
+For sensitive reports, follow [SECURITY.md](SECURITY.md).

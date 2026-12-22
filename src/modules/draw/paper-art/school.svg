@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 260">
+  <!-- Graduation cap with a yellow tassel. -->
+  <g id="cap">
+    <polygon points="86,126 252,126 256,196 214,222 168,230 122,222 82,196" fill="black" data-shadow="2"/>
+    <polygon points="168,28 322,100 168,174 16,102" fill="graphite" data-shadow="2"/>
+    <polygon points="168,28 322,100 168,118 " fill="#565963" data-shadow="0" data-rim="0"/>
+  </g>
+  <g id="tassel">
+    <polyline points="168,100 276,128 280,190" stroke="yellow" stroke-width="9" data-rim="0"/>
+    <circle cx="168" cy="100" r="11" fill="yellow" data-cut="smooth" data-rim="0"/>
+    <polygon points="270,184 290,183 300,238 262,240" fill="yellow"/>
+  </g>
+</svg>

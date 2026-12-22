@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 270">
+  <!-- Two crossed swords. -->
+  <g id="swords">
+    <g transform="translate(145 144) rotate(45)"><polygon points="-17,62 -17,-128 0,-172 17,-128 17,62" fill="silver" data-shadow="2"/><polygon points="0,-172 17,-128 17,62 0,62" fill="gray" data-shadow="0" data-rim="0"/><polygon points="-12,74 12,74 14,136 -14,136" fill="brown"/><polygon points="-42,56 42,54 45,78 -45,80" fill="yellow"/><circle cx="0" cy="144" r="18" fill="yellow"/></g>
+    <g transform="translate(145 144) rotate(-45)"><polygon points="-17,62 -17,-128 0,-172 17,-128 17,62" fill="silver" data-shadow="2"/><polygon points="0,-172 17,-128 17,62 0,62" fill="gray" data-shadow="0" data-rim="0"/><polygon points="-12,74 12,74 14,136 -14,136" fill="brown"/><polygon points="-42,56 42,54 45,78 -45,80" fill="yellow"/><circle cx="0" cy="144" r="18" fill="yellow"/></g>
+  </g>
+</svg>

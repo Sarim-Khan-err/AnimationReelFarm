@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 270">
+  <!-- Golden key with a real hole in its head. -->
+  <g id="key" transform="rotate(-45 135 135) translate(135 135)">
+    <path d="M-150 0 L-134 -44 L-94 -60 L-52 -44 L-38 0 L-54 44 L-94 58 L-136 42 Z M-98 -26 L-120 -16 L-126 4 L-114 24 L-92 26 L-74 12 L-72 -10 L-82 -24 Z" fill="yellow" data-shadow="2"/>
+    <polygon points="-44,-17 142,-15 156,0 142,16 -44,18" fill="yellow" data-shadow="2"/>
+    <polygon points="68,14 94,14 95,52 70,54" fill="yellow" data-rim="0"/>
+    <polygon points="108,14 134,14 132,42 110,44" fill="yellow" data-rim="0"/>
+    <polygon points="-44,4 148,5 142,16 -44,18" fill="ochre" data-shadow="0" data-rim="0"/>
+    <polygon points="-56,-24 -34,-25 -32,26 -56,26" fill="ochre" data-rim="0"/>
+    <polygon points="-134,-20 -122,-38 -98,-48 -100,-38 -116,-30 -126,-16" fill="cream" data-shadow="0" data-rim="0"/>
+  </g>
+</svg>

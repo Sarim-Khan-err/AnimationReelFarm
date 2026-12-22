@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 270">
+  <!-- Head of an orange cat with stripes, pointed ears and whiskers. -->
+  <g id="cat">
+    <polygon points="48,132 46,20 122,66" fill="orange" data-shadow="2"/>
+    <polygon points="242,132 244,20 168,66" fill="orange" data-shadow="2"/>
+    <polygon points="62,96 62,46 98,70" fill="pink" data-rim="0"/>
+    <polygon points="228,96 228,46 192,70" fill="pink" data-rim="0"/>
+    <path d="M145 56 C212 54 252 92 250 148 C250 212 200 246 145 246 C90 246 40 212 40 148 C38 92 78 54 145 56 Z" fill="orange" data-shadow="2"/>
+    <polygon points="136,56 154,56 148,104 142,104" fill="brick" data-rim="0" data-shadow="0"/>
+    <polygon points="106,60 122,57 124,94 118,94" fill="brick" data-rim="0" data-shadow="0"/>
+    <polygon points="184,60 168,57 166,94 172,94" fill="brick" data-rim="0" data-shadow="0"/>
+    <ellipse cx="98" cy="142" rx="19" ry="22" fill="#CFE08A" data-cut="smooth" data-rim="0"/>
+    <ellipse cx="192" cy="142" rx="19" ry="22" fill="#CFE08A" data-cut="smooth" data-rim="0"/>
+    <ellipse cx="98" cy="142" rx="10" ry="19" fill="black" data-cut="smooth" data-rim="0" data-shadow="0"/>
+    <ellipse cx="192" cy="142" rx="10" ry="19" fill="black" data-cut="smooth" data-rim="0" data-shadow="0"/>
+    <path d="M145 184 C168 172 196 184 192 204 C186 226 158 224 145 212 C132 224 104 226 98 204 C94 184 122 172 145 184 Z" fill="cream" data-rim="0"/>
+    <polygon points="130,172 160,172 145,192" fill="pink" data-rim="0"/>
+    <line x1="88" y1="196" x2="16" y2="184" stroke="cream" stroke-width="6" data-rim="0"/>
+    <line x1="88" y1="208" x2="20" y2="216" stroke="cream" stroke-width="6" data-rim="0"/>
+    <line x1="202" y1="196" x2="274" y2="184" stroke="cream" stroke-width="6" data-rim="0"/>
+    <line x1="202" y1="208" x2="270" y2="216" stroke="cream" stroke-width="6" data-rim="0"/>
+  </g>
+</svg>

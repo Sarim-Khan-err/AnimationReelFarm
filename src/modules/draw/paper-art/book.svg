@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 260">
+  <!-- Open book with a blue cover and a red ribbon. -->
+  <g id="book">
+    <polygon points="16,56 174,70 334,52 338,222 176,240 12,224" fill="blue" data-shadow="2"/>
+    <path d="M30 40 C80 28 140 32 175 58 L175 222 C140 200 80 196 28 208 Z" fill="white" data-shadow="2"/>
+    <path d="M320 38 C270 26 210 32 175 58 L175 222 C210 200 270 196 322 206 Z" fill="cream" data-shadow="2"/>
+    <polygon points="54,76 146,82 146,91 54,85" fill="gray" data-rim="0" data-shadow="0"/>
+    <polygon points="54,104 146,110 146,119 54,113" fill="gray" data-rim="0" data-shadow="0"/>
+    <polygon points="54,132 146,138 146,147 54,141" fill="gray" data-rim="0" data-shadow="0"/>
+    <polygon points="54,160 110,163 110,172 54,169" fill="gray" data-rim="0" data-shadow="0"/>
+    <polygon points="204,82 296,74 296,83 204,91" fill="gray" data-rim="0" data-shadow="0"/>
+    <polygon points="204,110 296,102 296,111 204,119" fill="gray" data-rim="0" data-shadow="0"/>
+    <polygon points="204,138 262,133 262,142 204,147" fill="gray" data-rim="0" data-shadow="0"/>
+    <polygon points="256,28 282,29 284,122 269,108 257,124" fill="red" data-rim="0"/>
+  </g>
+</svg>

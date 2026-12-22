@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 280">
+  <!-- Two music notes joined by a beam. -->
+  <g id="notes">
+    <polygon points="84,62 104,60 104,214 84,214" fill="purple" data-rim="0"/>
+    <polygon points="214,40 234,38 234,188 214,188" fill="purple" data-rim="0"/>
+    <polygon points="84,46 234,20 234,72 84,98" fill="lilac" data-shadow="2"/>
+    <path d="M22 224 C22 196 64 178 92 192 C116 206 100 244 70 252 C44 258 22 248 22 224 Z" fill="lilac" data-shadow="2"/>
+    <path d="M152 198 C152 170 194 152 222 166 C246 180 230 218 200 226 C174 232 152 222 152 198 Z" fill="lilac" data-shadow="2"/>
+  </g>
+</svg>

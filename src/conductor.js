@@ -1,0 +1,236 @@
+// The only file that knows the modules. It calls them in order and hands each one just the data it needs.
+// The page in src/ui/ talks to this file and to nothing else.
+import { FILM_STYLES, makeClips, openFilm, planShots, price, unmade } from './modules/clips/index.js';
+import { canDraw, draw, drawEndLine, drawOver, FPS, H, loadShapes, prepare, sceneAt, W } from './modules/draw/index.js';
+import { hasPicture, pathsOf, search, vocabulary } from './modules/pictures/index.js';
+import {
+  carryPictures,
+  checkBoard,
+  cuePictures,
+  fitLines,
+  LIMITS,
+  linesOf,
+  planScenes,
+  putPicture,
+} from './modules/plan/index.js';
+import { fromLink, toLink } from './modules/share/index.js';
+import { makeMusic, mix } from './modules/sound/index.js';
+import { timeLines, trimToLimit } from './modules/timing/index.js';
+import { alignOwnAudio, canRead, canSpeak, openOwnAudio, speak, voices } from './modules/voice/index.js';
+import {
+  browserAi,
+  cleanAnswer,
+  connect,
+  finishConnect,
+  pickPictures,
+  requestText,
+  writeScript,
+} from './modules/writer/index.js';
+
+export const FRAME = { width: W, height: H };
+export {
+  canDraw,
+  canRead,
+  canSpeak,
+  cleanAnswer,
+  FILM_STYLES,
+  openOwnAudio,
+  prepare,
+  requestText,
+  sceneAt,
+  pathsOf,
+  voices,
+};
+export { browserAi, connect, finishConnect, search as searchPictures, writeScript };
+
+// ---------- the storyboard ----------
+const loadPictures = (names) => loadShapes(Object.fromEntries(names.map((name) => [name, pathsOf(name)])));
+const picturesIn = (scenes) => scenes.flatMap((s) => s.props.map((p) => p.icon));
+
+// Joins the answers of plan and timing, and keeps the scenes that fit in the longest reel.
+function withTiming(board, timing) {
+  const { keep } = trimToLimit({ scenes: timing.scenes, seconds: LIMITS.seconds });
+  const times = timing.scenes.slice(0, keep);
+  const last = times.at(-1);
+  return {
+    ...board,
+    duration: Math.min(last.start + last.dur, LIMITS.seconds),
+    scenes: times.map((time, i) => timedScene({ ...board.scenes[i], ...time })),
+  };
+}
+
+const timedScene = (scene) => ({ ...scene, props: cuePictures(scene) });
+
+// script text => { board, seconds }. seconds is the length of the whole script, also when it is too long for one reel.
+// With the storyboard from before, lines that did not change keep their pictures.
+// With the person's own audio, the reel follows that at once, and the answer also has the clips. The audio sets the
+// length, so no line is left out for being slow to read.
+export function makeBoard(script, before, audio) {
+  const all = linesOf(script);
+  const { duration: seconds, scenes } = timeLines({ lines: all });
+  const { keep } = audio ? { keep: all.length } : trimToLimit({ scenes, seconds: LIMITS.seconds });
+  const plan = planScenes({ lines: fitLines(all.slice(0, keep)), vocabulary });
+  if (before) plan.scenes = carryPictures({ oldScenes: before.scenes, newScenes: plan.scenes });
+  loadPictures(picturesIn(plan.scenes));
+  const lines = plan.scenes.map((s) => s.line);
+  if (audio) return follow(plan, alignOwnAudio({ audio, lines }));
+  return { board: withTiming(plan, timeLines({ lines })), seconds };
+}
+
+// Reads the storyboard aloud. The new storyboard follows the voice, and the clips go into the sound.
+export async function addVoice(board, voice, { onProgress, signal } = {}) {
+  return follow(board, await speak({ lines: board.scenes.map((s) => s.line), voice, onProgress, signal }));
+}
+function follow(board, clips) {
+  const timing = timeLines({ lines: board.scenes.map((s) => s.line), clips });
+  const spoken = withTiming(board, timing);
+  return { board: spoken, clips: clips.slice(0, spoken.scenes.length), seconds: timing.duration };
+}
+
+// Swaps one picture, or adds it when the slot is empty. Changes the board it is given.
+export async function setPicture(board, index, slot, icon) {
+  board.scenes[index] = timedScene(putPicture({ scene: board.scenes[index], index, slot, icon }));
+  loadPictures([icon]);
+  await prepare(board);
+}
+
+// ---------- pictures from the AI that wrote the script ----------
+// The lines go to the service that wrote them. Answers what usePictures needs, or throws.
+export async function betterPictures({ script, ...account }) {
+  const { scenes } = makeBoard(script).board;
+  const picked = await pickPictures({ lines: scenes.map((s) => s.line), names: Object.keys(vocabulary), ...account });
+  return scenes.map((s, i) => ({ line: s.line, had: picturesIn([s]), icons: picked[i] })).filter((b) => b.icons.length);
+}
+// Changes the board it is given. A picture that the person swapped stays, and so does a line that is not in the script.
+// Answers whether any of the lines was there.
+export function usePictures(board, better) {
+  let found = false;
+  board.scenes.forEach((scene, index) => {
+    const match = better.find((b) => b.line === scene.line);
+    if (!match) return;
+    found = true;
+    if (picturesIn([scene]).join() !== match.had.join()) return;
+    const put = (scene, icon, slot) => putPicture({ scene, index, slot, icon });
+    const next = match.icons.reduce(put, scene);
+    board.scenes[index] = timedScene(next.props.length > match.icons.length ? put(next, null, 1) : next);
+  });
+  loadPictures(picturesIn(board.scenes));
+  return found;
+}
+
+// ---------- links ----------
+// The browser can hand back an old or damaged draft after visiting a writing service.
+export function readDraft(value) {
+  const { board } = checkBoard(value);
+  return board && picturesIn(board.scenes).every(hasPicture) ? board : null;
+}
+
+// Only the pictures that the person changed go into the link. The rest follows from the words.
+export function makeLink({ script, look, board }) {
+  const own = makeBoard(script).board;
+  const swaps = board.scenes.flatMap((scene, i) => {
+    const original = own.scenes[i];
+    if (original?.line !== scene.line) return []; // a recording can hold more lines than the link opens
+    const changes = scene.props.flatMap(({ icon }, slot) =>
+      original.props[slot]?.icon === icon ? [] : [[i, slot, icon]],
+    );
+    if (original.props.length > scene.props.length) changes.push([i, 1, null]);
+    return changes;
+  });
+  return toLink({ script: script.slice(0, LONGEST_IN_LINK), look, swaps });
+}
+const LONGEST_IN_LINK = 12_000; // letters. A reel uses 4,000 at most
+
+// '#r=...' => { script, look, board }, or null when anything in the link is damaged or unknown.
+export async function openLink(hash) {
+  const link = await fromLink(hash);
+  if (!link || !Object.hasOwn(TURN, link.look) || !link.swaps.every(([, , name]) => name === null || hasPicture(name)))
+    return null;
+  const { script, look, swaps } = link;
+  const { board } = makeBoard(script);
+  for (const [index, slot, icon] of swaps)
+    if (board.scenes[index])
+      board.scenes[index] = timedScene(putPicture({ scene: board.scenes[index], index, slot, icon }));
+  loadPictures(picturesIn(board.scenes));
+  return checkBoard(board).ok ? { script, look, board } : null;
+}
+
+// ---------- one frame ----------
+const END = 1.5; // seconds that the closing line shows
+function closing(ctx, board, look, t, endLine) {
+  if (endLine && t >= board.duration - END) drawEndLine(ctx, look);
+}
+export function drawFrame(ctx, board, look, t, { small, endLine } = {}) {
+  draw(ctx, board, look, t, { small });
+  closing(ctx, board, look, t, endLine);
+}
+export async function drawFilm(ctx, board, film, t, { endLine } = {}) {
+  const at = Math.max(
+    0,
+    film.shots.findLastIndex((s) => t >= s.start),
+  );
+  drawOver(ctx, board, await film.frame(at, t - film.shots[at].start), t);
+  closing(ctx, board, 'film', t, endLine);
+}
+
+// ---------- AI video with ImagineArt ----------
+export const shotsOf = (board, style) =>
+  planShots({
+    lines: board.scenes.map((s) => ({ text: s.line, start: s.start, seconds: s.dur })),
+    title: board.title,
+    style,
+  });
+// Clips that are finished already cost nothing more.
+export const filmPrice = (shots, signal) => price({ signal, seconds: unmade({ shots }).map((s) => s.seconds) });
+export async function makeFilm(shots, { key, onProgress, signal }) {
+  const film = await openFilm(await makeClips({ shots, key, onProgress, signal }));
+  return { shots, frame: film.frame, close: film.close };
+}
+
+// ---------- sound and saving ----------
+const TURN = { toy: 'slide', clay: 'slide', paper: 'tear', cartoon: 'slide', stickman: 'strip', pixel: 'hop' };
+const ENTER = { pop: 'pop', drop: 'drop', float: 'rise' };
+const effectsOf = (board, look) =>
+  look === 'film'
+    ? []
+    : board.scenes.flatMap((s, i) => [
+        ...(i ? [{ at: s.start, kind: TURN[look] }] : []),
+        ...s.props.map((p, n) => ({ at: s.start + (p.start ?? 0.25 + n * 0.35), kind: ENTER[p.motion] ?? 'pop' })),
+      ]);
+
+export async function soundtrack(board, look, clips = []) {
+  const music = await makeMusic({ seconds: board.duration, mood: look === 'pixel' ? 'quest' : 'curious' });
+  const voice = clips.map((clip, i) => ({ at: board.scenes[i].speakAt, audio: clip.audio }));
+  return mix({ seconds: board.duration, music, voice, effects: effectsOf(board, look) });
+}
+
+// Answers { blob, name }. The name comes from the first words, with plain letters only.
+export async function saveReel({ board, look, clips, film, endLine, onProgress, signal }) {
+  const [{ saveVideo }, audio] = await Promise.all([
+    import('./modules/save/index.js'),
+    soundtrack(board, look, clips),
+    film ? null : prepare(board, [look]),
+  ]);
+  signal?.throwIfAborted();
+  const { blob, extension } = await saveVideo({
+    ...FRAME,
+    seconds: board.duration,
+    fps: FPS,
+    audio,
+    drawFrame: (ctx, t) =>
+      film ? drawFilm(ctx, board, film, t, { endLine }) : drawFrame(ctx, board, look, t, { endLine }),
+    onProgress,
+    signal,
+  });
+  return { blob, name: `${fileName(board.scenes[0].line)}.${extension}` };
+}
+const fileName = (line) =>
+  [
+    'animationreelfarm',
+    ...(line
+      .normalize('NFKD')
+      .toLowerCase()
+      .replace(/[\u0300-\u036f'’]/g, '')
+      .match(/[a-z0-9]+/g)
+      ?.slice(0, 4) ?? []),
+  ].join('-');

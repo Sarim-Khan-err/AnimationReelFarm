@@ -1,0 +1,82 @@
+// The list beside the reel: each line with its pictures, and the search that swaps them.
+import * as reel from '../conductor.js';
+import { $, element, icon } from './page.js';
+
+const plain = (name) => name.replaceAll('-', ' ');
+
+export function startScenes({ onJump, onPicture }) {
+  const list = $('#scenes');
+  let shown = -1;
+
+  function fill({ board, pictures, focus }) {
+    const restore = focus && list.contains(document.activeElement);
+    shown = -1;
+    list.replaceChildren(
+      ...board.scenes.map((scene, i) => {
+        const line = element(
+          'button',
+          { className: 'line', dir: 'auto', onclick: () => onJump(scene.start) },
+          scene.line,
+        );
+        const item = element('li', {}, line);
+        if (!pictures) return item;
+        const row = element('div', { className: 'pics' });
+        scene.props.forEach((p, slot) => {
+          const change = element('button', { className: 'pic' }, icon(p.icon), 'Change');
+          change.setAttribute('aria-label', `Change the ${plain(p.icon)} picture`);
+          change.addEventListener('click', () => search(item, i, slot));
+          row.append(change);
+        });
+        if (scene.props.length < 2) {
+          const add = element('button', { className: 'pic' }, icon('plus'), 'Add a picture');
+          add.addEventListener('click', () => search(item, i, scene.props.length));
+          row.append(add);
+        }
+        item.append(row);
+        return item;
+      }),
+    );
+    if (restore) list.children[focus[0]]?.querySelectorAll('.pic')[focus[1]]?.focus();
+  }
+
+  function search(item, scene, slot) {
+    $('.find')?.remove();
+    const field = element('input', { type: 'search', placeholder: 'Search pictures, like rocket or dog' });
+    field.setAttribute('aria-label', 'Search pictures');
+    const hits = element('div', { className: 'hits' });
+    const look = () => {
+      const names = reel.searchPictures({ text: field.value });
+      hits.replaceChildren(
+        ...names.map((name) => {
+          const hit = element('button', { title: plain(name) }, icon(name));
+          hit.setAttribute('aria-label', plain(name));
+          hit.addEventListener('click', () => onPicture(scene, slot, name));
+          return hit;
+        }),
+      );
+      if (!names.length) hits.textContent = 'No picture for that word. Try a simpler one.';
+    };
+    field.addEventListener('input', look);
+    const find = element('div', { className: 'find' }, field, hits);
+    find.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      find.remove();
+      item.querySelectorAll('.pic')[slot].focus();
+    });
+    item.append(find);
+    look();
+    field.focus();
+  }
+
+  return {
+    fill,
+    // Marks the line that is being spoken.
+    mark(i) {
+      if (i === shown) return;
+      list.children[shown]?.classList.remove('on');
+      list.children[i]?.classList.add('on');
+      shown = i;
+    },
+  };
+}

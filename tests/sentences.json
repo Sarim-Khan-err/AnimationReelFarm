@@ -1,0 +1,303 @@
+[
+  {
+    "topic": "science",
+    "text": "Your brain uses as much power as a light bulb.",
+    "good": ["brain", "bulb", "battery"]
+  },
+  {
+    "topic": "science",
+    "text": "Water turns into ice when it gets cold.",
+    "good": ["droplets", "snowflake", "iceberg", "temperature-snow"]
+  },
+  {
+    "topic": "science",
+    "text": "The sun is a star.",
+    "good": ["sun", "star", "sun-high"]
+  },
+  {
+    "topic": "science",
+    "text": "A virus is far too small to see.",
+    "good": ["virus", "microscope", "eyeglass"]
+  },
+  {
+    "topic": "science",
+    "text": "Plants drink sunlight through their leaves.",
+    "good": ["plant", "leaf", "sun", "seedling", "sun-high"]
+  },
+  {
+    "topic": "science",
+    "text": "Lightning is hotter than the surface of the sun.",
+    "good": ["cloud-storm", "storm", "sun", "flame", "sun-high"]
+  },
+  {
+    "topic": "science",
+    "text": "Sound cannot travel through empty space.",
+    "good": ["volume", "rocket", "planet", "ear", "waveform"]
+  },
+  {
+    "topic": "science",
+    "text": "Every atom is mostly empty space.",
+    "good": ["atom"]
+  },
+  {
+    "topic": "science",
+    "text": "The doctor looked at my teeth.",
+    "good": ["dental", "stethoscope"]
+  },
+  {
+    "topic": "science",
+    "text": "A rocket needs a lot of fuel to reach the moon.",
+    "good": ["rocket", "moon", "gas-station", "flame", "moon-full"]
+  },
+  {
+    "topic": "money",
+    "text": "Save a little money every week.",
+    "good": ["pig-money", "coin", "coins", "cash", "moneybag", "calendar", "wallet", "cash-banknote"]
+  },
+  {
+    "topic": "money",
+    "text": "Your credit card is not free money.",
+    "good": ["credit-card", "coin", "coins", "cash", "moneybag", "wallet", "cash-banknote"]
+  },
+  {
+    "topic": "money",
+    "text": "The bank lends your money to other people.",
+    "good": ["building-bank", "coin", "coins", "cash", "moneybag", "cash-banknote"]
+  },
+  {
+    "topic": "money",
+    "text": "Prices go up every year.",
+    "good": ["trending-up", "tag", "calendar", "chart-line", "coin", "coins", "growth"]
+  },
+  {
+    "topic": "money",
+    "text": "He bought his first house at twenty.",
+    "good": ["home", "key", "building-cottage", "building-estate"]
+  },
+  {
+    "topic": "money",
+    "text": "Rich people buy things that grow in value.",
+    "good": ["coins", "trending-up", "moneybag", "plant", "chart-line", "growth", "coin", "seedling"]
+  },
+  {
+    "topic": "money",
+    "text": "A coffee every day costs a thousand dollars a year.",
+    "good": ["coffee", "coin", "coins", "cash", "calendar", "cash-banknote", "moneybag", "mug"]
+  },
+  {
+    "topic": "money",
+    "text": "Gold never rusts.",
+    "good": ["coin", "coins", "treasure-chest", "medal", "trophy"]
+  },
+  {
+    "topic": "money",
+    "text": "The shop makes you walk past the candy.",
+    "good": ["building-store", "candy", "shopping-cart", "walk", "basket", "lollipop", "shopping-bag"]
+  },
+  {
+    "topic": "money",
+    "text": "Cash is slowly going away.",
+    "good": ["cash", "cash-banknote", "coin", "wallet", "cash-banknote-move"]
+  },
+  {
+    "topic": "history",
+    "text": "The first computer filled a whole room.",
+    "good": ["device-laptop", "device-desktop", "cpu", "server", "device-tv-old"]
+  },
+  {
+    "topic": "history",
+    "text": "Kings ate with their hands.",
+    "good": ["chess-king", "hand-stop", "meat", "bowl", "hand-grab"]
+  },
+  {
+    "topic": "history",
+    "text": "A castle was cold and dark inside.",
+    "good": ["building-castle", "snowflake", "moon", "temperature-snow", "building-fortress"]
+  },
+  {
+    "topic": "history",
+    "text": "Pirates wore earrings for a reason.",
+    "good": ["skull", "ship", "swords", "sword", "ear", "sailboat", "treasure-chest", "anchor"]
+  },
+  {
+    "topic": "history",
+    "text": "The Titanic hit an iceberg at night.",
+    "good": ["ship", "iceberg", "moon", "moon-stars", "moon-full", "ferry"]
+  },
+  {
+    "topic": "history",
+    "text": "Soldiers were once paid in salt.",
+    "good": ["salt", "sword", "swords", "shield", "helmet", "coin", "coins"]
+  },
+  {
+    "topic": "history",
+    "text": "The Eiffel Tower grows in summer.",
+    "good": ["building-eiffel-tower", "sun", "sun-high", "temperature-sun"]
+  },
+  {
+    "topic": "history",
+    "text": "Letters took months to arrive by ship.",
+    "good": ["mail", "ship", "calendar"]
+  },
+  {
+    "topic": "history",
+    "text": "An old map hid a secret.",
+    "good": ["map", "treasure-chest", "lock", "key"]
+  },
+  {
+    "topic": "history",
+    "text": "The war ended with a handshake.",
+    "good": ["heart-handshake", "swords", "tank", "sword"]
+  },
+  {
+    "topic": "animals",
+    "text": "An octopus has three hearts.",
+    "good": ["octopus", "heart"]
+  },
+  {
+    "topic": "animals",
+    "text": "Cats sleep for most of the day.",
+    "good": ["cat", "bed", "moon", "pillow", "bed-flat"]
+  },
+  {
+    "topic": "animals",
+    "text": "A dog can smell the time.",
+    "good": ["dog", "clock", "paw"]
+  },
+  {
+    "topic": "animals",
+    "text": "Bats are not blind.",
+    "good": ["bat", "eyeglass"]
+  },
+  {
+    "topic": "animals",
+    "text": "Spiders can fly with a thread of silk.",
+    "good": ["spider"]
+  },
+  {
+    "topic": "animals",
+    "text": "Butterflies taste with their feet.",
+    "good": ["butterfly", "footsteps"]
+  },
+  {
+    "topic": "animals",
+    "text": "A snail can sleep for three years.",
+    "good": ["snail", "bed", "calendar", "moon"]
+  },
+  {
+    "topic": "animals",
+    "text": "Horses sleep standing up.",
+    "good": ["horse", "bed", "moon"]
+  },
+  {
+    "topic": "animals",
+    "text": "Goldfish remember you.",
+    "good": ["fish", "brain", "heart"]
+  },
+  {
+    "topic": "animals",
+    "text": "The deer froze in the headlights.",
+    "good": ["deer", "car", "bulb"]
+  },
+  {
+    "topic": "daily life",
+    "text": "Your phone listens while you sleep.",
+    "good": ["device-mobile", "ear", "bed", "moon", "microphone", "phone"]
+  },
+  {
+    "topic": "daily life",
+    "text": "Put the phone in another room.",
+    "good": ["device-mobile", "phone", "door"]
+  },
+  {
+    "topic": "daily life",
+    "text": "Wash your hands before you eat.",
+    "good": ["hand-sanitizer", "faucet", "tools-kitchen", "hand-stop", "droplets"]
+  },
+  {
+    "topic": "daily life",
+    "text": "The bus is late again.",
+    "good": ["bus", "clock", "bus-stop"]
+  },
+  {
+    "topic": "daily life",
+    "text": "Bread goes stale faster in the fridge.",
+    "good": ["bread", "fridge", "baguette"]
+  },
+  {
+    "topic": "daily life",
+    "text": "Take the stairs, not the elevator.",
+    "good": ["stairs", "elevator"]
+  },
+  {
+    "topic": "daily life",
+    "text": "An umbrella is always lost on a rainy day.",
+    "good": ["umbrella", "cloud-rain"]
+  },
+  {
+    "topic": "daily life",
+    "text": "The tired signal is still waiting.",
+    "good": ["bed", "clock", "hourglass", "mood-sad"]
+  },
+  {
+    "topic": "daily life",
+    "text": "It is a trick.",
+    "good": ["joker", "crystal-ball"],
+    "none": true
+  },
+  {
+    "topic": "daily life",
+    "text": "Open a window in the morning.",
+    "good": ["window", "sunrise", "sun", "sun-high"]
+  },
+  {
+    "topic": "stories",
+    "text": "A girl found a key in the garden.",
+    "good": ["key", "flower", "tree", "plant", "garden-cart", "trees"]
+  },
+  {
+    "topic": "stories",
+    "text": "She opened the door and saw the sea.",
+    "good": ["door", "door-enter", "ship", "beach", "ripple", "sailboat"]
+  },
+  {
+    "topic": "stories",
+    "text": "The robot wanted a friend.",
+    "good": ["robot", "robot-face", "heart", "heart-handshake"]
+  },
+  {
+    "topic": "stories",
+    "text": "He climbed the mountain without a rope.",
+    "good": ["mountain", "trekking"]
+  },
+  {
+    "topic": "stories",
+    "text": "The ghost was afraid of children.",
+    "good": ["ghost", "baby-carriage"]
+  },
+  {
+    "topic": "stories",
+    "text": "Nobody answered the phone.",
+    "good": ["phone", "device-mobile", "phone-call", "device-landline-phone"]
+  },
+  {
+    "topic": "stories",
+    "text": "The train left without him.",
+    "good": ["train"]
+  },
+  {
+    "topic": "stories",
+    "text": "They danced until the sun came up.",
+    "good": ["sun", "sunrise", "music", "sun-high"]
+  },
+  {
+    "topic": "stories",
+    "text": "The dragon only wanted a cup of tea.",
+    "good": ["dragon", "teapot", "mug", "cup", "coffee"]
+  },
+  {
+    "topic": "stories",
+    "text": "In the end, the smallest boat won the race.",
+    "good": ["sailboat", "ship", "speedboat", "trophy", "flag", "kayak"]
+  }
+]

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 320">
+  <!-- A hand with its index finger up. -->
+  <g id="hand">
+    <path d="M102 276 L96 244 L36 172 Q22 150 38 140 Q51 132 64 141 L96 174 L91 53 Q92 30 108 29 Q129 26 132 47 L139 123 L171 115 L204 124 L240 136 L242 198 L220 240 L218 276 Z" fill="skin-medium" data-shadow="2"/>
+    <path d="M98 160 L94 50 Q95 36 108 33 Q128 30 128 53 L132 151 L116 188 L102 186 Z" fill="skin-light" data-shadow="0" data-rim="0"/>
+    <path d="M138 112 Q156 102 170 120 L175 169 Q163 187 142 177 Z" fill="skin-light" data-rim="0"/>
+    <path d="M173 119 Q196 109 204 133 L206 176 Q194 190 177 177 Z" fill="skin-light" data-rim="0"/>
+    <path d="M208 137 Q230 121 237 148 L238 182 Q221 199 208 184 Z" fill="skin-light" data-rim="0"/>
+    <path d="M40 151 L54 144 L105 183 L139 188 L162 224 L100 232 Z" fill="skin-light" data-rim="0" data-shadow="0"/>
+    <polygon points="84,252 229,246 235,304 82,303" fill="navy" data-shadow="2"/>
+    <polygon points="85,256 228,250 231,268 83,273" fill="blue" data-rim="0" data-shadow="0"/>
+    <circle cx="208" cy="284" r="9" fill="yellow"/>
+  </g>
+</svg>

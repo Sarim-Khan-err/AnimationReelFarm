@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 280">
+  <!-- Paw of an animal from below: light fur with five dark pads. -->
+  <g id="paw">
+    <path d="M22 116 C14 76 52 66 66 88 C52 26 112 10 122 56 C130 8 194 14 192 66 C196 74 196 80 194 88 C214 62 256 76 248 118 C244 142 232 152 226 162 C246 204 224 256 176 252 C150 248 126 248 100 254 C50 262 24 208 46 162 C32 150 24 134 22 116 Z" fill="kraft" data-shadow="2"/>
+    <path d="M134 142 C166 142 178 172 196 190 C212 212 196 234 172 230 C146 222 124 222 100 232 C74 236 58 212 74 192 C92 174 102 142 134 142 Z" fill="coffee" data-rim="0"/>
+    <ellipse cx="50" cy="118" rx="15" ry="22" fill="coffee" data-cut="smooth" data-rim="0"/>
+    <ellipse cx="98" cy="70" rx="17" ry="25" fill="coffee" data-cut="smooth" data-rim="0"/>
+    <ellipse cx="160" cy="68" rx="17" ry="25" fill="coffee" data-cut="smooth" data-rim="0"/>
+    <ellipse cx="218" cy="116" rx="15" ry="22" fill="coffee" data-cut="smooth" data-rim="0"/>
+    <polygon points="106,180 130,162 140,168 114,196" fill="brown" data-rim="0" data-shadow="0"/>
+  </g>
+</svg>

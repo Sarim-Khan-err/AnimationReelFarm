@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 270">
+  <!-- Sheet of squared paper with a thick arrow that goes up. -->
+  <g id="sheet">
+    <polygon points="20,30 284,22 290,242 16,250" fill="white" data-shadow="2"/>
+    <line x1="40" y1="84" x2="268" y2="80" stroke="silver" stroke-width="5" data-rim="0" data-shadow="0"/>
+    <line x1="40" y1="134" x2="268" y2="131" stroke="silver" stroke-width="5" data-rim="0" data-shadow="0"/>
+    <line x1="40" y1="184" x2="268" y2="182" stroke="silver" stroke-width="5" data-rim="0" data-shadow="0"/>
+    <polygon points="38,46 48,46 48,220 270,216 270,227 37,231" fill="graphite" data-rim="0" data-shadow="0"/>
+  </g>
+  <g id="arrow">
+    <polyline points="62,200 116,140 162,170 230,84" stroke="green" stroke-width="24" data-shadow="2"/>
+    <polygon points="190,66 274,36 264,126" fill="green" data-shadow="2"/>
+  </g>
+</svg>

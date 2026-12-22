@@ -1,0 +1,100 @@
+<!doctype html><link rel="stylesheet" href="/src/style.css" /><style>
+  body {
+    display: block;
+    margin: 0;
+  }
+  body:before {
+    display: none;
+  }
+  h1 {
+    margin: 24px;
+    font-size: 24px;
+  }
+  #sentences {
+    columns: 2 460px;
+    column-gap: 56px;
+    margin: 0 24px 24px;
+    padding-left: 32px;
+  }
+  #sentences button {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    width: 100%;
+    margin: 4px 0;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--card);
+    text-align: left;
+    break-inside: avoid;
+  }
+  #sentences b {
+    width: 100%;
+    font-weight: 500;
+  }
+  #sentences span {
+    display: flex;
+    gap: 6px;
+    color: var(--muted);
+  }
+  #sentences [aria-pressed='true'] {
+    border-color: #ff7aa2;
+    text-decoration: line-through;
+  }</style
+><canvas id="c"></canvas>
+<ol id="sentences"></ol>
+<script type="module">
+  import * as reel from '/src/conductor.js';
+  import { element, icon } from '/src/ui/page.js';
+  import sentences from '/tests/sentences.json';
+  const S =
+    'Why does coffee wake you up? All day long, your brain makes a chemical that says you are tired. It fits into tiny locks, like a key. Coffee has a fake key that jams the lock. The city never sleeps, and neither does the car. At night the moon is still waiting for your rocket. A good idea is worth more than gold. So wait an hour, then drink it.';
+  window.sheet = async (looks, times, w) => {
+    await Promise.all(
+      ['90px "Patrick Hand"', '800 90px Gabarito', '60px Silkscreen'].map((f) => document.fonts.load(f)),
+    );
+    const { board: b } = reel.makeBoard(S);
+    await reel.prepare(b, looks);
+    const c = document.querySelector('#c'),
+      h = (w * 16) / 9;
+    c.width = w * times.length;
+    c.height = h * looks.length;
+    c.style.cssText = `width:${c.width}px;height:${c.height}px;display:block`;
+    const big = Object.assign(document.createElement('canvas'), { width: 1080, height: 1920 }),
+      x = big.getContext('2d');
+    const ms = [];
+    looks.forEach((l, j) =>
+      times.forEach((t, i) => {
+        const a = performance.now();
+        const s = b.scenes[Math.floor(t)];
+        reel.drawFrame(x, b, l, s.start + (t % 1) * s.dur);
+        c.getContext('2d').drawImage(big, i * w, j * h, w, h);
+        ms.push(Math.round(performance.now() - a));
+      }),
+    );
+    return { ms: ms.join(' ') };
+  };
+
+  // The 60 test sentences with the pictures they get. Click the ones that you do not agree with.
+  const heading = element('h1');
+  const list = document.querySelector('#sentences');
+  const count = () => {
+    const wrong = list.querySelectorAll('[aria-pressed="true"]').length;
+    heading.textContent = `${sentences.length - wrong} of ${sentences.length} are right. Click a sentence when its picture is wrong.`;
+  };
+  for (const { text } of sentences) {
+    const names = reel.makeBoard(text).board.scenes.flatMap((s) => s.props.map((p) => p.icon));
+    const pictures = names.map((name) => element('span', {}, icon(name), name));
+    const row = element('button', {}, element('b', {}, text), ...(names.length ? pictures : ['no picture']));
+    row.setAttribute('aria-pressed', 'false');
+    row.onclick = () => {
+      row.setAttribute('aria-pressed', String(row.getAttribute('aria-pressed') !== 'true'));
+      count();
+    };
+    list.append(element('li', {}, row));
+  }
+  list.before(heading);
+  count();
+</script>

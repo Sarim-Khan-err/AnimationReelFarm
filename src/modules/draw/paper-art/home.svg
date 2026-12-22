@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 310">
+  <!-- Small house with a red roof, a chimney, a door and two windows. -->
+  <g id="house">
+    <polygon points="216,40 254,38 256,120 216,122" fill="brick"/>
+    <polygon points="208,28 262,26 264,46 207,48" fill="graphite" data-rim="0"/>
+    <polygon points="52,136 160,54 268,134 272,282 48,286" fill="cream" data-shadow="2"/>
+    <polygon points="160,24 306,136 286,160 160,66 36,162 14,140" fill="red" data-shadow="2"/>
+    <polygon points="136,190 188,188 190,284 134,285" fill="brown"/>
+    <circle cx="178" cy="240" r="6" fill="yellow" data-cut="smooth" data-rim="0" data-shadow="0"/>
+    <polygon points="72,184 116,182 117,228 71,230" fill="kraft" data-rim="0"/>
+    <polygon points="79,190 109,189 110,221 78,223" fill="sky" data-rim="0" data-shadow="0"/>
+    <polygon points="208,182 252,181 253,226 207,228" fill="kraft" data-rim="0"/>
+    <polygon points="215,188 245,188 246,220 214,221" fill="sky" data-rim="0" data-shadow="0"/>
+    <circle cx="160" cy="124" r="19" fill="kraft" data-cut="smooth" data-rim="0"/>
+    <circle cx="160" cy="124" r="12" fill="sky" data-cut="smooth" data-rim="0" data-shadow="0"/>
+    <polygon points="14,280 90,268 164,280 236,268 306,280 300,296 20,298" fill="green" data-rim="0"/>
+  </g>
+</svg>

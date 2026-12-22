@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280">
+  <!-- Yellow face with a big smile. -->
+  <g id="face">
+    <circle cx="142" cy="144" r="122" fill="ochre" data-shadow="2"/>
+    <circle cx="138" cy="138" r="116" fill="yellow"/>
+    <ellipse cx="98" cy="112" rx="14" ry="22" fill="coffee" data-cut="smooth" data-rim="0"/>
+    <ellipse cx="178" cy="112" rx="14" ry="22" fill="coffee" data-cut="smooth" data-rim="0"/>
+    <path d="M64 154 L212 152 C208 206 174 226 138 226 C100 226 70 206 64 154 Z" fill="coffee" data-rim="0"/>
+    <polygon points="76,160 200,158 194,178 82,180" fill="white" data-rim="0" data-shadow="0"/>
+    <path d="M100 210 C112 192 166 190 178 208 C158 222 120 222 100 210 Z" fill="red" data-rim="0" data-shadow="0"/>
+    <polygon points="44,140 64,136 68,152 48,158" fill="orange" data-rim="0" data-shadow="0"/>
+    <polygon points="212,136 232,140 228,158 208,152" fill="orange" data-rim="0" data-shadow="0"/>
+  </g>
+</svg>

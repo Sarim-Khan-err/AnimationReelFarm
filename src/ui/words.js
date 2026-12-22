@@ -1,0 +1,24 @@
+// What the page says when something goes wrong.
+const WORDS = {
+  VOICE_SLOW: 'This is taking a while on your device. You can save without the voice.',
+  VOICE_FAILED: 'The voice did not load. Your reel still works with music.',
+  VOICEBOX_CLOSED: 'Voicebox is not open. Open it and try again, or pick another voice.',
+  NOT_ENGLISH: 'The free voice speaks English only. You can add your own audio, or choose No voice.',
+  AUDIO_UNREADABLE: 'That file could not be opened. Try an MP3, WAV or M4A.',
+  AUDIO_TOO_LONG: 'That audio is longer than 3 minutes. Please use a shorter one.',
+  AUDIO_TOO_BIG: 'That file is bigger than 50 MB. Please use a smaller one, like an MP3.',
+  LOOK_FAILED: 'The 3D look did not load. Check your connection and pick it again.',
+  NO_ENCODER: 'This browser cannot save video. Open this page in Chrome, Edge or Safari 26.',
+  SAVE_FAILED: 'The video did not finish. Close other tabs and press Save video again.',
+  AI_BUSY: 'The free AI service is busy. Wait a minute, or copy the request into a chat instead.',
+  WRITER_KEY: 'That key did not work. Check it and try again.',
+  NO_BALANCE: 'That key did not work. Check it and try again.', // the plan has no words of its own for this yet
+  KEY_REFUSED: 'ImagineArt did not accept that key.',
+  NO_CREDITS: 'Your ImagineArt account needs more credits.',
+  FILM_STOPPED: 'Stopped. Clips that were finished are kept, so trying again does not pay for them twice.',
+  FILM_FAILED:
+    'ImagineArt could not finish the video. Clips that were finished are kept, so trying again does not pay for them twice.',
+};
+
+// Modules throw errors with a short code. An error without a known code gets the words of `otherwise`.
+export const wordsFor = (error, otherwise) => WORDS[error?.code] ?? WORDS[otherwise];

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 280">
+  <!-- The Earth: blue sea, green land and white ice. -->
+  <g id="world">
+    <circle cx="140" cy="140" r="120" fill="blue" data-shadow="2"/>
+    <polygon points="44,74 82,46 122,42 132,58 112,70 118,86 98,96 92,116 76,108 58,116 34,104" fill="green" data-rim="0"/>
+    <polygon points="86,128 116,126 138,146 128,176 112,192 106,224 92,218 84,180 74,152" fill="green" data-rim="0"/>
+    <polygon points="164,60 196,50 226,66 244,92 236,108 214,104 204,112 190,96 172,100 158,82" fill="green" data-rim="0"/>
+    <polygon points="164,112 196,112 222,128 232,150 212,164 204,204 188,210 176,176 156,160 152,132" fill="green" data-rim="0"/>
+    <polygon points="110,24 142,18 174,26 164,38 132,40" fill="white" data-rim="0"/>
+    <polygon points="112,248 150,240 172,250 146,260" fill="white" data-rim="0"/>
+    <polygon points="172,60 196,50 226,66 214,80 190,76" fill="moss" data-rim="0" data-shadow="0"/>
+    <polygon points="44,74 82,46 96,58 70,84 46,90" fill="moss" data-rim="0" data-shadow="0"/>
+  </g>
+</svg>

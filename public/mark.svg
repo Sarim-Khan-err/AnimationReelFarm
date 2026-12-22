@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="AnimationReelFarm">
+  <!-- Still frames that grow into a moving picture. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6A3FE0" />
+      <stop offset="1" stop-color="#2A1270" />
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="60" fill="url(#bg)" />
+  <rect x="44" y="98" width="20" height="60" rx="10" fill="#A78BFA" />
+  <rect x="78" y="82" width="20" height="92" rx="10" fill="#D9CCFF" />
+  <path d="M124 78v100l80-50z" fill="#fff" stroke="#fff" stroke-width="24" stroke-linejoin="round" />
+</svg>

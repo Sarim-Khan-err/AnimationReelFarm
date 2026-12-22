@@ -1,0 +1,157 @@
+// The words on the picture. Up to five at a time on at most two lines, and the spoken one is lit.
+// Languages that run from right to left do so here too.
+const WIDEST = 800; // points of 1080. With the outline and the little jump this stays between 60 and 960
+const MOST_WORDS = 5;
+const TOP = 380;
+// Our caption fonts know Latin letters only. For the rest, the first one of these that the computer has.
+const OTHERS =
+  '"Noto Sans Arabic", "Geeza Pro", "Noto Sans Devanagari", "Kohinoor Devanagari", "Segoe UI", "Nirmala UI", system-ui, sans-serif';
+export const fontOf = (style, size) => `${style.font === 'Gabarito' ? 800 : 400} ${size}px "${style.font}", ${OTHERS}`;
+
+const FROM_RIGHT = /[\p{Script=Arabic}\p{Script=Hebrew}\p{Script=Syriac}\p{Script=Thaana}\p{Script=Nko}]/u;
+// true for right to left, false for left to right, undefined for numbers and marks
+function isRtl(text) {
+  const letter = text.match(/\p{L}/u)?.[0];
+  return letter && FROM_RIGHT.test(letter);
+}
+
+// The words of one line as they stand from left to right. Words in the other direction keep their own order.
+function inOrder(words, rtl) {
+  const runs = [];
+  words.forEach((word, i) => {
+    let own = isRtl(word.text);
+    // A number belongs to the words before it, and a mark to the words on both sides.
+    if (own === undefined && runs.at(-1)?.rtl === !rtl) {
+      const next = words.slice(i + 1).find((w) => isRtl(w.text) !== undefined);
+      if (/\p{N}/u.test(word.text) || (next && isRtl(next.text) === !rtl)) own = !rtl;
+    }
+    own ??= rtl;
+    if (runs.at(-1)?.rtl !== own) runs.push({ rtl: own, words: [] });
+    runs.at(-1).words.push(word);
+  });
+  const placed = runs.map((run) => {
+    // Only between two words of the other language does a mark follow that language.
+    const list = run.words.map((w, i) => ({ ...w, rtl: run.rtl !== rtl && i < run.words.length - 1 ? run.rtl : rtl }));
+    return run.rtl ? list.reverse() : list;
+  });
+  return (rtl ? placed.reverse() : placed).flat();
+}
+
+// Cuts a word that is far too wide, such as a web address or a Chinese sentence. Each piece gets its share of the time.
+function pieces(word, measure) {
+  if (measure(word.text) <= WIDEST * 1.6) return [word];
+  const cut = (text, granularity) =>
+    [...new Intl.Segmenter(undefined, { granularity }).segment(text)].map((s) => s.segment);
+  const parts = [];
+  for (const piece of cut(word.text, 'word').flatMap((w) => (measure(w) > WIDEST / 2 ? cut(w, 'grapheme') : w))) {
+    const joined = (parts.at(-1) ?? '') + piece;
+    if (parts.length && measure(joined) <= WIDEST / 2) parts[parts.length - 1] = joined;
+    else parts.push(piece);
+  }
+  const step = (word.end - word.start) / parts.length;
+  return parts.map((text, i) => ({
+    text,
+    start: word.start + i * step,
+    end: word.start + (i + 1) * step,
+    glued: i > 0,
+  }));
+}
+
+// Puts words on lines. When it takes two, they are about equally long.
+function wrap(words, space, lastTry) {
+  const width = (list) => list.reduce((sum, w, i) => sum + w.width + (i && !w.glued ? space : 0), 0);
+  const lines = [[]];
+  for (const word of words) {
+    if (lines.at(-1).length && width([...lines.at(-1), word]) > WIDEST) lines.push([]);
+    lines.at(-1).push(word);
+  }
+  if (lines.length === 1 || (lines.length > 2 && !lastTry))
+    return lines.map((list) => ({ words: list, width: width(list) }));
+  const widest = (at) => Math.max(width(words.slice(0, at)), width(words.slice(at)));
+  let best = lines[0].length;
+  for (let at = 1; at < words.length; at++) if (widest(at) < widest(best)) best = at;
+  return [words.slice(0, best), words.slice(best)].map((list) => ({ words: list, width: width(list) }));
+}
+
+// In:  { words, local, measure }. local: seconds from the start of the scene. measure(text) => width
+// Out: { lines: [{ width, words: [{ text, width, start, rtl, hot, glued }] }], space, scale }, from left to right
+export function groupOf({ words, local, measure, space = measure(' ') * 1.2 }) {
+  const all = words.flatMap((w) => pieces(w, measure)).map((w) => ({ ...w, width: measure(w.text) }));
+  const hot = all.findIndex((w) => local < w.end);
+  const now = hot < 0 ? all.length - 1 : hot;
+  const rtl = isRtl(all.find((w) => isRtl(w.text) !== undefined)?.text ?? '') ?? false;
+  // Split long lines into smaller groups. Once another split would leave a word alone, shrink the type.
+  const mostGroups = Math.max(1, Math.floor(all.length / 2));
+  let groups;
+  for (let count = Math.ceil(all.length / MOST_WORDS); count <= mostGroups; count++) {
+    const from = (i) => Math.ceil((i * all.length) / count);
+    groups = Array.from({ length: count }, (_, i) =>
+      wrap(all.slice(from(i), from(i + 1)), space, count === mostGroups),
+    );
+    if (groups.every((lines) => lines.length <= 2)) break;
+  }
+  const lines = groups.find((g) => g.some((l) => l.words.includes(all[now])));
+  return {
+    space,
+    scale: Math.min(1, WIDEST / Math.max(...lines.map((l) => l.width))),
+    lines: lines.map((l) => ({
+      ...l,
+      words: inOrder(
+        l.words.map((w) => ({ ...w, hot: w === all[now] })),
+        rtl,
+      ),
+    })),
+  };
+}
+
+export function captions(ctx, S, style, words, local) {
+  if (!words?.length) return;
+  ctx.save();
+  ctx.font = fontOf(style, style.capSize);
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'center';
+  ctx.lineJoin = 'round';
+  const measure = (text) => ctx.measureText(text).width;
+  const { lines, scale, space } = groupOf({
+    words,
+    local,
+    measure,
+    space: measure(' ') * (S === 'pixel' ? 0.7 : 1.2),
+  });
+  const size = style.capSize * scale;
+  ctx.font = fontOf(style, size);
+  let y = TOP;
+  lines.forEach((line, i) => {
+    if (i) y += Math.max(size * 1.14, below(ctx, lines[i - 1]) + above(ctx, line) + 14);
+    let x = 540 - (line.width * scale) / 2;
+    line.words.forEach((word, n) => {
+      // Pieces of one word stand together, whichever of them comes first from the left.
+      const together = word.glued || line.words[n - 1]?.glued;
+      if (n && !(together && (word.rtl ? line.words[n - 1].glued : word.glued))) x += space * scale;
+      const width = word.width * scale;
+      write(ctx, S, style, word, x + width / 2, y, size, local);
+      x += width;
+    });
+  });
+  ctx.restore();
+}
+const below = (ctx, line) => Math.max(...line.words.map((w) => ctx.measureText(w.text).actualBoundingBoxDescent));
+const above = (ctx, line) => Math.max(...line.words.map((w) => ctx.measureText(w.text).actualBoundingBoxAscent));
+
+function write(ctx, S, style, word, x, y, size, local) {
+  // the spoken word jumps up a little
+  const jump = Math.sin(Math.min(1, Math.max(0, (local - word.start) / 0.22)) * Math.PI);
+  const pop = word.hot && S !== 'pixel' ? 1 + 0.1 * jump : 1;
+  ctx.save();
+  ctx.direction = word.rtl ? 'rtl' : 'ltr';
+  ctx.translate(x, y - size * 0.3);
+  ctx.scale(pop, pop);
+  if (S !== 'stickman') {
+    ctx.lineWidth = S === 'pixel' ? 22 : 20;
+    ctx.strokeStyle = style.ink;
+    ctx.strokeText(word.text, 0, size * 0.3);
+  } else if (local < word.start - 0.05) ctx.globalAlpha = 0.35;
+  ctx.fillStyle = word.hot ? style.capHot : style.cap;
+  ctx.fillText(word.text, 0, size * 0.3);
+  ctx.restore();
+}

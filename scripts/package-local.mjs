@@ -1,0 +1,110 @@
+// The Pages build offers the full local app, ready to run without npm.
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+const readme = `AnimationReelFarm
+
+You need Node.js 22.12 or newer. You can get it at https://nodejs.org/.
+
+Extract the whole ZIP. Open the AnimationReelFarm folder and start the app.
+
+  Windows    Double-click Start Windows.cmd
+  Mac        Double-click Start Mac.command
+  Linux      Open a terminal here and run sh "Start Linux.sh"
+
+You can also run node local/server.mjs from this folder on any of these systems.
+If the browser stays closed, open the address in the terminal in Chrome.
+Keep the terminal open while you make your reel. Press Ctrl+C there to stop.
+
+For offline use, paste a script, choose No voice or Use my own audio, and
+pick a drawn look. Built-in voices need a download. If you have Voicebox,
+start it before opening the page to see its voices in the menu.
+
+The source folder contains the complete editor, assets, tests and build scripts.
+To change the app, open a terminal in source, run npm ci and then npm run dev.
+Run npm run local there to build and start your own version with Voicebox.
+The Start files above always open the original prebuilt version.
+
+See LICENSE and dist/THIRD-PARTY-NOTICES.txt for credits and licenses.
+`;
+
+const checkNode = `node -e "const [a,b]=process.versions.node.split('.').map(Number); process.exit(a>22 || a===22 && b>=12 ? 0 : 1)"`;
+const needNode = 'Please install Node.js 22.12 or newer from https://nodejs.org/ and try again.';
+const windows = `@echo off
+cd /d "%~dp0" || exit /b 1
+${checkNode}
+if errorlevel 1 (
+  echo ${needNode}
+  pause
+  exit /b 1
+)
+node local\\server.mjs
+if errorlevel 1 pause
+`;
+const unix = `#!/bin/sh
+cd "$(dirname "$0")" || exit 1
+export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
+if ! ${checkNode}; then
+  echo "${needNode}"
+  echo "Press Enter to close."
+  read -r reply
+  exit 1
+fi
+exec node local/server.mjs
+`;
+
+// Keep the project separate from the app's web root. Never copy the checkout or its history wholesale.
+function copySource(app) {
+  const source = path.join(app, 'source');
+  const inputs = [
+    'LICENSE',
+    'index.html',
+    'looks-sheet.html',
+    'package.json',
+    'package-lock.json',
+    'vite.config.js',
+    'vite.demo.config.js',
+    'playwright.config.js',
+    'local/server.mjs',
+    'public',
+    'scripts',
+    'src',
+    'tests',
+    'vendor',
+  ];
+  const tracked = fs.existsSync('.git')
+    ? new Set(execFileSync('git', ['ls-files', '-z', '--', ...inputs], { encoding: 'utf8' }).split('\0'))
+    : null;
+  function filter(file) {
+    const name = path.basename(file);
+    if (name.startsWith('.') || name === 'headtts' || name === 'node_modules') return false;
+    const entry = fs.lstatSync(file);
+    if (entry.isDirectory()) return true;
+    if (!entry.isFile() || /\.(key|pem|p12|pfx)$|^(credentials|secrets)/i.test(name)) return false;
+    return !tracked || tracked.has(path.relative('.', file).split(path.sep).join('/'));
+  }
+  for (const input of inputs) fs.cpSync(input, path.join(source, input), { recursive: true, filter });
+}
+
+// Stage only files meant for distribution. A fresh archive drops stale assets after a rebuild.
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'arf-'));
+try {
+  const app = path.join(tmp, 'AnimationReelFarm');
+  fs.mkdirSync(path.join(app, 'local'), { recursive: true });
+  fs.copyFileSync('local/server.mjs', path.join(app, 'local/server.mjs'));
+  fs.copyFileSync('LICENSE', path.join(app, 'LICENSE'));
+  copySource(app);
+  fs.cpSync('dist', path.join(app, 'dist'), { recursive: true });
+  fs.writeFileSync(path.join(app, 'README.txt'), readme);
+  fs.writeFileSync(path.join(app, 'Start Windows.cmd'), windows.replaceAll('\n', '\r\n'));
+  for (const name of ['Start Mac.command', 'Start Linux.sh']) {
+    fs.writeFileSync(path.join(app, name), unix, { mode: 0o755 });
+  }
+  const file = 'AnimationReelFarm-local.zip';
+  execFileSync('zip', ['-qr', file, 'AnimationReelFarm'], { cwd: tmp });
+  fs.copyFileSync(path.join(tmp, file), path.join('pages', file));
+} finally {
+  fs.rmSync(tmp, { recursive: true, force: true });
+}
