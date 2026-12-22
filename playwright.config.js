@@ -19,7 +19,11 @@ const others = Object.entries({ firefox, webkit })
   .filter(([, browser]) => starts(browser))
   .map(([name]) => ({
     name,
-    use: devices[name === 'firefox' ? 'Desktop Firefox' : 'Desktop Safari'],
+    use: {
+      ...devices[name === 'firefox' ? 'Desktop Firefox' : 'Desktop Safari'],
+      // Chrome without a window is silent by itself. Firefox plays the reels out loud unless it is told not to.
+      ...(name === 'firefox' && { launchOptions: { firefoxUserPrefs: { 'media.volume_scale': '0.0' } } }),
+    },
     grep: /every browser/,
   }));
 

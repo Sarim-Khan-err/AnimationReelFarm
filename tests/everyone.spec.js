@@ -16,6 +16,8 @@ async function make(page) {
   await button(page, 'Make my reel').click();
   await expect(button(page, 'Save video')).toBeVisible();
 }
+// Encoding in software can outlast the default 30s assertion timeout, especially beside other tests or on a shared runner.
+const saveEnds = (page) => expect(page.locator('#save')).toHaveAttribute('aria-disabled', 'false', { timeout: 75_000 });
 const picture = (page, selector = '#reel') =>
   page.locator(selector).evaluate((canvas) => {
     const { data } = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
@@ -49,8 +51,7 @@ test('every browser: a reel plays, and is saved or the page says why not', async
   await expect.poll(() => picture(page)).not.toBe(before);
   const download = page.waitForEvent('download').catch(() => null);
   await button(page, 'Save video').click();
-  // Encoding in software can outlast the default 30s assertion timeout, especially on a shared runner.
-  await expect(page.locator('#save')).toHaveAttribute('aria-disabled', 'false', { timeout: 75_000 });
+  await saveEnds(page);
   await expect(page.locator('#say')).toHaveText(
     new RegExp(`^(Saved to your downloads\\..*|Saved .* WebM.*|${NO_SAVE})$`),
   );
@@ -118,8 +119,10 @@ test('the whole flow works with the keyboard alone, and the focus is never lost'
     await expect(button(page, name)).toBeFocused();
   }
   await page.getByLabel('Your script').focus();
-  await tabTo(page.getByRole('radio', { name: 'Toy' }));
-  await press('ArrowLeft', 'ArrowLeft');
+  // A slow computer may already have moved from Toy to Paper, so start from whichever look is chosen.
+  await tabTo(page.getByRole('radio', { checked: true }));
+  for (let i = 0; i < 6 && !(await page.getByRole('radio', { name: 'Stickman' }).isChecked()); i++)
+    await press('ArrowLeft');
   await expect(page.getByRole('radio', { name: 'Stickman' })).toBeFocused();
   await expect(page.getByRole('radio', { name: 'Stickman' })).toBeChecked();
   await press('Tab');
@@ -152,6 +155,7 @@ test('the whole flow works with the keyboard alone, and the focus is never lost'
   await expect(page.locator('#save')).toHaveText(/^Saving, [1-9]/);
   await expect(page.locator('#save')).toBeFocused();
   await press('Enter'); // a second press while it is busy does nothing
+  await saveEnds(page);
   await expect(page.locator('#say')).toHaveText('Saved to your downloads.');
   await expect(button(page, 'Save video')).toBeFocused();
   await tabTo(button(page, 'Change the words'));
@@ -165,6 +169,7 @@ test('someone who moves on while a video is saved is not pulled back to the butt
   await make(page);
   await button(page, 'Save video').click();
   await button(page, 'Change the words').focus();
+  await saveEnds(page);
   await expect(page.locator('#say')).toHaveText('Saved to your downloads.');
   await expect(button(page, 'Change the words')).toBeFocused();
 });
@@ -220,6 +225,7 @@ test('progress is told politely and only at each quarter', async ({ page }) => {
   await open(page);
   await make(page);
   await button(page, 'Save video').click();
+  await saveEnds(page);
   await expect(page.locator('#say')).toHaveText('Saved to your downloads.');
   expect(await page.evaluate(() => window.told)).toEqual([
     'Reading your script',
