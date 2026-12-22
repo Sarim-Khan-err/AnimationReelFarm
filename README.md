@@ -1,4 +1,6 @@
-<h1 align="center"><img src="public/mark.svg" width="40" height="40" align="middle" alt=""> AnimationReelFarm</h1>
+<p align="center"><img src="public/mark.svg" width="64" height="64" alt="AnimationReelFarm logo"></p>
+
+<h1 align="center">AnimationReelFarm</h1>
 
 <p align="center">Turn a script into an animated reel with captions and music, right in your browser.</p>
 
