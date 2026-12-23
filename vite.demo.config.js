@@ -32,7 +32,8 @@ const inlinePublic = {
     order: 'pre',
     handler: (html) => {
       const notices = `"${data('THIRD-PARTY-NOTICES.txt')}" download="THIRD-PARTY-NOTICES.txt"`; // they travel with the file
-      const page = swap(swap(html, '"/mark.svg"', `"${data('mark.svg')}"`), '"./THIRD-PARTY-NOTICES.txt"', notices);
+      const alone = swap(html, '<a href="./category.html">Styles</a>', ''); // the directory is not in this file
+      const page = swap(swap(alone, '"/mark.svg"', `"${data('mark.svg')}"`), '"./THIRD-PARTY-NOTICES.txt"', notices);
       // The website's list of allowed addresses would block the code and pictures that are inside this file.
       return page.replace(/<meta[^>]*http-equiv="Content-Security-Policy"[^>]*>/i, '');
     },
@@ -40,7 +41,7 @@ const inlinePublic = {
 };
 
 export default mergeConfig(
-  base,
+  { ...base, build: { target: base.build.target } }, // one page only
   defineConfig({
     plugins: [inlinePublic, viteSingleFile()],
     build: { outDir: 'demo-dist', assetsInlineLimit: 1e9, copyPublicDir: false, cssCodeSplit: false },

@@ -23,29 +23,62 @@
   src: url('/fonts/silkscreen.woff2') format('woff2');
 }
 
-/* ImagineArt open source look. Values come from imagine-art/CreativeWorkshop-for-Agents: docs/brand/README.md and site/style.css */
+/* Frosted glass over soft colour. The purples are ImagineArt's, from imagine-art/CreativeWorkshop-for-Agents. */
 :root {
-  --bg: #0b0b0c;
-  --card: #141418;
-  --card-hover: #18181e;
-  --line: #26262d;
-  --line-strong: #3a3a44;
-  --text: #f5f5f7;
-  --muted: #9a9aa3;
-  --purple: #7c5cff;
-  --p1: #6a3fe0;
-  --p2: #3a1a9a;
-  --p3: #1a0a4a;
-  --lavender: #c9b3ff;
-  --ink: #2a1270;
-  --pale: #d9ccff;
+  --bg: #eceefb;
+  --glass: rgba(255, 255, 255, 0.56); /* the large panes */
+  --card: rgba(255, 255, 255, 0.6); /* things that lie on the page or on a pane */
+  --card-hover: rgba(255, 255, 255, 0.86);
+  --field: rgba(255, 255, 255, 0.72); /* where people type or choose */
+  --solid: #fbfaff; /* windows and lists that open over other words */
+  --rim: rgba(255, 255, 255, 0.92); /* the bright edge of the glass */
+  --line: rgba(58, 40, 120, 0.13);
+  --line-strong: rgba(58, 40, 120, 0.26);
+  --field-line: #6f6594; /* dark enough to find a field by its edge */
+  --shadow: 0 1px 2px rgba(48, 32, 110, 0.06), 0 22px 60px rgba(72, 48, 160, 0.16);
+  --frost: blur(26px) saturate(170%);
+  --text: #1a1630;
+  --muted: #4d4764;
+  --purple: #6a45f0;
+  --deep: #5530d2; /* buttons, links and marks */
+  --deeper: #4523b4;
+  /* A spring that passes its goal a little and settles, and a plain glide for fades. */
+  --spring: linear(
+    0,
+    0.009,
+    0.035 2.1%,
+    0.141,
+    0.281 6.7%,
+    0.723 12.9%,
+    0.938 16.7%,
+    1.017,
+    1.077,
+    1.121,
+    1.149 24.3%,
+    1.159,
+    1.163,
+    1.161,
+    1.154 29.9%,
+    1.129 32.8%,
+    1.051 39.6%,
+    1.017 43.1%,
+    0.991,
+    0.977 51%,
+    0.974 53.8%,
+    0.975 57.1%,
+    0.997 69.8%,
+    1.003 76.9%,
+    1.004 83.8%,
+    1
+  );
+  --glide: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 * {
   box-sizing: border-box;
 }
 html {
   background: var(--bg);
-  color-scheme: dark;
+  color-scheme: light;
   overflow-x: clip;
 }
 body {
@@ -66,10 +99,14 @@ body {
 body:before {
   content: '';
   position: fixed;
-  inset: -20% -10% auto;
-  height: 70vh;
+  inset: 0;
   pointer-events: none;
-  background: radial-gradient(60% 60% at 50% 30%, rgba(124, 92, 255, 0.22), rgba(11, 11, 12, 0) 70%);
+  /* The glass needs something behind it to frost. */
+  background:
+    radial-gradient(46vmax 40vmax at 12% 4%, #cfc2ff, transparent 70%),
+    radial-gradient(44vmax 38vmax at 92% 12%, #bfe0ff, transparent 70%),
+    radial-gradient(50vmax 40vmax at 82% 96%, #ffd3e4, transparent 70%),
+    radial-gradient(44vmax 36vmax at 8% 92%, #c9f0ea, transparent 70%);
 }
 button,
 input,
@@ -81,12 +118,12 @@ button {
   cursor: pointer;
 }
 :focus-visible {
-  outline: 2px solid var(--lavender);
+  outline: 2px solid var(--deep);
   outline-offset: 3px;
 }
 ::selection {
-  background: #54417e;
-  color: #fff;
+  background: #d3c6ff;
+  color: var(--text);
 }
 header {
   position: relative;
@@ -101,6 +138,19 @@ header b {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+.places {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 14px;
+}
+.places a:not(.gh) {
+  color: var(--text);
+  text-underline-offset: 4px;
+}
+.places a:not(.gh, :hover) {
+  text-decoration: none;
 }
 .gh {
   color: var(--text);
@@ -134,7 +184,7 @@ h1 {
 h1 span {
   display: block;
   padding-bottom: 0.08em;
-  background: linear-gradient(90deg, #c9a6ff, #7c5cff 55%, #ff7aa2);
+  background: linear-gradient(90deg, #6a45f0, #7f35d6 55%, #bd2460);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -156,7 +206,7 @@ h1 span {
   top: -26px;
   height: 27px;
   width: 50%;
-  background: var(--p1);
+  background: linear-gradient(#a78dff, #8b6cf6);
   transition: transform 0.55s cubic-bezier(0.3, 1.3, 0.5, 1);
 }
 .flap.l {
@@ -171,10 +221,14 @@ h1 span {
 }
 .box {
   position: relative;
-  background: linear-gradient(160deg, #5a33cc, var(--p2) 55%, #2a1270);
+  background: var(--glass);
+  border: 1px solid var(--rim);
+  border-top: 0;
+  -webkit-backdrop-filter: var(--frost);
+  backdrop-filter: var(--frost);
   border-radius: 0 0 28px 28px;
   padding: 26px;
-  box-shadow: 0 24px 80px rgba(124, 92, 255, 0.22);
+  box-shadow: var(--shadow);
 }
 .write {
   display: grid;
@@ -195,9 +249,9 @@ label,
 textarea#script {
   flex: 1;
   min-height: 190px;
-  border: 1px solid rgba(217, 204, 255, 0.22);
+  border: 1px solid var(--field-line);
   border-radius: 18px;
-  background: rgba(11, 11, 12, 0.42);
+  background: var(--field);
   padding: 16px 18px;
   font-size: 19px;
   line-height: 1.45;
@@ -205,11 +259,11 @@ textarea#script {
 }
 textarea#script:focus {
   outline: 0;
-  border-color: var(--pale);
-  box-shadow: 0 0 0 4px rgba(217, 204, 255, 0.18);
+  border-color: var(--deep);
+  box-shadow: 0 0 0 4px rgba(106, 69, 240, 0.18);
 }
 textarea::placeholder {
-  color: #b9a9e8;
+  color: #5c5476;
   opacity: 1;
 }
 .under {
@@ -223,18 +277,18 @@ textarea::placeholder {
   background: none;
   border: 0;
   padding: 4px 0;
-  color: var(--pale);
+  color: var(--deep);
   text-decoration: underline;
   text-underline-offset: 4px;
   font-weight: 500;
 }
 .link:hover {
-  color: #fff;
+  color: var(--deeper);
 }
 #count {
   margin-left: auto;
   padding: 4px 0;
-  color: var(--pale);
+  color: var(--muted);
 }
 #looks {
   --tile-width: 124px;
@@ -257,7 +311,7 @@ textarea::placeholder {
   padding: 0;
   text-align: center;
   font-weight: 500;
-  color: var(--pale);
+  color: var(--muted);
 }
 .look canvas,
 #looks:empty::before,
@@ -271,13 +325,13 @@ textarea::placeholder {
   margin-bottom: 6px;
 }
 .look[aria-checked='true'] {
-  color: #fff;
+  color: var(--text);
   font-weight: 600;
 }
 .look[aria-checked='true'] canvas {
   box-shadow:
-    0 0 0 3px #4522ae,
-    0 0 0 6px #fff;
+    0 0 0 3px #fff,
+    0 0 0 6px var(--deep);
 }
 .extra {
   width: 100%;
@@ -286,10 +340,10 @@ textarea::placeholder {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  border: 1px solid rgba(217, 204, 255, 0.32);
+  border: 1px solid var(--line-strong);
   border-radius: 16px;
   padding: 11px 16px;
-  background: linear-gradient(100deg, rgba(201, 166, 255, 0.22), rgba(255, 122, 162, 0.2));
+  background: linear-gradient(100deg, rgba(180, 160, 255, 0.34), rgba(255, 176, 204, 0.38));
   text-align: left;
 }
 .extra b {
@@ -298,15 +352,15 @@ textarea::placeholder {
 }
 .extra span {
   font-size: 14px;
-  color: var(--pale);
+  color: var(--muted);
 }
 .extra:hover {
-  border-color: var(--pale);
+  border-color: var(--deep);
 }
 #film[aria-pressed='true'] {
   box-shadow:
-    0 0 0 3px #4522ae,
-    0 0 0 6px #fff;
+    0 0 0 3px #fff,
+    0 0 0 6px var(--deep);
 }
 .film #swap,
 .film .right > p,
@@ -319,7 +373,7 @@ textarea::placeholder {
 /* Our own arrow, chevron-down from Tabler Icons (MIT). The browser's own one sits against the edge. */
 select {
   appearance: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9b3ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6l6 -6'/%3E%3C/svg%3E")
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235530d2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6l6 -6'/%3E%3C/svg%3E")
     no-repeat right 16px center / 18px;
   cursor: pointer;
 }
@@ -333,7 +387,7 @@ select {
     display: none;
   }
   select:open {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9b3ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 15l6 -6l6 6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235530d2' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 15l6 -6l6 6'/%3E%3C/svg%3E");
   }
   select::picker(select) {
     inset: auto;
@@ -341,10 +395,11 @@ select {
     min-width: anchor-size(self-inline);
     max-width: calc(100vw - 24px);
     padding: 6px;
-    border: 1px solid rgba(217, 204, 255, 0.32);
+    border: 1px solid var(--line-strong);
     border-radius: 18px;
-    background: var(--p3);
-    color: #fff;
+    background: var(--solid);
+    color: var(--text);
+    box-shadow: var(--shadow);
     position-area: block-end span-inline-end;
     position-try-fallbacks: flip-block;
     opacity: 0;
@@ -358,10 +413,6 @@ select {
     @starting-style {
       opacity: 0;
     }
-  }
-  #studio select::picker(select) {
-    background: var(--card-hover); /* the window is grey, not purple */
-    border-color: var(--line-strong);
   }
   .voice select::picker(select) {
     position-area: block-start span-inline-end; /* it stands at the bottom of the box, so it opens upwards */
@@ -381,7 +432,7 @@ select {
   }
   option:hover,
   option:focus-visible {
-    background: rgba(201, 179, 255, 0.16);
+    background: rgba(106, 69, 240, 0.1);
     outline: 0;
   }
   option:checked {
@@ -394,7 +445,7 @@ select {
     width: 18px;
     height: 18px;
     content: '';
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9b3ff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5l10 -10'/%3E%3C/svg%3E")
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235530d2' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5l10 -10'/%3E%3C/svg%3E")
       center / contain no-repeat;
   }
 }
@@ -407,10 +458,10 @@ select {
 }
 #studio select {
   width: 100%;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--field-line);
   border-radius: 16px;
   padding: 11px 44px 11px 15px;
-  background-color: var(--bg);
+  background-color: #fff;
   font: inherit;
   color: inherit;
 }
@@ -423,10 +474,10 @@ select {
   font-size: 14px;
 }
 #studio a {
-  color: var(--lavender);
+  color: var(--deep);
 }
 #cost {
-  background: #0e0e11;
+  background: rgba(106, 69, 240, 0.06);
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 12px 15px;
@@ -444,11 +495,11 @@ select {
   align-items: center;
   gap: 8px 12px;
   font-size: 15px;
-  color: var(--pale);
+  color: var(--muted);
 }
 .voice label {
   margin: 0;
-  color: #fff;
+  color: var(--text);
 }
 #voiceline {
   margin: 0;
@@ -476,8 +527,8 @@ select {
   margin-left: auto;
   flex: none;
   white-space: nowrap;
-  background: #fff;
-  color: var(--ink);
+  background: var(--deep);
+  color: #fff;
   border: 0;
   border-radius: 999px;
   font-weight: 600;
@@ -485,7 +536,7 @@ select {
   padding: 14px 34px;
 }
 .big:hover {
-  background: #f1ecff;
+  background: var(--deeper);
 }
 .big:active {
   transform: translateY(1px);
@@ -497,16 +548,16 @@ select {
 }
 /* A second choice beside the white button. Same shape, less weight. */
 .big.soft {
-  border: 1px solid rgba(217, 204, 255, 0.28);
-  background: rgba(255, 255, 255, 0.07);
-  color: #fff;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--text);
   font-size: 16px;
   font-weight: 500;
   padding: 10px 18px;
 }
 .big.soft:hover {
-  border-color: rgba(217, 204, 255, 0.55);
-  background: rgba(255, 255, 255, 0.13);
+  border-color: var(--deep);
+  background: var(--card-hover);
 }
 /* made */
 .made {
@@ -627,7 +678,7 @@ body[data-state='done'] #own {
   stroke-width: 2;
 }
 .big.soft svg {
-  stroke: var(--pale);
+  stroke: var(--deep);
 }
 body[data-state='done'] .flap {
   top: auto;
@@ -660,7 +711,7 @@ body[data-state='done'] #say {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2px;
-  background: rgba(11, 11, 12, 0.34);
+  background: rgba(58, 40, 120, 0.08);
   border-radius: 24px;
   padding: 4px;
 }
@@ -672,15 +723,16 @@ body[data-state='done'] #say {
   padding: 0 2px;
   font-size: 14px;
   font-weight: 500;
-  color: var(--pale);
+  color: var(--muted);
 }
 #swap button:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
+  background: var(--card);
+  color: var(--text);
 }
 #swap button[aria-pressed='true'] {
-  background: var(--pale);
-  color: var(--ink);
+  background: #fff;
+  color: var(--deeper);
+  box-shadow: 0 1px 4px rgba(48, 32, 110, 0.2);
   font-weight: 600;
 }
 /* a reel opened from a link: only "Make your own" and "Save video" */
@@ -716,7 +768,7 @@ body.guest[data-state='done'] .stage {
   font-weight: 400;
   font-size: 14px;
   line-height: 1.4;
-  color: var(--pale);
+  color: var(--muted);
   cursor: pointer;
 }
 .tick input {
@@ -727,8 +779,8 @@ body.guest[data-state='done'] .stage {
   margin: 0;
   padding: 3px;
   border-radius: 999px;
-  background: rgba(11, 11, 12, 0.45);
-  box-shadow: inset 0 0 0 1px rgba(217, 204, 255, 0.55);
+  background: var(--field);
+  box-shadow: inset 0 0 0 1px var(--field-line);
   cursor: pointer;
 }
 .tick input::before {
@@ -737,15 +789,16 @@ body.guest[data-state='done'] .stage {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--pale);
+  background: #6f668f;
   transition: transform 0.15s;
 }
 .tick input:checked {
-  background: var(--pale);
+  background: var(--deep);
+  box-shadow: none;
 }
 .tick input:checked::before {
   transform: translateX(18px);
-  background: var(--ink);
+  background: #fff;
 }
 @media (forced-colors: active) {
   .tick input {
@@ -825,19 +878,19 @@ body[data-state='done'] .right {
   height: 34px;
   padding: 7px;
   border-radius: 50%;
-  background: rgba(201, 179, 255, 0.14);
+  background: rgba(106, 69, 240, 0.1);
 }
 .pic:hover {
   border-color: var(--purple);
 }
 .pic:hover svg {
-  background: rgba(201, 179, 255, 0.24);
+  background: rgba(106, 69, 240, 0.18);
 }
 svg {
   width: 22px;
   height: 22px;
   fill: none;
-  stroke: var(--lavender);
+  stroke: var(--deep);
   stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -848,9 +901,9 @@ svg {
 .find input {
   width: 100%;
   padding: 9px 16px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--field-line);
   border-radius: 999px;
-  background: var(--bg);
+  background: var(--field);
 }
 .hits {
   display: flex;
@@ -867,19 +920,22 @@ svg {
 }
 .hits button:hover {
   border-color: var(--purple);
-  background: rgba(124, 92, 255, 0.16);
+  background: rgba(106, 69, 240, 0.12);
 }
 dialog {
   overscroll-behavior: contain;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--rim);
   border-radius: 26px;
   padding: 28px;
   width: min(600px, 100% - 32px);
   color: inherit;
-  background: var(--card);
+  background: var(--solid);
+  box-shadow: var(--shadow);
 }
 dialog::backdrop {
-  background: rgba(5, 4, 10, 0.72);
+  background: rgba(60, 44, 130, 0.18);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
 }
 dialog h2 {
   margin: 0 0 4px;
@@ -908,7 +964,8 @@ dialog li:before {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: var(--p1);
+  background: var(--deep);
+  color: #fff;
   font-weight: 600;
   font-size: 15px;
   display: grid;
@@ -917,17 +974,17 @@ dialog li:before {
 dialog input,
 dialog textarea {
   width: 100%;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--field-line);
   border-radius: 16px;
   padding: 11px 15px;
-  background: var(--bg);
+  background: #fff;
   display: block;
 }
 dialog input::placeholder {
-  color: #94949f;
+  color: var(--muted);
 }
 #req {
-  background: #0e0e11;
+  background: rgba(106, 69, 240, 0.06);
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 12px 15px;
@@ -972,7 +1029,7 @@ dialog input::placeholder {
 }
 #account a,
 #account summary {
-  color: var(--lavender);
+  color: var(--deep);
 }
 #account .choices {
   margin-top: 12px;
@@ -984,15 +1041,15 @@ dialog input::placeholder {
   margin: 14px 0 10px;
 }
 .mid {
-  background: #fff;
-  color: var(--ink);
+  background: var(--deep);
+  color: #fff;
   border: 0;
   border-radius: 999px;
   padding: 10px 22px;
   font-weight: 600;
 }
 .mid:hover {
-  background: #f1ecff;
+  background: var(--deeper);
 }
 a.mid {
   display: inline-block;
@@ -1000,12 +1057,12 @@ a.mid {
 }
 .mid.quiet,
 #stop {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--text);
+  background: rgba(106, 69, 240, 0.12);
+  color: var(--deeper);
 }
 .mid.quiet:hover,
 #stop:hover {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(106, 69, 240, 0.2);
 }
 .mid:disabled {
   opacity: 0.5;
@@ -1027,7 +1084,7 @@ a.mid {
 code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.92em;
-  background: #0e0e11;
+  background: rgba(106, 69, 240, 0.06);
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 3px 8px;
@@ -1053,13 +1110,13 @@ code {
   padding: 4px;
 }
 .close:hover {
-  color: #fff;
+  color: var(--text);
 }
 .sites {
   margin: 0 0 10px;
 }
 .sites a {
-  color: var(--lavender);
+  color: var(--deep);
   font-weight: 500;
   margin-right: 16px;
   text-underline-offset: 4px;
@@ -1067,12 +1124,12 @@ code {
 footer {
   position: relative;
   text-align: center;
-  color: #94949f;
+  color: var(--muted);
   font-size: 13px;
   padding: 12px 20px 32px;
 }
 footer a {
-  color: var(--lavender);
+  color: var(--deep);
   text-underline-offset: 4px;
 }
 .note {
@@ -1080,7 +1137,7 @@ footer a {
   font-size: 13px;
   text-align: center;
   margin: 26px 0 0;
-  color: #94949f;
+  color: var(--muted);
 }
 /* laptops: the whole box, with its button, fits on one screen */
 @media (min-width: 821px) and (max-height: 900px) {
@@ -1222,5 +1279,160 @@ footer a {
   }
   .desktop b {
     font-size: 15px;
+  }
+}
+/* The name and both links fit on the smallest phones. */
+@media (max-width: 360px) {
+  header {
+    padding-inline: 12px;
+  }
+  header b {
+    gap: 8px;
+    font-size: 14px;
+  }
+  .places {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .gh {
+    padding-inline: 11px;
+    font-size: 13px;
+  }
+}
+/* Glass is hard to read for some people. When they ask their device for less of it, the panes turn solid. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: #fbfaff;
+    --card: #fff;
+    --card-hover: #fff;
+    --field: #fff;
+    --frost: none;
+  }
+}
+
+/* ---------- motion ---------- */
+/* From one page to the other, the bar stays where it is and the rest changes under it. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+header {
+  view-transition-name: bar;
+}
+::view-transition-old(root) {
+  animation: 0.2s var(--glide) both leave;
+}
+::view-transition-new(root) {
+  animation: 0.45s var(--glide) both arrive;
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+}
+.big,
+.mid,
+.gh,
+.extra,
+.pic,
+#summary button,
+#downloads button {
+  transition:
+    transform 0.5s var(--spring),
+    box-shadow 0.3s var(--glide),
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.big:not(.soft, :disabled, [aria-disabled='true']) {
+  box-shadow: 0 6px 18px rgba(85, 48, 210, 0.28);
+}
+@media (hover: hover) {
+  .big:not(:disabled, [aria-disabled='true']):hover,
+  .mid:not(:disabled):hover {
+    transform: translateY(-2px);
+  }
+  .big:not(.soft, :disabled, [aria-disabled='true']):hover {
+    box-shadow: 0 12px 28px rgba(85, 48, 210, 0.36);
+  }
+  .look:hover canvas {
+    transform: translateY(-3px) scale(1.025);
+  }
+}
+.big:not(:disabled, [aria-disabled='true']):active,
+.mid:not(:disabled):active,
+.extra:active,
+.pic:active {
+  transform: scale(0.965);
+  transition-duration: 0.12s;
+}
+.look canvas {
+  transition:
+    transform 0.55s var(--spring),
+    box-shadow 0.25s var(--glide);
+}
+#swap button {
+  transition:
+    background-color 0.25s,
+    box-shadow 0.25s,
+    color 0.2s;
+}
+/* Windows grow out of the page and shrink back into it. */
+dialog,
+dialog::backdrop {
+  opacity: 0;
+  transition:
+    opacity 0.22s var(--glide),
+    transform 0.45s var(--glide),
+    display 0.3s allow-discrete,
+    overlay 0.3s allow-discrete;
+}
+dialog {
+  transform: translateY(14px) scale(0.95);
+}
+dialog[open],
+dialog[open]::backdrop {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  dialog[open],
+  dialog[open]::backdrop {
+    opacity: 0;
+  }
+  dialog[open] {
+    transform: translateY(14px) scale(0.95);
+  }
+}
+/* Each step of the guide settles in when it appears. */
+body.guided :is(.step-heading, .in, .styles, .voice, .music, .primary-actions, #summary) {
+  animation: settle 0.5s var(--glide) backwards;
+}
+body[data-state='done'] :is(.made, .right, #export-info) {
+  animation: settle 0.6s 0.1s var(--glide) backwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+  .big:hover,
+  .mid:hover,
+  .look:hover canvas {
+    transform: none !important;
   }
 }

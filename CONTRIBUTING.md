@@ -28,6 +28,17 @@ Pick a short ID such as `woodcut`. Links save this ID, so keep it stable. Use up
 
 The canvas is 1080 by 1920. The same moment must look identical when the viewer jumps back to it or saves the video. Use the supplied time and scene data. Load any assets in `prepare()` before drawing. Keep the clock, network requests and `Math.random()` out of frame drawing.
 
+### Add a category to the directory
+
+A category explains a style and offers its files as a pack. Copy [factory/by-hand/paper-cutout-explainer](factory/by-hand/paper-cutout-explainer/) and change four things:
+
+1. In `category.json`, write the name and a one-sentence description. Get a new ID with `idOf` in [schemas/id.js](schemas/id.js), as the tests explain when it's wrong.
+2. In `style.json`, set `recipe.renderer.id` to a look in this app. Fill in the colours, layout rules, story and an example script. `SKILL.md`, `DESIGN.md` and `LOOK.md` are written from this file.
+3. Add vertical screenshots from a reel we made. Say what each one shows in `screenshots.json`.
+4. Run `node factory/conductor.js`, then `npm test`. Open `category.html?id=` followed by the category's ID.
+
+[The architecture](docs/architecture.md) explains how the parts fit together.
+
 ### Check the frames
 
 The browser tests need Chrome and the `zip` command for the desktop download. If Chrome is missing, install it with `npx playwright install chrome`. These examples use a POSIX shell.
@@ -80,6 +91,7 @@ The local Pages preview uses the ZIP in `pages/`. The published site links to th
 
 | Module                       | Job                                                                                           |
 | ---------------------------- | --------------------------------------------------------------------------------------------- |
+| `catalog`                    | Reads the categories and packs that [factory/](factory/) writes to `public/catalog/`.         |
 | `writer`                     | Builds a writing prompt and cleans the answer. The local app also supports one-click writing. |
 | `plan`, `pictures`, `timing` | Turn sentences into scenes, choose pictures and time the words.                               |
 | `draw`                       | Draws previews, transitions and captions for playback and export.                             |

@@ -20,7 +20,7 @@ test(
     fs.writeFileSync(path.join(root, 'LICENSE'), 'license');
     fs.writeFileSync(path.join(root, 'local/private'), 'excluded');
     fs.writeFileSync(path.join(root, '.env'), 'excluded');
-    for (const dir of ['scripts', 'src', 'public', 'tests', 'vendor', 'build-pack']) {
+    for (const dir of ['factory', 'schemas', 'scripts', 'src', 'public', 'tests', 'vendor', 'build-pack']) {
       fs.mkdirSync(path.join(root, dir));
       fs.writeFileSync(path.join(root, dir, 'file.js'), 'source');
     }
@@ -28,6 +28,7 @@ test(
       'package.json',
       'package-lock.json',
       'index.html',
+      'category.html',
       'looks-sheet.html',
       'vite.config.js',
       'vite.demo.config.js',
@@ -62,6 +63,9 @@ test(
       'tests/file.js',
       'vendor/file.js',
       'public/file.js',
+      'factory/file.js',
+      'schemas/file.js',
+      'category.html',
       'index.html',
       'package.json',
       'package-lock.json',

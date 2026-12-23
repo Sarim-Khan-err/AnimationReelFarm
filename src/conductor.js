@@ -1,5 +1,6 @@
 // The only file that knows the modules. It calls them in order and hands each one just the data it needs.
 // The page in src/ui/ talks to this file and to nothing else.
+import { openCategory as categoryAt, openCreators as creatorsAt, openGuide } from './modules/catalog/index.js';
 import { FILM_STYLES, makeClips, openFilm, planShots, price, unmade } from './modules/clips/index.js';
 import { canDraw, draw, drawEndLine, drawOver, FPS, H, loadShapes, prepare, sceneAt, W } from './modules/draw/index.js';
 import { hasPicture, pathsOf, search, vocabulary } from './modules/pictures/index.js';
@@ -130,7 +131,8 @@ export function readDraft(value) {
 }
 
 // Only the pictures that the person changed go into the link. The rest follows from the words.
-export function makeLink({ script, look, board, mood }) {
+// With start, the link opens the editor instead of playing the reel.
+export function makeLink({ script, look, board, mood, start }) {
   const own = makeBoard(script).board;
   const swaps = board.scenes.flatMap((scene, i) => {
     const original = own.scenes[i];
@@ -141,7 +143,7 @@ export function makeLink({ script, look, board, mood }) {
     if (original.props.length > scene.props.length) changes.push([i, 1, null]);
     return changes;
   });
-  return toLink({ script: script.slice(0, LONGEST_IN_LINK), look, swaps, mood });
+  return toLink({ script: script.slice(0, LONGEST_IN_LINK), look, swaps, mood, start });
 }
 const LONGEST_IN_LINK = 12_000; // letters. A reel uses 4,000 at most
 
@@ -157,6 +159,24 @@ export async function openLink(hash) {
       board.scenes[index] = timedScene(putPicture({ scene: board.scenes[index], index, slot, icon }));
   loadPictures(picturesIn(board.scenes));
   return checkBoard(board).ok ? { script, look, board, mood } : null;
+}
+
+// ---------- the directory ----------
+const base = import.meta.env?.BASE_URL ?? './';
+export { openGuide };
+export const openCategory = (id, signal) => categoryAt({ base, id, signal });
+export const openCreators = (id, page, signal) => creatorsAt({ base, id, page, signal });
+
+// The look in this app that draws a style, or null when there is none yet.
+export function lookOf({ recipe }) {
+  const look = recipe.renderer?.id;
+  return Object.hasOwn(TURN, look ?? '') && canDraw(look) ? look : null;
+}
+// The address of the editor, with this script and style already chosen.
+export async function editorFor({ script, style }) {
+  const look = lookOf(style);
+  const mood = style.recipe.music ? 'auto' : 'none';
+  return `${base}${await makeLink({ script, look, board: makeBoard(script).board, mood, start: true })}`;
 }
 
 // ---------- one frame ----------

@@ -110,6 +110,14 @@ export function startBox({ onMake, onChange, audio }) {
     setScript,
     pick,
     useFilm,
+    // Someone pressed Create video in the directory. Answers false when the link is damaged.
+    async startFrom(hash) {
+      const start = await reel.openLink(hash);
+      if (!start) return false;
+      setScript(start.script);
+      pick(start.look);
+      return start;
+    },
     // They come a little later than the words. A reel that is being made or playing does not change by itself.
     usePictures(found) {
       better = found;

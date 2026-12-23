@@ -148,4 +148,5 @@ export function startGuide({ box, music, voice }) {
   }
   document.addEventListener('reelscreen', showScreen);
   showScreen();
+  return { choose };
 }

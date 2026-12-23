@@ -24,4 +24,9 @@ test('GitHub Pages links to the release in the publishing repository and carries
   assert.equal(fs.existsSync(path.join(out, 'AnimationReelFarm-local.zip')), false);
   for (const item of ['headtts/modules/worker-tts.mjs', 'headtts/dictionaries/en-us.txt', 'cores-worker.js'])
     assert.ok(fs.statSync(path.join(out, item)).size, item);
+  // The directory is on the site too, and its page connects to nothing but the site.
+  const category = fs.readFileSync(path.join(out, 'category.html'), 'utf8');
+  assert.ok(category.includes("default-src 'self';"));
+  assert.doesNotMatch(category, /connect-src|huggingface|jsdelivr/);
+  assert.ok(fs.statSync(path.join(out, 'catalog/release.json')).size);
 });

@@ -65,6 +65,7 @@ function copySource(app) {
   const inputs = [
     'LICENSE',
     'index.html',
+    'category.html',
     'looks-sheet.html',
     'package.json',
     'package-lock.json',
@@ -72,7 +73,9 @@ function copySource(app) {
     'vite.demo.config.js',
     'playwright.config.js',
     'local/server.mjs',
+    'factory',
     'public',
+    'schemas',
     'scripts',
     'src',
     'tests',
@@ -83,7 +86,13 @@ function copySource(app) {
     : null;
   function filter(file) {
     const name = path.basename(file);
-    if (name.startsWith('.') || name === 'headtts' || name === 'node_modules') return false;
+    if (
+      name.startsWith('.') ||
+      name === 'headtts' ||
+      name === 'node_modules' ||
+      file === path.join('public', 'catalog')
+    )
+      return false;
     const entry = fs.lstatSync(file);
     if (entry.isDirectory()) return true;
     if (!entry.isFile() || /\.(key|pem|p12|pfx)$|^(credentials|secrets)/i.test(name)) return false;

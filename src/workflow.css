@@ -60,10 +60,10 @@ body:not([data-state='done']) h1 {
   min-width: 0;
   width: 100%;
   padding: 10px 44px 10px 16px;
-  color: white;
-  border: 1px solid rgba(217, 204, 255, 0.4);
+  color: var(--text);
+  border: 1px solid var(--field-line);
   border-radius: 14px;
-  background-color: rgb(11 11 12 / 0.42);
+  background-color: var(--field);
 }
 #voiceline {
   grid-column: 1/-1;
@@ -92,7 +92,7 @@ body[data-current='export'] #swap {
   line-height: 1.4;
 }
 #steps button:not(:disabled):hover {
-  background: rgb(255 255 255 / 0.055);
+  background: var(--card);
 }
 #steps button:focus-visible {
   outline-offset: 0;
@@ -128,7 +128,7 @@ body.guided #review {
 .step-heading p,
 #export-info p {
   margin: 10px auto 0;
-  color: #bdbcc8;
+  color: var(--muted);
   line-height: 1.5;
 }
 body.guided .stage {
@@ -177,7 +177,7 @@ body.guided textarea#script {
   display: flex;
   align-items: center;
   gap: 18px;
-  border-top: 1px solid rgb(255 255 255 / 0.19);
+  border-top: 1px solid var(--line);
   padding-top: 20px;
   margin-top: 22px;
 }
@@ -197,21 +197,21 @@ body.guided textarea#script {
   margin-bottom: 20px;
 }
 #summary button {
-  border: 1px solid rgb(255 255 255 / 0.2);
+  border: 1px solid var(--line-strong);
   display: grid;
   grid-template-columns: 85px minmax(0, 1fr) 15px;
   text-align: left;
   gap: 14px;
   align-items: center;
   border-radius: 13px;
-  background-color: rgb(11 11 12 / 0.34);
+  background-color: var(--field);
   padding: 14px 18px;
 }
 #summary button:hover {
-  border-color: white;
+  border-color: var(--deep);
 }
 #summary button b {
-  color: var(--pale);
+  color: var(--muted);
   font-size: 14px;
 }
 #summary button span {
@@ -225,7 +225,7 @@ body.guided textarea#script {
 #summary p {
   margin: 0;
   font-size: 14px;
-  color: var(--pale);
+  color: var(--muted);
 }
 body.guided #make {
   width: 100%;
@@ -234,14 +234,17 @@ body.guided #make {
   align-self: start;
   padding: 32px;
   border-radius: 22px;
-  background: var(--card);
-  border: 1px solid var(--line);
+  background: var(--glass);
+  border: 1px solid var(--rim);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: var(--frost);
+  backdrop-filter: var(--frost);
 }
 #export-info:not([hidden]) + .right {
   display: none;
 }
 #export-info #export-format {
-  color: var(--lavender);
+  color: var(--deep);
 }
 #export-info dl {
   display: grid;
@@ -365,12 +368,12 @@ body[data-state='done'] #timeline {
   height: 38px;
   display: grid;
   place-items: center;
-  background: rgb(11 11 12 / 0.25);
+  background: rgb(106 69 240 / 0.14);
   border: 0;
   border-radius: 50%;
 }
 #playback:hover {
-  background: rgb(11 11 12 / 0.5);
+  background: rgb(106 69 240 / 0.24);
 }
 #playback svg {
   width: 19px;
@@ -387,7 +390,7 @@ body[data-state='done'] #timeline {
   width: 100%;
   min-width: 0;
   height: 38px;
-  accent-color: #d0ff42;
+  accent-color: var(--deep);
   cursor: pointer;
 }
 #position {
@@ -416,12 +419,12 @@ body[data-state='done'] #timeline {
   font-weight: 550;
   font-size: 14px;
   border-radius: 13px;
-  background: rgb(124 92 255 / 0.1);
-  border: 1px solid rgb(201 179 255 / 0.24);
+  background: var(--card);
+  border: 1px solid var(--line-strong);
 }
 #downloads button:hover:not(:disabled) {
-  background: rgb(124 92 255 / 0.23);
-  border-color: var(--lavender);
+  background: var(--card-hover);
+  border-color: var(--deep);
 }
 #downloads button:disabled,
 #export-info[inert] #downloads {
@@ -429,7 +432,7 @@ body[data-state='done'] #timeline {
 }
 #downloads span {
   display: block;
-  color: var(--lavender);
+  color: var(--deep);
   font-weight: 500;
   letter-spacing: 0.06em;
   font-size: 12px;
@@ -440,7 +443,7 @@ body[data-state='done'] #timeline {
   font-size: 14px;
 }
 #export-info #download-status {
-  color: #d0ff42;
+  color: #0f5e39;
 }
 #download-status:empty {
   display: none;

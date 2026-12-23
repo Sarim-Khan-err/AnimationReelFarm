@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
+import { writeCatalog } from './factory/conductor.js';
 import { copyVoice } from './scripts/copy-voice.mjs';
 
 const at = (p) => fileURLToPath(new URL(p, import.meta.url));
@@ -49,7 +50,10 @@ function editions() {
     },
     writeBundle({ dir }) {
       // A standalone Pages build starts from a fresh checkout without npm's local prebuild step.
-      if (pages) copyVoice(dir);
+      if (pages) {
+        copyVoice(dir);
+        writeCatalog(dir);
+      }
     },
   };
 }
@@ -62,5 +66,5 @@ export default defineConfig({
       '@collage': at('./vendor/collage-motion'),
     },
   },
-  build: { target: 'es2022' },
+  build: { target: 'es2022', rolldownOptions: { input: [at('./index.html'), at('./category.html')] } },
 });

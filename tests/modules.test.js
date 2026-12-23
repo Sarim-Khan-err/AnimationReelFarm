@@ -27,8 +27,18 @@ test('the page talks only to the conductor', () => {
   for (const name of fs.readdirSync(ui))
     for (const target of local(path.join(ui, name)))
       assert.ok(target === '../conductor.js' || /^\.\/[\w-]+\.js$/.test(target), `ui/${name} imports ${target}`);
-  for (const target of local(path.join(root, 'src/main.js')))
-    assert.ok(/^\.\/ui\/[\w-]+\.js$/.test(target), `main.js imports ${target}`);
+  for (const start of ['main.js', 'category.js'])
+    for (const target of local(path.join(root, 'src', start)))
+      assert.ok(/^\.\/ui\/[\w-]+\.js$/.test(target), `${start} imports ${target}`);
+});
+
+test('a station of the factory imports only files in its own folder', () => {
+  const factory = path.join(root, 'factory');
+  const stations = fs.readdirSync(factory, { withFileTypes: true }).filter((entry) => entry.isDirectory());
+  for (const { name } of stations)
+    for (const file of fs.readdirSync(path.join(factory, name)).filter((f) => f.endsWith('.js')))
+      for (const target of importsOf(path.join(factory, name, file)))
+        assert.ok(/^(node:|\.\/[\w-]+\.js$)/.test(target), `${name}/${file} imports ${target}`);
 });
 
 // The word list is data, not code.

@@ -55,7 +55,7 @@ test('layout: the voice menu opens upwards in our own style, inside the screen',
   expect(list.right, 'the list is not wider than the button').toBeLessThanOrEqual(closed.x + closed.width);
   expect(list.right).toBeLessThanOrEqual(list.width);
   expect(Math.min(...list.heights), 'every row is easy to hit').toBeGreaterThanOrEqual(40);
-  expect(list.backgroundColor).toBe('rgb(26, 10, 74)');
+  expect(list.backgroundColor).toBe('rgb(251, 250, 255)');
   expect(list.borderRadius).toBe('18px');
 
   await menu.locator('option', { hasText: 'Fenrir' }).click();

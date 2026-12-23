@@ -1,6 +1,6 @@
 #steps {
-  --done: #ccf62f;
-  --active: #ff6787;
+  --done: #0f5e39;
+  --active: #5530d2;
   container-type: inline-size;
   width: min(100%, 920px);
   margin-inline: auto;
@@ -34,7 +34,7 @@
   border: 0;
   border-radius: 10px;
   background: none;
-  color: var(--text, #f5f5f7);
+  color: var(--text);
   font-family: inherit;
   font-weight: 700;
   letter-spacing: clamp(0px, 0.55cqi - 1.8px, 0.1em);
@@ -48,11 +48,11 @@
   left: calc(50% + var(--inset));
   right: calc(-50% + var(--inset));
   height: 1px;
-  background: var(--line-strong, #3a3a44);
+  background: var(--line-strong);
   pointer-events: none;
 }
 #steps button:disabled {
-  color: var(--muted, #9a9aa3);
+  color: var(--muted);
   cursor: default;
   opacity: 1;
 }
@@ -62,7 +62,8 @@
   justify-content: center;
   width: var(--size);
   height: var(--size);
-  border: 1px solid #515159;
+  border: 1px solid var(--field-line);
+  background: var(--card);
   border-radius: 50%;
   font-size: clamp(11px, 3cqi, 14px);
   line-height: 1;
@@ -70,7 +71,7 @@
   font-variant-numeric: tabular-nums;
 }
 #steps button:disabled span {
-  background: #1b1b25;
+  background: rgba(58, 40, 120, 0.08);
   border-color: transparent;
 }
 #steps button.complete {
@@ -88,18 +89,18 @@
   content: '';
   width: 34%;
   height: 17%;
-  border: solid #18200c;
+  border: solid #fff;
   border-width: 0 0 2px 2px;
   transform: translateY(-15%) rotate(-45deg);
 }
 #steps [aria-current='step'] span {
   background: var(--active);
   border-color: var(--active);
-  color: #2d0c16;
-  box-shadow: 0 0 0 4px rgb(255 130 158 / 12%);
+  color: #fff;
+  box-shadow: 0 0 0 4px rgb(106 69 240 / 18%);
 }
 #steps button:focus-visible {
-  outline: 2px solid var(--text, #f5f5f7);
+  outline: 2px solid var(--text);
   outline-offset: -2px;
 }
 @media (prefers-reduced-motion: no-preference) {
