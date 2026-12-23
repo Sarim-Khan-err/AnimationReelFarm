@@ -12,7 +12,7 @@ export function choosePictures({ line, vocabulary, most = 2 }) {
     .replaceAll('’', "'")
     .split(/\s+/)
     .flatMap((word, i) => {
-      const tokens = word.match(/[a-z][a-z'-]*/g) ?? [];
+      const tokens = word.match(/[a-z]+(?:['-][a-z]+)*/g) ?? []; // a quote or dash only counts between letters
       for (const token of tokens) positions.push(i);
       return tokens;
     });
