@@ -1,0 +1,123 @@
+{
+  "title": "Guess the number",
+  "style": "diagram-and-code",
+  "voice": "am_fenrir",
+  "speed": 1.02,
+  "music": "steady",
+  "heading": "Binary search",
+  "subtitle": "Find a number in a sorted list",
+  "chips": [
+    "Time O(log n)",
+    "Space O(1)"
+  ],
+  "code": [
+    "def find(a, x):",
+    "    low, high = 0, len(a) - 1",
+    "    while low <= high:",
+    "        mid = (low + high) // 2",
+    "        if a[mid] == x:",
+    "            return mid",
+    "        if a[mid] < x:",
+    "            low = mid + 1",
+    "        else:",
+    "            high = mid - 1"
+  ],
+  "scenes": [
+    {
+      "say": "Find 31 in this list. You need only *three looks*.",
+      "cells": [
+        3,
+        8,
+        12,
+        19,
+        27,
+        31,
+        42,
+        56,
+        77
+      ],
+      "values": {
+        "x": 31
+      },
+      "line": 1,
+      "pause": 0.2
+    },
+    {
+      "say": "Start *in the middle*.",
+      "pointers": {
+        "low": 0,
+        "high": 8,
+        "mid": 4
+      },
+      "lit": [
+        4
+      ],
+      "line": 4,
+      "pause": 0.3
+    },
+    {
+      "say": "27 is *too small*. So the left half is out.",
+      "off": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "lit": [],
+      "pointers": {
+        "low": 5,
+        "high": 8
+      },
+      "line": 8,
+      "pause": 0.2
+    },
+    {
+      "say": "The middle again. 42 is *too big*.",
+      "pointers": {
+        "low": 5,
+        "high": 8,
+        "mid": 6
+      },
+      "lit": [
+        6
+      ],
+      "line": 4,
+      "pause": 0.2
+    },
+    {
+      "say": "So these are out too.",
+      "off": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        8
+      ],
+      "lit": [],
+      "pointers": {
+        "low": 5,
+        "high": 5
+      },
+      "line": 10,
+      "pause": 0.2
+    },
+    {
+      "say": "One number is left. *31*. Found.",
+      "pointers": {
+        "low": 5,
+        "high": 5,
+        "mid": 5
+      },
+      "lit": [
+        5
+      ],
+      "line": 6,
+      "answer": true,
+      "pause": 0.6
+    }
+  ]
+}

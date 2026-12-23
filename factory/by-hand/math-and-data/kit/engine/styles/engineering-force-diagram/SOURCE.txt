@@ -1,0 +1,4 @@
+From: https://github.com/doorlessai/explainer-video/tree/main/styles/engineering-force-diagram
+Commit: 54a75ec737d3f184998b5efeff1e823d6253c048
+Licence: MIT, see LICENSE
+Changed: style.json is shorter. Names of channels and links to their videos are taken out.

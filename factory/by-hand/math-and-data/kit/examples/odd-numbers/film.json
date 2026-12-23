@@ -1,0 +1,57 @@
+{
+  "title": "Odd numbers make squares",
+  "style": "thin-lines",
+  "look": "dark",
+  "voice": "am_fenrir",
+  "speed": 0.95,
+  "music": "thin",
+  "scenes": [
+    {
+      "say": "Add the odd numbers. You always get *a square*.",
+      "pause": 0.3,
+      "draw": [
+        { "id": "dots", "shape": "dots", "most": 7, "layers": 7, "gap": 112, "dot": 38, "over": 2.2, "from": { "layers": 2, "alpha": 1 } }
+      ]
+    },
+    {
+      "say": "Start with *one*.",
+      "pause": 0.3,
+      "draw": [
+        { "id": "dots", "layers": 1, "over": 0.9 },
+        { "id": "sum", "shape": "formula", "text": "1 = *1*", "y": 500, "wait": 0.4, "over": 0.6 }
+      ]
+    },
+    {
+      "say": "Add *three*. That is two by two.",
+      "hide": ["sum"],
+      "draw": [
+        { "id": "dots", "layers": 2, "over": 0.7, "sound": "pop" },
+        { "id": "sum2", "shape": "formula", "text": "1 + 3 = *2^{2}*", "y": 500, "wait": 0.3, "over": 0.6 }
+      ]
+    },
+    {
+      "say": "Add *five*. Three by three.",
+      "hide": ["sum2"],
+      "draw": [
+        { "id": "dots", "layers": 3, "over": 0.7, "sound": "pop" },
+        { "id": "sum3", "shape": "formula", "text": "1 + 3 + 5 = *3^{2}*", "y": 500, "wait": 0.3, "over": 0.6 }
+      ]
+    },
+    {
+      "say": "Each odd number is *the next corner*.",
+      "seconds": 3.6,
+      "hide": ["sum3"],
+      "draw": [
+        { "id": "dots", "layers": 7, "over": 3.2, "even": true, "sound": "pop" },
+        { "id": "sum4", "shape": "formula", "text": "1 + 3 + 5 + 7 + 9 + 11 + 13 = *7^{2}*", "size": 66, "y": 500, "wait": 2.2, "over": 0.6 }
+      ]
+    },
+    {
+      "say": "So it can *never* stop working.",
+      "hide": ["sum4"],
+      "draw": [
+        { "id": "law", "shape": "formula", "text": "1 + 3 + 5 + … + (2n − 1) = *n^{2}*", "size": 70, "y": 500, "over": 0.6 }
+      ]
+    }
+  ]
+}

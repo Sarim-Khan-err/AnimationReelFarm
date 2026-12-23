@@ -1,0 +1,26 @@
+{
+  "title": "Power from the sun",
+  "style": "moving-chart",
+  "voice": "bf_emma",
+  "speed": 1,
+  "music": "steady",
+  "source": "Source: Ember (2026) and others, via Our World in Data, CC BY 4.0",
+  "chart": {
+    "kind": "race",
+    "file": "data.json",
+    "from": 2008,
+    "to": 2025,
+    "bars": 8,
+    "digits": 1,
+    "title": ["Electricity from the sun"],
+    "subtitle": ["Share of all electricity a country makes.", "Countries that make at least 20 TWh a year"]
+  },
+  "scenes": [
+    { "say": "Which country gets the most of its electricity *from the sun*?", "to": 2010 },
+    { "say": "Italy led for *eight years*.", "seconds": 5, "to": 2018 },
+    { "say": "Then *Jordan*.", "seconds": 2.2, "to": 2021 },
+    { "say": "Then *Chile*.", "seconds": 2.2, "to": 2023 },
+    { "say": "And now it is *Hungary*.", "seconds": 3.4, "to": 2025 },
+    { "say": "More than *a quarter* of its electricity comes from sunlight.", "to": 2025, "mark": ["HUN"], "pause": 0.8 }
+  ]
+}

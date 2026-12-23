@@ -1,0 +1,32 @@
+{
+  "id": "algorithm-manim-canvas",
+  "titleEn": "Animated Algorithm Visualizer",
+  "taglineEn": "Watch two search fronts cross a river of violet ink and trace the same shortest path.",
+  "palette": [
+    "#100D25",
+    "#361080",
+    "#7B32E3",
+    "#D9C6FF",
+    "#A7C5FF",
+    "#FFF568",
+    "#FFFBFF"
+  ],
+  "bgm": "minimal_pad",
+  "demoTitleEn": "Dijkstra vs A*: Watching Search Waves Collide",
+  "duration": 24,
+  "supports": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "ExplainerStage Canvas 2D",
+    "Three.js vectors and splines",
+    "Dijkstra and A* search traces",
+    "Marching squares contours"
+  ],
+  "bestForEn": [
+    "Shortest paths and route planning",
+    "Visual comparisons of search algorithms",
+    "Graph theory and optimization lessons"
+  ]
+}

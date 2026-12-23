@@ -1,0 +1,15 @@
+{
+  "title": "How to stack oranges",
+  "style": "round-spheres",
+  "voice": "bf_emma",
+  "speed": 1,
+  "music": "thin",
+  "colours": { "sphere": "#E8842C", "lit": "#FFD35C" },
+  "scenes": [
+    { "say": "What is the best way to *stack oranges*?", "layers": 4, "way": "gaps", "turn": 20, "tilt": 20, "near": 18.5, "pause": 0.2 },
+    { "say": "Put each one on top of another, and *almost half* of the box is air.", "way": "box", "turn": 45, "tilt": 16, "near": 23, "number": "52%", "label": "of the space is orange", "pause": 0.4 },
+    { "say": "Now let each one sit *in the gap* between four others.", "way": "gaps", "turn": 80, "tilt": 38, "near": 18.5, "number": "74%", "pause": 0.4 },
+    { "say": "Every shop does this. *Nothing* packs tighter.", "turn": 130, "tilt": 20, "pause": 0.2 },
+    { "say": "The proof took almost *four hundred years*.", "turn": 170, "tilt": 14, "number": "1611 – 1998", "label": "from Kepler's guess to Hales' proof", "near": 19, "pause": 0.6 }
+  ]
+}

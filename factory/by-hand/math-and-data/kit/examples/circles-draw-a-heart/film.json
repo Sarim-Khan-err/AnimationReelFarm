@@ -1,0 +1,18 @@
+{
+  "title": "Eight circles draw a heart",
+  "style": "manim",
+  "voice": "bf_emma",
+  "speed": 0.97,
+  "music": "thin",
+  "scenes": [
+    { "say": "Can circles draw a *heart*?", "pause": 0.5 },
+    { "say": "Start with *one circle* that turns.", "pause": 0.8 },
+    { "say": "Put a *smaller one* on its edge.", "pause": 0.5 },
+    { "say": "And another one *on that*. And another.", "pause": 0.6 },
+    { "say": "Each one turns at *its own speed*.", "pause": 0.9 },
+    { "say": "Now follow *the last tip*.", "seconds": 5.5 },
+    { "say": "*Eight circles*. One heart.", "pause": 0.7 },
+    { "say": "Take *more circles*, and they draw a cat.", "seconds": 4.2 },
+    { "say": "Every closed line is a *sum of circles*.", "pause": 1.2 }
+  ]
+}
