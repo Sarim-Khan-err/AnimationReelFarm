@@ -65,6 +65,7 @@ export function startAsk({ box, voice, music, writer }) {
     return [
       `We ${list([...new Set(parts.filter(Boolean))])}.`,
       ...(paid.length ? paid : ['Free.']),
+      ...(names.includes('write') ? ['An AI writes it, so check the facts.'] : []),
       ...(writes ? [`The writer is downloaded once, ${(writer.computer.mb / 1000).toFixed(1)} GB.`] : []),
       ...(size && here() ? [`The voice is downloaded once, ${size} MB.`] : []),
     ].join(' ');

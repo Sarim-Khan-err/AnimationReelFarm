@@ -22,19 +22,35 @@ This repository holds everything: the website, the desktop app (AnimationReelFar
 
 ## Run it on your computer
 
-1. Install [Node.js](https://nodejs.org/) 22.12 or newer.
-2. [Download the desktop ZIP](https://github.com/imagine-art/AnimationReelFarm/releases/latest/download/AnimationReelFarm-local.zip) and extract the whole folder. On the [release page](https://github.com/imagine-art/AnimationReelFarm/releases/latest), the file is called `AnimationReelFarm-local.zip`.
-3. Open the `AnimationReelFarm` folder and start the app.
+One command sets everything up. It needs no password and no other program.
 
-| System  | How to start                                                 |
-| ------- | ------------------------------------------------------------ |
-| Windows | Double-click `Start Windows.cmd`.                            |
-| macOS   | Double-click `Start Mac.command`.                            |
-| Linux   | Open a terminal in the folder and run `sh "Start Linux.sh"`. |
+**Mac or Linux:** open a terminal, paste this and press Enter.
 
-Keep the terminal open while you edit. Press Ctrl+C to stop the app. If the launcher doesn't open your browser, run `node local/server.mjs` from the extracted folder.
+```sh
+curl -fsSL https://imagine-art.github.io/AnimationReelFarm/install.sh | sh
+```
 
-The ZIP includes the app and its source code. The [release checks](https://github.com/imagine-art/AnimationReelFarm/actions/workflows/release.yml) extract it and start the app on Windows, macOS and Linux. You can edit the project in `source/`.
+**Windows:** open PowerShell, paste this and press Enter.
+
+```powershell
+irm https://imagine-art.github.io/AnimationReelFarm/install.ps1 | iex
+```
+
+It installs the app, starts it and opens it in your browser. It puts a shortcut on your desktop, and pins it to the Dock on a Mac and to the dash on Ubuntu. Windows lets only you pin an app: right-click the shortcut and choose **Pin to taskbar**. Then it downloads the free writer, 3.4 GB, so that an idea is enough on your computer alone.
+
+Everything is in one folder, and the app runs in the background without a window. Run the same command again to update it. To take it all away, run this on Mac or Linux:
+
+```sh
+curl -fsSL https://imagine-art.github.io/AnimationReelFarm/install.sh | sh -s -- --remove
+```
+
+On Windows, open `%LOCALAPPDATA%\CreativeFarmPedia\remove.cmd`.
+
+### Without a command
+
+Install [Node.js](https://nodejs.org/) 22.12 or newer, [download the ZIP](https://github.com/imagine-art/AnimationReelFarm/releases/latest/download/AnimationReelFarm-local.zip), extract the whole folder and open `Start Windows.cmd`, `Start Mac.command` or, in a terminal, `sh "Start Linux.sh"`. Keep the terminal open while you use the app.
+
+The ZIP includes the source code in `source/`. The [release checks](https://github.com/imagine-art/AnimationReelFarm/actions/workflows/release.yml) run the ZIP and the command on Windows, macOS and Linux.
 
 <details>
 <summary>Check the download</summary>
@@ -52,11 +68,11 @@ Save [SHA256SUMS](https://github.com/imagine-art/AnimationReelFarm/releases/late
 
 You don't choose tools. The style says what its videos need, and the app picks the rest: who writes the script, which voice reads it, and whether the scenes are animated on your device or made by a video tool. One line under the button says what will happen and what it costs. It asks for an account only when a step can't be done without one.
 
-| Where           | What it means                                                                     |
-| --------------- | --------------------------------------------------------------------------------- |
-| **Online**      | On the website. Nothing to install.                                               |
-| **My computer** | In the desktop app. Free, and your words never leave it. You write the script.    |
-| **Both**        | In the desktop app. Your computer does what it can, and online tools do the rest. |
+| Where           | What it means                                                                                              |
+| --------------- | ---------------------------------------------------------------------------------------------------------- |
+| **Online**      | On the website. Nothing to install.                                                                        |
+| **My computer** | In the desktop app. Free, and your words never leave it. Styles that need a video tool can't be made here. |
+| **Both**        | In the desktop app. Your computer does what it can, and online tools do the rest.                          |
 
 | Styles                                                               | How the scenes are made                                                |
 | -------------------------------------------------------------------- | ---------------------------------------------------------------------- |
@@ -111,11 +127,12 @@ The app has no server of its own and no analytics. Your recording and your video
 
 ### Services you can connect
 
-| When you choose                                   | What happens                                                                                                                                                        |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [Voicebox](https://github.com/jamiepine/voicebox) | Desktop app only. Open Voicebox and reload the editor to see its voices. The local helper passes it one line at a time. Only use voices you have permission to use. |
-| OpenRouter or DeepSeek                            | The service gets your idea. The editor sends the script it wrote back to the same service to pick pictures.                                                         |
-| ImagineArt video                                  | The editor sends scene descriptions that include your script to ImagineArt. It shows a price and asks before spending credits.                                      |
+| When you choose                                   | What happens                                                                                                                                                                                                                                                                                 |
+| ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Voicebox](https://github.com/jamiepine/voicebox) | Desktop app only. Open Voicebox and reload the editor to see its voices. The local helper passes it one line at a time. Only use voices you have permission to use.                                                                                                                          |
+| The free writer                                   | Desktop app only. A small open model, [Gemma 4 E2B](https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf), writes on your computer with [llama.cpp](https://github.com/ggml-org/llama.cpp). It is downloaded once and nothing is sent anywhere. It makes mistakes, so check the facts. |
+| OpenRouter or DeepSeek                            | The service gets your idea. The editor sends the script it wrote back to the same service to pick pictures.                                                                                                                                                                                  |
+| ImagineArt video                                  | The editor sends scene descriptions that include your script to ImagineArt. It shows a price and asks before spending credits.                                                                                                                                                               |
 
 Online services may charge your account. The editor keeps API keys in the tab's memory. We tested the connections with simulated accounts and a Voicebox stand-in. Real sign-in, paid clips and the Voicebox app still need testing.
 

@@ -10,6 +10,7 @@ import { guides } from '../factory/publish/guides.js';
 import { publish } from '../factory/publish/index.js';
 import { zip } from '../factory/publish/zip.js';
 import { idOf } from '../schemas/id.js';
+import { unzip } from '../src/modules/catalog/unzip.js';
 
 const root = path.resolve(import.meta.dirname, '..');
 const hash = (data) => createHash('sha256').update(data).digest('hex');
@@ -96,6 +97,35 @@ test('the list of creators links to their own pages and videos, and names only c
     assert.ok(places.length && places.every((place) => folders.has(place)), `${handle}: ${places}`);
     for (const { url } of videos) assert.match(url, /^https:\/\/www\.instagram\.com\//, handle);
   }
+});
+
+test('the working folder of a category is in its ZIP, and its guides are there by themselves too', async () => {
+  const kit = ['README.md', 'RECIPE.md', 'engine/core/draw.js', 'engine/logo.png'].map((name) => ({
+    path: name,
+    data: Buffer.from(`This is ${name}`),
+  }));
+  const { all, json } = run(entry({ kit }), accounts(1));
+  const { pack, art } = json('front.json').categories[0];
+  assert.deepEqual(art, []);
+  const home = `packs/${folder(pack)}`;
+  const list = json(`${home}/pack.json`);
+  fits(list);
+  assert.equal(String(all.get(`${home}/RECIPE.md`)), 'This is RECIPE.md');
+  assert.ok(list.files.some(({ path: name, kind }) => name === 'README.md' && kind === 'readme'));
+  assert.deepEqual(
+    list.inside.map((file) => file.path),
+    ['engine/core/draw.js', 'engine/logo.png'],
+  );
+  assert.ok(!all.has(`${home}/engine/core/draw.js`)); // only in the ZIP
+  const inZip = unzip(new Uint8Array(all.get(`${home}/pack.zip`)).buffer);
+  for (const { path: name, data } of kit) assert.deepEqual(Buffer.from(await inZip.get(name)()), data, name);
+  assert.ok(inZip.has('SKILL.md'));
+  assert.match(String(all.get(`${home}/SKILL.md`)), /`engine\/`: the code that makes the pictures/);
+  assert.throws(() => unzip(new ArrayBuffer(40)), /not one of our ZIP files/);
+
+  // Another file in the folder makes another pack, so nobody gets an old one from a cache.
+  kit[2] = { ...kit[2], data: Buffer.from('changed') };
+  assert.notEqual(run(entry({ kit }), accounts(1)).json('front.json').categories[0].pack, pack);
 });
 
 test('likes count for 90 days, so an old hit does not lead the list', () => {

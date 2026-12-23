@@ -159,7 +159,7 @@ export const openFront = (signal) => catalog.openFront({ base, signal });
 export const openCategory = (id, signal) => catalog.openCategory({ base, id, signal });
 export const openCreators = (id, page, signal) => catalog.openCreators({ base, id, page, signal });
 export const openCreator = (id, signal) => catalog.openCreator({ base, id, signal });
-export const openGuide = catalog.openGuide;
+export const { openGuide, openInside } = catalog;
 export { draft, find, isSaved, keepDraft, opened, recent, saved, toggle };
 
 export const styleOf = async ({ kind, id }) => (await (kind === 'creator' ? openCreator(id) : openCategory(id))).style;

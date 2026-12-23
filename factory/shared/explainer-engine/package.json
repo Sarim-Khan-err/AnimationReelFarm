@@ -1,0 +1,8 @@
+{
+  "name": "explainer-engine",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "render": "node core/render/render-video.mjs", "check": "node core/render/readcheck.mjs", "serve": "node core/render/server.mjs" },
+  "dependencies": { "playwright-core": "1.65.2", "three": "0.170.0" }
+}

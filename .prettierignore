@@ -2,3 +2,5 @@ vendor
 dist
 src/modules/pictures/pictures.json
 build-pack
+factory/shared
+factory/by-hand/*/kit

@@ -158,16 +158,21 @@ The scores are `null` until that test set exists. Don't show an accuracy number 
 
 Every category has a pack. A profile with enough videos can have its own. Otherwise its card points to the pack of its main category. The [example pack](../schemas/examples/pack/) is complete.
 
-| File          | What it holds                                                           |
-| ------------- | ----------------------------------------------------------------------- |
-| `style.json`  | Every value, including the colour scheme. The other guides come from it |
-| `SKILL.md`    | How to write and make the video, ready for an AI agent                  |
-| `DESIGN.md`   | Where things go: frame, safe areas, type sizes, layout rules            |
-| `LOOK.md`     | What you see: colours, light, texture, motion, camera                   |
-| `VIDEOS.md`   | The creators' own videos, as links. The result has to match them        |
-| `ACCOUNTS.md` | The best-matching accounts. The full list is on the shelves             |
-| `assets/`     | Fonts, sounds and artwork that we made or that are openly licensed      |
-| `pack.zip`    | All of it in one download                                               |
+| File          | What it holds                                                               |
+| ------------- | --------------------------------------------------------------------------- |
+| `style.json`  | Every value, including the colour scheme. The other guides come from it     |
+| `SKILL.md`    | How to write and make the video, ready for an AI agent                      |
+| `DESIGN.md`   | Where things go: frame, safe areas, type sizes, layout rules                |
+| `LOOK.md`     | What you see: colours, light, texture, motion, camera                       |
+| `VIDEOS.md`   | The creators' own videos, as links. The result has to match them            |
+| `ACCOUNTS.md` | The best-matching accounts. The full list is on the shelves                 |
+| `README.md`   | Start here: what to install, and the commands to a finished video           |
+| `RECIPE.md`   | How the style is really made, step by step, with numbers and sources        |
+| folders       | The kit itself: `engine/`, `skills/`, `examples/`, `tools/`, `third_party/` |
+| `kit.json`    | Where every part comes from, its licence, and what was tested               |
+| `pack.zip`    | All of it in one download                                                   |
+
+The kit is the working folder of a category. A person or an agent researches it and tests it by the rules in [KITS.md](../factory/KITS.md), and [check-kit.js](../factory/check-kit.js) refuses keys, referral links and code without a licence. Its guides are files of their own. The rest is only in the ZIP, listed under `inside` in `pack.json`, and the page opens single files out of it.
 
 The list of file kinds is open. To add a `STORYBOARD.md`, `publish` writes it from the style and lists it in `pack.json`. No schema changes, and an older page shows it as a plain download.
 
@@ -268,7 +273,9 @@ GitHub [doesn't allow Pages](https://docs.github.com/en/pages/getting-started-wi
 schemas/            the contracts, their examples and id.js
 factory/
   conductor.js      the only file that knows the stations
-  by-hand/          categories that a person wrote
+  by-hand/          categories that a person wrote, each with its kit
+  shared/           code that several kits use
+  kit.js            collects a kit. check-kit.js checks it, and KITS.md has the rules
   creators.json     creators that a person picked, until fetching brings them
   publish/          writes public/catalog/
   measure/ group/ describe/        later
@@ -288,10 +295,24 @@ src/
     writer/ plan/ pictures/ timing/ draw/ voice/ clips/ sound/ save/ share/
 ```
 
+## On one computer
+
+`public/install.sh` and `public/install.ps1` bring the app and its own Node.js into one folder, and check both. Everything after that is in [local/](../local/) and works the same way on every system:
+
+| File            | What it does                                                                                  |
+| --------------- | --------------------------------------------------------------------------------------------- |
+| `setup.mjs`     | Shortcut, pin, start, writer. `--remove` takes it all away                                    |
+| `shortcuts.mjs` | The only file that knows desktops: Mac, Windows and Linux                                     |
+| `open.mjs`      | What the shortcut starts: the app in the background, and its page                             |
+| `server.mjs`    | The pages, and a small helper under `/local/` that only answers pages from this computer      |
+| `writer.mjs`    | Downloads, starts and asks the free writer. `parts.json` names its files with their checksums |
+
+`npm run dev` has the same helper.
+
 ## What today's app is missing
 
 - **No real account was used yet.** OpenRouter, DeepSeek and ImagineArt all accept calls from a static page: we checked the browser permission step on 23 December 2026. A real sign-in and a paid clip still need testing. The list of allowed addresses in [editor.html](../editor.html) should come from `hosts` in [engines.json](../src/modules/route/engines.json).
-- **My computer can't write a script.** The browser's own AI can, where there is one. Everywhere else the person writes the words or chooses **Both**.
+- **The writer on the computer is small.** It writes a good script in seconds, but it gets facts wrong. The board asks people to check them. It doesn't run on Macs with an Intel chip.
 - **ImagineArt has no sign-in button.** The app takes a pasted key. One-click sign-in needs an OAuth flow for public websites from the ImagineArt team.
 - **Some engines don't exist yet.** There's none for images, for speech through an API, or for video on the person's own computer. Until then, `stills` can't run, and `generated` works only with ImagineArt.
 - **Six looks can't cover every drawn category.** `draw` needs to accept `settings` from a style. The `scene-code` renderer covers the rest. AI-written code must run in a sandboxed frame with no network, and draw the same frame for the same moment.

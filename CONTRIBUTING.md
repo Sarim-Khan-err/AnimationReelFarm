@@ -30,12 +30,13 @@ The canvas is 1080 by 1920. The same moment must look identical when the viewer 
 
 ### Add a category to the directory
 
-A category explains a style and offers its files as a pack. Copy [factory/by-hand/paper-cutout-explainer](factory/by-hand/paper-cutout-explainer/) and change four things:
+A category explains a style and offers its files as a pack. Copy [factory/by-hand/paper-cutout-explainer](factory/by-hand/paper-cutout-explainer/) and change five things:
 
 1. In `category.json`, write the name and a one-sentence description. Get a new ID with `idOf` in [schemas/id.js](schemas/id.js), as the tests explain when it's wrong.
 2. In `style.json`, set `recipe.renderer.id` to a look in this app. Fill in the colours, layout rules, story and an example script. `SKILL.md`, `DESIGN.md` and `LOOK.md` are written from this file.
 3. In `art.json`, say what stands for the category. Write the drawing in [scripts/art](scripts/art/), without words or characters, and run `node scripts/build-art.mjs <name>`.
-4. Run `node factory/conductor.js`, then `npm test`. The category is now on the homepage, in the search and on its own page.
+4. Build the kit by the rules in [factory/KITS.md](factory/KITS.md), and run `node factory/check-kit.js <name>`.
+5. Run `node factory/conductor.js`, then `npm test`. The category is now on the homepage, in the search and on its own page.
 
 Real creators are in [factory/creators.json](factory/creators.json), with the day somebody last looked at their numbers. Add the address of a public profile and its videos. Never copy their pictures or videos into this project.
 
@@ -65,7 +66,7 @@ This rewrites **all** 2D strips in `tests/frames/`. Inspect the images, keep onl
 | Command                             | What to check                                                                                                     |
 | ----------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | `npm run build`                     | Builds the full app in `dist/`.                                                                                   |
-| `npm run local`                     | Builds the full app and starts the local helper with Voicebox support.                                            |
+| `npm run local`                     | Builds the full app and starts it with its local helper: the free writer and Voicebox voices.                     |
 | `npm run build:pages`               | Builds the full app, the public site in `pages/` and its `AnimationReelFarm-local.zip` download.                  |
 | `npm run build:github`              | Builds the site in `pages/` with a link to the latest GitHub release. Use this to check the published layout.     |
 | `npm run preview -- --outDir pages` | Serves the web build in `pages/`. Try the board, voice samples, music and your own recording.                     |

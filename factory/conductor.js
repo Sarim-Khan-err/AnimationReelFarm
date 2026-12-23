@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { idOf } from '../schemas/id.js';
+import { kitOf } from './kit.js';
 import { publish } from './publish/index.js';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -30,6 +31,7 @@ const byHand = (name) => ({
       film: video && { path: video, data: bytes(HAND, name, video) },
       small: { path: smallOf(file), data: bytes(HAND, name, smallOf(file)) },
     })),
+  kit: kitOf(path.join(HAND, name)),
   samples: 0, // fetching brings these
 });
 // Until fetching exists, creators.json holds the accounts that people picked and sorted by hand. read is the day they

@@ -1,0 +1,3 @@
+https://github.com/doorlessai/explainer-video
+commit 54a75ec737d3f184998b5efeff1e823d6253c048
+MIT. core/runtime, core/render, three files of core/audio and three guides. Left out: everything that calls another service, and the styles, which are in the kits that use them.
