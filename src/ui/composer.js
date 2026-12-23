@@ -6,7 +6,7 @@ import { startPicker } from './picker.js';
 import { boardOf, thumb } from './tiles.js';
 
 export function startComposer({ categories, creators }) {
-  if (!categories.some(reel.canMake)) return;
+  if (!categories.some(reel.makerOf)) return;
   const [form, field, pick, panel, button, need] = ['#composer', '#idea', '#pick', '#styles', '#make', '#need'].map(
     (name) => $(name),
   );

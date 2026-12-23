@@ -1,214 +1,196 @@
-// "Help me write one": copy a request into any AI chat and paste the answer, or let an AI write it with one click.
+// Who turns an idea into a script. With an account, or with the AI of this browser, that happens by itself while the
+// video is made. This dialog opens only when nobody can write yet.
 import * as reel from '../conductor.js';
-import { $, PAGES, copy, openDialog } from './page.js';
+import { $, copy, openDialog, wait } from './page.js';
 import { pack, unpack } from './trip.js';
 import { wordsFor } from './words.js';
 
-const IN_BROWSER = 'This uses the AI built into your browser. It is free and private.';
-const FIRST_TIME = 'Your browser will download its AI first. This happens once.';
+const PATIENCE = 12_000; // milliseconds for better pictures. Without them the page keeps the ones that it found itself
 
-export function startWriter({ box, voice, music }) {
+// onReady() runs when somebody can write, or when the words are there, so that the video can go on
+export function startWriter({ box, voice, music, onReady }) {
   const dialog = $('#writer');
-  const topic = $('#topic');
   const answer = $('#answer');
   const key = $('#writerkey');
   let account; // { service, key }. The key lives here and nowhere else, so it is gone with the tab
   let builtIn = 'unavailable'; // the AI inside this browser
-  let failed = false; // after one click did not work, the way by hand is there too
-  let job; // the script that is being written. Closing the dialog stops it
-  let choosing; // the pictures for the last script
 
-  // What the page says about the one who writes. Empty when nobody does.
-  function whoWrites() {
-    if (account?.service === 'deepseek')
-      return 'DeepSeek writes your script and picks pictures for less than one cent from your balance.';
-    if (account) return 'OpenRouter writes your script and picks pictures with your free account.';
-    return { available: IN_BROWSER, downloadable: `${IN_BROWSER} ${FIRST_TIME}` }[builtIn] ?? '';
-  }
-  // Shows the ways that work now. The white button is the next thing to do.
-  function show() {
-    if (PAGES) {
-      $('#use').classList.toggle('quiet', !answer.value.trim());
-      $('#copy').classList.toggle('quiet', Boolean(answer.value.trim()));
-      return;
-    }
-    const who = whoWrites();
-    const oneClick = who !== '';
-    $('#byhand').hidden = $('#copy').hidden = oneClick && !failed;
-    $('#writeit').hidden = $('#whowrites').hidden = !oneClick;
-    $('#writeit').disabled = answer.readOnly = Boolean(job);
-    $('#disconnect').hidden = !account;
-    $('#whowrites').textContent = who;
-    $('#account').hidden = Boolean(account && !failed) || location.protocol === 'file:'; // nobody can come back to a file
-    const asksForKey = $('#account').open && !$('#deepseekkey').hidden;
-    const next = answer.value.trim() ? 'use' : asksForKey ? 'usekey' : $('#copy').hidden ? 'writeit' : 'copy';
-    for (const id of ['copy', 'writeit', 'use', 'usekey']) $(`#${id}`).classList.toggle('quiet', id !== next);
-  }
   function say(text) {
     $('#keysay').textContent = '';
     $('#writersay').textContent = text;
   }
-  // The page says it in its own words. What the service answered is never shown or logged, it could hold the key.
-  function explain(error) {
-    const refused = ['WRITER_KEY', 'NO_BALANCE'].includes(error.code);
-    const typed = account?.service === 'deepseek';
-    failed = true;
-    if (refused) account = null;
-    if (!account) $('#account').open = true;
-    say(wordsFor(error, 'AI_BUSY'));
-    const again = refused && typed;
-    if (again) {
-      $('#deepseekkey').hidden = false;
-      $('#keysay').textContent = $('#writersay').textContent; // beside the field for the key
-      $('#writersay').textContent = '';
-    }
-    show();
-    (again ? key : $('#copy')).focus();
+  function show() {
+    $('#req').textContent = reel.requestText({ topic: box.script });
+    $('#topic').textContent = box.script;
+    $('#ownai').hidden = $('#ownai-note').hidden = builtIn !== 'downloadable';
+    $('#openrouter').hidden = $('#openrouter-note').hidden = location.protocol === 'file:'; // nobody can come back to a file
+    $('#use').classList.toggle('quiet', !answer.value.trim());
+    const can = Boolean(account) || builtIn === 'available'; // it only did not work this time
+    $('#oncemore').hidden = !can;
+    $('#openrouter').className = can ? 'mid quiet' : 'big';
+    $('#copy').textContent = 'Copy the request';
+    $('#connected').hidden = !account;
+    $('#connected span').textContent = account?.service === 'deepseek' ? 'DeepSeek' : 'OpenRouter';
   }
-
-  // ---------- by hand ----------
-  const refresh = () => ($('#req').textContent = reel.requestText({ topic: topic.value }));
-  topic.addEventListener('input', refresh);
-  refresh();
-  answer.addEventListener('input', show);
-  $('#account')?.addEventListener('toggle', show);
-  $('#write').addEventListener('click', () => openDialog(dialog));
-  $('#copy').addEventListener('click', async (e) => {
-    e.target.textContent = (await copy($('#req').textContent))
-      ? 'Copied. Now paste it into a chat'
-      : 'Select the text above and copy it';
-  });
-  dialog.addEventListener('close', () => {
-    job?.abort();
-    if (key) key.value = '';
-    $('#copy').textContent = 'Copy request';
-  });
-  $('#use').addEventListener('click', () => {
-    const script = reel.cleanAnswer(answer.value);
-    if (!script) return answer.focus(); // an empty answer never wipes the words in the box
-    answer.value = '';
+  function open(message = '') {
     show();
+    say(message);
+    if (!dialog.open) openDialog(dialog);
+  }
+  function ready() {
     dialog.close();
-    box.setScript(script);
-  });
-
-  if (PAGES) return { cameBack: false };
-
-  // ---------- with one click ----------
-  $('#writeit').addEventListener('click', async () => {
-    const mine = (job = new AbortController());
-    const { signal } = mine;
-    const { service } = account ?? { service: 'browser' };
-    const write = 'Writing your script';
-    const onProgress = (k) =>
-      !signal.aborted && say(k < 1 ? `Getting the browser's AI ready, ${Math.round(k * 100)}%` : write);
-    say(write);
     show();
-    let error;
-    try {
-      const secret = await account?.key; // right after OpenRouter it can still be on its way
-      const script = await reel.writeScript({ topic: topic.value, service, key: secret, onProgress, signal });
-      signal.throwIfAborted();
-      answer.value = script;
-      if (account) choosePictures({ script, service, key: secret });
-    } catch (cause) {
-      error = cause;
-    }
-    if (job === mine) job = null;
-    if (signal.aborted) say('');
-    else if (error) return explain(error);
-    else {
-      failed = false;
-      say('');
-    }
-    show();
-    if (!signal.aborted) $('#use').focus();
-  });
-  // Nobody waits for this. Without an answer, the pictures that the page found by itself stay.
-  function choosePictures(work) {
-    choosing?.abort();
-    choosing = new AbortController();
-    reel.betterPictures({ ...work, signal: choosing.signal }).then(box.usePictures, () => {});
+    onReady();
   }
-  reel.browserAi().then((state) => {
-    builtIn = state;
-    show();
-  });
-
-  // ---------- accounts ----------
-  $('#disconnect').addEventListener('click', () => {
-    job?.abort();
-    choosing?.abort();
-    useAccount(null);
-    topic.focus();
-  });
   function useAccount(next) {
     account = next;
-    failed = false;
-    $('#account').open = false;
-    $('#deepseekkey').hidden = true;
-    say('');
     show();
+    box.refresh(); // the board says who writes, and what that costs
   }
-  $('#deepseek').addEventListener('click', () => {
-    $('#deepseekkey').hidden = false;
-    show();
-    key.focus();
+
+  // ---------- an account, or the AI of this browser ----------
+  $('#openrouter').addEventListener('click', async () => {
+    try {
+      const address = await reel.connect({ back: location.origin + location.pathname });
+      const { board, look, from, script } = box;
+      pack({ script, board, look, from, voice: voice.picked, mood: music.mood });
+      location.assign(address);
+    } catch (error) {
+      open(wordsFor(error, 'AI_BUSY'));
+    }
   });
   $('#usekey').addEventListener('click', () => {
     const secret = key.value.trim();
     if (!secret) return key.focus();
     key.value = '';
     useAccount({ service: 'deepseek', key: secret });
-    $('#writeit').focus();
+    ready();
   });
   key.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter') return;
     e.preventDefault(); // or the same press would also hit the button that gets the focus next
     $('#usekey').click();
   });
-  $('#openrouter').addEventListener('click', async () => {
-    try {
-      const address = await reel.connect({ back: location.origin + location.pathname });
-      const { board, look, from } = box;
-      const [script, chosen] = [$('#script').value, $('#voice').value];
-      pack({ script, board, look, from, voice: chosen, mood: music.mood, topic: topic.value });
-      location.assign(address);
-    } catch (error) {
-      explain(error);
-    }
+  $('#ownai').addEventListener('click', () => {
+    builtIn = 'available';
+    ready();
+  });
+  $('#oncemore').addEventListener('click', ready);
+  $('#disconnect').addEventListener('click', () => {
+    useAccount(null);
+    $('#options summary').focus();
+  });
+  reel.browserAi().then((state) => {
+    builtIn = state;
+    show();
+    box.refresh();
   });
 
-  // Back from OpenRouter, with or without a yes. The words come first, then the key.
-  async function comeBack({ work, url }) {
-    const board = reel.readDraft(work.board);
-    if (board && typeof work.script === 'string') {
-      box.board = board; // first, so that swapped pictures stay
-      if (work.look) box.pick(work.look, work.from);
-      box.setScript(work.script);
-      voice.restore(work.voice);
-      music.restore(work.mood);
-      topic.value = work.topic ?? '';
-      refresh();
-      openDialog(dialog);
-    }
+  // ---------- without an account ----------
+  answer.addEventListener('input', show);
+  $('#copy').addEventListener('click', async (e) => {
+    e.target.textContent = (await copy($('#req').textContent))
+      ? 'Copied. Now paste it into a chat'
+      : 'Select the text above and copy it';
+  });
+  $('#use').addEventListener('click', () => {
+    const script = reel.cleanAnswer(answer.value);
+    if (!script) return answer.focus(); // an empty answer never wipes the words on the board
+    answer.value = '';
+    box.setScript(script);
+    box.asIs = true;
+    ready();
+  });
+  $('#asis').addEventListener('click', () => {
+    box.asIs = true;
+    ready();
+  });
+  dialog.addEventListener('close', () => (key.value = ''));
+
+  // ---------- back from OpenRouter, with or without a yes ----------
+  const trip = unpack();
+  const board = trip && reel.readDraft(trip.work.board);
+  const cameBack = Boolean(board && typeof trip.work.script === 'string');
+  if (cameBack) {
+    const { work } = trip;
+    box.board = board; // first, so that swapped pictures stay
+    if (work.look) box.pick(work.look, work.from);
+    box.setScript(work.script);
+    voice.restore(work.voice);
+    music.restore(work.mood);
+  }
+  async function finish({ url }) {
     const coming = reel.finishConnect({ url });
-    const pending = { service: 'openrouter', key: coming };
-    const hasCode = new URL(url).searchParams.has('code');
-    if (board && hasCode) useAccount(pending);
+    if (!cameBack) return coming.catch(() => {});
+    const mine = { service: 'openrouter', key: coming };
+    const said = new URL(url).searchParams;
+    if (said.has('code')) {
+      useAccount(mine);
+      onReady();
+    }
     try {
       const secret = await coming;
-      if (secret && account === pending) account.key = secret;
+      if (secret) mine.key = secret;
+      else open();
     } catch (error) {
-      if (!board || (account !== pending && hasCode)) return;
-      account = null;
-      explain(error);
+      if (said.has('code')) return; // write() hears the same error, and says it
+      open(wordsFor(error, 'AI_BUSY'));
     }
   }
-  const trip = unpack();
-  if (trip) comeBack(trip);
   // The Back button can bring the page back as it was. Then nothing has to wait for us any more.
   addEventListener('pageshow', (e) => e.persisted && unpack() && reel.finishConnect({ url: location.href }));
 
-  return { cameBack: Boolean(trip) };
+  return {
+    cameBack: Boolean(trip),
+    resume: () => trip && finish(trip), // once the rest of the board is there
+    open,
+    canUse: (engine) => account?.service === engine || (engine === 'browser-ai' && builtIn === 'available'),
+    get signedIn() {
+      return account ? [account.service] : [];
+    },
+    // The AI of the browser can need a large download. That one asks first.
+    get missing() {
+      return builtIn === 'available' ? [] : ['browser-ai'];
+    },
+    // Puts the script on the board, with pictures that fit it. Answers false when there is none, and then it says why.
+    async write({ signal, progress }) {
+      const onProgress = (k) => k < 1 && !signal.aborted && progress('Getting the AI of your browser ready,', k);
+      $('#stop').hidden = false;
+      try {
+        await write({ signal, onProgress });
+        return true;
+      } catch (error) {
+        if (!signal.aborted) explain(error);
+        return false;
+      } finally {
+        $('#stop').hidden = true;
+      }
+    },
+  };
+
+  // The page says it in its own words. What the service answered is never shown or logged, it could hold the key.
+  function explain(error) {
+    const typed = account?.service === 'deepseek';
+    if (['WRITER_KEY', 'NO_BALANCE'].includes(error.code) || typeof account?.key === 'object') useAccount(null);
+    box.open();
+    open(wordsFor(error, 'AI_BUSY'));
+    if (account || !typed) return;
+    $('#withkey').open = true;
+    $('#keysay').textContent = $('#writersay').textContent; // beside the field for the key
+    $('#writersay').textContent = '';
+    key.focus();
+  }
+  async function write({ onProgress, signal }) {
+    const { service } = account ?? { service: 'browser' };
+    const secret = await account?.key; // right after OpenRouter it can still be on its way
+    const script = await reel.writeScript({ topic: box.script, service, key: secret, onProgress, signal });
+    signal.throwIfAborted();
+    box.setScript(script);
+    box.asIs = true;
+    if (!account) return;
+    const picking = reel.betterPictures({ script, service, key: secret, signal });
+    const found = await Promise.race([picking.catch(() => {}), wait(PATIENCE)]);
+    signal.throwIfAborted();
+    if (found) box.usePictures(found);
+  }
 }

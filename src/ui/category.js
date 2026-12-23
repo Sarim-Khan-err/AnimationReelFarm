@@ -3,6 +3,7 @@ import * as reel from '../conductor.js';
 import { $, element } from './page.js';
 import { showPage, showProblem, startShell } from './shell.js';
 import { showStyle, startCreate } from './style-page.js';
+import { startWindows } from './window.js';
 import { startRail } from './rail.js';
 import { count, cover, creatorCard, isSafe, videoCard } from './tiles.js';
 
@@ -35,6 +36,7 @@ export async function startCategory(id) {
   $('#videos').closest('section').hidden = !some.length;
   showCreators(found);
   startCreate({ style, item });
+  startWindows(front);
   showPage();
   startRail($('#videos'));
   front.then(

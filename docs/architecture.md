@@ -202,13 +202,15 @@ A recipe can list more than one, and `route` joins their steps. It drops `speak`
 
 `route` is a plain function with no network calls. It returns a job, or the name of the step that no engine can do, so the page can say "This style needs a video model. Try Hybrid." Before anything starts, the person sees the price, the download size or "Free".
 
+On the board the modes are called **Online**, **My computer** and **Both**.
+
 ### Local and Hybrid
 
-The site shows one command to copy. It starts the desktop edition with the job already loaded, on `localhost`. The website doesn't try to control the computer, because browsers restrict public pages that call `localhost`. The job travels in the part of the link after `#`, like today's remix links, and never holds a key.
+The site offers the desktop app, or one command that gets and starts it, and a button that opens the job there, on `localhost`. The website doesn't try to control the computer, because browsers restrict public pages that call `localhost`. The job travels in the part of the link after `#`, like today's remix links, and never holds a key.
 
 ### Signing in
 
-People press **Sign in with OpenRouter**, agree there and come back. A box for pasting a key sits under **Use my own API key**. Keys stay in the tab's memory, as they do now, and `job` has no field for one.
+People press **Continue with OpenRouter**, agree there and come back, and the video goes on by itself. A box for pasting a key sits under **Use an API key**. The page asks only when a step needs it. Keys stay in the tab's memory, as they do now, and `job` has no field for one.
 
 ## Changing a station
 
@@ -281,24 +283,24 @@ src/
     catalog/        browse
     find/           the search
     keep/           what someone saved, opened and was writing
+    route/          chooses who does each step. engines.json lists everybody who can
     accounts/       later, takes over sign-in from writer
-    route/          later
     writer/ plan/ pictures/ timing/ draw/ voice/ clips/ sound/ save/ share/
-engines/            later, one JSON file for each engine
 ```
 
 ## What today's app is missing
 
-- **The website blocks sign-in and AI services.** [vite.config.js](../vite.config.js) limits its connections on purpose. The allowed list should come from `hosts` in the engine files. OpenRouter, DeepSeek and ImagineArt all accept calls from a static page: we checked the browser permission step on 23 December 2026, without an account. A real sign-in and a paid clip still need testing.
+- **No real account was used yet.** OpenRouter, DeepSeek and ImagineArt all accept calls from a static page: we checked the browser permission step on 23 December 2026. A real sign-in and a paid clip still need testing. The list of allowed addresses in [editor.html](../editor.html) should come from `hosts` in [engines.json](../src/modules/route/engines.json).
+- **My computer can't write a script.** The browser's own AI can, where there is one. Everywhere else the person writes the words or chooses **Both**.
 - **ImagineArt has no sign-in button.** The app takes a pasted key. One-click sign-in needs an OAuth flow for public websites from the ImagineArt team.
 - **Some engines don't exist yet.** There's none for images, for speech through an API, or for video on the person's own computer. Until then, `stills` can't run, and `generated` works only with ImagineArt.
 - **Six looks can't cover every drawn category.** `draw` needs to accept `settings` from a style. The `scene-code` renderer covers the rest. AI-written code must run in a sandboxed frame with no network, and draw the same frame for the same moment.
 
 ## Build order
 
-1. **The site, with categories by hand.** Done, with one category for each of the six looks.
-2. **Create video in API mode.** Build `accounts` and `route` with OpenRouter, Kokoro and the current renderers.
-3. **Local and Hybrid.** Add the one command and the job link.
+1. **The site, with categories by hand.** Done, with 13 categories.
+2. **Create video in API mode.** Done with OpenRouter, DeepSeek, Kokoro, ImagineArt and the current renderers.
+3. **Local and Hybrid.** Done, with the desktop app and the job link.
 4. **The factory.** Mark the test pairs first, then build `measure`, `group`, `describe` and `publish` against them.
 5. **More ways to make pictures.** Add `scene-code`, then image, speech and local video engines.
 

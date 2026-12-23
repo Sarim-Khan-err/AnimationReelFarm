@@ -5,27 +5,30 @@ import { $, openDialog } from './page.js';
 import { wordsFor } from './words.js';
 
 const LONGEST = 60; // seconds, so that a long script cannot run up a big bill
+const LATER = 'You see the exact price before anything is spent.';
 const money = ({ credits, dollars }) => `${credits} credits ($${dollars.toFixed(2)})`;
 
-export function startAiVideo({ board, onUse }) {
+// style() answers the style that is being copied. onReady() runs when there is a key
+export function startAiVideo({ box, style, onReady }) {
   const dialog = $('#studio');
-  const style = $('#filmstyle');
   const key = $('#key');
   const retry = $('#retryfilm');
   const cost = (text) => ($('#cost').textContent = text);
   const tooLong = (seconds) => `AI video works up to ${LONGEST} seconds. Your script is about ${Math.round(seconds)}.`;
-  style.append(...reel.FILM_STYLES.map((name) => new Option(name)));
 
   let asked = 0;
+  let shooting = false; // clips that were ordered can cost credits, even when somebody stops
   async function showPrice() {
     retry.hidden = true;
     const mine = ++asked;
-    const { duration } = board();
+    $('#usefilm').disabled = false;
+    if (!box.asIs && reel.isIdea({ words: box.script })) return cost(LATER); // nobody knows its length yet
+    const { duration } = box.board;
     $('#usefilm').disabled = duration > LONGEST;
     if (duration > LONGEST) return cost(tooLong(duration));
     cost('Checking the price');
     try {
-      const shots = reel.shotsOf(board(), style.value);
+      const shots = reel.shotsOf(box.board, await style());
       const { credits, dollars } = await reel.filmPrice(shots);
       if (mine !== asked) return;
       cost(
@@ -41,14 +44,10 @@ export function startAiVideo({ board, onUse }) {
     openDialog(dialog);
     return message ? cost(message) : showPrice();
   }
-  style.addEventListener('change', showPrice);
-  $('#film').addEventListener('click', () => open());
-  function use(e) {
+  function use() {
     if (!key.value.trim()) return key.focus();
-    onUse();
     dialog.close();
-    (document.body.classList.contains('guided') ? $('#next') : $('#make')).focus();
-    if (e.currentTarget === retry) $('#make').click();
+    onReady();
   }
   $('#usefilm').addEventListener('click', use);
   retry.addEventListener('click', use);
@@ -71,7 +70,7 @@ export function startAiVideo({ board, onUse }) {
   // Answers the film when the clips are ready, or null when the person said no.
   async function shoot({ board: made, say, signal }) {
     check(made); // again, because a voice can be slower than the first guess
-    const shots = reel.shotsOf(made, style.value);
+    const shots = reel.shotsOf(made, await style());
     say('Checking the price');
     const price = await reel.filmPrice(shots, signal).catch(() => {
       throw Object.assign(new Error('Missing price'), {
@@ -83,6 +82,7 @@ export function startAiVideo({ board, onUse }) {
     signal.throwIfAborted();
     say('ImagineArt is making your clips. This can take a few minutes.');
     addEventListener('beforeunload', warn);
+    shooting = true;
     $('#stop').hidden = false;
     try {
       return await reel.makeFilm(shots, {
@@ -92,13 +92,21 @@ export function startAiVideo({ board, onUse }) {
       });
     } finally {
       removeEventListener('beforeunload', warn);
+      shooting = false;
       $('#stop').hidden = true;
     }
   }
 
   return {
     check,
+    open: () => open(),
+    get ready() {
+      return Boolean(key.value.trim());
+    },
     shoot,
+    get shooting() {
+      return shooting;
+    },
     // Opens the dialog again and says what went wrong.
     explain: (error) => open(error.say ?? wordsFor(error, 'FILM_FAILED'), !error.say),
   };

@@ -1,7 +1,7 @@
 // AI video, with a pretend ImagineArt. No test ever talks to the real one.
 import fs from 'node:fs';
-import { expect, test } from '@playwright/test';
-import { board } from './directory.js';
+import { expect } from '@playwright/test';
+import { board, idea, test, useVoice } from './directory.js';
 
 const CLIP = fs.readFileSync(new URL('./clip.mp4', import.meta.url));
 const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
@@ -30,21 +30,24 @@ async function pretend(page, { answer = () => 200, wait = 0 } = {}) {
   return sent;
 }
 const TWO = 'Coffee has a fake key that jams the little lock. The dog ran all the way home in the rain.';
+const studio = (page) => page.locator('#studio');
 async function open(page, script = TWO) {
-  await page.goto(board());
+  await page.goto(board('Cinematic'));
   await page.waitForFunction(() => window.ready);
-  await page.locator('#voice').selectOption('');
-  await page.getByLabel('Your script').fill(script);
-  await page.waitForTimeout(400);
-  await page.getByRole('button', { name: 'AI video' }).click();
+  await useVoice(page, '');
+  await idea(page).fill(script);
+  await expect(page.locator('#plan')).toContainText('It uses credits from your ImagineArt account');
+  await page.locator('#make').click(); // nobody has to know that this style needs a video tool. The board asks for it
+  await expect(studio(page)).toBeVisible();
   await expect(page.locator('#cost')).toContainText('credits');
   await page.getByLabel('Your ImagineArt key').fill('secret-key');
-  await page.getByRole('button', { name: 'Use AI video' }).click();
 }
 const press = (page, name) => page.getByRole('button', { name, exact: true }).click();
 const question = (page) => page.locator('#spend');
+const create = async (page) =>
+  page.locator((await studio(page).getAttribute('open')) !== null ? '#usefilm' : '#make').click();
 async function shoot(page) {
-  await press(page, 'Create video');
+  await create(page);
   await expect(question(page)).toBeVisible();
   const words = await page.locator('#spendtext').textContent();
   await press(page, 'Yes, make the video');
@@ -55,13 +58,13 @@ test('nothing is spent when the person says no to the price', async ({ page }) =
   const sent = await pretend(page);
   await open(page);
   for (const no of [() => press(page, 'No'), () => page.keyboard.press('Escape')]) {
-    await press(page, 'Create video');
+    await create(page);
     await expect(question(page)).toHaveAttribute('open'); // the one from before can still be seen while it fades away
     await expect(page.locator('#spendtext')).toHaveText(
       /^ImagineArt will use \d+ credits \(\$\d+\.\d\d\) from your account\. Make the video\?$/,
     );
     await no();
-    await expect(page.getByRole('button', { name: 'Create video' })).toBeVisible();
+    await expect(page.locator('#make')).toBeVisible();
   }
   expect(sent).toEqual([]);
 });
@@ -76,6 +79,7 @@ test('AI clips become one saved reel, and the key is kept nowhere', async ({ pag
   expect(sent.length).toBe(2);
   expect(sent[0].key).toBe('Bearer secret-key');
   expect(sent[0].body.input.aspect_ratio).toBe('9:16');
+  expect(sent[0].body.input.prompt).toMatch(/^Cinematic\. /); // the style says how it should look
   await expect(page.locator('#swap')).toBeHidden();
   await expect(page.getByRole('button', { name: 'Copy a link to this reel' })).toBeHidden();
   const kept = await page.evaluate(() =>
@@ -115,7 +119,6 @@ test('when one clip fails, trying again pays only for that clip', async ({ page 
   await expect(page.locator('#cost')).toHaveText(STOPS);
   broken = false;
   const before = sent.length;
-  await press(page, 'Use AI video');
   const second = await shoot(page);
   await expect(page.getByRole('button', { name: 'Save video' })).toBeVisible();
   expect(second).toBeLessThan(first);
@@ -137,8 +140,9 @@ test('Stop leaves the clips behind and warns before the tab closes', async ({ pa
 test('a script that grew past 60 seconds is refused before anything is spent', async ({ page }) => {
   const sent = await pretend(page);
   await open(page);
-  await page.getByLabel('Your script').fill('The dog ran all the way home because it was very hungry. '.repeat(20));
-  await press(page, 'Create video');
+  await page.keyboard.press('Escape');
+  await idea(page).fill('The dog ran all the way home because it was very hungry. '.repeat(20));
+  await page.locator('#make').click();
   await expect(page.locator('#cost')).toHaveText(/^AI video works up to 60 seconds\. Your script is about \d+\.$/);
   expect(sent).toEqual([]);
 });
@@ -154,4 +158,30 @@ test('Try again requotes the unfinished work and waits for another yes', async (
   await press(page, 'No');
   await expect(page.locator('#make')).toBeVisible();
   expect(sent.length).toBe(before);
+});
+
+test('an idea is enough: the script is written first, and then the price is asked', async ({ page }) => {
+  const sent = await pretend(page);
+  await page.route('https://api.deepseek.com/**', (route) => {
+    const first = !route.request().postData()?.includes('1. ');
+    const content = first ? 'The sea is loud. The lamp still burns.' : 'no pictures';
+    return route.fulfill({ headers, json: { choices: [{ message: { content } }] } });
+  });
+  await page.goto(board('Cinematic'));
+  await page.waitForFunction(() => window.ready);
+  await useVoice(page, '');
+  await idea(page).fill('The last lighthouse keeper');
+  await page.locator('#make').click();
+  await expect(page.locator('#cost')).toHaveText('You see the exact price before anything is spent.');
+  await page.getByLabel('Your ImagineArt key').fill('secret-key');
+  await page.locator('#usefilm').click();
+  await expect(page.locator('#writer')).toBeVisible();
+  await page.getByText('Use an API key').click();
+  await page.getByLabel('Your DeepSeek key').fill('another-key');
+  await press(page, 'Use this key');
+  await expect(question(page)).toBeVisible();
+  expect(sent).toEqual([]);
+  await press(page, 'Yes, make the video');
+  await expect(page.getByRole('button', { name: 'Save video' })).toBeVisible();
+  expect(sent.map(({ body }) => body.input.prompt).join()).toContain('The lamp still burns');
 });

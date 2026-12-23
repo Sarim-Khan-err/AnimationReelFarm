@@ -1,6 +1,6 @@
 import fs from 'node:fs';
-import { expect, test } from '@playwright/test';
-import { board, choose } from './directory.js';
+import { expect } from '@playwright/test';
+import { board, choose, idea, openOptions, outsideOf, test, useVoice } from './directory.js';
 
 const SHORT = 'Coffee has a fake key. It jams the lock.';
 
@@ -8,7 +8,8 @@ test('layout: nothing is wider than the screen and nothing breaks', async ({ pag
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(board());
-  await page.locator('#voice').selectOption('');
+  await useVoice(page, '');
+  await idea(page).fill(SHORT);
   await page.getByRole('button', { name: 'Create video' }).click();
   await expect(page.getByRole('button', { name: 'Save video' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
@@ -17,7 +18,8 @@ test('layout: nothing is wider than the screen and nothing breaks', async ({ pag
 
 test('layout: the arrow of every menu has room on its right and never covers the words', async ({ page }) => {
   await page.goto(board());
-  for (const menu of ['#voice', '#filmstyle']) {
+  await openOptions(page);
+  for (const menu of ['#voice', '#music']) {
     const style = await page.locator(menu).evaluate((el) => {
       const { appearance, backgroundImage, backgroundPositionX, paddingRight } = getComputedStyle(el);
       return { appearance, backgroundImage, backgroundPositionX, paddingRight: parseFloat(paddingRight) };
@@ -33,6 +35,7 @@ test('layout: the voice menu opens upwards in our own style, inside the screen',
   await page.goto(board());
   const menu = page.locator('#voice');
   await expect(menu.locator('option')).toHaveCount(5);
+  await openOptions(page);
   await menu.selectOption('');
   const closed = await menu.boundingBox();
   await menu.click();
@@ -68,6 +71,7 @@ test('layout: choosing a voice never squeezes the button or moves the link besid
   await page.goto(board());
   const menu = page.locator('#voice');
   await expect(menu.locator('option')).toHaveCount(5);
+  await openOptions(page);
   for (const width of [390, 768, 900, 1024, 1180, 1280]) {
     await page.setViewportSize({ width, height: 860 });
     const seen = [];
@@ -87,6 +91,7 @@ test('the voice menu works from the keyboard', async ({ page }) => {
   await page.goto(board());
   const menu = page.locator('#voice');
   await expect(menu.locator('option')).toHaveCount(5);
+  await openOptions(page);
   await menu.selectOption('');
   await menu.focus();
   await page.keyboard.press('Space');
@@ -106,12 +111,11 @@ test('the footer leads to ImagineArt on GitHub', async ({ page }) => {
   await expect(link).toHaveAttribute('href', 'https://github.com/imagine-art');
 });
 
-test('no request leaves the site while making a reel', async ({ page, baseURL }) => {
-  const outside = [];
-  page.on('request', (r) => /^https?:/.test(r.url()) && !r.url().startsWith(baseURL) && outside.push(r.url()));
+test('only the profile of the creator comes from another site while making a reel', async ({ page, baseURL }) => {
+  const outside = outsideOf(page, baseURL);
   await page.goto(board());
-  await page.locator('#voice').selectOption('');
-  await page.getByLabel('Your script').fill(SHORT);
+  await useVoice(page, '');
+  await idea(page).fill(SHORT);
   await page.getByRole('button', { name: 'Create video' }).click();
   await expect(page.getByRole('button', { name: 'Save video' })).toBeVisible();
   expect(outside).toEqual([]);
@@ -119,8 +123,8 @@ test('no request leaves the site while making a reel', async ({ page, baseURL })
 
 test('text from a script is never run as HTML', async ({ page }) => {
   await page.goto(board());
-  await page.locator('#voice').selectOption('');
-  await page.getByLabel('Your script').fill('<img src=x onerror=alert(1)> Buy now.');
+  await useVoice(page, '');
+  await idea(page).fill('<img src=x onerror=alert(1)> Buy now.');
   await page.getByRole('button', { name: 'Create video' }).click();
   await expect(page.getByRole('button', { name: 'Save video' })).toBeVisible();
   await expect(page.locator('#scenes img')).toHaveCount(0);
@@ -128,8 +132,8 @@ test('text from a script is never run as HTML', async ({ page }) => {
 
 test('all six looks can be picked', async ({ page }) => {
   await page.goto(board());
-  await page.locator('#voice').selectOption('');
-  await page.getByLabel('Your script').fill(SHORT);
+  await useVoice(page, '');
+  await idea(page).fill(SHORT);
   await page.getByRole('button', { name: 'Create video' }).click();
   for (const look of ['Claymation', 'Paper cutouts', 'Cartoons', 'Stickman', 'Pixel art', 'Toy worlds']) {
     await page.locator('#swap').getByRole('button', { name: look }).click();
@@ -139,8 +143,8 @@ test('all six looks can be picked', async ({ page }) => {
 
 test('Save video downloads a real MP4', async ({ page }) => {
   await page.goto(board());
-  await page.locator('#voice').selectOption('');
-  await page.getByLabel('Your script').fill(SHORT);
+  await useVoice(page, '');
+  await idea(page).fill(SHORT);
   await choose(page, 'Stickman');
   await page.getByRole('button', { name: 'Create video' }).click();
   const download = page.waitForEvent('download');

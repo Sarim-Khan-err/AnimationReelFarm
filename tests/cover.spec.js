@@ -1,12 +1,12 @@
 import fs from 'node:fs';
-import { expect, test } from '@playwright/test';
-import { board, choose } from './directory.js';
+import { expect } from '@playwright/test';
+import { board, choose, test, useVoice } from './directory.js';
 
 async function openExport(page) {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(board());
   await page.waitForFunction(() => window.ready);
-  await page.locator('#voice').selectOption('');
+  await useVoice(page, '');
   await page.locator('#script').fill('Coffee wakes you up. The cat stays asleep.');
   await choose(page, 'Stickman');
   await page.locator('#make').click();

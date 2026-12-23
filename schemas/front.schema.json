@@ -80,6 +80,15 @@
             "$ref": "common.schema.json#/$defs/slug",
             "description": "The code that draws it. The site offers Create video when it has that code."
           },
+          "pictures": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/picture_source"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "description": "Where its pictures come from. A video model can make a style that no code draws."
+          },
           "art": {
             "type": "array",
             "maxItems": 6,

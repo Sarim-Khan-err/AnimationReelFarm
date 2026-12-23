@@ -1,5 +1,5 @@
-import { expect, test } from '@playwright/test';
-import { board, choose } from './directory.js';
+import { expect } from '@playwright/test';
+import { board, choose, test, useVoice } from './directory.js';
 
 // Stands in for the model library. It only reports which model file it was asked for, and then stops.
 const LIBRARY = `
@@ -53,8 +53,8 @@ async function filesAsked(page, adapter, { library = LIBRARY, files = 1 } = {}) 
   });
   await page.goto(board());
   await expect(page.locator('#voice option')).toHaveCount(5);
-  await expect(page.locator('#voice')).toHaveValue('');
-  await page.locator('#voice').selectOption('builtin/af_bella');
+  await expect(page.locator('#voice')).toHaveValue('builtin/af_bella'); // the one that fits the style
+  await useVoice(page, 'builtin/af_bella');
   const promised = await page.locator('#voicenote').textContent();
   await choose(page, 'Paper');
   await page.locator('#script').fill('Coffee has a fake key.');

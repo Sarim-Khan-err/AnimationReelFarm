@@ -1,8 +1,8 @@
 // "Use my own audio": the menu, the dialog, the messages, and captions that follow the file.
 // The files in tests/audio are made-up speech: three sentences at 0.5, 2.6 and 4.3 seconds, and the last one ends at 6.2.
 import fs from 'node:fs';
-import { expect, test } from '@playwright/test';
-import { board, choose } from './directory.js';
+import { expect } from '@playwright/test';
+import { board, choose, idea, outsideOf, test, useVoice } from './directory.js';
 
 const FILE = (kind) => `tests/audio/spoken.${kind}`;
 const SCRIPT = 'The cat sleeps all day long. The dog runs home. A small bird sings a very long song.';
@@ -14,8 +14,8 @@ async function open(page, script = SCRIPT) {
   await page.goto(board());
   await page.waitForFunction(() => window.ready);
   await expect(menu(page).locator('option')).toHaveCount(5);
-  await menu(page).selectOption('');
-  await page.getByLabel('Your script').fill(script);
+  await useVoice(page, '');
+  await idea(page).fill(script);
   await choose(page, 'Stickman');
 }
 // Chooses it the way a person does, with a click in the open list.
@@ -195,7 +195,7 @@ test('what is wrong with a file stays on the page while the person writes on', a
   await pick(page, { name: 'notes.mp3', mimeType: 'audio/mpeg', buffer: Buffer.from('this is no sound at all') });
   const words = 'That file could not be opened. Try an MP3, WAV or M4A.';
   await expect(note(page)).toHaveText(words);
-  await page.getByLabel('Your script').fill('The dog runs home.');
+  await idea(page).fill('The dog runs home.');
   await expect(page.locator('#count')).toHaveText(/^4 words/); // the box has taken the new words
   await expect(note(page)).toHaveText(words);
   await pick(page, FILE('mp3'));
@@ -206,9 +206,9 @@ test('own audio may be in any language, and longer or shorter than the script', 
   await open(page, 'چائے کیوں اچھی ہے؟ یہ بہت پرانی ہے۔');
   await pick(page, FILE('mp3'));
   await expect(note(page)).toHaveText('Your reel uses spoken.mp3.');
-  await page.getByLabel('Your script').fill('Hi.');
+  await idea(page).fill('Hi.');
   await expect(page.locator('#count')).toHaveText('1 word, about 6 seconds');
-  await page.getByLabel('Your script').fill('The dog ran all the way home because it was hungry. '.repeat(12));
+  await idea(page).fill('The dog ran all the way home because it was hungry. '.repeat(12));
   await expect(page.locator('#count')).toHaveText(/^132 words, about [4-6]\d seconds$/);
   await make(page);
   await expect(page.locator('#scenes li')).toHaveCount(12);
@@ -216,8 +216,7 @@ test('own audio may be in any language, and longer or shorter than the script', 
 
 test('the audio stays on the device and out of the link', async ({ page, context, baseURL }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  const outside = [];
-  page.on('request', (r) => /^https?:/.test(r.url()) && !r.url().startsWith(baseURL) && outside.push(r.url()));
+  const outside = outsideOf(page, baseURL);
   await open(page);
   await pick(page, FILE('mp3'));
   await expect(menu(page)).toHaveValue('own');

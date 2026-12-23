@@ -6,6 +6,7 @@ import { $ } from './page.js';
 import { startRail } from './rail.js';
 import { showPage, showProblem, startShell } from './shell.js';
 import { count, cover, creatorCard } from './tiles.js';
+import { startWindows } from './window.js';
 
 const LISTS = { categories: showCategories, creators: showCreators, saved: showSaved, results: showResults };
 const MOST = 60; // results of each kind
@@ -19,6 +20,7 @@ export async function startBrowse(query) {
     return showProblem(error);
   }
   LISTS[place](front, query);
+  startWindows(Promise.resolve(front));
   document.title = `${$('#title').textContent} · CreativeFarmPedia`;
   showPage();
   if (place === 'creators') startRail($('#sieve'));

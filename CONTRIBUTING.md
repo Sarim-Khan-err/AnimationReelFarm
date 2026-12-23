@@ -68,13 +68,13 @@ This rewrites **all** 2D strips in `tests/frames/`. Inspect the images, keep onl
 | `npm run local`                     | Builds the full app and starts the local helper with Voicebox support.                                            |
 | `npm run build:pages`               | Builds the full app, the public site in `pages/` and its `AnimationReelFarm-local.zip` download.                  |
 | `npm run build:github`              | Builds the site in `pages/` with a link to the latest GitHub release. Use this to check the published layout.     |
-| `npm run preview -- --outDir pages` | Serves the web build in `pages/`. Try the guide, voice samples, music and your own recording.                     |
+| `npm run preview -- --outDir pages` | Serves the web build in `pages/`. Try the board, voice samples, music and your own recording.                     |
 | `npm test`                          | Runs the Node.js tests, including the module boundaries.                                                          |
 | `npm run test:browser`              | Builds both editions and runs Playwright. Keep `PW_CHANNEL=chrome` set. Tests use stand-ins for online providers. |
 
-Check both builds from the same working copy. In each one, start at **Script** and go through **Style**, **Voice**, **Music**, **Create**, **Watch**, **Edit** and **Export**. Try **Back** and **All settings**. Check that the choices survive the switch. See the [device checklist](docs/device-checklist.md) for playback, sharing and keyboard checks.
+Check both builds from the same working copy. In each one, press a card, then **Create a video like this**. Try an idea and a whole script, each place under **Where should we make it?**, and **Watch**, **Edit** and **Export**. See the [device checklist](docs/device-checklist.md) for playback, sharing and keyboard checks.
 
-Both builds offer free English narration. **Preview voice** plays a clip from `public/voices/`. Only making a reel with a built-in voice should request the model. The web build needs the voice worker and dictionary, but should have no Voicebox requests, account fields or paid video controls. The [Pages tests](tests/pages.spec.js) use a mock model. For a real download, check the [sizes and cache behavior](docs/speed.md#built-in-voices) first.
+Both builds offer free English narration. **Preview voice** plays a clip from `public/voices/`. Only making a reel with a built-in voice should request the model. The web build needs the voice worker and dictionary, but should have no Voicebox requests. The [Pages tests](tests/pages.spec.js) use a mock model. For a real download, check the [sizes and cache behavior](docs/speed.md#built-in-voices) first.
 
 Stop each server with Ctrl+C when you're done. For a change to the page, include screenshots at 390 and 1280 pixels wide. For a new look, include a short sample and its script. Say which browsers you tried and what you couldn't check.
 

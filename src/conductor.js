@@ -1,7 +1,7 @@
 // The only file that knows the modules. It calls them in order and hands each one just the data it needs.
 // The page in src/ui/ talks to this file and to nothing else.
 import * as catalog from './modules/catalog/index.js';
-import { FILM_STYLES, makeClips, openFilm, planShots, price, unmade } from './modules/clips/index.js';
+import { makeClips, openFilm, planShots, price, unmade } from './modules/clips/index.js';
 import { canDraw, draw, drawEndLine, drawOver, FPS, H, loadShapes, prepare, sceneAt, W } from './modules/draw/index.js';
 import { find } from './modules/find/index.js';
 import { draft, isSaved, keepDraft, opened, recent, saved, toggle } from './modules/keep/index.js';
@@ -16,6 +16,7 @@ import {
   planScenes,
   putPicture,
 } from './modules/plan/index.js';
+import { isIdea, route } from './modules/route/index.js';
 import { fromLink, toLink } from './modules/share/index.js';
 import { makeMusic, mix } from './modules/sound/index.js';
 import { timeLines, trimToLimit } from './modules/timing/index.js';
@@ -33,20 +34,8 @@ import {
 export const FRAME = { width: W, height: H };
 export { subtitles } from './modules/save/subtitles.js';
 export { narration } from './modules/save/narration.js';
-export {
-  canDraw,
-  canRead,
-  canSpeak,
-  cleanAnswer,
-  FILM_STYLES,
-  openOwnAudio,
-  prepare,
-  requestText,
-  sceneAt,
-  pathsOf,
-  voices,
-};
-export { browserAi, connect, finishConnect, search as searchPictures, writeScript };
+export { canDraw, canRead, canSpeak, cleanAnswer, openOwnAudio, prepare, requestText, sceneAt, pathsOf, voices };
+export { browserAi, connect, finishConnect, isIdea, search as searchPictures, writeScript };
 
 // ---------- the storyboard ----------
 const loadPictures = (names) => loadShapes(Object.fromEntries(names.map((name) => [name, pathsOf(name)])));
@@ -172,15 +161,25 @@ export const openCreator = (id, signal) => catalog.openCreator({ base, id, signa
 export const openGuide = catalog.openGuide;
 export { draft, find, isSaved, keepDraft, opened, recent, saved, toggle };
 
-// The look in this app that draws a style, or null when there is none yet.
-export function lookOf({ recipe }) {
-  const look = recipe.renderer?.id;
-  return Object.hasOwn(TURN, look ?? '') && canDraw(look) ? look : null;
+export const styleOf = async ({ kind, id }) => (await (kind === 'creator' ? openCreator(id) : openCategory(id))).style;
+
+// Who makes the pictures of a style: one of our looks, 'film' for a video model, or null when nobody can yet.
+// In: a recipe, or a category from the front file
+export function makerOf({ pictures = [], renderer }) {
+  const look = renderer?.id ?? renderer;
+  if (Object.hasOwn(TURN, look ?? '') && canDraw(look)) return look;
+  return pictures.includes('generated') ? 'film' : null;
 }
-export const canMake = ({ renderer }) => lookOf({ recipe: { renderer: { id: renderer } } }) !== null;
-// The part of an address that brings words along to the board.
+export const planOf = (work) => route({ ...work, canDraw: ![null, 'film'].includes(makerOf(work.recipe)) });
+// The part of an address that brings words along to the board. The rest of the address says whose style it is.
 export const startLink = ({ script, look }) =>
-  makeLink({ script, look, board: makeBoard(script).board, mood: 'auto', start: true });
+  makeLink({
+    script,
+    look: Object.hasOwn(TURN, look) ? look : 'paper',
+    board: makeBoard(script).board,
+    mood: 'auto',
+    start: true,
+  });
 
 // ---------- one frame ----------
 const END = 1.5; // seconds that the closing line shows
@@ -201,11 +200,12 @@ export async function drawFilm(ctx, board, film, t, { endLine, captions } = {}) 
 }
 
 // ---------- AI video with ImagineArt ----------
-export const shotsOf = (board, style) =>
+// look: what a style says about its look, in style.json
+export const shotsOf = (board, { name, look }) =>
   planShots({
     lines: board.scenes.map((s) => ({ text: s.line, start: s.start, seconds: s.dur })),
     title: board.title,
-    style,
+    style: `${name}. ${look.texture} ${look.light} ${look.motion} ${look.camera}`,
   });
 // Clips that are finished already cost nothing more.
 export const filmPrice = (shots, signal) => price({ signal, seconds: unmade({ shots }).map((s) => s.seconds) });

@@ -12,19 +12,12 @@ const withParts = (html) =>
     withParts(fs.readFileSync(at(`./src/parts/${name}.html`), 'utf8').trimEnd()),
   );
 
-// What the editor may load from elsewhere.
-function withServices(page, pages) {
-  const speaking = page.replace(
-    // The voice worker imports this pinned module. Its runtime builds a JS module in memory.
+// The voice worker of the editor imports this pinned module. Its runtime builds a JS module in memory.
+const withVoice = (page) =>
+  page.replace(
     "script-src 'self' 'wasm-unsafe-eval'",
     "script-src 'self' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2",
   );
-  if (!pages) return speaking;
-  return speaking.replace(
-    /connect-src [^";]+/,
-    "connect-src 'self' blob: data: https://huggingface.co https://*.hf.co https://cdn.jsdelivr.net",
-  );
-}
 
 // The published site points to the tested release. A local preview carries its own ZIP.
 function withLinks(page) {
@@ -40,7 +33,7 @@ function withLinks(page) {
     .replace('./AnimationReelFarm-local.zip', `${url}/releases/latest/download/AnimationReelFarm-local.zip`);
 }
 
-// One template, two distributions. The public page cannot ask for credentials or connect to a provider.
+// One template, two distributions. The desktop app also has the voices of other programs on the computer.
 function editions() {
   let pages;
   let github;
@@ -56,7 +49,7 @@ function editions() {
         const page = withParts(html).replace(/<!-- (local|pages) -->([\s\S]*?)<!-- end -->/g, (_, edition, content) =>
           (edition === 'pages') === pages ? content : '',
         );
-        const allowed = filename.endsWith('editor.html') ? withServices(page, pages) : page; // only the editor needs them
+        const allowed = filename.endsWith('editor.html') ? withVoice(page) : page; // only the editor speaks
         return github ? withLinks(allowed) : allowed;
       },
     },

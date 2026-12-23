@@ -19,8 +19,11 @@ test('GitHub Pages links to the release in the publishing repository and carries
     /href="https:\/\/github.com\/Example\/film\/releases\/latest\/download\/AnimationReelFarm-local.zip"/,
   );
   assert.ok(html.includes('https://example.github.io/film/social.png'));
-  assert.ok(html.includes("connect-src 'self' blob: data:"));
-  assert.doesNotMatch(html, /type="password"|id="film"|api\.imagine\.art|openrouter\.ai|api\.deepseek\.com/);
+  // Everybody can connect their own accounts on the site. Only the programs on a computer are for the desktop app.
+  const [services] = /connect-src[^;"]+/.exec(html);
+  for (const service of ['openrouter.ai', 'api.deepseek.com', 'api.imagine.art', 'huggingface.co'])
+    assert.ok(services.includes(` https://${service}`), service);
+  assert.doesNotMatch(services, /http:/);
   assert.equal(fs.existsSync(path.join(out, 'AnimationReelFarm-local.zip')), false);
   for (const item of ['headtts/modules/worker-tts.mjs', 'headtts/dictionaries/en-us.txt', 'cores-worker.js'])
     assert.ok(fs.statSync(path.join(out, item)).size, item);

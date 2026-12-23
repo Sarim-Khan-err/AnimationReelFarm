@@ -1,5 +1,6 @@
 import { gzipSync } from 'node:zlib';
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { test } from './directory.js';
 
 // About 30 KB of it is the frame: the list behind the search and the six small pictures at the side.
 test('a first visit fits in 390 KB before the person touches the page', async ({ page, baseURL }) => {
@@ -42,7 +43,7 @@ test('the security policy blocks requests to an unlisted host', async ({ page })
   await expect.poll(() => page.evaluate(() => window.blocked.sort())).toEqual(['connect-src', 'img-src']);
 });
 
-test('layout: the script field and Create video stay in place while the list loads', async ({ page }) => {
+test('layout: the board stays in place while it finds out what to ask', async ({ page }) => {
   let release;
   const ready = new Promise((done) => (release = done));
   await page.route('**/assets/editor-*.js', async (route) => {
@@ -51,16 +52,18 @@ test('layout: the script field and Create video stay in place while the list loa
   });
   const positions = () =>
     page.evaluate(() =>
-      ['#script', '#make'].map((id) => {
-        const { width, y, height } = document.querySelector(id).getBoundingClientRect();
-        return [width, y, height].map(Math.round);
+      ['.head', '.box'].map((id) => {
+        const { x, y, width } = document.querySelector(id).getBoundingClientRect();
+        return [x, y, width].map(Math.round);
       }),
     );
   await page.goto('/editor.html', { waitUntil: 'commit' });
-  await page.locator('#make').waitFor();
+  await page.locator('.box').waitFor();
   await page.evaluate(() => document.fonts.ready);
   const before = await positions();
+  await expect(page.locator('h1')).toBeHidden(); // no question before it is known to be the right one
   release();
   await page.waitForFunction(() => window.ready);
+  await expect(page.locator('h1')).toBeVisible();
   expect(await positions()).toEqual(before);
 });

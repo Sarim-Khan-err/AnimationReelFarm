@@ -1,7 +1,7 @@
 // The homepage, the search, the lists and the page of a creator.
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { toLink } from '../src/modules/share/index.js';
-import { addressOf, board, choose, copies, open, watch } from './directory.js';
+import { addressOf, board, choose, copies, idea, open, test, useVoice, watch } from './directory.js';
 
 const field = (page) => page.getByRole('combobox', { name: 'Search categories and creators' });
 const title = (page) => page.getByRole('heading', { level: 1 });
@@ -55,7 +55,7 @@ const picker = (page) => page.getByRole('dialog', { name: 'Whose style to copy' 
 test('the homepage asks whose style to copy before it goes on to the board', async ({ page }) => {
   await open(page, '/');
   await expect(pick(page)).toHaveText('Choose a category or creator'); // nothing is chosen for anybody
-  const field = page.getByLabel('What should your video say?');
+  const field = page.getByLabel('What’s your video about?');
   await field.fill('Why do cats purr? It calms them.');
   await field.press('Enter');
   await expect(page.locator('#need')).toHaveText('Choose a category or a creator first.');
@@ -63,8 +63,8 @@ test('the homepage asks whose style to copy before it goes on to the board', asy
   expect(new URL(page.url()).pathname).toBe('/');
 
   await picker(page).getByRole('button', { name: 'Categories' }).click();
-  await expect(picker(page).getByRole('option')).toHaveCount(6); // the ones that can be made here
-  await expect(picker(page).getByRole('link')).toHaveCount(7); // and the ones that are only files for now
+  await expect(picker(page).getByRole('option')).toHaveCount(9); // the ones that can be made here
+  await expect(picker(page).getByRole('link')).toHaveCount(4); // and the ones that are only files for now
   await picker(page).getByRole('option', { name: 'Paper cutouts' }).click();
   await expect(picker(page)).toBeHidden();
   await expect(page.locator('#need')).toBeHidden();
@@ -74,7 +74,7 @@ test('the homepage asks whose style to copy before it goes on to the board', asy
   await page.waitForFunction(() => window.ready);
   await expect(page.locator('#script')).toHaveValue('Why do cats purr? It calms them.');
   await copies(page, 'Paper');
-  await expect(page.locator('h1')).toHaveText('Copy any creator’s style'); // the whole board, not one step of it
+  await expect(page.locator('h1')).toHaveText('Copy the Paper cutouts style');
   expect(new URL(page.url()).hash).toBe(''); // loading the page again doesn't bring the old words back
 });
 
@@ -104,7 +104,7 @@ test('a shared reel keeps its own style, and switching styles beside a reel keep
   await page.goto('about:blank');
   await page.goto(`/editor.html?creator=${creator}`);
   await page.waitForFunction(() => window.ready);
-  await page.locator('#voice').selectOption('');
+  await useVoice(page, '');
   await page.locator('#script').fill(words);
   await page.locator('#make').click();
   await expect(page.getByRole('button', { name: 'Save video' })).toBeVisible();
@@ -117,18 +117,18 @@ test('a shared reel keeps its own style, and switching styles beside a reel keep
 
 test('the editor keeps the words while somebody looks around', async ({ page }) => {
   await open(page, board('Cartoon'));
-  await page.getByLabel('Your script').fill('Bees dance to give directions.');
+  await idea(page).fill('Bees dance to give directions.');
   await choose(page, 'Paper');
   await page.locator('#places').getByRole('link', { name: 'Creators' }).click();
   await expect(title(page)).toHaveText('Creators');
   await page.locator('#new').click();
-  await expect(page.getByLabel('Your script')).toHaveValue('Bees dance to give directions.');
+  await expect(idea(page)).toHaveValue('Bees dance to give directions.');
   await copies(page, 'Paper');
   await page.getByRole('button', { name: 'Clear' }).click();
-  await expect(page.getByLabel('Your script')).toHaveValue('');
+  await expect(idea(page)).toHaveValue('');
   await page.reload();
   await page.waitForFunction(() => window.ready);
-  await expect(page.getByLabel('Your script')).toHaveValue('');
+  await expect(idea(page)).toHaveValue('');
 });
 
 test('the search finds a creator, and the arrow keys and Enter open the whole page', async ({ page }) => {
@@ -164,6 +164,7 @@ test('Enter opens all results, and Back returns to them', async ({ page }) => {
   await expect(page.locator('#categories .cover')).toHaveCount(1);
   await expect(page.locator('#people .card')).toHaveCount(5);
   await page.locator('#people .under').first().click();
+  await page.getByRole('link', { name: 'Everything to make it' }).click();
   await expect(page.locator('#details')).toBeVisible();
   await page.getByRole('button', { name: 'Back', exact: true }).click();
   await expect(title(page)).toHaveText('Results for “paper”');
@@ -201,8 +202,7 @@ test('the page of a creator has their numbers, their videos, the style and Creat
   );
   await expect(page.getByRole('heading', { name: 'Best videos' })).toBeVisible();
   for (const video of await page.locator('#videos a').all()) {
-    await expect(video).toHaveAttribute('href', /^https:\/\/www\.instagram\.com\//);
-    await expect(video).toHaveAttribute('rel', 'noopener');
+    await expect(video).toHaveAttribute('href', /^\.\/creator\.html\?id=pr_/);
   }
   expect(issues).toEqual([]);
 
@@ -233,6 +233,7 @@ test('Save keeps a page, and the search remembers what was opened', async ({ pag
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page, '/');
   await page.locator('#rising').getByRole('link', { name: '8bitScience' }).click();
+  await page.getByRole('link', { name: 'Everything to make it' }).click();
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Saved' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#saved-count')).toHaveText('1');
@@ -246,6 +247,7 @@ test('Save keeps a page, and the search remembers what was opened', async ({ pag
   await page.locator('#places').getByRole('link', { name: 'Saved' }).click();
   await expect(title(page)).toHaveText('Saved');
   await page.locator('#people').getByRole('link', { name: '8bitScience' }).click();
+  await page.getByRole('link', { name: 'Everything to make it' }).click();
   await page.getByRole('button', { name: 'Saved' }).click();
   await expect(page.locator('#saved-count')).toHaveText('');
   await open(page, '/browse.html?show=saved');
@@ -271,6 +273,7 @@ test('the list of creators has its own search, categories and order, and the add
   await search.fill('8bit');
   await expect(cards).toHaveCount(1);
   await cards.locator('.under').click();
+  await page.getByRole('link', { name: 'Everything to make it' }).click();
   await expect(title(page)).toHaveText('8bitScience');
   await page.getByRole('button', { name: 'Back', exact: true }).click();
   await expect(search).toHaveValue('8bit');
@@ -294,7 +297,7 @@ test('the list of creators has its own search, categories and order, and the add
 test('a link to a reel from before the homepage existed still opens the editor', async ({ page }) => {
   await page.goto('/#m=nothing');
   await page.waitForURL('**/editor.html*');
-  await expect(page.locator('#script')).toBeVisible();
+  await expect(page.locator('h1')).toHaveText('Whose style do you want to copy?');
 });
 
 test('the directory layout fits every width', async ({ page }) => {

@@ -14,6 +14,7 @@
   "recipe": {
     "pictures": ["generated"],
     "voice": "narration",
+    "speaker": "bella",
     "captions": true,
     "music": true
   },

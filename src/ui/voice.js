@@ -68,6 +68,7 @@ export function startVoice({ script, onChange }) {
     else if (voice?.kind === OWN) note.replaceChildren('Your reel uses ', element('bdi', {}, voice.name), '.');
     else if (voice && !reel.canRead({ text: script(), voice })) note.textContent = wordsFor({ code: 'NOT_ENGLISH' });
     else if (voice?.kind === 'builtin') {
+      if (!able.megabytes) return (note.textContent = 'Free.');
       const size = able.saved ? 'Already saved in this browser' : `Downloads ${able.megabytes} MB the first time`;
       const speed = able.fast ? '. Some computers need 178 MB more.' : ', and is slow on this device.';
       note.textContent = `Free. ${size}${speed}`;
@@ -75,9 +76,7 @@ export function startVoice({ script, onChange }) {
   }
   async function fill() {
     if (DEMO) return explain();
-    const [list, can] = await Promise.all([reel.voices({ local: !PAGES }), reel.canSpeak()]);
-    able = can;
-    for (const voice of list) {
+    for (const voice of await reel.voices({ local: !PAGES })) {
       const id = `${voice.kind}/${voice.id}`;
       choices.set(id, voice);
       menu.add(new Option(voice.name, id), $(`option[value=${OWN}]`, menu)); // someone's own audio stays the last choice
@@ -143,10 +142,16 @@ export function startVoice({ script, onChange }) {
     open(e.dataTransfer.files[0]);
   });
   const filled = fill();
+  // Some computers take long to say what they can do. Nothing waits for that.
+  if (!DEMO)
+    reel.canSpeak().then((can) => {
+      able = can;
+      onChange();
+    });
 
   // ---------- more voices ----------
-  $('#morevoices').addEventListener('click', () => openDialog(dialog));
   if (!PAGES) {
+    $('#morevoices').addEventListener('click', () => openDialog(dialog));
     $('#copycommand').addEventListener('click', async (e) => {
       if (await copy(COMMAND)) e.target.textContent = 'Copied';
     });
@@ -155,11 +160,28 @@ export function startVoice({ script, onChange }) {
 
   return {
     explain,
+    // The voice of a style. Whoever chose one by hand keeps it.
+    suit: ({ voice, speaker = '' }) =>
+      filled.then(() => {
+        if (touched) return;
+        const all = [...choices].filter(([, { kind }]) => kind === 'builtin');
+        const fits = all.find(([, { name }]) => name.toLowerCase().startsWith(speaker)) ?? all[0];
+        use(voice === 'none' || !fits ? '' : fits[0]);
+      }),
+    // megabytes that the voice still has to download
+    get download() {
+      return chosen()?.kind === 'builtin' && !able.saved ? able.megabytes : 0;
+    },
     stopSample,
-    // Puts back the choice from before a trip to another page, once the menu is full.
+    // What somebody chose by hand, or undefined while the style decides.
+    get picked() {
+      return touched ? used : undefined;
+    },
+    // Puts that choice back after a trip to another page, once the menu is full.
     restore: (id) =>
       filled.then(() => {
-        if (touched || (id && !choices.has(id))) return;
+        if (touched || id === undefined || (id && !choices.has(id))) return;
+        touched = true;
         used = menu.value = id;
         explain();
       }),

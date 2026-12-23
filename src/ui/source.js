@@ -1,31 +1,37 @@
-// The part of the board that says whose style the video copies. Nothing is made before somebody has chosen a category or
-// a creator. The address of the page always names the choice, so loading it again or sending it on keeps it.
+// The part of the board that says whose style the video copies. Nothing else shows before somebody has chosen a category
+// or a creator. The address of the page always names the choice, so loading it again or sending it on keeps it.
 import * as reel from '../conductor.js';
 import { LOOKS } from './box.js';
-import { profileFrame } from './embeds.js';
-import { $, element } from './page.js';
+import { profileFrame, profileUrl } from './embeds.js';
+import { $, element, icon } from './page.js';
 import { startPicker } from './picker.js';
-import { thumb } from './tiles.js';
+import { platformName, thumb } from './tiles.js';
 
 const KINDS = ['creator', 'category'];
 const ID = /^[a-z]{2}_[a-z2-7]{26}$/;
 // Without the directory, the styles that this app draws are still there.
 const alone = { categories: LOOKS.map(({ id, name }) => ({ id, name, renderer: id })), creators: [] };
+const PLAIN = { voice: 'narration', captions: true, music: true };
+const plainStyle = (look) => ({ recipe: { ...PLAIN, pictures: ['drawn'], renderer: { id: look } } });
 
-export function startSource({ box, front }) {
-  const [panel, card, list, need] = ['#source', '#chosen', '#picker', '#choose-first'].map((name) => $(name));
+// onStyle(promise) hears the style of every new choice
+export function startSource({ box, front, onStyle }) {
+  const [board, card, list] = ['#board', '#chosen', '#picker'].map((name) => $(name));
   const query = new URLSearchParams(location.search);
   const asked = KINDS.map((kind) => ({ kind, id: query.get(kind) })).find(({ id }) => id);
+  let known = alone;
   let loaded = false;
   let changing = false;
   let shown; // the item on the card
 
   const picker = startPicker({
     box: list,
+    real: true,
     choose(item) {
       changing = false;
       box.pick(item.look, item);
-      $('#change').focus({ preventScroll: true }); // the list that had the focus is gone
+      show();
+      $('#script').focus({ preventScroll: true }); // the next question
     },
   });
   const itemNow = () => (box.from && picker.itemOf(box.from)) ?? (box.look ? picker.categoryOf(box.look) : undefined);
@@ -33,23 +39,40 @@ export function startSource({ box, front }) {
   function show() {
     if (!loaded) return;
     const item = itemNow();
-    if (item) need.hidden = true;
-    const open = !item || changing;
-    list.hidden = !open;
-    card.hidden = open;
-    $('#ll').textContent = open ? 'Whose style do you want to copy?' : 'You’re copying';
+    board.dataset.asks = !item || changing ? 'who' : 'what';
+    $('#board-title').textContent = !item || changing ? 'Whose style do you want to copy?' : titleOf(item);
     if (item?.id === shown?.id) return;
     shown = item;
     picker.mark(item);
-    if (item) card.replaceChildren(...faceOf(item));
+    if (!item) return;
+    card.replaceChildren(...faceOf(item));
+    const style = ID.test(item.id) ? reel.styleOf(item) : Promise.resolve(plainStyle(item.look));
+    onStyle(
+      style.catch((error) => {
+        console.error(error);
+        return item.look === 'film' ? { recipe: { ...PLAIN, pictures: ['generated'] } } : plainStyle(item.look);
+      }),
+    );
   }
+  const titleOf = ({ kind, name }) => (kind === 'creator' ? `Copy ${name}’s style` : `Copy the ${name} style`);
+
+  // Whoever is copied, as the platform shows them. A category shows the creator in it whom people like most.
   function faceOf(item) {
-    const change = element('button', { id: 'change', className: 'mid quiet', onclick: startChange }, 'Change');
+    const creator = item.creator ?? known.creators.find(({ category }) => category.id === item.id);
     const words = element('span', { className: 'who' }, element('b', { dir: 'auto' }, item.name));
     if (item.about) words.append(element('small', {}, item.about));
+    const change = element('button', { id: 'change', className: 'mid quiet', onclick: startChange }, 'Change');
     const row = element('div', { className: 'row' }, thumb(item.category), words, change);
-    if (item.creator) return [row, profileFrame(item.creator)];
-    return item.category.art?.length ? [row, thumb(item.category, 'large')] : [row];
+    if (!creator) return item.category.art?.length ? [row, thumb(item.category, 'large')] : [row];
+    const way = element(
+      'a',
+      { className: 'profile-link', href: profileUrl(creator), target: '_blank', rel: 'noopener' },
+      `See ${creator.name} on ${platformName(creator.platform)}`,
+      icon('out'),
+      element('span', { className: 'offscreen' }, '(opens a new tab)'),
+    );
+    way.classList.toggle('of-category', !item.creator);
+    return [row, profileFrame(creator), way];
   }
   function startChange() {
     changing = true;
@@ -80,25 +103,17 @@ export function startSource({ box, front }) {
     // Fills the list, and then takes the choice from the address. That one counts more than an older draft, but not more
     // than the look of a reel that somebody shared.
     async begin() {
-      const known = await Promise.resolve(front).catch(() => {});
-      picker.fill(known?.categories.some(reel.canMake) ? known : alone);
+      const found = await Promise.resolve(front).catch(() => {});
+      if (found?.categories.some(reel.makerOf)) known = found;
+      picker.fill(known);
       loaded = true;
-      panel.dataset.loaded = '';
       const item = asked && picker.itemOf(asked);
       const shared = location.hash && box.look;
       if (item && (!shared || shared === item.look)) box.pick(item.look, item);
       else refresh();
     },
-    ask() {
-      need.textContent = 'Choose a category or a creator first.';
-      need.hidden = false;
-      changing = false;
-      show();
-      panel.scrollIntoView({ block: 'nearest' });
-      picker.focus();
-    },
-    get name() {
-      return shown?.name;
+    get shown() {
+      return shown;
     },
   };
 }

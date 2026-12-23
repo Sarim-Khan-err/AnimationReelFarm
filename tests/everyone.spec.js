@@ -1,7 +1,7 @@
 // The page for everyone: every browser, the keyboard, screen readers, less movement and devices without 3D.
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { toLink } from '../src/modules/share/index.js';
-import { board, choose, copies } from './directory.js';
+import { board, choose, copies, idea, openOptions, test, useVoice } from './directory.js';
 
 const SHORT = 'Coffee has a fake key. It jams the lock.';
 const NO_SAVE = 'This browser cannot save video. Open this page in Chrome, Edge or Safari 26.';
@@ -9,12 +9,12 @@ const button = (page, name) => page.getByRole('button', { name, exact: true });
 async function open(page, { script = SHORT, look = 'Stickman', address = board() } = {}) {
   await page.goto(address);
   await page.waitForFunction(() => window.ready);
-  await page.locator('#voice').selectOption('');
-  if (script) await page.getByLabel('Your script').fill(script);
+  await useVoice(page, '');
+  if (script) await idea(page).fill(script);
   if (look) await choose(page, look);
 }
 async function make(page) {
-  await button(page, 'Create video').click();
+  await page.locator('#make').click();
   await expect(button(page, 'Save video')).toBeVisible();
 }
 // Encoding in software can outlast the default 30s assertion timeout, especially beside other tests or on a shared runner.
@@ -66,7 +66,7 @@ test('every browser: a shared link plays the same reel', async ({ page }) => {
   const before = await picture(page);
   await expect.poll(() => picture(page)).not.toBe(before);
   await button(page, 'Make your own').click();
-  await expect(page.getByLabel('Your script')).toHaveValue(SHORT);
+  await expect(idea(page)).toHaveValue(SHORT);
   await copies(page, 'Cartoon');
 });
 
@@ -91,10 +91,10 @@ test('the whole flow works with the keyboard alone, and the focus is never lost'
   await page.waitForFunction(() => window.ready);
   const press = (...keys) =>
     keys.reduce((before, key) => before.then(() => page.keyboard.press(key)), Promise.resolve());
-  const tabTo = async (target) => {
+  const tabTo = async (target, key = 'Tab') => {
     for (let i = 0; i < 40; i++) {
       if (await target.evaluate((el) => el === document.activeElement)) return;
-      await press('Tab');
+      await press(key);
     }
     throw new Error(`the Tab key never reached ${target}`);
   };
@@ -106,21 +106,18 @@ test('the whole flow works with the keyboard alone, and the focus is never lost'
   await expect(stickman).toBeFocused();
   await press('Enter');
   await copies(page, 'Stickman');
-  await expect(button(page, 'Change')).toBeFocused();
-  await press('Tab');
-  await expect(page.locator('#film')).toBeFocused();
-  await tabTo(page.getByLabel('Your script'));
+  await expect(idea(page)).toBeFocused(); // the next question
   await page.keyboard.type('The dog ran home. The cat slept.');
-  for (const name of ['Help me write one', 'Get more voices']) {
-    await tabTo(button(page, name));
-    await press('Enter');
-    await expect(page.getByRole('dialog', { name })).toBeVisible();
-    await press('Escape');
-    await expect(button(page, name)).toBeFocused();
-  }
-  await tabTo(page.locator('#voice'));
+  await tabTo(page.getByRole('radio', { name: 'With online tools' }));
+  await tabTo(page.locator('#options summary'));
+  await press('Enter');
+  await tabTo(button(page, 'Get more voices'));
+  await press('Enter');
+  await expect(page.getByRole('dialog', { name: 'Get more voices' })).toBeVisible();
+  await press('Escape');
+  await expect(button(page, 'Get more voices')).toBeFocused();
   await page.locator('#voice').selectOption('');
-  await tabTo(button(page, 'Create video'));
+  await tabTo(button(page, 'Create video'), 'Shift+Tab'); // it stands above them
   await press('Enter');
   await expect(page.locator('#say')).toBeFocused(); // while the box is closed
   await expect(button(page, 'Save video')).toBeFocused();
@@ -151,7 +148,7 @@ test('the whole flow works with the keyboard alone, and the focus is never lost'
   await expect(button(page, 'Save video')).toBeFocused();
   await tabTo(button(page, 'Change the words'));
   await press('Enter');
-  await expect(page.getByLabel('Your script')).toBeFocused();
+  await expect(idea(page)).toBeFocused();
   expect(await page.evaluate(() => window.lost)).toEqual([]);
 });
 
@@ -166,10 +163,12 @@ test('someone who moves on while a video is saved is not pulled back to the butt
 });
 
 // ---------- screen readers ----------
-const NEEDS_NAME =
-  /- (button|link|textbox|searchbox|combobox|radio|radiogroup|checkbox|switch|dialog|region|group)\b(?! ")/;
+const NEEDS_NAME = /- (button|link|textbox|searchbox|combobox|radio|radiogroup|checkbox|switch|dialog|region)\b(?! ")/;
 async function checkOutline(page, where) {
   expect(await page.locator('body').ariaSnapshot(), `every control has a name: ${where}`).not.toMatch(NEEDS_NAME);
+  // The words of a <details> are its name for a person, even though the outline calls it a group without one.
+  const groups = page.locator('[role=group]:not([aria-label], [aria-labelledby]):visible');
+  await expect(groups, `every group has a name: ${where}`).toHaveCount(0);
   for (const role of ['banner', 'main', 'contentinfo']) await expect(page.getByRole(role), where).toHaveCount(1);
   const levels = await page
     .getByRole('heading')
@@ -182,16 +181,26 @@ test('every control has a name, and headings and landmarks are in order on each 
   await open(page);
   await checkOutline(page, 'the box');
   await page.route('https://api.imagine.art/**', (route) => route.abort());
-  for (const [name, title] of [
-    ['Help me write one', 'Help me write one'],
-    ['Get more voices', 'Get more voices'],
-    ['AI video Made by ImagineArt, with your account', 'AI video with ImagineArt'],
+  await openOptions(page);
+  for (const [opener, title] of [
+    ['#morevoices', 'Get more voices'],
+    ['#make', 'One thing before we start'],
   ]) {
-    await button(page, name).click();
+    if (opener === '#make') await idea(page).fill('Why do cats purr?');
+    await page.locator(opener).click();
     const dialog = page.getByRole('dialog', { name: title });
+    await dialog.locator('details').evaluateAll((all) => all.forEach((details) => (details.open = true)));
     expect(await dialog.ariaSnapshot(), title).not.toMatch(NEEDS_NAME);
     await page.keyboard.press('Escape');
   }
+  await choose(page, 'Cinematic');
+  await page.locator('#make').click();
+  expect(await page.getByRole('dialog', { name: 'This style is made with AI video' }).ariaSnapshot()).not.toMatch(
+    NEEDS_NAME,
+  );
+  await page.keyboard.press('Escape');
+  await choose(page, 'Stickman');
+  await idea(page).fill(SHORT);
   await make(page);
   await page.locator('.pic').first().click();
   await checkOutline(page, 'the reel');
@@ -271,11 +280,20 @@ test('without 3D support the styles that need it are only there as files', async
   await expect(page.locator('#chosen')).toBeHidden(); // the one in the address can't be made here
   await button(page, 'Categories').click();
   const names = page.locator('#picker').getByRole('option').locator('b');
-  await expect(names).toHaveCount(4);
-  expect((await names.allTextContents()).sort()).toEqual(['Cartoons', 'Paper cutouts', 'Pixel art', 'Stickman']);
+  await expect(names).toHaveCount(7);
+  expect((await names.allTextContents()).sort()).toEqual([
+    '3D cartoons', // these three are made by a video tool
+    'Anime',
+    'Cartoons',
+    'Cinematic',
+    'Paper cutouts',
+    'Pixel art',
+    'Stickman',
+  ]);
   await expect(page.locator('#picker').getByRole('link', { name: 'Claymation' })).toBeVisible();
-  await page.locator('#voice').selectOption('');
   await choose(page, 'Paper');
+  await useVoice(page, '');
+  await idea(page).fill(SHORT);
   await make(page);
 });
 
@@ -322,8 +340,13 @@ test('unusual scripts stay on screen as text, even at phone width', async ({ pag
     'First line.\r\nSecond line.',
   ];
   for (const words of cases) {
-    await page.getByLabel('Your script').fill(words);
-    await make(page);
+    await idea(page).fill(words);
+    await button(page, 'Create video').click();
+    // Something short could also be an idea. Then the page asks who writes the script.
+    const asIs = button(page, 'Read my words as they are');
+    await expect(asIs.or(button(page, 'Save video'))).toBeVisible();
+    if (await asIs.isVisible()) await asIs.click();
+    await expect(button(page, 'Save video')).toBeVisible();
     const scenes = page.locator('#scenes');
     await expect(scenes.locator('.line').first()).toBeVisible();
     await expect(scenes.locator('img')).toHaveCount(0);

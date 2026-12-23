@@ -19,6 +19,7 @@
       "fit": 1
     },
     "voice": "narration",
+    "speaker": "emma",
     "captions": true,
     "music": true
   },

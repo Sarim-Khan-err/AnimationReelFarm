@@ -5,6 +5,7 @@ import { $, element, icon } from './page.js';
 import { startRail } from './rail.js';
 import { showPage, showProblem, startShell } from './shell.js';
 import { showStyle, startCreate } from './style-page.js';
+import { startWindows } from './window.js';
 import { chip, creatorCard, isSafe, platformName, short, videoCard } from './tiles.js';
 
 const OTHERS = 6;
@@ -32,12 +33,13 @@ export async function startCreator(id) {
   });
   $('#profile').append(profileFrame({ platform, handle, name, frame }));
   showHandle({ url, text: handle === name ? platformName(platform) : `@${handle}` });
-  const some = videos.map((video) => ({ video, by: { platform, name } })).filter(isSafe);
+  const some = videos.map((video) => ({ video, by: { id, platform, handle, name, category: main } })).filter(isSafe);
   $('#videos').append(...some.map(videoCard));
   $('#videos').closest('section').hidden = !some.length;
   $('#in').append(...categories.map(chip));
   $('#placed').hidden = false;
   startCreate({ style, item });
+  startWindows(front);
   showPage();
   startRail($('#videos'));
   front.then(

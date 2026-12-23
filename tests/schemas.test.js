@@ -16,7 +16,8 @@ for (const file of kinds) ajv.addSchema(read(file));
 const examples = fs
   .readdirSync(path.join(root, 'examples'), { recursive: true })
   .filter((f) => f.endsWith('.json'))
-  .map((f) => read(path.join('examples', f)));
+  .map((f) => read(path.join('examples', f)))
+  .concat(read('../src/modules/route/engines.json')); // the real ones
 const all = (kind) => examples.filter((e) => e.schema === `${kind}/1`);
 const one = (kind) => structuredClone(all(kind)[0]);
 const fits = (record) => ajv.getSchema(`${record.schema.split('/')[0]}.schema.json`)(record);

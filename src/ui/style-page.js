@@ -50,7 +50,7 @@ export function showStyle({ name, about, gist, item, style, files, zip }) {
 
 // Videos are made on the board. This page only leads there, with this category or creator already chosen.
 export function startCreate({ style, item }) {
-  if (reel.lookOf(style)) $('#create').href = boardOf(item);
+  if (reel.makerOf(style.recipe)) $('#create').href = boardOf(item);
   else onlyFiles();
 }
 

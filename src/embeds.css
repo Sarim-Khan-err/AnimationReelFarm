@@ -128,3 +128,8 @@
     linear-gradient(var(--raised) 0 0) calc(var(--step) * var(--column, 0)) var(--from) / 100% var(--step) no-repeat,
     linear-gradient(var(--raised) 0 0) 0 calc(var(--from) + var(--step)) / 100% 100% no-repeat;
 }
+
+/* A profile only shows who they are. A press belongs to the card around it. */
+.embed.profile {
+  pointer-events: none;
+}

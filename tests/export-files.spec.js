@@ -1,6 +1,6 @@
 import fs from 'node:fs';
-import { expect, test } from '@playwright/test';
-import { board, choose } from './directory.js';
+import { expect } from '@playwright/test';
+import { board, choose, test, useVoice } from './directory.js';
 
 const recording = 'tests/audio/spoken.wav';
 const line = 'The cat sleeps all day long.';
@@ -10,7 +10,7 @@ async function open(page, words = script) {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(board());
   await page.waitForFunction(() => window.ready);
-  await page.locator('#voice').selectOption('');
+  await useVoice(page, '');
   await page.locator('#script').fill(words);
   await choose(page, 'Stickman');
 }
@@ -88,7 +88,7 @@ test('caption timing waits for the voice and both files become available togethe
     await route.fulfill({ path: recording, contentType: 'audio/wav' });
   });
   await open(page, line);
-  await page.locator('#voice').selectOption('local/test');
+  await useVoice(page, 'local/test');
   await showExport(page);
   await expect(page.locator('#subtitles')).toBeDisabled();
   await expect(page.locator('#narration')).toBeHidden();

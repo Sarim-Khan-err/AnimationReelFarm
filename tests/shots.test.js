@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { FILM_STYLES, planShots } from '../src/modules/clips/shots.js';
+import { planShots } from '../src/modules/clips/shots.js';
 
 const lines = (...seconds) => {
   let start = 0;
@@ -38,11 +38,9 @@ test('one short script still gives one shot', () => {
   assert.deepEqual(lengths(plan(1.6)), [1.6]);
 });
 
-test('each style describes the words, and asks for no text in the picture', () => {
-  assert.deepEqual(FILM_STYLES, ['3D cartoon', 'Claymation', 'Anime', 'Cinematic']);
-  for (const style of FILM_STYLES) {
-    const [{ prompt }] = planShots({ lines: lines(4), title: 'A title', style });
-    assert.match(prompt, /Line 1\./);
-    assert.match(prompt, /No text/);
-  }
+test('every shot describes its words in the given style, and asks for no text in the picture', () => {
+  const [{ prompt }] = planShots({ lines: lines(4), title: 'A title', style: 'Claymation. Soft modelling clay.' });
+  assert.match(prompt, /^Claymation\. Soft modelling clay\. Vertical shot/);
+  assert.match(prompt, /Line 1\./);
+  assert.match(prompt, /No text/);
 });

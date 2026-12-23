@@ -31,6 +31,7 @@ function frame({ platform, path, title, kind }) {
   if (!path) return box;
   waiting.set(box, () => {
     const view = element('iframe', { title, src: PLAYERS[platform].home + path, referrerPolicy: 'no-referrer' });
+    if (kind === 'profile') view.tabIndex = -1;
     // The board can run apart from other sites, so that the voice gets several processor cores. A frame shows there only
     // when it comes without anybody's cookies.
     if (crossOriginIsolated) view.credentialless = true;
@@ -47,6 +48,8 @@ function frame({ platform, path, title, kind }) {
   nearby.observe(box);
   return box;
 }
+export const profileUrl = ({ platform, handle }) => `${PLAYERS[platform].home}/${encodeURIComponent(handle)}/`;
+// It only shows who they are. A press belongs to the card around it, and the way to the platform is a button of ours.
 export function profileFrame(creator) {
   const box = frame({
     platform: creator.platform,

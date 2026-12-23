@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { expect, test } from '@playwright/test';
+import { idea } from './directory.js';
 
 const root = path.resolve(import.meta.dirname, '..');
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'arf-demo-'));
@@ -29,7 +30,7 @@ test('the demo is one file, and it makes a reel in 3D without asking for anythin
   );
   await page.getByRole('option', { name: 'Toy worlds' }).click(); // the directory is not in this file, its styles are
 
-  await page.getByLabel('Your script').fill('Coffee has a fake key. It jams the lock.');
+  await idea(page).fill('Coffee has a fake key. It jams the lock.');
   await page.getByRole('button', { name: 'Create video' }).click();
   await expect(page.getByRole('button', { name: 'Save video' })).toBeVisible();
   await expect(page.locator('#swap').getByRole('button', { name: 'Toy worlds' })).toHaveAttribute(

@@ -1,7 +1,7 @@
 // What the tests of the directory share.
 import fs from 'node:fs';
 import path from 'node:path';
-import { expect } from '@playwright/test';
+import { expect, test as base } from '@playwright/test';
 
 const front = path.resolve(import.meta.dirname, '../dist/catalog/front.json');
 
@@ -34,10 +34,36 @@ export async function choose(page, name) {
 export const copies = (page, name) => expect(page.locator('#chosen .row b')).toHaveText(styleOf(name));
 
 // Profiles and videos come from Instagram. The tests get an empty page instead, so they need no network.
-export async function open(page, address) {
-  await page.route('https://www.instagram.com/**', (route) =>
+const INSTAGRAM = 'https://www.instagram.com/';
+export const noInstagram = (context) =>
+  context.route(`${INSTAGRAM}**`, (route) =>
     route.fulfill({ contentType: 'text/html', body: '<title>Instagram</title>' }),
   );
+export const test = base.extend({
+  context: async ({ context }, use) => {
+    await noInstagram(context);
+    await use(context);
+  },
+});
+// Everything else that a page or a context asks other sites for. It has to stay empty.
+export function outsideOf(target, home) {
+  const seen = [];
+  target.on('request', (request) => {
+    const url = request.url();
+    if (/^https?:/.test(url) && !url.startsWith(home) && !url.startsWith(INSTAGRAM)) seen.push(url);
+  });
+  return seen;
+}
+
+// The board asks what the video is about. A voice is one of the things that nobody has to choose.
+export const idea = (page) => page.getByLabel('What’s your video about?');
+export async function useVoice(page, voice) {
+  await openOptions(page);
+  await page.locator('#voice').selectOption(voice);
+}
+export const openOptions = (page) => page.locator('#options').evaluate((options) => (options.open = true));
+
+export async function open(page, address) {
   await page.goto(address);
   await page.waitForFunction(() => window.ready);
 }

@@ -2,9 +2,9 @@
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
 import { createServer } from '../local/server.mjs';
-import { board, choose } from './directory.js';
+import { board, choose, idea, test, useVoice } from './directory.js';
 
 const DIST = path.resolve(import.meta.dirname, '../dist'); // built by playwright.config.js before the tests
 const LINES = ['Coffee has a fake key.', 'It jams the lock.', 'Then you stay awake.'];
@@ -73,8 +73,8 @@ async function openLocal(page, box) {
   await page.waitForFunction(() => window.ready);
 }
 async function make(page, voice) {
-  await page.locator('#voice').selectOption(voice);
-  await page.getByLabel('Your script').fill(LINES.join(' '));
+  await useVoice(page, voice);
+  await idea(page).fill(LINES.join(' '));
   await choose(page, 'Paper');
   await page.getByRole('button', { name: 'Create video' }).click();
 }
@@ -206,7 +206,7 @@ test('a scene cut by the 3-minute narration limit keeps its picture when narrati
   await expect(page.locator('#scenes .line').last()).toBeFocused();
   await expect(button(page, 'Play the reel')).toBeVisible();
   await button(page, 'Change the words').click();
-  await page.locator('#voice').selectOption('');
+  await useVoice(page, '');
   await button(page, 'Create video').click();
   await expect(page.locator('#scenes li')).toHaveCount(3);
   await expect(button(last, 'Change the rocket picture')).toBeVisible();
@@ -265,6 +265,7 @@ test('a static copy of the full app works in a subfolder and never asks for the 
   const asked = [];
   const missing = [];
   await context.route(/^https?:/, (route) => {
+    if (route.request().url().startsWith('https://www.instagram.com/')) return route.fallback();
     const url = route.request().url().split('?')[0];
     asked.push(url);
     const file = path.join(DIST, url.slice(SITE.length) || 'index.html');

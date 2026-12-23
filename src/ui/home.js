@@ -3,6 +3,7 @@ import { startComposer } from './composer.js';
 import { $ } from './page.js';
 import { startRail } from './rail.js';
 import { showPage, showProblem, startShell } from './shell.js';
+import { startWindows } from './window.js';
 import { count, cover, creatorCard, isSafe, videoCard } from './tiles.js';
 
 const RISING = 9;
@@ -27,4 +28,5 @@ export async function startHome() {
   showPage();
   startRail($('#rising'));
   startComposer({ categories, creators });
+  startWindows(Promise.resolve(front));
 }

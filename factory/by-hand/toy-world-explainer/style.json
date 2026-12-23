@@ -19,6 +19,7 @@
       "fit": 1
     },
     "voice": "narration",
+    "speaker": "bella",
     "captions": true,
     "music": true
   },

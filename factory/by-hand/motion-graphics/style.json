@@ -19,6 +19,7 @@
       "fit": 0
     },
     "voice": "narration",
+    "speaker": "fenrir",
     "captions": true,
     "music": true
   },

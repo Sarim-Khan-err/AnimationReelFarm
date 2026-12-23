@@ -1,7 +1,7 @@
 // The page of a category, in the build that goes on GitHub Pages and in the full app.
 import fs from 'node:fs';
-import { expect, test } from '@playwright/test';
-import { addressOf, copies, open as go, watch } from './directory.js';
+import { expect } from '@playwright/test';
+import { addressOf, copies, open as go, test, useVoice, watch } from './directory.js';
 
 const open = (page, address = addressOf('Paper cutouts')) => go(page, address);
 const shelf = async (page, change) =>
@@ -28,6 +28,7 @@ test('from a category to a finished video in every browser', async ({ page }) =>
   await page.getByRole('link', { name: 'Create video' }).click();
   await page.waitForFunction(() => window.ready);
   await copies(page, 'Paper');
+  await useVoice(page, '');
   await page.locator('#script').fill(words);
   await page.getByRole('button', { name: 'Create video' }).click();
   await expect(page.getByRole('button', { name: 'Save video' })).toBeVisible();

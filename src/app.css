@@ -230,7 +230,16 @@
   grid-auto-columns: calc((100% - 3 * var(--gap)) / 4);
 }
 .card {
+  position: relative;
   min-width: 0;
+}
+/* The link under a frame covers the frame too. A press anywhere on the card opens its window. */
+.card > .under::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 16px;
 }
 .under {
   display: flex;

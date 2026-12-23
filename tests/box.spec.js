@@ -1,13 +1,13 @@
 // The complete box: every word, the limits, swapped pictures, links and the closing line.
-import { expect, test } from '@playwright/test';
-import { board, choose, copies } from './directory.js';
+import { expect } from '@playwright/test';
+import { board, choose, copies, idea, noInstagram, openOptions, outsideOf, test, useVoice } from './directory.js';
 
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 async function open(page, script = 'Coffee has a fake key. It jams the lock.', look = 'Stickman') {
   await page.goto(board());
   await page.waitForFunction(() => window.ready);
-  await page.locator('#voice').selectOption('');
-  if (script) await page.getByLabel('Your script').fill(script);
+  await useVoice(page, '');
+  if (script) await idea(page).fill(script);
   await choose(page, look);
 }
 async function make(page) {
@@ -18,18 +18,15 @@ async function make(page) {
 test('screen 1 uses the exact words', async ({ page }) => {
   await page.goto(board());
   await page.waitForFunction(() => window.ready);
-  await expect(page.locator('h1')).toHaveText('Copy any creator’s style');
-  await expect(page.locator('.sub')).toHaveText('Choose who to copy, write what the video says, and make it.');
-  await expect(page.getByLabel('Your script')).toHaveAttribute(
-    'placeholder',
-    'What should your video say? Short sentences work best.',
-  );
-  for (const name of ['Help me write one', 'Use an example', 'Get more voices', 'Create video'])
-    await expect(button(page, name)).toBeVisible();
-  await expect(page.locator('#count')).toHaveText('Example shown');
+  await expect(page.locator('h1')).toHaveText('Copy the Toy worlds style');
+  await expect(idea(page)).toHaveAttribute('placeholder', 'Why do cats purr?');
+  await expect(page.locator('#idea-note')).toHaveText('An idea is enough. If you have a script, paste it.');
+  await expect(page.locator('#count')).toHaveText('');
+  await expect(page.getByRole('radiogroup', { name: 'Where should we make it?' }).getByRole('radio')).toHaveCount(2);
+  await expect(button(page, 'Create video')).toBeVisible();
   await copies(page, 'Toy');
-  await expect(page.locator('#ll')).toHaveText('You’re copying');
-  await expect(page.locator('#film')).toHaveText('AI videoMade by ImagineArt, with your account');
+  await openOptions(page);
+  await expect(button(page, 'Get more voices')).toBeVisible();
   await expect(page.locator('#voice option')).toHaveText([
     'No voice, music only',
     'Bella',
@@ -97,7 +94,7 @@ test('new words can bring in the other 3D character, and the reel still plays', 
     'A cat sleeps all day.',
     'Gold never rusts.',
   ]) {
-    await page.getByLabel('Your script').fill(words);
+    await idea(page).fill(words);
     await make(page);
     await button(page, 'Change the words').click();
   }
@@ -105,19 +102,20 @@ test('new words can bring in the other 3D character, and the reel still plays', 
   expect(broken).toEqual([]);
 });
 
-test('an empty field makes the example, within 10 seconds', async ({ page }) => {
-  await open(page, '', 'Paper');
+test('a script of eight lines is a reel of eight scenes, within 10 seconds', async ({ page }) => {
+  const lines = ['Bees dance.', 'Cats sleep.', 'Dogs run.', 'Fish swim.', 'Birds sing.', 'Cows eat.', 'Owls look.'];
+  await open(page, [...lines, 'Ants work.'].join(' '), 'Paper');
   const began = Date.now();
   await make(page);
   expect(Date.now() - began).toBeLessThan(10_000);
   await expect(page.locator('#scenes li')).toHaveCount(8);
-  await expect(page.locator('#scenes li').first()).toContainText('Why does coffee wake you up?');
+  await expect(page.locator('#scenes li').first()).toContainText('Bees dance.');
 });
 
 test('the counter counts, and says so when a script is too long', async ({ page }) => {
-  await open(page, 'Hello');
+  await open(page, 'Hello.');
   await expect(page.locator('#count')).toHaveText('1 word, about 2 seconds');
-  await page.getByLabel('Your script').fill('The dog ran all the way home because it was very hungry. '.repeat(50));
+  await idea(page).fill('The dog ran all the way home because it was very hungry. '.repeat(50));
   await expect(page.locator('#count')).toHaveText('This is about 4 minutes. The reel will stop at 3 minutes.');
 });
 
@@ -133,7 +131,7 @@ test('a swapped picture stays when another line changes', async ({ page }) => {
   await button(page, 'rocket').click();
   await expect(button(second, 'Change the rocket picture')).toBeVisible();
   await button(page, 'Change the words').click();
-  await page.getByLabel('Your script').fill('Tea has a real key. The dog ran home. The cat slept.');
+  await idea(page).fill('Tea has a real key. The dog ran home. The cat slept.');
   await make(page);
   await expect(page.locator('#scenes li').first()).toContainText('Tea has a real key.');
   await expect(button(second, 'Change the rocket picture')).toBeVisible();
@@ -157,12 +155,10 @@ test('a copied link opens the same reel somewhere else', async ({ page, context,
   const link = await page.evaluate(() => navigator.clipboard.readText());
   expect(link).toMatch(/#r=[\w-]+$/);
 
-  const friend = await (await browser.newContext()).newPage();
-  const outside = [];
-  friend.on(
-    'request',
-    (r) => /^https?:/.test(r.url()) && !r.url().startsWith(new URL('/', link).href) && outside.push(r.url()),
-  );
+  const other = await browser.newContext();
+  await noInstagram(other);
+  const friend = await other.newPage();
+  const outside = outsideOf(friend, new URL('/', link).href);
   await friend.goto(link);
   await expect(button(friend, 'Make your own')).toBeVisible();
   await expect(button(friend, 'Save video')).toBeVisible();
@@ -170,22 +166,22 @@ test('a copied link opens the same reel somewhere else', async ({ page, context,
   await expect(button(friend, 'Save video')).toHaveClass(/soft/);
   for (const name of ['Change the words', 'Copy a link to this reel']) await expect(button(friend, name)).toBeHidden();
   await button(friend, 'Make your own').click();
-  await expect(friend.getByLabel('Your script')).toHaveValue('Coffee has a fake key. <b>The dog</b> ran home.');
+  await expect(idea(friend)).toHaveValue('Coffee has a fake key. <b>The dog</b> ran home.');
   await copies(friend, 'Paper');
   expect(friend.url()).not.toContain('#');
-  await friend.locator('#voice').selectOption('');
+  await useVoice(friend, '');
   await make(friend);
   await expect(button(friend, 'Change the rocket picture')).toBeVisible();
   await expect(friend.locator('#scenes b')).toHaveCount(0);
   expect(outside).toEqual([]);
 });
 
-test('a damaged link opens the normal box', async ({ page }) => {
+test('a damaged link opens the normal board', async ({ page }) => {
   for (const hash of ['#r=AAAA', '#r=', '#r=%3Cscript%3E']) {
     await page.goto('about:blank');
     await page.goto(`/editor.html${hash}`);
-    await expect(button(page, 'Create video')).toBeVisible();
-    await expect(page.locator('#count')).toHaveText('Example shown');
+    await expect(page.locator('h1')).toHaveText('Whose style do you want to copy?');
+    await expect(page.locator('#picker')).toBeVisible();
   }
 });
 
@@ -265,6 +261,7 @@ test('layout: no sideways scrolling at any width', async ({ page }) => {
 test('Get more voices explains Voicebox and copies the command', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await open(page);
+  await openOptions(page);
   await button(page, 'Get more voices').click();
   await expect(page.getByRole('dialog', { name: 'Get more voices' })).toBeVisible();
   await button(page, 'Copy the command').click();

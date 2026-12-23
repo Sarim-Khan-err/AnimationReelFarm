@@ -9,7 +9,7 @@ export const addressOf = ({ kind, id }) => `./${kind}.html?id=${id}`;
 export const boardOf = ({ kind, id }) => `./editor.html?${kind}=${id}`; // with this one already chosen
 export const short = (number) =>
   new Intl.NumberFormat('en', { notation: 'compact', maximumSignificantDigits: 3 }).format(number);
-const MANY = 1000; // fewer likes say nothing about a creator
+export const MANY = 1000; // fewer likes say nothing about a creator
 export const count = (number, thing) => `${number.toLocaleString('en')} ${thing}${number === 1 ? '' : 's'}`;
 const day = (date) =>
   new Intl.DateTimeFormat('en', { timeZone: 'UTC', day: 'numeric', month: 'short', year: 'numeric' }).format(
@@ -39,19 +39,19 @@ export function cover(category) {
   return element('li', {}, link);
 }
 
-// What stands under a frame: a name, a fact and a way on. Everything in the frame belongs to the platform.
-function under({ href, title, fact, outside }) {
+// What a card opens: its link => { creator, video }. A press on the card opens a window of ours, see window.js. The link
+// itself leads to our page about the creator, for a new tab and for everybody without the window.
+export const behind = new WeakMap();
+
+// What stands under a frame: a name and a fact. The link covers the frame too, so nobody lands on the platform by accident.
+function under({ href, title, fact }) {
   const words = element(
     'span',
     { className: 'who' },
     element('b', { dir: 'auto' }, title),
     ...(fact ? [element('small', {}, fact)] : []),
   );
-  const link = element('a', { className: 'under', href }, words, icon(outside ? 'out' : 'next'));
-  if (outside) {
-    Object.assign(link, { target: '_blank', rel: 'noopener' });
-    words.append(element('span', { className: 'offscreen' }, '(opens a new tab)'));
-  }
+  const link = element('a', { className: 'under', href }, words, icon('next'));
   return link;
 }
 // The profile of a creator, with the way to our page about them.
@@ -59,12 +59,14 @@ export function creatorCard(creator) {
   const { id, name, likes, category } = creator;
   const fact = [category?.name, likes >= MANY && `${short(likes)} likes on one video`].filter(Boolean).join(' · ');
   const way = under({ href: addressOf({ kind: 'creator', id }), title: name, fact });
+  behind.set(way, { creator });
   return element('li', { className: 'card' }, profileFrame(creator), way);
 }
 export function videoCard({ video, by }) {
-  const { url, title, likes, posted } = video;
+  const { title, likes, posted } = video;
   const fact = [likes >= MANY && `${short(likes)} likes`, posted && day(posted)].filter(Boolean).join(' · ');
-  const way = under({ href: url, title, fact, outside: true });
+  const way = under({ href: addressOf({ kind: 'creator', id: by.id }), title, fact });
+  behind.set(way, { creator: by, video });
   return element('li', { className: 'card' }, videoFrame({ video, by }), way);
 }
 export const isSafe = ({ video }) => /^https:\/\//.test(video.url) && video.framed !== false;

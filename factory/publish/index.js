@@ -159,6 +159,7 @@ function front({ number, entries, profiles, placed }) {
         seconds: { min: entry.style.story.seconds.min, max: entry.style.story.seconds.max },
         colours: coloursOf(entry),
         renderer: entry.style.recipe.renderer?.fit ? entry.style.recipe.renderer.id : undefined,
+        pictures: entry.style.recipe.pictures,
         art: (entry.art ?? []).slice(0, ART_ON_THE_FRONT).map(({ path, film, small, shows, width, height }) => ({
           path,
           film: film?.path,

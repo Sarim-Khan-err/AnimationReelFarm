@@ -65,6 +65,10 @@
         "voice": {
           "$ref": "common.schema.json#/$defs/voice"
         },
+        "speaker": {
+          "$ref": "common.schema.json#/$defs/slug",
+          "description": "The built-in voice that fits best. Any voice will do when it is missing."
+        },
         "captions": {
           "type": "boolean"
         },

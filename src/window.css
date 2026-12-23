@@ -1,0 +1,144 @@
+/* The window of a card: what the platform shows on the left, and what to do with it on the right. */
+#window {
+  width: min(920px, 100% - 32px);
+  max-height: min(760px, 100dvh - 32px);
+  padding: 24px;
+  border-radius: 24px;
+  overflow: auto;
+}
+#window[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+#window .close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 1;
+}
+.shown {
+  --round: 16px;
+  clip-path: inset(0 round var(--round)); /* in a dialog, Chrome forgets the round corners of a frame */
+  position: sticky;
+  top: 0;
+}
+#window .side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+#window h2 {
+  margin: 0;
+  padding-right: 64px;
+  font-size: 24px;
+  overflow-wrap: anywhere;
+}
+#window .facts {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+#window .tells {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 22px;
+}
+#window .big:not(.mid) {
+  margin-top: 16px;
+}
+#window :is(.big, .mid) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  text-decoration: none;
+}
+#window [hidden] {
+  display: none;
+}
+#window .mid svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+#window .pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+#window h3 {
+  margin: 20px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+.plays {
+  display: grid;
+  gap: 2px;
+  margin-inline: -8px;
+}
+.plays button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  text-align: left;
+  font-size: 14px;
+  line-height: 20px;
+}
+.plays button:hover {
+  background: var(--quieter);
+}
+.plays button[aria-pressed='true'] {
+  background: var(--quiet);
+}
+.plays svg {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  border-radius: 50%;
+  background: var(--quiet);
+  fill: currentColor;
+  stroke: none;
+}
+.plays .who {
+  display: grid;
+  min-width: 0;
+}
+.plays .who > * {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.plays b {
+  font-weight: 500;
+}
+.plays small {
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 760px) {
+  #window[open] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 16px;
+  }
+  .shown {
+    position: static;
+    margin-top: 44px;
+  }
+  #window .close {
+    top: 14px;
+    right: 16px;
+  }
+}
