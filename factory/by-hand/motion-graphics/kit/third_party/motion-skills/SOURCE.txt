@@ -1,0 +1,3 @@
+https://github.com/iart-ai/motion-skills
+commit eaa73411fc299ef205c89ada88f0d74f018378d1
+MIT, see LICENSE. The folders skills/animation-principles and skills/motion-art-direction, unchanged.

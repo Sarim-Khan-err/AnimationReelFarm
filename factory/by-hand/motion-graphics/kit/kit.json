@@ -1,0 +1,111 @@
+{
+  "schema": "kit/1",
+  "about": "Turns one text file into a vertical video with glowing lines, app and phone motion or huge moving words, with voice, captions, music and sounds. Everything runs on your computer.",
+  "shared": [
+    "explainer-engine"
+  ],
+  "needs": [
+    "Node 20 or newer",
+    "ffmpeg",
+    "Chrome, or the Chromium that playwright-core installs",
+    "About 90 MB for the voice, loaded once"
+  ],
+  "tools": [
+    {
+      "name": "explainer-video",
+      "url": "https://github.com/doorlessai/explainer-video",
+      "licence": "MIT",
+      "use": "Its engine draws every frame and makes the video file. The style swiss-kinetic comes from it.",
+      "commit": "54a75ec737d3f184998b5efeff1e823d6253c048",
+      "copied": "engine/styles/swiss-kinetic"
+    },
+    {
+      "name": "motion-skills",
+      "url": "https://github.com/iart-ai/motion-skills",
+      "licence": "MIT",
+      "use": "Two skills for agents about timing and the look of motion. The numbers for coming in, leaving and rows are from there.",
+      "commit": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "copied": "third_party/motion-skills"
+    },
+    {
+      "name": "Three.js",
+      "url": "https://github.com/mrdoob/three.js",
+      "licence": "MIT",
+      "use": "Draws the phone in three dimensions. npm installs it."
+    },
+    {
+      "name": "Kokoro (kokoro-js)",
+      "url": "https://github.com/hexgrad/kokoro",
+      "licence": "Apache-2.0",
+      "use": "The voice. It runs on your computer and is loaded once."
+    },
+    {
+      "name": "ffmpeg",
+      "url": "https://ffmpeg.org",
+      "licence": "LGPL or GPL",
+      "use": "Puts the picture and the sound into one file. You install it yourself."
+    },
+    {
+      "name": "Fontsource letters",
+      "url": "https://github.com/fontsource/font-files",
+      "licence": "OFL-1.1",
+      "use": "Lora, Marcellus, Cormorant Garamond, Poppins, Figtree, Amiri Quran and JetBrains Mono. The licence texts lie beside them."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Animation principles",
+      "url": "https://github.com/iart-ai/motion-skills/tree/main/skills/animation-principles",
+      "kind": "repo",
+      "by": "iart.ai",
+      "teaches": "How long things take to come and go, the curves, and how far apart rows start."
+    },
+    {
+      "title": "motionmaxxing",
+      "url": "https://github.com/Tejashmakwana/motionmaxxing",
+      "kind": "repo",
+      "by": "Tejash Makwana",
+      "teaches": "Words come 2 to 12 frames apart and a voice says 2.5 to 3 words a second. We took numbers only, because it brings GSAP."
+    },
+    {
+      "title": "Text licence of the Tanzil Project",
+      "url": "https://tanzil.net/docs/text_license",
+      "kind": "docs",
+      "by": "Tanzil Project",
+      "teaches": "The Arabic text may be copied exactly, never changed, and tanzil.net has to be named."
+    },
+    {
+      "title": "Remotion licence",
+      "url": "https://github.com/remotion-dev/remotion/blob/main/LICENSE.md",
+      "kind": "docs",
+      "by": "Remotion",
+      "teaches": "Who may use Remotion for free and which companies have to pay. This is why the kit does not use it."
+    },
+    {
+      "title": "Standard GSAP licence",
+      "url": "https://gsap.com/community/standard-license/",
+      "kind": "docs",
+      "by": "GreenSock",
+      "teaches": "GSAP costs nothing for most work but is not open source. This is why the kit moves things with its own code."
+    },
+    {
+      "title": "HyperFrames",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "kind": "repo",
+      "by": "HeyGen",
+      "teaches": "Another free way from web pages to video, what it needs, and when it is the better choice."
+    },
+    {
+      "title": "Delete photos on your iPhone or iPad",
+      "url": "https://support.apple.com/en-us/104967",
+      "kind": "docs",
+      "by": "Apple",
+      "teaches": "Deleted photos stay in Recently Deleted for 30 days. The example storage-full says this."
+    }
+  ],
+  "tested": {
+    "on": "2026-12-23",
+    "how": "On a Mac with Node and Chrome. All five examples of our own styles were rendered to the end (9 to 22 seconds, 1080 by 1920, 30 frames a second) and frames of each were looked at. The check found no words that touch. The film with a verse is silent. The verse program was tried on 10 verses: it saved 8 and stopped at 95:1 and 97:1, where the sources differ, and make.mjs refused a verse that was changed by hand.",
+    "not": "Windows and Linux. A real recitation: only the sound path was tried, with a plain tone. The timing of the voice was measured per sentence, not per word, and nobody has listened to the films from start to end. The Arabic was compared by program and not read by a person who knows it. HyperFrames and Remotion were not tried."
+  }
+}

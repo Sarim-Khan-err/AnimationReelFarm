@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Glow lines</title>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+  import { createRng, noise2D } from '/core/runtime/motion.js';
+  import { drawCaption, openProject, openStage, outCubic, report } from '/lib/film.js';
+  import { planScenes, planSounds, planThings } from '/lib/things.js';
+  import { SHAPES } from '/styles/glow-lines/shapes.js';
+  import { LOOKS, paintGround } from '/styles/glow-lines/looks.js';
+
+  try {
+    const project = await openProject([
+      ['Lora', 'lora-500.woff2', '500'], ['Lora', 'lora-600.woff2', '600'], ['Lora', 'lora-500-italic.woff2', '500', 'italic'],
+      ['Marcellus', 'marcellus-400.woff2'],
+      ['Cormorant Garamond', 'cormorant-garamond-500.woff2', '500'], ['Cormorant Garamond', 'cormorant-garamond-600-italic.woff2', '600', 'italic'],
+      ['Poppins', 'poppins-400.woff2'], ['Poppins', 'poppins-700.woff2', '700'],
+      ['Amiri Quran', 'amiri-quran-arabic.woff2'],
+    ]);
+    const { film, timing } = project;
+    const look = { ...LOOKS[film.look ?? 'emerald'], ...film.colours };
+    const stage = openStage(film, timing, { bg: look.ground[1] });
+    const { W, H, ctx } = stage;
+    const colour = (name) => look[name] ?? name;
+
+    const scenes = planScenes(film, timing);
+    const at = planThings(scenes, SHAPES);
+    window.EV.push(...planSounds(scenes, 'shimmer'));
+
+    // Lines are drawn on their own layer. The glow is the same layer, small and blurred, added on top
+    const layer = new OffscreenCanvas(W, H);
+    const lines = layer.getContext('2d');
+    const small = new OffscreenCanvas(W / 4, H / 4);
+    const s = small.getContext('2d');
+    const soft = new OffscreenCanvas(W / 4, H / 4);
+    const f = soft.getContext('2d');
+    // The ground never changes, so it is painted once
+    const ground = new OffscreenCanvas(W, H);
+    paintGround(ground.getContext('2d'), W, H, look);
+    const dust = Array.from({ length: look.dust }, (_, i) => {
+      const rnd = createRng(100 + i * 7);
+      return { x: rnd() * W, y: rnd() * H, r: 0.8 + rnd() ** 3 * 3.2, v: 4 + rnd() * 10, p: rnd() * 6.28, a: 0.12 + rnd() * 0.4 };
+    });
+    // Halftone: a grid of holes, so that the glow falls apart into dots
+    let holes = null;
+    if (look.halftone) {
+      const step = look.halftone;
+      const tile = new OffscreenCanvas(step, step);
+      const c = tile.getContext('2d');
+      c.fillStyle = '#fff';
+      c.beginPath();
+      c.arc(step / 2, step / 2, step * 0.27, 0, 7);
+      c.fill();
+      holes = ctx.createPattern(tile, 'repeat');
+    }
+    const veil = new OffscreenCanvas(W, H);
+    const v = veil.getContext('2d');
+
+    function rays(t) {
+      if (!look.rays) return;
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < 6; i++) {
+        const sway = noise2D(t * 0.12, i * 3.1, 9) * 60;
+        const top = W * (0.12 + i * 0.152) + sway;
+        const foot = W / 2 + (top - W / 2) * 2.5 + sway * 2;
+        const wide = 60 + 34 * noise2D(i * 1.7, t * 0.1, 3);
+        const g = ctx.createLinearGradient(0, 0, 0, H * 0.62);
+        const a = 0.13 + 0.05 * noise2D(t * 0.3, i * 9.3, 5);
+        g.addColorStop(0, look.rays + Math.round(a * 255).toString(16).padStart(2, '0'));
+        g.addColorStop(1, look.rays + '00');
+        ctx.fillStyle = g;
+        ctx.filter = 'blur(14px)';
+        ctx.beginPath();
+        ctx.moveTo(top - wide * 0.4, -20);
+        ctx.lineTo(top + wide * 0.4, -20);
+        ctx.lineTo(foot + wide * 2.4, H * 0.64);
+        ctx.lineTo(foot - wide * 2.4, H * 0.64);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // A verse stands whole and still, exactly as it came from the source. It only fades in and out. No effect touches its letters
+    const verses = scenes.some((x) => x.verse) ? await project.read('verses.json') : {};
+    function drawVerse(t, scene) {
+      const verse = verses[scene.verse];
+      const alpha = Math.min(outCubic((t - scene.start) / 0.9), outCubic((scene.end - t) / 0.5 + (scene === scenes.at(-1) ? 1 : 0)));
+      const wrap = (text, font, width) => {
+        ctx.font = font;
+        const rows = [''];
+        for (const word of text.split(' ')) {
+          const longer = rows.at(-1) ? `${rows.at(-1)} ${word}` : word;
+          if (ctx.measureText(longer).width <= width || !rows.at(-1)) rows[rows.length - 1] = longer;
+          else rows.push(word);
+        }
+        return rows;
+      };
+      let size = 92;
+      let rows;
+      while ((rows = wrap(verse.arabic, `${size}px "Amiri Quran"`, 880)).length * size * 2 > 760 && size > 44) size -= 4;
+      let small = 50;
+      let english;
+      while ((english = wrap(verse.translation, `500 ${small}px "Cormorant Garamond"`, 860)).length * small * 1.3 > 440 && small > 34) small -= 2;
+      const high = rows.length * size * 2 + 60 + english.length * small * 1.3;
+      let y = H * 0.44 - high / 2 + size;
+      const write = (text, at, px, family, color, weight = 400, letterSpacing = 0) => stage.drawText(text, W / 2, at, { size: px, family, weight, color, alpha, align: 'center', baseline: 'middle', role: 'verse', letterSpacing });
+      for (const row of rows) {
+        write(row, y, size, 'Amiri Quran', look.ink);
+        y += size * 2;
+      }
+      y += 60 - size + small * 0.65;
+      for (const row of english) {
+        write(row, y, small, 'Cormorant Garamond', look.ink, 500);
+        y += small * 1.3;
+      }
+      write(`${verse.chapter} ${verse.key}`, y + 40, 40, 'Marcellus', look.gold, 400, 2);
+      write(`Translation: ${verse.translator}`, y + 92, 28, 'Marcellus', look.silver);
+      write(`Arabic text: ${verse.source}`, y + 132, 28, 'Marcellus', look.silver);
+    }
+
+    stage.start((t) => {
+      ctx.drawImage(ground, 0, 0);
+      rays(t);
+      for (const d of dust) {
+        const y = (((d.y - d.v * t) % H) + H) % H;
+        ctx.globalAlpha = d.a * (0.55 + 0.45 * Math.sin(t * 1.3 + d.p));
+        ctx.fillStyle = look.dustColour;
+        ctx.beginPath();
+        ctx.arc(d.x + Math.sin(t * 0.4 + d.p) * 9, y, d.r, 0, 7);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      lines.setTransform(1, 0, 0, 1, 0, 0);
+      lines.globalAlpha = 1;
+      lines.clearRect(0, 0, W, H);
+      const { scene, card, things } = at(t);
+      const cx = W / 2;
+      const cy = H * (film.centre ?? (look.captions === 'top' ? 0.56 : 0.44));
+      const texts = [];
+      for (const state of things) {
+        lines.save();
+        lines.globalAlpha = state.alpha;
+        lines.translate(cx + (state.x ?? 0), cy + (state.y ?? 0));
+        lines.rotate(((state.turn ?? 0) + (state.spin ?? 0) * t) * (Math.PI / 180));
+        lines.lineCap = lines.lineJoin = 'round';
+        lines.strokeStyle = lines.fillStyle = colour(state.colour ?? 'gold');
+        lines.lineWidth = state.width ?? look.line;
+        SHAPES[state.shape].draw({ g: lines, state, t, colour, look, project, texts, x: cx + (state.x ?? 0), y: cy + (state.y ?? 0) });
+        lines.restore();
+      }
+
+      // Two sizes of glow: a tight one that makes the line bright, a wide one that lights the dark around it
+      s.clearRect(0, 0, W / 4, H / 4);
+      s.drawImage(layer, 0, 0, W / 4, H / 4);
+      for (const [blur, power] of look.glow) {
+        f.clearRect(0, 0, W / 4, H / 4);
+        f.filter = `blur(${blur}px)`;
+        f.drawImage(small, 0, 0);
+        f.filter = 'none';
+        if (holes && blur > 3) {
+          v.globalCompositeOperation = 'source-over';
+          v.clearRect(0, 0, W, H);
+          v.drawImage(soft, 0, 0, W, H);
+          v.globalCompositeOperation = 'destination-in';
+          v.fillStyle = holes;
+          v.fillRect(0, 0, W, H);
+        }
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        for (let left = power; left > 0; left -= 1) {
+          ctx.globalAlpha = Math.min(1, left);
+          ctx.drawImage(holes && blur > 3 ? veil : soft, 0, 0, W, H);
+        }
+        ctx.restore();
+      }
+      ctx.drawImage(layer, 0, 0);
+
+      for (const words of texts) stage.drawText(words.text, words.x, words.y, { align: 'center', baseline: 'middle', role: 'label', ...words.opts });
+
+      if (scene.verse) drawVerse(t, scene);
+      if (card) drawCaption(stage, t, card, { ...look.caption, box: look.gold, y: H * (scene.words_at ?? film.words_at ?? (look.captions === 'top' ? 0.19 : 0.745)) });
+    });
+  } catch (error) {
+    report(error);
+  }
+</script>
+</body>
+</html>

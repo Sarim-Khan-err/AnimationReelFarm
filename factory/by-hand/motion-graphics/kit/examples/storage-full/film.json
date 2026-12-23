@@ -1,0 +1,159 @@
+{
+  "title": "Your phone is full",
+  "style": "app-demo",
+  "look": "grid",
+  "voice": "am_fenrir",
+  "speed": 1.05,
+  "music": "steady",
+  "scenes": [
+    {
+      "say": "Your phone is *full* again.",
+      "draw": [
+        {
+          "id": "gb",
+          "shape": "counter",
+          "from": {
+            "value": 96
+          },
+          "value": 127,
+          "of": 128,
+          "after": " GB",
+          "label": "used of 128 GB, on an example phone",
+          "tone": "red",
+          "y": -60,
+          "over": 1.3,
+          "sound": "hit"
+        }
+      ]
+    },
+    {
+      "say": "It is not your *photos*.",
+      "draw": [
+        {
+          "id": "gb",
+          "y": -345,
+          "size": 0.72,
+          "over": 0.7,
+          "sound": "whoosh"
+        },
+        {
+          "id": "list",
+          "shape": "window",
+          "title": "Storage",
+          "y": 240,
+          "h": 760,
+          "wait": 0.25,
+          "over": 0.6,
+          "on": 0,
+          "rows": [
+            {
+              "icon": "photo",
+              "text": "Photos",
+              "note": "31 GB"
+            },
+            {
+              "icon": "app",
+              "text": "Apps",
+              "note": "28 GB"
+            },
+            {
+              "icon": "chat",
+              "text": "Messages",
+              "note": "22 GB"
+            },
+            {
+              "icon": "bin",
+              "text": "Recently deleted",
+              "note": "46 GB",
+              "tone": "yellow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "say": "It is the photos you *already deleted*.",
+      "draw": [
+        {
+          "id": "list",
+          "from": {
+            "on": 1
+          },
+          "on": 4,
+          "over": 1.5,
+          "sound": "tick"
+        }
+      ]
+    },
+    {
+      "say": "They wait there for *thirty days*.",
+      "draw": [
+        {
+          "id": "list",
+          "on": 4
+        },
+        {
+          "id": "cursor",
+          "shape": "cursor",
+          "from": {
+            "x": 620,
+            "y": 820,
+            "press": 0
+          },
+          "x": 250,
+          "y": 520,
+          "over": 1.4,
+          "sound": false
+        }
+      ]
+    },
+    {
+      "say": "Empty that folder *once*.",
+      "seconds": 2.4,
+      "draw": [
+        {
+          "id": "cursor",
+          "press": 1,
+          "over": 0.45,
+          "even": true,
+          "sound": "click"
+        },
+        {
+          "id": "list",
+          "gone": 4,
+          "from": {
+            "gone": 3,
+            "on": 4
+          },
+          "on": 5,
+          "wait": 0.45,
+          "over": 0.6
+        },
+        {
+          "id": "gb",
+          "value": 81,
+          "tone": "green",
+          "wait": 0.5,
+          "over": 1.5,
+          "sound": "whoosh"
+        }
+      ]
+    },
+    {
+      "say": "Forty-six gigabytes, back *in one tap*.",
+      "hide": [
+        "cursor",
+        "list"
+      ],
+      "draw": [
+        {
+          "id": "gb",
+          "y": -60,
+          "size": 1,
+          "over": 0.8,
+          "sound": "shimmer"
+        }
+      ]
+    }
+  ]
+}

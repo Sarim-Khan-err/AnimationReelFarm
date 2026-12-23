@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>App demo</title>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+  import { drawCaption, openProject, openStage, report } from '/lib/film.js';
+  import { planScenes, planSounds, planThings } from '/lib/things.js';
+  import { PARTS } from '/styles/app-demo/parts.js';
+
+  const LOOKS = {
+    // Near black with a faint grid. The words are on top, and the key words lie in a blue selection box
+    grid: { ground: '#101011', line: 'rgba(255,255,255,.035)', step: 48, captions: 'top', caption: { size: 92, family: 'Figtree', weight: 800, ink: '#FFFFFF', key: '#FFFFFF', kind: 'select' } },
+    // Nothing but the product. The words are below, and one of them is blue
+    plain: { ground: '#0F0F0D', line: null, captions: 'bottom', caption: { size: 90, family: 'Figtree', weight: 800, ink: '#F4F2EA', key: '#5B9BFF', kind: 'glow' } },
+    // The same on paper white
+    light: { ground: '#F5F4F0', line: 'rgba(0,0,0,.05)', step: 48, captions: 'top', caption: { size: 92, family: 'Figtree', weight: 800, ink: '#17171A', key: '#FFFFFF', kind: 'select' } },
+  };
+
+  try {
+    const project = await openProject([
+      ['Figtree', 'figtree-600.woff2', '600'], ['Figtree', 'figtree-800.woff2', '800'], ['JetBrains Mono', 'jetbrains-mono-500.woff2', '500'],
+    ]);
+    const { film, timing } = project;
+    const look = { ...LOOKS[film.look ?? 'grid'], blue: '#2F62D9', edge: '#4F8BFF', ...film.colours };
+    look.light = film.look === 'light';
+    const stage = openStage(film, timing, { bg: look.ground });
+    const { W, H, ctx } = stage;
+    const scenes = planScenes(film, timing, film.most_words ?? 6);
+    const at = planThings(scenes, PARTS);
+    window.EV.push(...planSounds(scenes, 'pop'));
+
+    stage.start((t) => {
+      ctx.fillStyle = look.ground;
+      ctx.fillRect(0, 0, W, H);
+      if (look.line) {
+        // The grid moves slowly, so that a held picture still lives
+        const shift = (t * 7) % look.step;
+        ctx.strokeStyle = look.line;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let x = -look.step + shift; x < W + look.step; x += look.step) (ctx.moveTo(x, 0), ctx.lineTo(x, H));
+        for (let y = -look.step + shift; y < H + look.step; y += look.step) (ctx.moveTo(0, y), ctx.lineTo(W, y));
+        ctx.stroke();
+      }
+      const { scene, card, things } = at(t);
+      const cx = W / 2;
+      const cy = H * (film.centre ?? (look.captions === 'top' ? 0.58 : 0.42));
+      // The cursor is always in front
+      for (const state of [...things].sort((a, b) => (a.shape === 'cursor') - (b.shape === 'cursor'))) {
+        ctx.save();
+        ctx.globalAlpha = state.alpha;
+        ctx.translate(cx + (state.x ?? 0), cy + (state.y ?? 0));
+        const s = state.size ?? 1;
+        ctx.scale(s, s);
+        PARTS[state.shape].draw({ g: ctx, stage, state, t, look });
+        ctx.restore();
+      }
+      if (card) drawCaption(stage, t, card, { ...look.caption, box: look.blue, boxEdge: look.edge, y: H * (scene.words_at ?? film.words_at ?? (look.captions === 'top' ? 0.19 : 0.76)) });
+    });
+  } catch (error) {
+    report(error);
+  }
+</script>
+</body>
+</html>

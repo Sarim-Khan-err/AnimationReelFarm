@@ -1,0 +1,182 @@
+{
+  "title": "A flower from one line",
+  "style": "glow-lines",
+  "look": "emerald",
+  "voice": "am_fenrir",
+  "speed": 0.95,
+  "music": "glow",
+  "scenes": [
+    {
+      "say": "How do you draw a *perfect flower* without lifting the pen?",
+      "pause": 0.3,
+      "draw": [
+        {
+          "id": "flower",
+          "shape": "fold",
+          "folds": 12,
+          "skip": 5,
+          "size": 420,
+          "from": {
+            "draw": 1,
+            "alpha": 1
+          },
+          "draw": 0,
+          "wait": 0.9,
+          "over": 2.4,
+          "sound": "whoosh"
+        },
+        {
+          "id": "ring",
+          "shape": "circle",
+          "size": 420,
+          "count": 12,
+          "every": 5,
+          "lit": 1,
+          "colour": "gold",
+          "line": false,
+          "mark": 12,
+          "wait": 1.6
+        }
+      ]
+    },
+    {
+      "say": "Use *one line*.",
+      "pause": 0.3,
+      "draw": [
+        {
+          "id": "flower",
+          "draw": 0.0833,
+          "wait": 0,
+          "over": 1.2,
+          "sound": "shimmer"
+        },
+        {
+          "id": "ring",
+          "lit": 2,
+          "wait": 0,
+          "over": 1.2
+        }
+      ]
+    },
+    {
+      "say": "Bend it the same way *twelve times*.",
+      "seconds": 4.6,
+      "draw": [
+        {
+          "id": "flower",
+          "draw": 0.62,
+          "over": 4.9,
+          "even": true
+        },
+        {
+          "id": "ring",
+          "lit": 8.44,
+          "over": 4.9,
+          "even": true
+        },
+        {
+          "id": "count",
+          "shape": "number",
+          "from": {
+            "value": 1
+          },
+          "value": 7.44,
+          "over": 4.9,
+          "even": true,
+          "size": 120,
+          "sound": false
+        }
+      ]
+    },
+    {
+      "say": "Each fold *crosses* the last one.",
+      "seconds": 3,
+      "draw": [
+        {
+          "id": "flower",
+          "draw": 1,
+          "over": 3.2,
+          "even": true
+        },
+        {
+          "id": "ring",
+          "lit": 12,
+          "over": 3.2,
+          "even": true
+        },
+        {
+          "id": "count",
+          "value": 12,
+          "over": 3.2,
+          "even": true
+        }
+      ]
+    },
+    {
+      "say": "Slowly, the empty middle becomes *a star*.",
+      "pause": 0.3,
+      "hide": [
+        "count"
+      ],
+      "draw": [
+        {
+          "id": "flower",
+          "heart": 1,
+          "turn": 15,
+          "over": 2.4,
+          "even": false
+        },
+        {
+          "id": "ring",
+          "alpha": 0
+        }
+      ]
+    },
+    {
+      "say": "It looks *planned* from above.",
+      "draw": [
+        {
+          "id": "flower",
+          "size": 310,
+          "turn": 45,
+          "heart": 0.25,
+          "over": 1.6
+        },
+        {
+          "id": "frame",
+          "shape": "circle",
+          "size": 420,
+          "colour": "teal",
+          "width": 3
+        },
+        {
+          "id": "outer",
+          "shape": "star",
+          "points": 24,
+          "skip": 7,
+          "size": 420,
+          "colour": "teal",
+          "width": 2,
+          "alpha": 0.5
+        }
+      ]
+    },
+    {
+      "say": "But the line only ever knew *its next turn*.",
+      "hide": [
+        "frame",
+        "outer"
+      ],
+      "draw": [
+        {
+          "id": "flower",
+          "size": 420,
+          "turn": 60,
+          "heart": 0,
+          "runner": 0.4167,
+          "over": 3.6
+        }
+      ]
+    }
+  ]
+}
