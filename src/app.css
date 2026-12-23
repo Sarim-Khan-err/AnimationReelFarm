@@ -1,0 +1,680 @@
+/* The directory: the homepage and the lists. Its frame is in shell.css, and colours come from src/design/. Distances are
+   steps of 8 pixels: 8 inside a group, 16 between things, 24 around, 72 between the parts of a page. */
+.app {
+  --gap: 16px;
+  --edge: 40px;
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+}
+.app main {
+  display: block;
+  width: auto;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 var(--edge) 120px;
+}
+.app :is(ul, ol) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.app [hidden] {
+  display: none !important;
+}
+.app main h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-align: left;
+}
+.app h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.app .sub {
+  max-width: none;
+  margin: 4px 0 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--muted);
+}
+.app :is(b, strong) {
+  font-weight: 500;
+}
+.app small {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted);
+}
+.remark {
+  margin: 0;
+  color: var(--muted);
+}
+.app section {
+  margin-top: 72px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 32px;
+  margin-bottom: 20px;
+}
+.row > :last-child:not(h2) {
+  margin-left: auto;
+}
+.row .remark {
+  padding-top: 3px;
+}
+.row > a {
+  flex: none;
+  color: var(--muted);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.row > a:hover {
+  color: var(--text);
+}
+
+/* ---------- buttons ---------- */
+.app :is(.big, .mid) {
+  transition:
+    background-color 0.2s,
+    transform 0.4s var(--glide);
+}
+.app :is(.big, .mid) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  margin: 0;
+  padding: 0 20px;
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.app .big {
+  background: var(--brand);
+  box-shadow: inset 0 -2px 0 var(--brand-edge);
+}
+.app .big:hover {
+  background: var(--brand-hover);
+  box-shadow: inset 0 -2px 0 var(--brand-edge);
+}
+.app .mid {
+  background: var(--strong);
+  color: var(--on-strong);
+}
+.app .mid:hover {
+  background: var(--strong-hover);
+}
+.app .mid.quiet {
+  background: var(--quiet);
+  color: var(--text);
+}
+.app .mid.quiet:hover {
+  background: var(--louder);
+}
+.app :is(.big, .mid) svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+/* ---------- pieces ---------- */
+.chips {
+  display: flex;
+  gap: 8px;
+}
+.chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: none;
+  color: inherit;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.chip:hover {
+  background: var(--quiet);
+}
+.chip[aria-pressed='true'] {
+  border-color: var(--text);
+  background: var(--strong);
+  color: var(--on-strong);
+}
+/* A row that scrolls sideways. It fades out where it goes on, and its buttons are there. */
+@property --left {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --right {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+.rail {
+  position: relative;
+}
+.rail > :first-child {
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 var(--left) calc(100% - var(--right)), transparent);
+  mask: linear-gradient(90deg, transparent, #000 var(--left) calc(100% - var(--right)), transparent);
+  transition:
+    --left 0.3s,
+    --right 0.3s;
+}
+.rail > .before {
+  --left: 120px;
+}
+.rail > .after {
+  --right: 120px;
+}
+.rail > .round {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  translate: 0 -50%;
+  background: var(--raised);
+  box-shadow:
+    0 0 0 1px var(--line),
+    var(--lift);
+}
+.rail > .back {
+  left: -16px;
+}
+.rail > .next {
+  right: -16px;
+}
+@media (hover: none) {
+  .rail > .round {
+    display: none !important;
+  }
+}
+
+/* ---------- what the platform shows ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px var(--gap);
+}
+.app .rail > .cards {
+  --left: 0px;
+  --right: 0px;
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 3 * var(--gap)) / 4);
+}
+.card {
+  position: relative;
+  min-width: 0;
+}
+/* The link under a frame covers the frame too. A press anywhere on the card opens its window. */
+.card > .under::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 16px;
+}
+.under {
+  display: flex;
+  flex-wrap: nowrap; /* the editor has a row of the same name that may wrap */
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 8px;
+}
+.under > svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  stroke: var(--muted);
+  stroke-width: 1.6;
+  transition:
+    transform 0.4s var(--glide),
+    stroke 0.2s;
+}
+.under:hover > svg {
+  stroke: var(--text);
+  transform: translateX(3px);
+}
+
+/* ---------- home ---------- */
+.hero {
+  max-width: 720px;
+  margin: 0 auto;
+  padding-top: 72px;
+  text-align: center;
+}
+.app main .hero h1 {
+  font-size: 44px;
+  line-height: 52px;
+  letter-spacing: -0.025em;
+  text-align: center;
+  text-wrap: balance;
+}
+.app .hero .sub {
+  margin-top: 12px;
+}
+/* What somebody gets here, in three lines. */
+#powers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 40px;
+  max-width: 960px;
+  margin: 56px auto 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+  text-wrap: pretty;
+}
+#powers b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  #powers {
+    grid-template-columns: none;
+    gap: 16px;
+    margin-top: 32px;
+  }
+}
+.covers {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 32px var(--gap);
+}
+.cover {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--round);
+}
+.cover .thumb {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--round);
+}
+.cover .thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.cover img {
+  transition: transform 0.9s var(--glide);
+}
+.cover .words {
+  display: grid;
+  margin-top: 12px;
+}
+.cover .about {
+  display: none;
+}
+.all {
+  margin-top: 32px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px var(--gap);
+}
+.all .thumb {
+  aspect-ratio: 4/3;
+}
+.all .words {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.all .words small {
+  line-height: 20px;
+}
+.all .about {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin-top: 4px;
+  color: var(--muted);
+}
+@media (hover: hover) {
+  .cover:hover img {
+    transform: scale(1.03);
+  }
+}
+
+/* ---------- the box that starts a video ---------- */
+#composer {
+  margin-top: 32px;
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  background: var(--raised);
+  text-align: left;
+  transition: border-color 0.2s;
+}
+#composer:hover {
+  border-color: var(--field-line);
+}
+#composer:has(#idea:focus) {
+  border-color: var(--text);
+}
+#idea {
+  display: block;
+  field-sizing: content;
+  width: 100%;
+  min-height: 64px;
+  max-height: 240px;
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  font-size: 16px;
+  line-height: 24px;
+  resize: none;
+}
+#idea:focus {
+  outline: 0;
+}
+#need {
+  margin: 8px 0 0;
+  padding: 0 8px;
+  color: var(--bad);
+}
+#idea::placeholder {
+  color: var(--muted);
+}
+.tools {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+#pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: none;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: background-color 0.2s;
+}
+#pick:has(.thumb, .face) {
+  padding-left: 6px;
+}
+#pick:hover {
+  background: var(--quiet);
+}
+#pick .face {
+  --face: 28px;
+}
+#pick .thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+#pick svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+#pick {
+  anchor-name: --pick;
+}
+/* ---------- lists of creators ---------- */
+#browse {
+  padding-top: 20px;
+}
+#browse .sub {
+  margin-inline: 0;
+  text-align: left;
+}
+#browse section {
+  margin-top: 32px;
+}
+#browse section:not([hidden]) ~ section {
+  margin-top: 56px;
+}
+#browse section > h2 {
+  margin-bottom: 20px;
+}
+/* The tools of a list: its own search, the order, and the categories under them. */
+#tools {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) 1fr auto;
+  align-items: center;
+  gap: 16px 12px;
+  margin-top: 24px;
+}
+#tools label {
+  justify-self: end;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted);
+}
+#tools .rail {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.field,
+.pick {
+  position: relative;
+}
+:is(.field, .pick) > svg {
+  position: absolute;
+  top: 11px;
+  width: 18px;
+  height: 18px;
+  stroke: var(--muted);
+  stroke-width: 1.8;
+  pointer-events: none;
+}
+.field > svg {
+  left: 12px;
+}
+.pick > svg {
+  right: 12px;
+  width: 16px;
+  height: 16px;
+  top: 12px;
+}
+:is(.field input, .pick select) {
+  width: 100%;
+  height: 40px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--raised);
+  color: inherit;
+  letter-spacing: 0.01em;
+  transition: border-color 0.2s;
+}
+.field input {
+  padding: 0 12px 0 40px;
+}
+.pick select {
+  appearance: none;
+  padding: 0 36px 0 14px;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+:is(.field input, .pick select):hover {
+  border-color: var(--muted);
+}
+.field input:focus {
+  outline: 0;
+  border-color: var(--text);
+}
+.field input::placeholder {
+  color: var(--muted);
+}
+#none {
+  display: grid;
+  justify-items: center;
+  margin: 18vh 0 0;
+  text-align: center;
+}
+#none h2 {
+  margin: 0 0 4px;
+}
+#none p {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+/* ---------- problems ---------- */
+#problem {
+  max-width: 420px;
+  margin: 24vh auto;
+  text-align: center;
+}
+.app #problem h1 {
+  text-align: center;
+}
+#problem p {
+  margin: 4px 0 20px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--muted);
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1340px) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .app .rail > .cards {
+    grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
+  }
+}
+@media (max-width: 1180px) {
+  .app {
+    --edge: 24px;
+  }
+  .all {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .covers:not(.all) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* A profile needs 280px, or its name and its followers break into more lines. */
+@media (max-width: 1010px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .app .rail > .cards {
+    grid-auto-columns: calc((100% - var(--gap)) / 2);
+  }
+}
+@media (max-width: 760px) {
+  .app {
+    --edge: 16px;
+    --gap: 12px;
+  }
+  .app main {
+    padding-bottom: 120px;
+  }
+  .app section {
+    margin-top: 56px;
+  }
+  .hero {
+    padding-top: 32px;
+  }
+  .app main .hero h1 {
+    font-size: 32px;
+    line-height: 38px;
+  }
+  #idea {
+    min-height: 72px;
+  }
+  #tools {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  #tools .field {
+    grid-column: 1 / -1;
+  }
+  :is(.field input, .pick select) {
+    height: 44px;
+    font-size: 16px; /* smaller makes a phone zoom in */
+  }
+  .field > svg {
+    top: 13px;
+  }
+  .pick > svg {
+    top: 14px;
+  }
+  .rail > :first-child {
+    margin: 0 calc(-1 * var(--edge));
+    padding: 0 var(--edge);
+    scroll-padding: var(--edge);
+    scroll-snap-type: x proximity;
+  }
+  .rail > * > * {
+    scroll-snap-align: start;
+  }
+  .rail > :is(.before, .after) {
+    --left: 0px;
+    --right: 0px;
+  }
+  .app .rail > .cards {
+    grid-auto-columns: min(320px, 82%);
+  }
+  .rail > .round {
+    display: none;
+  }
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .covers:not(.all),
+  .all {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .all {
+    gap: 32px var(--gap);
+  }
+  .all .words {
+    display: grid;
+    gap: 0;
+  }
+}
+@media (forced-colors: active) {
+  .chip[aria-pressed='true'] {
+    outline: 2px solid;
+  }
+}

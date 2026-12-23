@@ -1,0 +1,110 @@
+{
+  "schema": "style/1",
+  "id": "st_jruqbalglyqslms4imb2mnt2sy",
+  "made": {
+    "at": "2026-12-23T10:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["ct_ul5l53aayqzsn5pfeul26hc6wu"]
+  },
+  "owner": "ct_ul5l53aayqzsn5pfeul26hc6wu",
+  "name": "Toy worlds",
+  "recipe": {
+    "pictures": ["drawn"],
+    "renderer": {
+      "id": "toy",
+      "settings": {},
+      "fit": 1
+    },
+    "voice": "narration",
+    "speaker": "bella",
+    "captions": true,
+    "music": true
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#6A3FC4"
+      },
+      {
+        "role": "ink",
+        "value": "#1B1238"
+      },
+      {
+        "role": "accent",
+        "value": "#F08A4B"
+      },
+      {
+        "role": "caption",
+        "value": "#FFFFFF"
+      },
+      {
+        "role": "highlight",
+        "value": "#FFD84D"
+      }
+    ],
+    "font": {
+      "family": "Gabarito",
+      "feel": "round and heavy"
+    },
+    "light": "Soft daylight from above, with a round shadow under the hero. Night scenes turn deep blue.",
+    "texture": "Smooth, matte plastic with thick, rounded edges.",
+    "motion": "Smooth at 30 frames a second. Objects pop in with a burst of confetti.",
+    "camera": "Drifts slowly around the set. A fast sideways blur leads into the next place.",
+    "captions": "Up to five words at a time, high in the frame, with the spoken word in the highlight colour."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "caption",
+        "size": 88,
+        "weight": 800
+      }
+    ],
+    "layout": [
+      "Keep the hero in the middle third and let objects float beside the head.",
+      "Use at most two objects in a scene.",
+      "Change the place when the idea changes.",
+      "Let the round ground fill the bottom quarter, where apps put their buttons."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 15,
+      "usual": 20,
+      "max": 60
+    },
+    "shot_seconds": 3,
+    "words_per_minute": 150,
+    "hook": "Open with a question about something people do every day.",
+    "beats": [
+      "Ask the question.",
+      "Show what happens inside.",
+      "Compare it to a simple object.",
+      "Show what changes it.",
+      "Come back to the everyday moment."
+    ],
+    "rules": [
+      "Put one idea in each sentence.",
+      "Name something that can be drawn in every line.",
+      "Check every fact before you write it."
+    ],
+    "avoid": ["Words that need a definition", "Sentences longer than twelve words"],
+    "example": "Why does coffee wake you up? As you stay awake, a chemical builds up in your brain. It signals that you need sleep. Imagine a key fitting a lock. Caffeine fits the same lock and blocks that message. When it wears off, you can feel sleepy again."
+  },
+  "prompts": {},
+  "assets": []
+}

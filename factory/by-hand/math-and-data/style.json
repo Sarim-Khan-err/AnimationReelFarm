@@ -1,0 +1,105 @@
+{
+  "schema": "style/1",
+  "id": "st_3hkcrtztfjpnfj3nq4zbz55tlm",
+  "made": {
+    "at": "2026-12-23T10:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["ct_xdgdh6yp5xfibshoxsvy52gbue"]
+  },
+  "owner": "ct_xdgdh6yp5xfibshoxsvy52gbue",
+  "name": "Math and data",
+  "recipe": {
+    "pictures": ["drawn"],
+    "renderer": {
+      "id": "diagram",
+      "settings": {},
+      "fit": 0
+    },
+    "voice": "narration",
+    "speaker": "emma",
+    "captions": true,
+    "music": true
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#15171C"
+      },
+      {
+        "role": "ink",
+        "value": "#FFFFFF"
+      },
+      {
+        "role": "accent",
+        "value": "#5FF0D0"
+      },
+      {
+        "role": "caption",
+        "value": "#FFFFFF"
+      },
+      {
+        "role": "highlight",
+        "value": "#FFD35C"
+      }
+    ],
+    "font": {
+      "family": "Geist",
+      "feel": "plain and exact"
+    },
+    "light": "None. The lines glow a little against the dark.",
+    "texture": "Clean, with a faint grid behind the drawing.",
+    "motion": "Lines draw themselves at an even speed, and points move as their formula says.",
+    "camera": "Still, or pulling back slowly to show the whole pattern.",
+    "captions": "Two short lines under the drawing, with the key words in yellow."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "caption",
+        "size": 66,
+        "weight": 500
+      }
+    ],
+    "layout": [
+      "Put one diagram in the upper two thirds and leave space around it.",
+      "Use two colours for the idea and white for everything else.",
+      "Write a label beside the thing it names, never in a legend.",
+      "Keep the words under the diagram."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 20,
+      "usual": 40,
+      "max": 90
+    },
+    "shot_seconds": 6,
+    "words_per_minute": 150,
+    "hook": "Open with a question whose answer looks wrong at first.",
+    "beats": [
+      "Ask the question.",
+      "Show the simplest case.",
+      "Let it grow until a pattern appears.",
+      "Say in one sentence why it happens."
+    ],
+    "rules": ["Draw every value to scale.", "Move one thing at a time.", "Name where the numbers come from."],
+    "avoid": ["Formulas that are never read out", "Colours that mean nothing"],
+    "example": "Can circles draw a heart? Start with one circle that turns. Put a smaller one on its edge. Then a smaller one on that. Each turns at its own speed. Follow the last tip. It draws a heart, and it could draw your name. Every closed shape is a sum of circles."
+  },
+  "prompts": {},
+  "assets": []
+}

@@ -1,0 +1,109 @@
+{
+  "schema": "style/1",
+  "id": "st_34ns37ez3sjdti2ozqvxaadfya",
+  "made": {
+    "at": "2026-12-23T10:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["ct_7ixl4x6mby3iueduiyi7e4veau"]
+  },
+  "owner": "ct_7ixl4x6mby3iueduiyi7e4veau",
+  "name": "Motion graphics",
+  "recipe": {
+    "pictures": ["drawn"],
+    "renderer": {
+      "id": "motion",
+      "settings": {},
+      "fit": 0
+    },
+    "voice": "narration",
+    "speaker": "fenrir",
+    "captions": true,
+    "music": true
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#0A3B2E"
+      },
+      {
+        "role": "ink",
+        "value": "#F6EFDC"
+      },
+      {
+        "role": "accent",
+        "value": "#FFCD69"
+      },
+      {
+        "role": "caption",
+        "value": "#F6EFDC"
+      },
+      {
+        "role": "highlight",
+        "value": "#FFD27A"
+      }
+    ],
+    "font": {
+      "family": "Georgia",
+      "feel": "calm and elegant"
+    },
+    "light": "A soft glow around the lines.",
+    "texture": "Smooth, with a few points of dust in the dark.",
+    "motion": "One line draws itself from start to end, and the words arrive with it.",
+    "camera": "Still. The shapes do the moving.",
+    "captions": "Two short centred lines, with the second one in gold."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "caption",
+        "size": 78,
+        "weight": 500
+      }
+    ],
+    "layout": [
+      "Put one shape in the middle and nothing beside it.",
+      "Use one accent colour in a scene.",
+      "Keep at least a third of the frame empty.",
+      "Line everything up on the centre."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 15,
+      "usual": 30,
+      "max": 60
+    },
+    "shot_seconds": 4,
+    "words_per_minute": 150,
+    "hook": "Open with a short claim that sounds too simple.",
+    "beats": [
+      "Say the claim.",
+      "Draw the shape or the number that proves it.",
+      "Change one thing.",
+      "End on the line people will repeat."
+    ],
+    "rules": [
+      "Show a number while it changes.",
+      "Start each movement on the word it belongs to.",
+      "Hold the finished picture for a second."
+    ],
+    "avoid": ["More than eight words on the screen", "Movement that has no reason"],
+    "example": "How do you draw a perfect flower without lifting the pen? Use one line. Bend it the same way twelve times. Each fold crosses the last one. Slowly the empty middle becomes a star. It looks planned from above. But the line only ever knew its next turn."
+  },
+  "prompts": {},
+  "assets": []
+}

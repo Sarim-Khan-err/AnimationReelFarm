@@ -1,29 +1,31 @@
 // Job: turn a reel into a link and back.
-// In:  { script, look, swaps: [[scene, slot, picture], ...], mood }. A null in slot 1 removes the second picture.
-// Out: '#r=...', the part of an address that browsers never send to a server
+// In:  { script, look, swaps: [[scene, slot, picture], ...], mood, start }. A null in slot 1 removes the second picture.
+// Out: '#r=...', the part of an address that browsers never send to a server. With start it is '#m=...', which opens the
+//      editor with the script and the look filled in, instead of playing the reel
 // The link holds { v: 1, t: script, l: look, s: swaps, m: mood } as JSON, squeezed with deflate-raw and written as base64url.
 // A missing m matches the music to the look, as in the first version of these links.
 // Anyone can write a link, so fromLink trusts nothing and answers null for anything it does not expect.
-const START = '#r=';
+const PLAY = '#r=';
+const MAKE = '#m=';
 const LONGEST = 20_000; // characters after unpacking
 const NAME = /^[a-z0-9-]{1,60}$/;
 const MOST_SCENES = 40;
 const SLOTS = 2;
 const MOODS = ['auto', 'curious', 'calm', 'quest', 'none'];
 
-export async function toLink({ script, look, swaps, mood }) {
+export async function toLink({ script, look, swaps, mood, start }) {
   const text = JSON.stringify({ v: 1, t: script, l: look, s: swaps, m: mood === 'auto' ? undefined : mood });
   const packed = new Blob([text]).stream().pipeThrough(new CompressionStream('deflate-raw'));
   const bytes = new Uint8Array(await new Response(packed).arrayBuffer());
   let binary = '';
   for (const byte of bytes) binary += String.fromCharCode(byte);
-  return START + btoa(binary).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+  return (start ? MAKE : PLAY) + btoa(binary).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
 }
 
 export async function fromLink(hash) {
-  if (!/^#r=[A-Za-z0-9_-]+$/.test(hash) || hash.length > 4 * LONGEST + START.length) return null;
+  if (!/^#[rm]=[A-Za-z0-9_-]+$/.test(hash) || hash.length > 4 * LONGEST + PLAY.length) return null;
   try {
-    const binary = atob(hash.slice(START.length).replaceAll('-', '+').replaceAll('_', '/'));
+    const binary = atob(hash.slice(PLAY.length).replaceAll('-', '+').replaceAll('_', '/'));
     const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
     const reel = check(JSON.parse(await unpack(bytes)));
     if (!reel) return null;

@@ -1,0 +1,110 @@
+{
+  "schema": "style/1",
+  "id": "st_uhv7feqrnuzrgntfvg7jwpisii",
+  "made": {
+    "at": "2026-12-23T10:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["ct_qm75aoxggwriopeebc66gxwz7y"]
+  },
+  "owner": "ct_qm75aoxggwriopeebc66gxwz7y",
+  "name": "Claymation",
+  "recipe": {
+    "pictures": ["drawn"],
+    "renderer": {
+      "id": "clay",
+      "settings": {},
+      "fit": 1
+    },
+    "voice": "narration",
+    "speaker": "fenrir",
+    "captions": true,
+    "music": true
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#8CCBF2"
+      },
+      {
+        "role": "ink",
+        "value": "#3A1D14"
+      },
+      {
+        "role": "accent",
+        "value": "#E8697D"
+      },
+      {
+        "role": "caption",
+        "value": "#FFF8EC"
+      },
+      {
+        "role": "highlight",
+        "value": "#FFB84D"
+      }
+    ],
+    "font": {
+      "family": "Gabarito",
+      "feel": "round and heavy"
+    },
+    "light": "Soft daylight with gentle shadows in the dents of the clay.",
+    "texture": "Rough clay with fingerprints, small dents and soft edges.",
+    "motion": "Movement steps at 12 frames a second, like stop motion.",
+    "camera": "Close to the character. The scene turns into a printed photo before the next one.",
+    "captions": "Up to five words at a time, high in the frame, with the spoken word in the highlight colour."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "caption",
+        "size": 88,
+        "weight": 800
+      }
+    ],
+    "layout": [
+      "Keep the character large, from the knees up.",
+      "Put the object at the height of the face.",
+      "Use at most two objects in a scene.",
+      "Keep the grass clear in the bottom quarter, where apps put their buttons."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 15,
+      "usual": 20,
+      "max": 60
+    },
+    "shot_seconds": 3,
+    "words_per_minute": 150,
+    "hook": "Open with a fact that sounds made up.",
+    "beats": [
+      "Say the surprising fact.",
+      "Explain the first part.",
+      "Explain the second part.",
+      "Ask the viewer to guess.",
+      "Give the answer and the reason."
+    ],
+    "rules": [
+      "Put one idea in each sentence.",
+      "Name something that can be drawn in every line.",
+      "Check every fact before you write it."
+    ],
+    "avoid": ["Words that need a definition", "Sentences longer than twelve words"],
+    "example": "An octopus has three hearts. Two pump blood through the gills to pick up oxygen. The third heart sends that blood around the body. And guess what color it is? Octopus blood turns blue as it picks up oxygen. The oxygen rides on a protein that contains copper."
+  },
+  "prompts": {},
+  "assets": []
+}

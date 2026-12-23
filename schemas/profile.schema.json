@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "profile.schema.json",
+  "title": "profile",
+  "description": "One public account on one platform.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "profile/1"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/profile_id"
+    },
+    "made": {
+      "$ref": "common.schema.json#/$defs/made"
+    },
+    "state": {
+      "enum": ["live", "gone", "removed"],
+      "description": "gone: the platform no longer has it. removed: someone asked us to take it out. Only the ID stays, so it cannot come back in."
+    },
+    "platform": {
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "account_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "The platform's own ID, which survives a change of handle."
+    },
+    "handle": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "url": {
+      "$ref": "common.schema.json#/$defs/url"
+    },
+    "basis": {
+      "$ref": "common.schema.json#/$defs/basis"
+    }
+  },
+  "required": ["schema", "id", "made", "state"],
+  "additionalProperties": false,
+  "if": {
+    "type": "object",
+    "properties": {
+      "state": {
+        "const": "removed"
+      }
+    }
+  },
+  "then": {
+    "type": "object",
+    "properties": {
+      "platform": false,
+      "account_id": false,
+      "handle": false,
+      "name": false,
+      "url": false,
+      "basis": false
+    }
+  },
+  "else": {
+    "type": "object",
+    "required": ["platform", "account_id", "handle", "name", "url", "basis"]
+  }
+}

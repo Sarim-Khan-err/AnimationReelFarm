@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "front.schema.json",
+  "title": "front",
+  "description": "What the homepage, the lists and the search load. One file, no joins.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "front/1"
+    },
+    "release": {
+      "$ref": "common.schema.json#/$defs/release_number"
+    },
+    "counts": {
+      "type": "object",
+      "properties": {
+        "categories": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "profiles": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": ["categories", "profiles"],
+      "additionalProperties": false
+    },
+    "categories": {
+      "type": "array",
+      "maxItems": 100,
+      "description": "The most liked new videos first.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/category_id"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "about": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          },
+          "pack": {
+            "$ref": "common.schema.json#/$defs/pack_id"
+          },
+          "profiles": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "seconds": {
+            "type": "object",
+            "properties": {
+              "min": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "max": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": ["min", "max"],
+            "additionalProperties": false
+          },
+          "colours": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/colour"
+            },
+            "minItems": 1,
+            "maxItems": 8
+          },
+          "renderer": {
+            "$ref": "common.schema.json#/$defs/slug",
+            "description": "The code that draws it. The site offers Create video when it has that code."
+          },
+          "pictures": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/picture_source"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "description": "Where its pictures come from. A video model can make a style that no code draws."
+          },
+          "art": {
+            "type": "array",
+            "maxItems": 6,
+            "description": "Pictures in the pack that stand for the category, the best one first. They have no words on them.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^art/[A-Za-z0-9._-]+$"
+                },
+                "film": {
+                  "type": "string",
+                  "pattern": "^art/[A-Za-z0-9._-]+$",
+                  "description": "The same picture, moving."
+                },
+                "small": {
+                  "type": "string",
+                  "pattern": "^art/[A-Za-z0-9._-]+$",
+                  "description": "A small square version, for menus and lists."
+                },
+                "shows": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "description": "What is in the picture, for people who cannot see it."
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 8000
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 8000
+                }
+              },
+              "required": ["path", "shows", "width", "height"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["id", "name", "about", "pack", "profiles", "seconds", "colours"],
+        "additionalProperties": false
+      }
+    },
+    "creators": {
+      "type": "array",
+      "maxItems": 100,
+      "description": "The most liked new videos first.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/profile_id"
+          },
+          "platform": {
+            "$ref": "common.schema.json#/$defs/slug"
+          },
+          "handle": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "category": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "common.schema.json#/$defs/category_id"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
+            },
+            "required": ["id", "name"],
+            "additionalProperties": false
+          },
+          "colours": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/colour"
+            },
+            "minItems": 1,
+            "maxItems": 8,
+            "description": "From the main category, for the round picture with initials."
+          },
+          "followers": {
+            "$ref": "common.schema.json#/$defs/followers"
+          },
+          "growth": {
+            "$ref": "common.schema.json#/$defs/growth"
+          },
+          "frame": {
+            "$ref": "common.schema.json#/$defs/frame"
+          },
+          "likes": {
+            "$ref": "common.schema.json#/$defs/likes"
+          }
+        },
+        "required": ["id", "platform", "handle", "name", "category", "colours"],
+        "additionalProperties": false
+      }
+    },
+    "videos": {
+      "type": "array",
+      "maxItems": 24,
+      "description": "The most liked new videos, one of each creator.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "video": {
+            "$ref": "common.schema.json#/$defs/video"
+          },
+          "by": {
+            "type": "object",
+            "description": "The creator. A page shows whose video it is.",
+            "properties": {
+              "id": {
+                "$ref": "common.schema.json#/$defs/profile_id"
+              },
+              "platform": {
+                "$ref": "common.schema.json#/$defs/slug"
+              },
+              "handle": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            },
+            "required": ["id", "platform", "handle", "name"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["video", "by"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["schema", "release", "counts", "categories", "creators"],
+  "additionalProperties": false
+}

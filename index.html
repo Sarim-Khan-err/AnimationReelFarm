@@ -4,331 +4,93 @@
     <meta charset="utf-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://huggingface.co https://*.hf.co https://cdn.jsdelivr.net https://api.imagine.art https://asset.imagine.art https://openrouter.ai https://api.deepseek.com"
+      content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src 'self' blob: data:; connect-src 'self' blob:; frame-src https://www.instagram.com"
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>AnimationReelFarm</title>
+    <title>CreativeFarmPedia</title>
     <meta
       name="description"
-      content="Paste a script and get an animated reel. Free, no sign-up, made on your own device."
+      content="Copy any creator’s style. Type your idea, get the video, right in your browser."
     />
-    <meta name="theme-color" content="#0B0B0C" />
+    <meta name="theme-color" content="#FFFFFF" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="AnimationReelFarm" />
+    <meta property="og:title" content="CreativeFarmPedia" />
     <meta
       property="og:description"
-      content="Paste a script and make a vertical animated reel in your browser. Six looks, music and captions, free."
+      content="Copy any creator’s style. Type your idea, get the video, right in your browser."
     />
     <meta property="og:image" content="https://imagine-art.github.io/AnimationReelFarm/social.png" />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="640" />
-    <meta property="og:image:alt" content="AnimationReelFarm. Paste a script. Get an animated reel." />
+    <meta
+      property="og:image:alt"
+      content="CreativeFarmPedia. Copy any creator’s style. Type your idea, get the video."
+    />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/mark.svg" />
     <link rel="stylesheet" href="/src/style.css" />
-    <link rel="stylesheet" href="/src/steps.css" />
-    <link rel="stylesheet" href="/src/workflow.css" />
+    <link rel="stylesheet" href="/src/shell.css" />
+    <link rel="stylesheet" href="/src/app.css" />
+    <link rel="stylesheet" href="/src/embeds.css" />
+    <link rel="stylesheet" href="/src/window.css" />
+    <link rel="stylesheet" href="/src/picker.css" />
+    <link rel="expect" href="#framed" blocking="render" />
+    <script src="/theme.js"></script>
   </head>
-  <body data-state="write">
-    <header>
-      <b><img src="/mark.svg" alt="" width="28" height="28" />AnimationReelFarm</b
-      ><a class="gh" href="https://github.com/imagine-art/AnimationReelFarm" target="_blank" rel="noopener">GitHub</a>
-    </header>
-    <main>
-      <nav id="steps" aria-label="Video steps"></nav>
-      <div class="step-heading" hidden>
-        <div id="step-title" role="heading" aria-level="1" tabindex="-1"></div>
-        <p id="step-hint"></p>
-      </div>
-      <div class="head">
-        <h1>Paste a script.<span>Get an animated reel.</span></h1>
-        <p class="sub">Free, with no sign-up. Your video is made on your own device.</p>
-      </div>
-      <div class="stage">
-        <div class="left">
-          <div class="reelwrap">
-            <div role="heading" aria-level="1" class="offscreen">Your reel</div>
-            <p id="transcript" class="offscreen" dir="auto"></p>
-            <button id="pause" type="button" aria-label="Pause the reel">
-              <canvas id="reel" width="1080" height="1920"></canvas>
-            </button>
-          </div>
-          <div class="holder">
-            <div class="flap l"></div>
-            <div class="flap r"></div>
-            <div class="box">
-              <div class="write">
-                <div class="in">
-                  <label for="script">Your script</label
-                  ><textarea
-                    id="script"
-                    dir="auto"
-                    placeholder="Paste or type what the reel should say. Short sentences work best."
-                  ></textarea>
-                  <div class="under">
-                    <button class="link" id="write" type="button">Help me write one</button
-                    ><button class="link" id="example" type="button">Use an example</button
-                    ><span id="count">Example shown</span>
-                  </div>
-                </div>
-                <div class="styles">
-                  <span class="lab" id="ll">Pick a look</span>
-                  <div id="looks" role="radiogroup" aria-labelledby="ll"></div>
-                  <!-- local -->
-                  <button class="extra" id="film" type="button" aria-pressed="false">
-                    <b>AI video</b><span>Made by ImagineArt, with your account</span>
-                  </button>
-                  <!-- end -->
-                  <!-- pages -->
-                  <button class="extra desktop" id="morevoices" type="button" aria-haspopup="dialog">
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M12 4v11m-5-5 5 5 5-5" />
-                    </svg>
-                    <b>Desktop version</b><span>Voices, AI video</span>
-                  </button>
-                  <!-- end -->
-                </div>
-              </div>
-              <div class="summary" id="summary" hidden></div>
-              <div class="go">
-                <div class="voice">
-                  <label for="voice">Voice</label
-                  ><select id="voice">
-                    <option value="">No voice, music only</option>
-                    <option value="own">Use my own audio</option></select
-                  ><input id="ownfile" type="file" accept="audio/*" aria-label="Choose your audio" hidden />
-                  <p id="voiceline">
-                    <button class="link" id="hear-voice" type="button" hidden>Preview voice</button>
-                    <span id="voicenote" role="status"></span>
-                    <button class="link" id="otherfile" type="button" hidden>Choose another file</button>
-                  </p>
-                  <!-- local -->
-                  <button class="link" id="morevoices" type="button">Get more voices</button>
-                  <!-- end -->
-                </div>
-                <div class="music">
-                  <label for="music">Music</label>
-                  <select id="music">
-                    <option value="auto">Match the style</option>
-                    <option value="curious">Curious</option>
-                    <option value="calm">Calm</option>
-                    <option value="quest">Quest</option>
-                    <option value="none">No music</option>
-                  </select>
-                  <button class="link" id="sample" type="button">Play sample</button>
-                </div>
-                <div class="primary-actions">
-                  <button class="big" id="make" type="button">Make my reel</button>
-                  <button class="link" id="review" type="button">Review settings</button>
-                </div>
-              </div>
-              <div id="wizard-controls" hidden>
-                <button type="button" class="big soft" id="previous">Back</button>
-                <button type="button" class="link" id="overview">All settings</button>
-                <button type="button" class="big" id="next">Continue</button>
-              </div>
-              <div id="timeline">
-                <button type="button" id="playback" aria-label="Pause preview">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path class="play" d="M6 3v18l15-9z"></path>
-                    <path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"></path>
-                  </svg>
-                </button>
-                <input id="seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Reel position" />
-                <span id="position" aria-hidden="true"></span>
-              </div>
-              <div class="progress">
-                <p id="say" tabindex="-1"></p>
-                <button class="mid" id="stop" type="button" hidden>Stop</button>
-              </div>
-              <div class="made">
-                <button class="big" id="own" type="button">Make your own</button>
-                <button class="big" id="save" type="button">Save video</button>
-                <button class="big soft" id="share" type="button" hidden>Share</button>
-                <div id="swap" role="group" aria-label="Change the look"></div>
-                <div id="extras">
-                  <label class="tick" for="endline"
-                    ><span>Show "Made free with AnimationReelFarm" at the end</span
-                    ><input id="endline" type="checkbox" role="switch" checked
-                  /></label>
-                  <button class="big soft" id="link" type="button">Copy a link to this reel</button>
-                </div>
-                <button class="big soft" id="again" type="button">Change the words</button>
-              </div>
+  <body class="shell app" data-state="loading" data-place="home">
+    <!-- part shell -->
+    <main id="home">
+      <!-- part problem -->
+      <div id="page" hidden>
+        <div class="hero">
+          <h1>Copy any creator’s style</h1>
+          <p class="sub">Type your idea, get the video.</p>
+          <form id="composer" hidden aria-label="Make a video">
+            <textarea
+              id="idea"
+              rows="1"
+              maxlength="4000"
+              dir="auto"
+              aria-label="What’s your video about?"
+              placeholder="What’s your video about?"
+            ></textarea>
+            <p id="need" role="alert" hidden></p>
+            <div class="tools">
+              <button id="pick" type="button" aria-haspopup="dialog" popovertarget="styles"></button>
+              <button class="big" id="make">Create video</button>
             </div>
-          </div>
+            <div id="styles" popover role="dialog" aria-label="Whose style to copy"></div>
+          </form>
         </div>
-        <section id="export-info" hidden>
-          <h2>Export your video</h2>
-          <p id="export-format"></p>
-          <dl>
-            <dt>Length</dt>
-            <dd id="export-time"></dd>
-            <dt>Narration</dt>
-            <dd id="export-voice" dir="auto"></dd>
-            <dt>Music</dt>
-            <dd id="export-music"></dd>
-            <dt>Closing credit</dt>
-            <dd id="export-credit"></dd>
-          </dl>
-          <label class="tick" for="captions">
-            <span>Show captions in the video</span>
-            <input id="captions" type="checkbox" role="switch" checked />
-          </label>
-          <p id="save-hint">Keep this tab open while your video saves as MP4 or WebM.</p>
-          <h3>Download separately</h3>
-          <div id="downloads">
-            <button id="cover" type="button" disabled>Cover image <span>PNG</span></button>
-            <button id="subtitles" type="button">Captions <span>SRT</span></button>
-            <button id="narration" type="button" hidden>Voice only <span>WAV</span></button>
+        <ul id="powers">
+          <li>
+            <b>Any style you like</b><span id="how-many">Pick a creator and copy the way their videos look.</span>
+          </li>
+          <li><b>One idea is enough</b>The script, the voice, the scenes and the music come with it.</li>
+          <li><b>Ready to post</b>Save the video and post it anywhere. Most styles are free.</li>
+        </ul>
+        <section aria-labelledby="rising-title">
+          <div class="row">
+            <h2 id="rising-title">Trending creators</h2>
+            <a href="./browse.html?show=creators">See all<span class="offscreen"> creators</span></a>
           </div>
-          <p id="download-hint">Drag the slider under the video to choose a cover.</p>
-          <p id="download-status" role="status"></p>
-          <button id="return-edit" type="button" class="link">Back to editing</button>
+          <div class="rail"><ol id="rising" class="cards"></ol></div>
         </section>
-        <section class="right">
-          <h2>Want to change a picture?</h2>
-          <p>Click a line to jump to it. Swap any picture you don't like.</p>
-          <button class="mid" id="advance" type="button">Edit scenes</button>
-          <ol id="scenes"></ol>
+        <section aria-labelledby="top-title">
+          <div class="row">
+            <h2 id="top-title">Top categories</h2>
+            <a href="./browse.html">See all<span class="offscreen"> categories</span></a>
+          </div>
+          <ul id="categories" class="covers"></ul>
+        </section>
+        <section aria-labelledby="videos-title">
+          <div class="row"><h2 id="videos-title">Most liked videos</h2></div>
+          <ol id="videos" class="cards"></ol>
         </section>
       </div>
     </main>
-    <footer>
-      Open source by <a href="https://github.com/imagine-art">ImagineArt</a>.
-      <a href="./THIRD-PARTY-NOTICES.txt">Licenses</a>
-    </footer>
     <p id="heard" role="status" class="offscreen"></p>
-    <!-- local -->
-    <dialog id="studio" aria-labelledby="studiotitle">
-      <button class="close" type="button">Close</button>
-      <h2 id="studiotitle">AI video with ImagineArt</h2>
-      <p class="about">
-        ImagineArt makes a new video clip for every part of your script. This page adds the voice, the captions and the
-        music. It uses credits from your ImagineArt account. The six free looks need no account.
-      </p>
-      <label for="filmstyle">Style</label
-      ><select id="filmstyle"></select>
-      <label for="key">Your ImagineArt key</label
-      ><input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste it here" />
-      <p class="hint">
-        <a href="https://platform.imagine.art/?ref=github-animationreelfarm" target="_blank" rel="noopener">Get a key</a
-        >. It stays in this tab, goes only to ImagineArt, and is forgotten when you close the tab.
-      </p>
-      <p id="cost" role="status"></p>
-      <div class="choices">
-        <button class="mid" id="usefilm" type="button">Use AI video</button>
-        <button class="mid quiet" id="retryfilm" type="button" hidden>Try again</button>
-      </div>
-    </dialog>
-    <dialog id="spend" aria-labelledby="spendtext">
-      <form method="dialog">
-        <p id="spendtext"></p>
-        <div class="choices">
-          <button class="mid" value="yes">Yes, make the video</button>
-          <button class="mid quiet" value="no" autofocus>No</button>
-        </div>
-      </form>
-    </dialog>
-    <dialog id="voices" aria-labelledby="voicestitle">
-      <button class="close" type="button">Close</button>
-      <h2 id="voicestitle">Get more voices</h2>
-      <p class="about">Voicebox is a free app for Windows, Mac and Linux. It works best with a good graphics card.</p>
-      <ol>
-        <li>Get Voicebox from GitHub and open it.</li>
-        <li>Reload this page to see your Voicebox voices in the menu.</li>
-        <li>To reopen the app later, run <code>node local/server.mjs</code> in the extracted folder.</li>
-      </ol>
-      <p>Rather not? Make the audio in Voicebox and drop the file here.</p>
-      <div class="choices">
-        <a class="mid" href="https://github.com/jamiepine/voicebox" target="_blank" rel="noopener">Get Voicebox</a>
-        <button class="mid quiet" id="copycommand" type="button">Copy the command</button>
-        <button class="mid quiet" id="choosefile" type="button">Choose a file</button>
-      </div>
-    </dialog>
-    <!-- end -->
-    <!-- pages -->
-    <dialog id="voices" aria-labelledby="voicestitle">
-      <button class="close" type="button">Close</button>
-      <h2 id="voicestitle">Run it on your computer</h2>
-      <p class="about">The free voices work here in your browser. The desktop app adds more voices through Voicebox.</p>
-      <p>
-        You can also connect OpenRouter, DeepSeek or ImagineArt with your own account. These services may charge you.
-      </p>
-      <ol>
-        <li>Install <a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a> 22.12 or newer.</li>
-        <li>Download and unzip the app on Windows, Mac or Linux.</li>
-        <li>Open the Start file for your system. The app opens in your browser.</li>
-      </ol>
-      <div class="choices">
-        <a id="download" class="mid" href="./AnimationReelFarm-local.zip" download>Download ZIP</a>
-        <button class="mid quiet" id="choosefile" type="button">Use my own audio here</button>
-      </div>
-    </dialog>
-    <!-- end -->
-    <dialog id="writer" aria-labelledby="writertitle">
-      <button class="close" type="button">Close</button>
-      <h2 id="writertitle">Help me write one</h2>
-      <ol>
-        <li><label for="topic">What is it about?</label><input id="topic" placeholder="why cats purr" /></li>
-        <li>
-          <div id="byhand">
-            <span class="lab">Copy this request and paste it into any free AI chat</span>
-            <div id="req"></div>
-            <p class="sites">
-              <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a
-              ><a href="https://chat.deepseek.com" target="_blank" rel="noopener">DeepSeek</a
-              ><a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a>
-            </p>
-          </div>
-          <div class="choices">
-            <button class="mid" id="copy" type="button">Copy request</button>
-            <!-- local -->
-            <button class="mid" id="writeit" type="button" hidden>Write it for me</button>
-            <!-- end -->
-          </div>
-          <!-- local -->
-          <p class="hint" id="whowrites" hidden></p>
-          <button class="link" id="disconnect" type="button" hidden>Disconnect</button>
-          <p class="hint said" id="writersay" role="status"></p>
-          <!-- end -->
-        </li>
-        <li><label for="answer">Paste the answer here</label><textarea id="answer" rows="4"></textarea></li>
-      </ol>
-      <button class="mid quiet" id="use" type="button">Use this script</button>
-      <!-- local -->
-      <details id="account" aria-labelledby="account-title">
-        <summary id="account-title">Connect an AI account instead</summary>
-        <div class="choices">
-          <button class="mid quiet" id="openrouter" type="button">Connect OpenRouter (free)</button>
-          <button class="mid quiet" id="deepseek" type="button">Use a DeepSeek key</button>
-        </div>
-        <div id="deepseekkey" hidden>
-          <label for="writerkey">Your DeepSeek key</label
-          ><input id="writerkey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste it here" />
-          <p class="hint said" id="keysay" role="status"></p>
-          <p class="hint">
-            <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">Get a key</a>. It stays in
-            this tab, goes only to DeepSeek, and is forgotten when you close the tab. Each script takes less than one
-            cent from your DeepSeek balance.
-          </p>
-          <button class="mid" id="usekey" type="button">Use this key</button>
-        </div>
-        <p class="hint" id="accountnote">
-          Your topic goes straight from your browser to the service you choose. We never see it or your key.
-        </p>
-      </details>
-      <!-- end -->
-    </dialog>
-    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="/src/home.js"></script>
   </body>
 </html>

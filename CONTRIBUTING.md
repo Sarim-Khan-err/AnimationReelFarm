@@ -24,9 +24,22 @@ Pick a short ID such as `woodcut`. Links save this ID, so keep it stable. Use up
 1. Add the ID to `FLAT` in [tests/frames.spec.js](tests/frames.spec.js). Run the frame tests below to see what the new look needs to do.
 2. Put your drawing code in `src/modules/draw/`. Follow [cartoon.js](src/modules/draw/cartoon.js) for the background and character. In [draw/index.js](src/modules/draw/index.js), add the colours and caption settings to `STYLES`, then call your drawing functions from `setting()` and `picture()`. Check `prop()` if the pictures need a different treatment.
 3. Choose a transition and its duration in seconds in `EFFECTS` and `LENGTH` in [transitions.js](src/modules/draw/transitions.js). Add a matching sound to `TURN` in [conductor.js](src/conductor.js). The app also checks that table when it opens a shared link.
-4. Add the ID and display name to `NAMES` in [box.js](src/ui/box.js). The preview tiles and the buttons beside the finished reel use that list. Check the extra row at phone width and update tests that list or count the looks.
+4. Add the ID and display name to `NAMES` in [box.js](src/ui/box.js). Use the name of its category in the directory. The buttons beside the finished reel use that list, and so does the board when the directory isn't there. Check the extra row at phone width and update tests that list or count the looks.
 
 The canvas is 1080 by 1920. The same moment must look identical when the viewer jumps back to it or saves the video. Use the supplied time and scene data. Load any assets in `prepare()` before drawing. Keep the clock, network requests and `Math.random()` out of frame drawing.
+
+### Add a category to the directory
+
+A category explains a style and offers its files as a pack. Copy [factory/by-hand/paper-cutout-explainer](factory/by-hand/paper-cutout-explainer/) and change four things:
+
+1. In `category.json`, write the name and a one-sentence description. Get a new ID with `idOf` in [schemas/id.js](schemas/id.js), as the tests explain when it's wrong.
+2. In `style.json`, set `recipe.renderer.id` to a look in this app. Fill in the colours, layout rules, story and an example script. `SKILL.md`, `DESIGN.md` and `LOOK.md` are written from this file.
+3. In `art.json`, say what stands for the category. Write the drawing in [scripts/art](scripts/art/), without words or characters, and run `node scripts/build-art.mjs <name>`.
+4. Run `node factory/conductor.js`, then `npm test`. The category is now on the homepage, in the search and on its own page.
+
+Real creators are in [factory/creators.json](factory/creators.json), with the day somebody last looked at their numbers. Add the address of a public profile and its videos. Never copy their pictures or videos into this project.
+
+[The architecture](docs/architecture.md) explains how the parts fit together.
 
 ### Check the frames
 
@@ -55,13 +68,13 @@ This rewrites **all** 2D strips in `tests/frames/`. Inspect the images, keep onl
 | `npm run local`                     | Builds the full app and starts the local helper with Voicebox support.                                            |
 | `npm run build:pages`               | Builds the full app, the public site in `pages/` and its `AnimationReelFarm-local.zip` download.                  |
 | `npm run build:github`              | Builds the site in `pages/` with a link to the latest GitHub release. Use this to check the published layout.     |
-| `npm run preview -- --outDir pages` | Serves the web build in `pages/`. Try the guide, voice samples, music and your own recording.                     |
+| `npm run preview -- --outDir pages` | Serves the web build in `pages/`. Try the board, voice samples, music and your own recording.                     |
 | `npm test`                          | Runs the Node.js tests, including the module boundaries.                                                          |
 | `npm run test:browser`              | Builds both editions and runs Playwright. Keep `PW_CHANNEL=chrome` set. Tests use stand-ins for online providers. |
 
-Check both builds from the same working copy. In each one, start at **Script** and go through **Style**, **Voice**, **Music**, **Create**, **Watch**, **Edit** and **Export**. Try **Back** and **All settings**. Check that the choices survive the switch. See the [device checklist](docs/device-checklist.md) for playback, sharing and keyboard checks.
+Check both builds from the same working copy. In each one, press a card, then **Create a video like this**. Try an idea and a whole script, each place under **Where should we make it?**, and **Watch**, **Edit** and **Export**. See the [device checklist](docs/device-checklist.md) for playback, sharing and keyboard checks.
 
-Both builds offer free English narration. **Preview voice** plays a clip from `public/voices/`. Only making a reel with a built-in voice should request the model. The web build needs the voice worker and dictionary, but should have no Voicebox requests, account fields or paid video controls. The [Pages tests](tests/pages.spec.js) use a mock model. For a real download, check the [sizes and cache behavior](docs/speed.md#built-in-voices) first.
+Both builds offer free English narration. **Preview voice** plays a clip from `public/voices/`. Only making a reel with a built-in voice should request the model. The web build needs the voice worker and dictionary, but should have no Voicebox requests. The [Pages tests](tests/pages.spec.js) use a mock model. For a real download, check the [sizes and cache behavior](docs/speed.md#built-in-voices) first.
 
 Stop each server with Ctrl+C when you're done. For a change to the page, include screenshots at 390 and 1280 pixels wide. For a new look, include a short sample and its script. Say which browsers you tried and what you couldn't check.
 
@@ -69,17 +82,20 @@ Stop each server with Ctrl+C when you're done. For a change to the page, include
 
 The local Pages preview uses the ZIP in `pages/`. The published site links to the latest GitHub release, so publish the desktop app first.
 
-1. In GitHub Actions, select **Draft desktop release** ([release.yml](.github/workflows/release.yml)) and choose **Run workflow**. This manual workflow (`workflow_dispatch`) takes the version in `package.json` with a leading `v`. For example, enter `v0.2.0` for `0.2.0`.
+1. In GitHub Actions, select **Draft desktop release** ([release.yml](.github/workflows/release.yml)) and choose **Run workflow**. This manual workflow (`workflow_dispatch`) takes the version in `package.json` with a leading `v`. For example, enter `v0.3.0` for `0.3.0`.
 2. Wait for all three runners to extract the same ZIP and start the app using the Windows, macOS and Linux launchers. Resolve any failures before releasing.
 3. Review the draft release, including its tag, notes, `AnimationReelFarm-local.zip` and `SHA256SUMS`. Publish it manually as the latest release and check that both download links work.
 4. For a Pages deployment, run **publish site** ([pages.yml](.github/workflows/pages.yml)) from the same code. On the published site, choose **Desktop version** and check that **Download ZIP** gets the release you just published.
 
 ## Where the code lives
 
-[src/main.js](src/main.js) starts the controls in [src/ui/](src/ui/). They call [src/conductor.js](src/conductor.js), which passes data between the folders in [src/modules/](src/modules/). Each module can import files within its own folder. Keep calls between modules in the conductor.
+Each page has a small file that starts it: [main.js](src/main.js) for the editor, and `home.js`, `browse.js`, `category.js` and `creator.js` for the directory. They start the controls in [src/ui/](src/ui/), which call [src/conductor.js](src/conductor.js), which passes data between the folders in [src/modules/](src/modules/). Each module can import files within its own folder. Keep calls between modules in the conductor.
 
 | Module                       | Job                                                                                           |
 | ---------------------------- | --------------------------------------------------------------------------------------------- |
+| `catalog`                    | Reads the categories and packs that [factory/](factory/) writes to `public/catalog/`.         |
+| `find`                       | Finds what someone typed among the names of categories and creators.                          |
+| `keep`                       | Remembers in the browser what someone saved and opened.                                       |
 | `writer`                     | Builds a writing prompt and cleans the answer. The local app also supports one-click writing. |
 | `plan`, `pictures`, `timing` | Turn sentences into scenes, choose pictures and time the words.                               |
 | `draw`                       | Draws previews, transitions and captions for playback and export.                             |

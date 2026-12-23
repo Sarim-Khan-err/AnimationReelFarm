@@ -1,0 +1,9 @@
+{
+  "schema": "lookup/1",
+  "release": 1,
+  "platform": "exampletube",
+  "part": "ui",
+  "handles": {
+    "papercutphysics": "pr_msvuxrredycfsaq4bgqnye5euu"
+  }
+}

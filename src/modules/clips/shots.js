@@ -1,16 +1,8 @@
 // Turns the lines of a script into shots: what ImagineArt should show, and for how long.
-// In:  { lines: [{ text, start, seconds }], title, style }
+// In:  { lines: [{ text, start, seconds }], title, style }   style: how it should look, in a few sentences
 // Out: [{ start, seconds, prompt }]
 const SHORTEST = 3; // seconds, the shortest and longest clips ImagineArt makes with our model
 const LONGEST = 12;
-const STYLE = {
-  '3D cartoon': 'Charming 3D animated film style, soft light, rounded shapes, rich colors.',
-  Claymation: 'Handmade claymation, visible fingerprints in the clay, miniature set, stop-motion feel.',
-  Anime: 'Hand-drawn anime style, clean lines, painted background, warm light.',
-  Cinematic: 'Cinematic live-action look, shallow depth of field, dramatic natural light.',
-};
-export const FILM_STYLES = Object.keys(STYLE);
-
 export const lengthOf = (seconds) => Math.min(LONGEST, Math.max(SHORTEST, Math.ceil(seconds)));
 
 export function planShots({ lines, title, style }) {
@@ -40,4 +32,4 @@ export function planShots({ lines, title, style }) {
 }
 
 const describe = ({ text, title, style, part }) =>
-  `${STYLE[style]} Vertical shot, slow camera. Keep the same main character, colors and clothing throughout this story about "${title}". Show one clear action from this narration: "${text.slice(0, 900)}" ${part}No text, no captions, no logos.`;
+  `${style} Vertical shot, slow camera. Keep the same main character, colors and clothing throughout this story about "${title}". Show one clear action from this narration: "${text.slice(0, 900)}" ${part}No text, no captions, no logos.`;

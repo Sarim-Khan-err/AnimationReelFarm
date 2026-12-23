@@ -1,7 +1,7 @@
 // Screens 2 and 3. The box makes the reel, then the reel plays above it and can be changed, saved and shared.
 import * as reel from '../conductor.js';
 import { LOOKS } from './box.js';
-import { $, PAGES, announceProgress, face, screen, show, still, wait } from './page.js';
+import { $, announceProgress, face, screen, show, still, wait } from './page.js';
 import { makePlayer } from './player.js';
 import { startLink, startSaving } from './saving.js';
 import { startScenes, startLooks } from './scenes.js';
@@ -12,7 +12,7 @@ const READY = 'Your reel is ready.';
 const MUTED = 'Click or tap for sound.';
 const A_WHILE = 60_000; // milliseconds before the page says that the voice is slow
 
-export function startResult({ box, voice, video, music }) {
+export function startResult({ box, voice, video, music, writer }) {
   let job = new AbortController(); // everything that belongs to the reel being made. Leaving the reel cancels it
   let board;
   let look;
@@ -58,8 +58,7 @@ export function startResult({ box, voice, video, music }) {
     if (aloud) $('#heard').textContent = text;
   }
   function progress(words, k) {
-    const percent = Math.round(k * 100);
-    say(`${words} ${percent}%`, { aloud: false });
+    say(`${words} ${Math.round(k * 100)}%`, { aloud: false });
     announceProgress(words, k);
   }
 
@@ -80,18 +79,18 @@ export function startResult({ box, voice, video, music }) {
     film = clips = undefined;
     reading = false;
   }
-  async function make() {
+  async function make({ write }) {
     const signal = begin();
     if (!(await voice.opened) || signal.aborted) return; // the note under the menu says what is wrong with the file
+    if (write) {
+      show('making');
+      say('Writing your script'); // from an idea
+      if (!(await writer.write({ signal, progress }))) return;
+    }
     ({ board, look, clips } = box);
-    if (!PAGES && box.filming) return makeFilm(signal);
+    if (box.filming) return makeFilm(signal);
     show('making');
-    let note;
-    const ready = reel.prepare(board, [look]).catch((error) => {
-      console.error(error);
-      look = 'paper'; // needs no download, so there is always a reel
-      note = wordsFor(error, 'LOOK_FAILED');
-    });
+    const ready = prepare();
     for (const line of ['Reading your script', 'Choosing the pictures', 'Drawing your reel']) {
       say(line);
       await Promise.all([wait(still.matches ? 100 : 520), ready]);
@@ -99,8 +98,18 @@ export function startResult({ box, voice, video, music }) {
     }
     // Save is already available while open() mixes the music.
     reading = Boolean(voice.chosen && !clips);
-    await open(note);
+    await open(await ready);
     if (reading && !signal.aborted) await read(signal);
+  }
+  // Paper needs no download, so there is always a reel. Answers a note when it took the place of the look.
+  async function prepare() {
+    try {
+      await reel.prepare(board, [look]);
+    } catch (error) {
+      console.error(error);
+      look = 'paper';
+      return wordsFor(error, 'LOOK_FAILED');
+    }
   }
   // Voice first, because the clips must be as long as the words. Then the price, the person's yes, and the clips.
   async function makeFilm(signal) {
@@ -269,9 +278,10 @@ export function startResult({ box, voice, video, music }) {
     leave();
   });
   $('#stop').addEventListener('click', () => {
+    const { shooting } = video;
     stop();
     box.open();
-    video.explain({ code: 'FILM_STOPPED' });
+    if (shooting) video.explain({ code: 'FILM_STOPPED' });
   });
 
   return {
@@ -290,10 +300,7 @@ export function startResult({ box, voice, video, music }) {
       if (!LOOKS.some(({ id }) => id === look)) look = LOOKS[0].id;
       show('making');
       say('Drawing your reel');
-      await reel.prepare(board, [look]).catch((error) => {
-        console.error(error);
-        look = 'paper';
-      });
+      await prepare();
       document.body.classList.add('guest');
       await open(player.silent ? MUTED : undefined);
       return true;

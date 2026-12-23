@@ -1,0 +1,53 @@
+{
+  "schema": "front/1",
+  "release": 1,
+  "counts": {
+    "categories": 1,
+    "profiles": 2
+  },
+  "categories": [
+    {
+      "id": "ct_fsq7xpkkkrzfys2gy6vi3uqowu",
+      "name": "Paper cutout explainers",
+      "about": "Short science answers acted out by torn-paper characters, with a calm narrator and big captions.",
+      "pack": "pk_f3vxkvlwiguzpz5mbx5hlx3qhu",
+      "profiles": 2,
+      "seconds": {
+        "min": 25,
+        "max": 60
+      },
+      "colours": ["#8FCBD6", "#23306B", "#EA6A3C", "#FFF6E3", "#F4C542"],
+      "renderer": "paper"
+    }
+  ],
+  "creators": [
+    {
+      "id": "pr_msvuxrredycfsaq4bgqnye5euu",
+      "platform": "exampletube",
+      "handle": "papercutphysics",
+      "name": "Paper Cut Physics",
+      "category": {
+        "id": "ct_fsq7xpkkkrzfys2gy6vi3uqowu",
+        "name": "Paper cutout explainers"
+      },
+      "colours": ["#8FCBD6", "#23306B", "#EA6A3C", "#FFF6E3", "#F4C542"],
+      "followers": 184000,
+      "growth": 0.21,
+      "likes": 91200
+    },
+    {
+      "id": "pr_laf4knu7kghoptx46xtrjhx4g4",
+      "platform": "exampletok",
+      "handle": "tinywhycraft",
+      "name": "Tiny Why Craft",
+      "category": {
+        "id": "ct_fsq7xpkkkrzfys2gy6vi3uqowu",
+        "name": "Paper cutout explainers"
+      },
+      "colours": ["#8FCBD6", "#23306B", "#EA6A3C", "#FFF6E3", "#F4C542"],
+      "followers": 52300,
+      "growth": 0.08,
+      "likes": 30400
+    }
+  ]
+}

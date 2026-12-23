@@ -15,6 +15,7 @@ const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript',
   '.json': 'application/json',
+  '.md': 'text/plain; charset=utf-8',
   '.mjs': 'text/javascript',
   '.mp3': 'audio/mpeg',
   '.png': 'image/png',
@@ -23,6 +24,7 @@ const TYPES = {
   '.wasm': 'application/wasm',
   '.webp': 'image/webp',
   '.woff2': 'font/woff2',
+  '.zip': 'application/zip',
 };
 const HEADERS = {
   'Cross-Origin-Opener-Policy': 'same-origin',

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lookup.schema.json",
+  "title": "lookup",
+  "description": "Finds a profile by its handle. The file name comes from the handle, so a search opens one file.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "lookup/1"
+    },
+    "release": {
+      "$ref": "common.schema.json#/$defs/release_number"
+    },
+    "platform": {
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "part": {
+      "type": "string",
+      "pattern": "^[a-z2-7]{1,8}$"
+    },
+    "handles": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "maxLength": 100
+      },
+      "additionalProperties": {
+        "$ref": "common.schema.json#/$defs/profile_id"
+      }
+    }
+  },
+  "required": ["schema", "release", "platform", "part", "handles"],
+  "additionalProperties": false
+}

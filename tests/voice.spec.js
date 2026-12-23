@@ -1,4 +1,5 @@
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { board, choose, test, useVoice } from './directory.js';
 
 // Stands in for the model library. It only reports which model file it was asked for, and then stops.
 const LIBRARY = `
@@ -50,14 +51,14 @@ async function filesAsked(page, adapter, { library = LIBRARY, files = 1 } = {}) 
     if (pathname === '/asked/started') return r.fulfill({ headers, body: String(asked.length) });
     return r.fulfill({ headers, body: Buffer.alloc(510 * 256 * 4) }); // the size of a real voice file
   });
-  await page.goto('/');
+  await page.goto(board());
   await expect(page.locator('#voice option')).toHaveCount(5);
-  await expect(page.locator('#voice')).toHaveValue('');
-  await page.locator('#voice').selectOption('builtin/af_bella');
+  await expect(page.locator('#voice')).toHaveValue('builtin/af_bella'); // the one that fits the style
+  await useVoice(page, 'builtin/af_bella');
   const promised = await page.locator('#voicenote').textContent();
-  await page.getByRole('radio', { name: 'Paper' }).click();
+  await choose(page, 'Paper');
   await page.locator('#script').fill('Coffee has a fake key.');
-  await page.getByRole('button', { name: 'Make my reel' }).click();
+  await page.getByRole('button', { name: 'Create video' }).click();
   await expect.poll(() => asked.length).toBeGreaterThanOrEqual(files);
   return { asked, promised };
 }

@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "fingerprint.schema.json",
+  "title": "fingerprint",
+  "description": "What one version of the measuring station saw in one video.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "fingerprint/1"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/fingerprint_id"
+    },
+    "made": {
+      "$ref": "common.schema.json#/$defs/made"
+    },
+    "sample": {
+      "$ref": "common.schema.json#/$defs/sample_id"
+    },
+    "vector": {
+      "$ref": "common.schema.json#/$defs/vector"
+    },
+    "facts": {
+      "type": "object",
+      "properties": {
+        "shot_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "The usual length of one shot."
+        },
+        "words_per_minute": {
+          "type": "number",
+          "minimum": 0
+        },
+        "caption_words": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 50,
+          "description": "Words on screen at once. 0 means no captions."
+        },
+        "colours": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/colour"
+          },
+          "maxItems": 8,
+          "minItems": 1
+        }
+      },
+      "required": ["shot_seconds", "words_per_minute", "caption_words", "colours"],
+      "additionalProperties": false,
+      "description": "Counted or measured."
+    },
+    "guesses": {
+      "type": "object",
+      "properties": {
+        "picture": {
+          "type": "object",
+          "properties": {
+            "drawn": {
+              "$ref": "common.schema.json#/$defs/share"
+            },
+            "stills": {
+              "$ref": "common.schema.json#/$defs/share"
+            },
+            "generated": {
+              "$ref": "common.schema.json#/$defs/share"
+            },
+            "filmed": {
+              "$ref": "common.schema.json#/$defs/share"
+            }
+          },
+          "required": ["drawn", "stills", "generated", "filmed"],
+          "additionalProperties": false
+        },
+        "voice": {
+          "type": "object",
+          "properties": {
+            "none": {
+              "$ref": "common.schema.json#/$defs/share"
+            },
+            "narration": {
+              "$ref": "common.schema.json#/$defs/share"
+            },
+            "dialogue": {
+              "$ref": "common.schema.json#/$defs/share"
+            }
+          },
+          "required": ["none", "narration", "dialogue"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["picture", "voice"],
+      "additionalProperties": false,
+      "description": "Judged by a model. Each group adds up to 1."
+    }
+  },
+  "required": ["schema", "id", "made", "sample", "vector", "facts", "guesses"],
+  "additionalProperties": false
+}

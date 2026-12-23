@@ -1,0 +1,110 @@
+{
+  "schema": "style/1",
+  "id": "st_pwrbnmcdhm5kcabpc44myqlvlu",
+  "made": {
+    "at": "2026-12-23T10:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["ct_oantyxdiw6y67f4qhv3jjmhk4a"]
+  },
+  "owner": "ct_oantyxdiw6y67f4qhv3jjmhk4a",
+  "name": "Paper cutouts",
+  "recipe": {
+    "pictures": ["drawn"],
+    "renderer": {
+      "id": "paper",
+      "settings": {},
+      "fit": 1
+    },
+    "voice": "narration",
+    "speaker": "bella",
+    "captions": true,
+    "music": true
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#8FCBD6"
+      },
+      {
+        "role": "ink",
+        "value": "#23306B"
+      },
+      {
+        "role": "accent",
+        "value": "#EA6A3C"
+      },
+      {
+        "role": "caption",
+        "value": "#FFF6E3"
+      },
+      {
+        "role": "highlight",
+        "value": "#F4C542"
+      }
+    ],
+    "font": {
+      "family": "Gabarito",
+      "feel": "round and heavy"
+    },
+    "light": "Flat, with a soft shadow under each piece of paper.",
+    "texture": "Folded paper in the sky and pale torn edges around every piece.",
+    "motion": "Objects pop, drop or float in, then settle. Movement steps at 12 frames a second, like stop motion.",
+    "camera": "Still inside a scene. The next scene arrives through a paper tear.",
+    "captions": "Up to five words at a time, high in the frame, with the spoken word in the highlight colour."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "caption",
+        "size": 84,
+        "weight": 800
+      }
+    ],
+    "layout": [
+      "Stand the character on one side and put the object on the other.",
+      "Use at most two objects in a scene.",
+      "Keep captions in the sky, above the character's head.",
+      "Let the ground fill the bottom quarter, where apps put their buttons."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 15,
+      "usual": 20,
+      "max": 60
+    },
+    "shot_seconds": 3,
+    "words_per_minute": 150,
+    "hook": "Open with a question about something everyone has felt.",
+    "beats": [
+      "Ask the question.",
+      "Show the everyday moment.",
+      "Zoom in on the hidden cause.",
+      "Say what sets it off.",
+      "End on one short, funny word."
+    ],
+    "rules": [
+      "Put one idea in each sentence.",
+      "Name something that can be drawn in every line.",
+      "Check every fact before you write it."
+    ],
+    "avoid": ["Words that need a definition", "Sentences longer than twelve words"],
+    "example": "Why do paper cuts hurt so much? Think about turning a page in a book. Your fingertips can feel the tiniest crease. They are packed with nerve endings. Even a shallow paper cut can set them off. Then you bend that finger again. Ouch."
+  },
+  "prompts": {},
+  "assets": []
+}

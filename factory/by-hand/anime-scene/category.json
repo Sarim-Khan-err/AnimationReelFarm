@@ -1,0 +1,19 @@
+{
+  "schema": "category/1",
+  "id": "ct_65qt6mn35rydtyyzcnfeyhh6si",
+  "made": {
+    "at": "2026-12-23T10:00:00Z",
+    "by": {
+      "station": "group",
+      "version": "0.1.0"
+    },
+    "from": []
+  },
+  "state": "new",
+  "parent": null,
+  "founder": "sa_3gwhzsevtrowh7njwupinh3hka",
+  "name": "Anime",
+  "about": "Painted skies, clean lines and quiet moments that feel like one scene from an anime film.",
+  "picture": "generated",
+  "voice": "narration"
+}

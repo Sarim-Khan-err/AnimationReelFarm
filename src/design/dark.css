@@ -1,0 +1,45 @@
+/* The dark design. The same names as in light.css, see there. theme.js in public/ chooses between the two. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #0c0c0d;
+  --raised: #18181a;
+  --platform: #ffffff;
+  --veil: invert(0.906) hue-rotate(180deg);
+  --bar: #0c0c0d;
+  --quieter: #131315;
+  --quiet: #1c1c1f;
+  --louder: #29292d;
+  --backdrop: rgba(0, 0, 0, 0.64);
+
+  --text: #f4f4f5;
+  --muted: #a0a0a9;
+
+  --line: #252528;
+  --line-strong: #3a3a3f;
+  --field-line: #71717b;
+
+  --strong: #f4f4f5;
+  --strong-hover: #d6d6da;
+  --on-strong: #0a0a0b;
+
+  --brand: #8a3ffc;
+  --brand-hover: #9a58ff;
+  --brand-edge: rgba(0, 0, 0, 0.28);
+  --brand-quiet: rgba(160, 104, 255, 0.14);
+  --brand-louder: rgba(160, 104, 255, 0.3);
+  --on-brand: #ffffff;
+  --link: #b48aff;
+  --link-hover: #cbaeff;
+
+  --good: #5fd39a;
+  --bad: #ff8a7a;
+  --selection: #4b2391;
+
+  --hairline: rgba(255, 255, 255, 0.1);
+  --lift: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: 0 0 0 1px rgba(255, 255, 255, 0.09), 0 16px 48px rgba(0, 0, 0, 0.6);
+
+  --over: #ffffff;
+  --on-over: #0a0a0b;
+}

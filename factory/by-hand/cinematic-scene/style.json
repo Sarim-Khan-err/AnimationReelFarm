@@ -1,0 +1,106 @@
+{
+  "schema": "style/1",
+  "id": "st_rje7kgxhntcwgidr5dhfdyhxoe",
+  "made": {
+    "at": "2026-12-23T10:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["ct_fvt4q26dd7cz6rbcpxe4xniigm"]
+  },
+  "owner": "ct_fvt4q26dd7cz6rbcpxe4xniigm",
+  "name": "Cinematic",
+  "recipe": {
+    "pictures": ["generated"],
+    "voice": "narration",
+    "speaker": "fenrir",
+    "captions": true,
+    "music": true
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#060504"
+      },
+      {
+        "role": "ink",
+        "value": "#FFFFFF"
+      },
+      {
+        "role": "accent",
+        "value": "#FFD7A0"
+      },
+      {
+        "role": "caption",
+        "value": "#FFFFFF"
+      },
+      {
+        "role": "highlight",
+        "value": "#E9C48C"
+      }
+    ],
+    "font": {
+      "family": "Georgia",
+      "feel": "quiet and serious"
+    },
+    "light": "One strong beam in a dark room, or a low sun.",
+    "texture": "Real wood, stone and sand, with dust in the light.",
+    "motion": "Slow and heavy. Only one thing moves.",
+    "camera": "Half a circle around the subject, very slowly.",
+    "captions": "Up to three short lines, with the last ones in gold."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "caption",
+        "size": 62,
+        "weight": 500
+      }
+    ],
+    "layout": [
+      "Put one subject in the middle of the light.",
+      "Let the edges of the frame go dark.",
+      "Keep the horizon in the lower half.",
+      "Place the words in the dark part."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 15,
+      "usual": 30,
+      "max": 60
+    },
+    "shot_seconds": 5,
+    "words_per_minute": 125,
+    "hook": "Open with the end of the story in two words.",
+    "beats": [
+      "Say how it ended.",
+      "Go back to what it cost.",
+      "Show the one detail that remains.",
+      "Stop one sentence early."
+    ],
+    "rules": [
+      "Use short sentences with a pause after each.",
+      "Show one object that stands for the story.",
+      "Let the light change instead of the shot."
+    ],
+    "avoid": ["Jokes", "More than one subject in the light"],
+    "example": "He won. The board is quiet now. Every pawn he promised to protect is lying on its side. The king still stands in the light. He looks around for someone to tell. There was no one left. That is the part they never put in the songs."
+  },
+  "prompts": {
+    "clip": "Cinematic live-action look, one strong beam of light, shallow depth of field, dust in the air. Vertical video. {scene} One clear action, slow camera, the same character in every shot. No text, no captions, no logos."
+  },
+  "assets": []
+}

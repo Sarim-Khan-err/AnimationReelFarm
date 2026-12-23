@@ -1,0 +1,102 @@
+{
+  "schema": "style/1",
+  "id": "st_jqimjgeqydxcwd7zmme23d43ey",
+  "made": {
+    "at": "2026-12-23T10:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["ct_65qt6mn35rydtyyzcnfeyhh6si"]
+  },
+  "owner": "ct_65qt6mn35rydtyyzcnfeyhh6si",
+  "name": "Anime",
+  "recipe": {
+    "pictures": ["generated"],
+    "voice": "narration",
+    "speaker": "bella",
+    "captions": true,
+    "music": true
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#273A93"
+      },
+      {
+        "role": "ink",
+        "value": "#0C0A2B"
+      },
+      {
+        "role": "accent",
+        "value": "#F29BB0"
+      },
+      {
+        "role": "caption",
+        "value": "#FFFFFF"
+      },
+      {
+        "role": "highlight",
+        "value": "#FFD9A8"
+      }
+    ],
+    "font": {
+      "family": "Georgia",
+      "feel": "soft and slanted"
+    },
+    "light": "The last light of the day, or a sky full of stars.",
+    "texture": "Painted clouds with clear edges, over flat dark shapes.",
+    "motion": "Almost still. Clouds, hair and petals move with the wind.",
+    "camera": "Still, or drifting with the clouds.",
+    "captions": "One slanted line, low in the frame."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "caption",
+        "size": 68,
+        "weight": 600
+      }
+    ],
+    "layout": [
+      "Give the sky two thirds of the frame.",
+      "Show people small, from behind.",
+      "Put one bright thing in the sky.",
+      "Keep the ground dark, so the words can stand on it."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 10,
+      "usual": 25,
+      "max": 60
+    },
+    "shot_seconds": 4,
+    "words_per_minute": 120,
+    "hook": "Open on the sky and say when it happened.",
+    "beats": [
+      "Show the place and the time.",
+      "Show who is there.",
+      "Let one thing change.",
+      "End before it is explained."
+    ],
+    "rules": ["Write as if you remember it.", "Let one shot pass without words.", "Name a sound or a smell."],
+    "avoid": ["Characters from real shows", "Fast cuts"],
+    "example": "It was the night the sky fell. We climbed the hill behind the school. Nobody else came. Then the first light crossed the stars, and a second one followed. You said, make a wish. I did. I wished that you would remember this. You never told me yours."
+  },
+  "prompts": {
+    "clip": "Hand-drawn anime film style, clean lines, painted sky with tall clouds, warm evening light. Vertical video. {scene} One clear action, slow camera, the same character in every shot. No text, no captions, no logos."
+  },
+  "assets": []
+}

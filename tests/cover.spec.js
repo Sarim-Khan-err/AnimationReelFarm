@@ -1,13 +1,14 @@
 import fs from 'node:fs';
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { board, choose, test, useVoice } from './directory.js';
 
 async function openExport(page) {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto(board('Paper')); // every browser can draw it
   await page.waitForFunction(() => window.ready);
-  await page.locator('#voice').selectOption('');
+  await useVoice(page, '');
   await page.locator('#script').fill('Coffee wakes you up. The cat stays asleep.');
-  await page.getByRole('radio', { name: 'Stickman' }).click();
+  await choose(page, 'Stickman');
   await page.locator('#make').click();
   await page.locator('#save').waitFor();
   await page.locator('[data-step="export"]').click();

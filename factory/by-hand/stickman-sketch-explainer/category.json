@@ -1,0 +1,19 @@
+{
+  "schema": "category/1",
+  "id": "ct_xr7j42ktn7lyetil2pwuje6hea",
+  "made": {
+    "at": "2026-12-23T10:00:00Z",
+    "by": {
+      "station": "group",
+      "version": "0.1.0"
+    },
+    "from": []
+  },
+  "state": "new",
+  "parent": null,
+  "founder": "sa_luv76uwrxidcuyi5a3csdroj7a",
+  "name": "Stickman",
+  "about": "Line-limbed figures on plain backgrounds, drawn as if by hand.",
+  "picture": "drawn",
+  "voice": "narration"
+}

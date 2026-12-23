@@ -1,5 +1,6 @@
 // Check the files that would go on GitHub Pages. The rest of the suite tests the full local app.
-import { expect, test } from '@playwright/test';
+import { expect } from '@playwright/test';
+import { board, choose, copies, idea, test, useVoice } from './directory.js';
 
 let server;
 const origin = 'http://127.0.0.1:41739';
@@ -44,29 +45,28 @@ test('the public site makes, saves and remixes reels without an account or a voi
   });
   await context.route(/^https?:/, (route) => {
     const url = new URL(route.request().url());
+    if (url.host === 'www.instagram.com') return route.fallback();
     if (url.origin === origin && !/^\/(local\/|headtts\/|cores-worker\.js)/.test(url.pathname)) return route.continue();
     issues.push(url.href);
     return route.abort();
   });
   await page.addInitScript(() => {
     if (location.protocol === 'about:') return;
-    window.LanguageModel = { availability: async () => 'available' };
     navigator.clipboard.writeText = async (text) => (window.copied = text);
   });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(origin);
+  await page.goto(origin + board());
   await page.waitForFunction(() => window.ready);
   const button = (name) => page.getByRole('button', { name, exact: true });
   const policy = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');
   const rules = policy.split(';').map((line) => line.trim());
   expect(rules).toContain(
-    "connect-src 'self' blob: data: https://huggingface.co https://*.hf.co https://cdn.jsdelivr.net",
+    "connect-src 'self' blob: data: https://huggingface.co https://*.hf.co https://cdn.jsdelivr.net https://api.imagine.art https://asset.imagine.art https://openrouter.ai https://api.deepseek.com",
   );
   expect(rules).toContain(
     "script-src 'self' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2",
   );
-  await expect(page.locator('input[type=password], #film, #studio, #account')).toHaveCount(0);
-  await expect(page.getByRole('radio')).toHaveCount(6);
+  await copies(page, 'Toy');
   await expect(page.locator('#voice option')).toHaveText([
     'No voice, music only',
     'Bella',
@@ -74,9 +74,12 @@ test('the public site makes, saves and remixes reels without an account or a voi
     'Emma, British',
     'Use my own audio',
   ]);
-  await expect(page.locator('#voice')).toHaveValue('');
-  await checkWidths(page, 'the box');
-  await page.locator('#morevoices').click();
+  await checkWidths(page, 'the board');
+  // Another place to make it: the page sets it up, with the words and the style.
+  await idea(page).fill('Why does coffee wake you up?');
+  await expect(page.getByRole('radio', { name: 'Online' })).toBeChecked();
+  await page.getByRole('radio', { name: 'Both' }).check();
+  await button('Set it up on my computer').click();
   const download = page.locator('#download');
   await expect(download).toBeVisible();
   await expect(download).toHaveAttribute('href', './AnimationReelFarm-local.zip');
@@ -87,16 +90,17 @@ test('the public site makes, saves and remixes reels without an account or a voi
   await page.keyboard.press('Escape');
 
   const words = 'Coffee wakes you up.';
-  await button('Help me write one').click();
-  await expect(button('Write it for me')).toBeHidden();
-  await page.getByLabel('What is it about?').fill('coffee');
-  await button('Copy request').click();
-  await expect.poll(() => page.evaluate(() => window.copied)).toContain('about: coffee.');
+  await choose(page, 'Stickman');
+  await useVoice(page, '');
+  await page.getByRole('radio', { name: 'Online' }).check();
+  await button('Create video').click();
+  await expect(button('Continue with OpenRouter')).toBeVisible();
+  await page.getByText('Use another AI chat').click();
+  await button('Copy the request').click();
+  await expect.poll(() => page.evaluate(() => window.copied)).toContain('about: Why does coffee wake you up');
   await checkWidths(page, 'the writer');
   await page.getByLabel('Paste the answer here').fill(words);
-  await button('Use this script').click();
-  await page.getByRole('radio', { name: 'Stickman' }).click();
-  await button('Make my reel').click();
+  await button('Create video with this script').click();
   await expect(button('Save video')).toBeVisible();
   await checkWidths(page, 'the reel');
   const file = page.waitForEvent('download');
@@ -105,15 +109,16 @@ test('the public site makes, saves and remixes reels without an account or a voi
   await button('Copy a link to this reel').click();
   await expect(button('Link copied')).toBeVisible();
   const link = await page.evaluate(() => window.copied);
-  expect(link.startsWith(origin + '/#r=')).toBe(true);
+  expect(link.startsWith(origin + '/editor.html?category=')).toBe(true);
+  expect(link).toMatch(/\?category=ct_\w+#r=/);
   await page.goto('about:blank');
   await page.goto(link);
   await button('Make your own').click();
-  await expect(page.getByLabel('Your script')).toHaveValue(words);
-  await expect(page.getByRole('radio', { name: 'Stickman' })).toBeChecked();
+  await expect(idea(page)).toHaveValue(words);
+  await copies(page, 'Stickman');
   await page.locator('#ownfile').setInputFiles('tests/audio/spoken.mp3');
   await expect(page.locator('#voice')).toHaveValue('own');
-  await button('Make my reel').click();
+  await button('Create video').click();
   await expect(button('Save video')).toBeVisible();
   expect(issues).toEqual([]);
 });
@@ -137,6 +142,7 @@ test('a free voice loads only on request and reuses its files on the next visit'
   `;
   await context.route(/^https?:/, (route) => {
     const url = route.request().url();
+    if (url.startsWith('https://www.instagram.com/')) return route.fallback();
     if (url.startsWith(origin + '/') && !url.startsWith(origin + '/local/')) return route.continue();
     if (url === library) return route.fulfill({ headers, contentType: 'text/javascript', body: runtime });
     if (url === voice) {
@@ -149,15 +155,14 @@ test('a free voice loads only on request and reuses its files on the next visit'
   await page.addInitScript(() => Object.defineProperty(navigator, 'gpu', { value: undefined }));
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const visit of [1, 2]) {
-    await page.goto(origin);
+    await page.goto(origin + board());
     await page.waitForFunction(() => window.ready);
-    await expect(page.locator('#voice')).toHaveValue('');
-    await page.locator('#voice').selectOption('builtin/af_bella');
+    await useVoice(page, 'builtin/af_bella');
     await expect(page.locator('#voicenote')).toContainText(visit === 1 ? '178 MB' : 'saved in this browser');
     // The main screen never uses these words. The list is a rule in the product plan.
     expect(await page.locator('main').innerText()).not.toMatch(/\b(API|model|CPU|WebGPU|codec|render|token)s?\b/i);
     expect(loaded).toHaveLength(visit - 1);
-    await page.getByRole('radio', { name: 'Paper' }).click();
+    await choose(page, 'Paper');
     await page.locator('#script').fill('Hello.');
     await page.locator('#make').click();
     await expect(page.locator('#say')).toHaveText('Your reel is ready.');

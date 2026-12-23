@@ -1,0 +1,54 @@
+/* The light design: every colour of the site. dark.css has the same names with other values, and no other stylesheet
+   holds a colour of its own. To change the look, change these two files. */
+:root {
+  color-scheme: light;
+
+  /* surfaces, from the page up to what floats over it */
+  --bg: #ffffff;
+  --raised: #ffffff;
+  --platform: #ffffff;
+  --veil: none; /* what turns white into --raised in the frames of other platforms, which are always light */
+  --bar: #ffffff;
+  --quieter: #fafafa;
+  --quiet: #f4f4f5;
+  --louder: #e9e9eb;
+  --backdrop: rgba(10, 10, 12, 0.4);
+
+  /* words */
+  --text: #0a0a0b;
+  --muted: #62626b;
+
+  /* lines */
+  --line: #e8e8ea;
+  --line-strong: #cfcfd4;
+  --field-line: #85858f; /* dark enough to find a field by its edge */
+
+  /* the strong button */
+  --strong: #0a0a0b;
+  --strong-hover: #2c2c30;
+  --on-strong: #ffffff;
+
+  /* the brand: for the one button that makes a video, and for marks */
+  --brand: #8a3ffc;
+  --brand-hover: #7a2df0;
+  --brand-edge: rgba(0, 0, 0, 0.2);
+  --brand-quiet: rgba(138, 63, 252, 0.08);
+  --brand-louder: rgba(138, 63, 252, 0.18);
+  --on-brand: #ffffff;
+  --link: #7a32ea;
+  --link-hover: #6320c9;
+
+  /* states */
+  --good: #0f5e39;
+  --bad: #c4291c;
+  --selection: #e2ccff;
+
+  /* depth */
+  --hairline: rgba(0, 0, 0, 0.08);
+  --lift: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 16px 48px rgba(0, 0, 0, 0.12);
+
+  /* on top of pictures */
+  --over: #ffffff;
+  --on-over: #0a0a0b;
+}

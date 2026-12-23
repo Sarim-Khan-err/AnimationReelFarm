@@ -1,0 +1,19 @@
+{
+  "schema": "category/1",
+  "id": "ct_xojtpgs7m32fd4myrdtvawghj4",
+  "made": {
+    "at": "2026-12-23T10:00:00Z",
+    "by": {
+      "station": "group",
+      "version": "0.1.0"
+    },
+    "from": []
+  },
+  "state": "new",
+  "parent": null,
+  "founder": "sa_iqu5wg6z37mpssdu5crcnqbwdu",
+  "name": "Pixel art",
+  "about": "Visible square pixels and dark outlines, often used to show how something works inside.",
+  "picture": "drawn",
+  "voice": "narration"
+}

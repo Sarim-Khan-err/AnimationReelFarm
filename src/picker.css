@@ -1,0 +1,205 @@
+/* Whose style to copy: the list with its search, in a window on the homepage and open on the board. */
+.picker {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+}
+.picker[hidden],
+.picker [hidden] {
+  display: none;
+}
+.picker .seek {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  margin: 0;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--quiet);
+  font-size: 14px;
+  font-weight: 400;
+}
+.picker .seek:focus-within {
+  box-shadow: inset 0 0 0 1px var(--text);
+}
+.picker .seek svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.8;
+}
+.picker input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+}
+.picker input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.picker input::-webkit-search-cancel-button {
+  display: none;
+}
+.picker .scroll {
+  flex: 1;
+  min-height: 0;
+  margin-top: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.picker .title {
+  display: block;
+  padding: 12px 8px 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.picker p {
+  margin: 16px 8px;
+  color: var(--muted);
+}
+.picker :is(button, a) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+.picker :is(button, a):hover {
+  background: var(--quieter);
+}
+.picker :is(button, a):focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: -2px;
+}
+.picker button[aria-selected='true'] {
+  background: var(--quiet);
+}
+.picker .thumb {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+.picker a > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+:is(.picker, #chosen) .who {
+  display: grid;
+  min-width: 0;
+}
+:is(.picker, #chosen) .who > * {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+:is(.picker, #chosen) .who b {
+  font-weight: 500;
+}
+:is(.picker, #chosen) .who small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Creators or categories, like the two halves of one switch. */
+.picker .halves {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 8px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--quiet);
+}
+.picker .halves button {
+  justify-content: center;
+  height: 34px;
+  padding: 0;
+  border-radius: 9px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.picker .halves button:hover {
+  background: none;
+  color: var(--text);
+}
+.picker .halves button[aria-pressed='true'] {
+  background: var(--raised);
+  color: var(--text);
+  box-shadow: 0 0 0 1px var(--hairline);
+}
+/* Outside a search the switch already says it. */
+.picker:has(.halves [aria-pressed='true']) .ready .title {
+  display: none;
+}
+
+/* ---------- the window on the homepage ---------- */
+#styles {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  width: min(400px, 100% - 32px);
+  height: min(480px, 100dvh - 32px);
+  margin: 0;
+  padding: 12px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--raised);
+  color: inherit;
+  text-align: left;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.2s,
+    transform 0.3s var(--glide),
+    display 0.3s allow-discrete,
+    overlay 0.3s allow-discrete;
+}
+#styles:not(:popover-open) {
+  display: none;
+}
+#styles:popover-open {
+  opacity: 1;
+  transform: none;
+  @starting-style {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (min-width: 761px) {
+  @supports (top: anchor(bottom)) {
+    #styles {
+      position-anchor: --pick;
+      inset: calc(anchor(bottom) + 8px) auto auto anchor(left);
+      translate: none;
+      position-try-fallbacks: flip-block;
+    }
+  }
+}

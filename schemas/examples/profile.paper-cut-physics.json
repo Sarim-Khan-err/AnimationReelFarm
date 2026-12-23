@@ -1,0 +1,22 @@
+{
+  "schema": "profile/1",
+  "id": "pr_msvuxrredycfsaq4bgqnye5euu",
+  "made": {
+    "at": "2026-12-23T09:00:00Z",
+    "by": {
+      "station": "intake",
+      "version": "1.0.0"
+    },
+    "from": []
+  },
+  "state": "live",
+  "platform": "exampletube",
+  "account_id": "UC-000001",
+  "handle": "papercutphysics",
+  "name": "Paper Cut Physics",
+  "url": "https://exampletube.example/@papercutphysics",
+  "basis": {
+    "kind": "creator_joined",
+    "proof": "Example only"
+  }
+}

@@ -27,11 +27,11 @@ With outside requests blocked, Chrome opened 30 seconds of test audio in MP3, M4
 
 ## Built-in voices
 
-Both the desktop and web builds offer three free English voices in v0.2.0. Choose Bella, Fenrir or Emma. **Preview voice** plays a small MP3 bundled with the app. Choosing a voice or playing its sample doesn't start the model download.
+Both the desktop and web builds offer three free English voices. Choose Bella, Fenrir or Emma. **Preview voice** plays a small MP3 bundled with the app. Choosing a voice or playing its sample doesn't start the model download.
 
 ### The first narrated reel
 
-Pressing **Make my reel** with a built-in voice starts the download if the model isn't already available. Your browser gets the runtime from jsDelivr and the model and voice files from Hugging Face. Speech runs on your device.
+Pressing **Create video** with a built-in voice starts the download if the model isn't already available. Your browser gets the runtime from jsDelivr and the model and voice files from Hugging Face. Speech runs on your device.
 
 | How the browser runs the model | Approximate model download |
 | ------------------------------ | -------------------------: |
@@ -55,7 +55,7 @@ We measured the desktop app on the laptop above. Chrome didn't offer WebGPU ther
 
 Each way was measured once. At that speed, a script with 30 seconds of speech takes about two and a half minutes with one core and about 80 seconds with several. The reel plays with music while the voice is being made.
 
-In an earlier build we timed three sentences from pressing **Make my reel** to hearing the voice, with the model already in the browser cache. It took 44 seconds with one core and 31, 33 and 36 seconds with several. Those times include about 4 seconds to start the voice in either case.
+In an earlier build we timed three sentences from pressing **Create video** to hearing the voice, with the model already in the browser cache. It took 44 seconds with one core and 31, 33 and 36 seconds with several. Those times include about 4 seconds to start the voice in either case.
 
 We also ran Bella on three sentences in the extracted local edition. With the large model cached, the page reported the reel ready after 122 seconds. Chrome started three WebAssembly workers for the model. Several other browser tests were running on the same laptop throughout this run.
 

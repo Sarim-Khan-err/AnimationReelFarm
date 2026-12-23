@@ -18,11 +18,14 @@ You can also run node local/server.mjs from this folder on any of these systems.
 If the browser stays closed, open the address in the terminal in Chrome.
 Keep the terminal open while you make your reel. Press Ctrl+C there to stop.
 
-For offline use, paste a script, choose No voice or Use my own audio, and
-pick a drawn look. Built-in voices need a download. If you have Voicebox,
+For offline use, write the whole script and choose Only this computer. Under Voice and
+music, choose No voice or your own audio. Built-in voices need a download. If you have Voicebox,
 start it before opening the page to see its voices in the menu.
 
-Choose Script for the step-by-step guide or press Make my reel to try the example.
+The app opens on the homepage of CreativeFarmPedia. Press a creator's card, then Create a
+video like this, or press New video and choose a creator or category there. Say what your
+video is about and press Create video.
+
 In Export, drag the slider to pick a cover. You can save that frame as a PNG,
 timed captions as an SRT file, and any narration as a separate WAV file.
 
@@ -65,6 +68,10 @@ function copySource(app) {
   const inputs = [
     'LICENSE',
     'index.html',
+    'browse.html',
+    'category.html',
+    'creator.html',
+    'editor.html',
     'looks-sheet.html',
     'package.json',
     'package-lock.json',
@@ -72,7 +79,9 @@ function copySource(app) {
     'vite.demo.config.js',
     'playwright.config.js',
     'local/server.mjs',
+    'factory',
     'public',
+    'schemas',
     'scripts',
     'src',
     'tests',
@@ -83,7 +92,13 @@ function copySource(app) {
     : null;
   function filter(file) {
     const name = path.basename(file);
-    if (name.startsWith('.') || name === 'headtts' || name === 'node_modules') return false;
+    if (
+      name.startsWith('.') ||
+      name === 'headtts' ||
+      name === 'node_modules' ||
+      file === path.join('public', 'catalog')
+    )
+      return false;
     const entry = fs.lstatSync(file);
     if (entry.isDirectory()) return true;
     if (!entry.isFile() || /\.(key|pem|p12|pfx)$|^(credentials|secrets)/i.test(name)) return false;

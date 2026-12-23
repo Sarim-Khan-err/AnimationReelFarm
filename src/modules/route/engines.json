@@ -1,0 +1,78 @@
+[
+  {
+    "schema": "engine/1",
+    "id": "browser-ai",
+    "name": "The browser's own AI",
+    "does": ["text"],
+    "where": "device",
+    "editions": ["web", "desktop"],
+    "sign_in": "none",
+    "cost": "free",
+    "hosts": [],
+    "needs": {}
+  },
+  {
+    "schema": "engine/1",
+    "id": "deepseek",
+    "name": "DeepSeek",
+    "does": ["text"],
+    "where": "api",
+    "editions": ["web", "desktop"],
+    "sign_in": "key",
+    "cost": "paid",
+    "hosts": ["https://api.deepseek.com"],
+    "needs": {}
+  },
+  {
+    "schema": "engine/1",
+    "id": "imagineart",
+    "name": "ImagineArt",
+    "does": ["video"],
+    "where": "api",
+    "editions": ["web", "desktop"],
+    "sign_in": "key",
+    "cost": "paid",
+    "hosts": ["https://api.imagine.art"],
+    "needs": {}
+  },
+  {
+    "schema": "engine/1",
+    "id": "kokoro",
+    "name": "Kokoro",
+    "does": ["speech"],
+    "where": "device",
+    "editions": ["web", "desktop"],
+    "sign_in": "none",
+    "cost": "free",
+    "hosts": ["https://huggingface.co", "https://*.hf.co", "https://cdn.jsdelivr.net"],
+    "needs": {
+      "download_mb": 178
+    }
+  },
+  {
+    "schema": "engine/1",
+    "id": "openrouter",
+    "name": "OpenRouter",
+    "does": ["text"],
+    "where": "api",
+    "editions": ["web", "desktop"],
+    "sign_in": "oauth",
+    "cost": "free_account",
+    "hosts": ["https://openrouter.ai"],
+    "needs": {}
+  },
+  {
+    "schema": "engine/1",
+    "id": "voicebox",
+    "name": "Voicebox",
+    "does": ["speech"],
+    "where": "device",
+    "editions": ["desktop"],
+    "sign_in": "none",
+    "cost": "free",
+    "hosts": ["http://127.0.0.1:17493"],
+    "needs": {
+      "app": "Voicebox"
+    }
+  }
+]

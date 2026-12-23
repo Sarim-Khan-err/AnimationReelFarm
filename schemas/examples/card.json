@@ -1,0 +1,39 @@
+{
+  "schema": "card/1",
+  "release": 1,
+  "profile": {
+    "id": "pr_msvuxrredycfsaq4bgqnye5euu",
+    "platform": "exampletube",
+    "handle": "papercutphysics",
+    "name": "Paper Cut Physics",
+    "url": "https://exampletube.example/@papercutphysics",
+    "followers": 184000,
+    "growth": 0.21,
+    "about": "Torn-paper people act out one science answer, with a calm voice and big captions.",
+    "says": {
+      "kind": "no_ai",
+      "words": "Cut, filmed and edited by hand"
+    },
+    "read": "2026-12-22"
+  },
+  "categories": [
+    {
+      "id": "ct_fsq7xpkkkrzfys2gy6vi3uqowu",
+      "name": "Paper cutout explainers",
+      "share": 1,
+      "confidence": 0.94
+    }
+  ],
+  "pack": {
+    "id": "pk_f3vxkvlwiguzpz5mbx5hlx3qhu",
+    "from": "category"
+  },
+  "videos": [
+    {
+      "url": "https://exampletube.example/watch/v-1001",
+      "title": "Why paper cuts hurt so much",
+      "likes": 91200,
+      "posted": "2026-11-30"
+    }
+  ]
+}

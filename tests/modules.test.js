@@ -27,8 +27,18 @@ test('the page talks only to the conductor', () => {
   for (const name of fs.readdirSync(ui))
     for (const target of local(path.join(ui, name)))
       assert.ok(target === '../conductor.js' || /^\.\/[\w-]+\.js$/.test(target), `ui/${name} imports ${target}`);
-  for (const target of local(path.join(root, 'src/main.js')))
-    assert.ok(/^\.\/ui\/[\w-]+\.js$/.test(target), `main.js imports ${target}`);
+  for (const start of ['main.js', 'home.js', 'browse.js', 'category.js', 'creator.js'])
+    for (const target of local(path.join(root, 'src', start)))
+      assert.ok(/^\.\/ui\/[\w-]+\.js$/.test(target), `${start} imports ${target}`);
+});
+
+test('a station of the factory imports only files in its own folder', () => {
+  const factory = path.join(root, 'factory');
+  const stations = fs.readdirSync(factory, { withFileTypes: true }).filter((entry) => entry.isDirectory());
+  for (const { name } of stations)
+    for (const file of fs.readdirSync(path.join(factory, name)).filter((f) => f.endsWith('.js')))
+      for (const target of importsOf(path.join(factory, name, file)))
+        assert.ok(/^(node:|\.\/[\w-]+\.js$)/.test(target), `${name}/${file} imports ${target}`);
 });
 
 // The word list is data, not code.
@@ -38,4 +48,22 @@ test('files stay short, apart from the drawing code', () => {
     .filter((f) => f.endsWith('.js') && !f.includes(`draw${path.sep}`) && !f.endsWith('words.js'))
     .filter((f) => fs.readFileSync(path.join(root, 'src', f), 'utf8').split('\n').length > 310);
   assert.deepEqual(long, []);
+});
+
+// A colour that stands anywhere else would stay the same when somebody switches between light and dark.
+test('every colour comes from the two design files, and both have the same names', () => {
+  const read = (file) => fs.readFileSync(path.join(root, 'src', file), 'utf8');
+  const names = (file) => [...read(file).matchAll(/^\s*(--[\w-]+):/gm)].map((found) => found[1]).sort();
+  const dark = names('design/dark.css');
+  assert.deepEqual(
+    dark.filter((name) => !names('design/light.css').includes(name)),
+    [],
+  );
+  assert.ok(dark.length > 20);
+  for (const file of fs.readdirSync(path.join(root, 'src')).filter((name) => name.endsWith('.css'))) {
+    const rest = read(file)
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/^\s*(-webkit-)?mask: .*$/gm, ''); // a mask uses black for what stays
+    assert.deepEqual(rest.match(/#[0-9a-f]{3,8}\b(?=[^{]*;)|\b(?:rgb|hsl)a?\([^)]*\)/gi) ?? [], [], file);
+  }
 });

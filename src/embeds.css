@@ -1,0 +1,182 @@
+/* The platform decides what is in the frame. It always gets the same width, so that everything in it always has the same
+   place, and then we make the whole picture fit the card. The numbers are the places of things in it, in pixels:
+   the head and the round picture in it, and lower: how far down the frame stands. */
+.embed {
+  --width: 380;
+  --lower: 0;
+  position: relative;
+  aspect-ratio: var(--width) / var(--height);
+  border-radius: var(--round);
+  overflow: hidden;
+  background: var(--quiet);
+  container-type: inline-size;
+}
+.embed.video {
+  --head: 54;
+  --x: 27;
+  --y: 27;
+  --size: 15;
+  --height: calc(var(--head) + 1.25 * var(--width) - 1.5); /* its head and the video, without the white under it */
+}
+.embed.profile {
+  --head: 147;
+  --x: 52;
+  --y: 73;
+  --size: 28;
+  --post: calc((var(--width) - 2) / 3); /* three in a row, with a line of 1 pixel between them. Two rows are in sight */
+  --height: calc(147 + 2 * var(--post) + 1);
+}
+/* Without a display name the head is shorter, so it stands lower and the posts stay in line with the other cards. */
+.embed[data-lines='0'] {
+  --head: 128;
+  --y: 63.5;
+  --lower: 19;
+}
+.embed[data-lines='2'] {
+  --head: 165;
+  --y: 82;
+}
+.embed::before,
+.view {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--width) * 1px);
+  height: calc(var(--height) * 1px);
+  transform-origin: 0 0;
+  transform: scale(tan(atan2(100cqw, var(--width) * 1px))); /* one length divided by the other, as a plain number */
+}
+.embed::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  pointer-events: none;
+}
+/* Only the round picture of a profile. The numbers are the same as in the whole frame. */
+.face {
+  --face: 40px;
+  --x: 52;
+  --y: 73;
+  --size: 27; /* a pixel less, so that no light line shows around it */
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--face);
+  height: var(--face);
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--quiet);
+  pointer-events: none;
+}
+.face[data-lines='0'] {
+  --y: 63.5;
+}
+.face[data-lines='2'] {
+  --y: 82;
+}
+.face > svg {
+  width: 50%;
+  height: 50%;
+  margin: 0;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.6;
+}
+.face iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 380px;
+  height: 200px;
+  border: 0;
+  opacity: 0;
+  transform-origin: 0 0;
+  transform: scale(tan(atan2(var(--face), 2px * var(--size))))
+    translate(calc((var(--size) - var(--x)) * 1px), calc((var(--size) - var(--y)) * 1px));
+  transition: opacity 0.4s;
+}
+.face[data-live] iframe {
+  opacity: 1;
+}
+/* Until it loads: the outline of what comes. */
+.embed::before {
+  --left: calc(var(--x) * 1px);
+  --middle: calc((var(--lower) + var(--y)) * 1px);
+  --round-size: calc(var(--size) * 1px);
+  --text-left: calc((var(--x) + var(--size) + 16) * 1px);
+  content: '';
+  background:
+    radial-gradient(
+      circle at var(--left) var(--middle),
+      var(--louder) calc(var(--round-size) - 0.5px),
+      transparent var(--round-size)
+    ),
+    linear-gradient(var(--louder) 0 0) var(--text-left) calc(var(--middle) - 13px) / 104px 9px no-repeat,
+    linear-gradient(var(--louder) 0 0) var(--text-left) calc(var(--middle) + 5px) / 72px 9px no-repeat,
+    linear-gradient(var(--louder) 0 0) 0 calc((var(--lower) + var(--head)) * 1px) / 100% 100% no-repeat;
+}
+/* The veil changes what is seen inside .view only, so the two must fade in together. */
+.view {
+  opacity: 0;
+  background: var(--platform);
+  transition: opacity 0.4s;
+}
+.embed[data-live] .view {
+  opacity: 1;
+}
+.view iframe {
+  position: absolute;
+  inset: calc(var(--lower) * 1px) 0 auto;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+/* Instagram has no dark design, and nobody can style the inside of its frame. So the veil turns the colours of its head
+   around, except in the profile picture, and draws over the thin white lines around the posts. */
+.veil {
+  --start: calc((var(--lower) + var(--head)) * 1px); /* where the head ends and the posts or the video start */
+}
+.veil,
+.veil::before,
+.veil::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* It goes 4 pixels over the edge, because the last pixel of a scaled picture is only half covered. */
+.veil::before {
+  inset: -4px -4px auto;
+  height: calc(var(--start) + 4px);
+  -webkit-backdrop-filter: var(--veil);
+  backdrop-filter: var(--veil);
+  mask: radial-gradient(
+    circle at calc((var(--x) + 4) * 1px) calc((var(--lower) + var(--y) + 4) * 1px),
+    transparent calc(var(--size) * 1px - 0.75px),
+    var(--text) calc(var(--size) * 1px)
+  );
+}
+.veil::after {
+  --under-head: linear-gradient(var(--raised) 0 0) 0 calc(var(--start) - 2.5px) / 100% 3.5px no-repeat;
+  background: var(--under-head);
+}
+/* The lines between the posts, and the empty places of a profile that has few: the rest of the row and the row under it. */
+.profile .veil::after {
+  --step: calc((var(--post) + 1) * 1px);
+  --from: calc(var(--start) + var(--step) * var(--row, 2));
+  background:
+    var(--under-head),
+    linear-gradient(var(--raised) 0 0) 0 calc(var(--start) + var(--step) - 1.5px) / 100% 2px no-repeat,
+    linear-gradient(var(--raised) 0 0) calc(var(--step) - 1.5px) var(--start) / 2px 100% no-repeat,
+    linear-gradient(var(--raised) 0 0) calc(2 * var(--step) - 1.5px) var(--start) / 2px 100% no-repeat,
+    linear-gradient(var(--raised) 0 0) calc(var(--step) * var(--column, 0)) var(--from) / 100% var(--step) no-repeat,
+    linear-gradient(var(--raised) 0 0) 0 calc(var(--from) + var(--step)) / 100% 100% no-repeat;
+}
+
+/* A profile only shows who they are. A press belongs to the card around it. */
+.embed.profile {
+  pointer-events: none;
+}

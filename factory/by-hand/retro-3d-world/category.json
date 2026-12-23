@@ -1,0 +1,19 @@
+{
+  "schema": "category/1",
+  "id": "ct_r5qpx5hopkfkyjxed3ne23wbhu",
+  "made": {
+    "at": "2026-12-23T10:00:00Z",
+    "by": {
+      "station": "group",
+      "version": "0.1.0"
+    },
+    "from": []
+  },
+  "state": "new",
+  "parent": null,
+  "founder": "sa_vccbaifcqakemwgulvkble4bti",
+  "name": "Retro 3D",
+  "about": "Scenes that look like an old console game, with simple shapes, big pixels and small game texts.",
+  "picture": "drawn",
+  "voice": "narration"
+}

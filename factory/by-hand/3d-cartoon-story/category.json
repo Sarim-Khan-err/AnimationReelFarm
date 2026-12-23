@@ -1,0 +1,19 @@
+{
+  "schema": "category/1",
+  "id": "ct_hq4phccisdlxibebevp3xrrkry",
+  "made": {
+    "at": "2026-12-23T10:00:00Z",
+    "by": {
+      "station": "group",
+      "version": "0.1.0"
+    },
+    "from": []
+  },
+  "state": "new",
+  "parent": null,
+  "founder": "sa_m2nmjzse2gjhormjcheecwpvrm",
+  "name": "3D cartoons",
+  "about": "Rounded 3D characters with big eyes who act out one everyday moment in a bright or neon-lit place.",
+  "picture": "generated",
+  "voice": "narration"
+}

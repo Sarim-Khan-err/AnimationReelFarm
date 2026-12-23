@@ -1,0 +1,37 @@
+{
+  "schema": "release/1",
+  "id": "rl_rtd2y5mvbjqc3m2clr6fpskysi",
+  "made": {
+    "at": "2026-12-23T09:00:00Z",
+    "by": {
+      "station": "publish",
+      "version": "1.0.0"
+    },
+    "from": []
+  },
+  "number": 1,
+  "stations": {
+    "intake": {
+      "live": "1.0.0"
+    },
+    "measure": {
+      "live": "1.0.0",
+      "trial": {
+        "version": "1.1.0",
+        "share": 0.01
+      }
+    },
+    "group": {
+      "live": "1.0.0"
+    },
+    "describe": {
+      "live": "1.0.0"
+    },
+    "publish": {
+      "live": "1.0.0"
+    }
+  },
+  "lookup_depth": 2,
+  "scores": null,
+  "top": ["ct_mzyredeeksgna5rcqloe62s42u"]
+}

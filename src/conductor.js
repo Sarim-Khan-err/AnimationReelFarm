@@ -1,7 +1,10 @@
 // The only file that knows the modules. It calls them in order and hands each one just the data it needs.
 // The page in src/ui/ talks to this file and to nothing else.
-import { FILM_STYLES, makeClips, openFilm, planShots, price, unmade } from './modules/clips/index.js';
+import * as catalog from './modules/catalog/index.js';
+import { makeClips, openFilm, planShots, price, unmade } from './modules/clips/index.js';
 import { canDraw, draw, drawEndLine, drawOver, FPS, H, loadShapes, prepare, sceneAt, W } from './modules/draw/index.js';
+import { find } from './modules/find/index.js';
+import { draft, isSaved, keepDraft, opened, recent, saved, toggle } from './modules/keep/index.js';
 import { hasPicture, pathsOf, search, vocabulary } from './modules/pictures/index.js';
 import {
   carryPictures,
@@ -13,6 +16,7 @@ import {
   planScenes,
   putPicture,
 } from './modules/plan/index.js';
+import { isIdea, route } from './modules/route/index.js';
 import { fromLink, toLink } from './modules/share/index.js';
 import { makeMusic, mix } from './modules/sound/index.js';
 import { timeLines, trimToLimit } from './modules/timing/index.js';
@@ -30,20 +34,8 @@ import {
 export const FRAME = { width: W, height: H };
 export { subtitles } from './modules/save/subtitles.js';
 export { narration } from './modules/save/narration.js';
-export {
-  canDraw,
-  canRead,
-  canSpeak,
-  cleanAnswer,
-  FILM_STYLES,
-  openOwnAudio,
-  prepare,
-  requestText,
-  sceneAt,
-  pathsOf,
-  voices,
-};
-export { browserAi, connect, finishConnect, search as searchPictures, writeScript };
+export { canDraw, canRead, canSpeak, cleanAnswer, openOwnAudio, prepare, requestText, sceneAt, pathsOf, voices };
+export { browserAi, connect, finishConnect, isIdea, search as searchPictures, writeScript };
 
 // ---------- the storyboard ----------
 const loadPictures = (names) => loadShapes(Object.fromEntries(names.map((name) => [name, pathsOf(name)])));
@@ -130,7 +122,8 @@ export function readDraft(value) {
 }
 
 // Only the pictures that the person changed go into the link. The rest follows from the words.
-export function makeLink({ script, look, board, mood }) {
+// With start, the link opens the editor instead of playing the reel.
+export function makeLink({ script, look, board, mood, start }) {
   const own = makeBoard(script).board;
   const swaps = board.scenes.flatMap((scene, i) => {
     const original = own.scenes[i];
@@ -141,7 +134,7 @@ export function makeLink({ script, look, board, mood }) {
     if (original.props.length > scene.props.length) changes.push([i, 1, null]);
     return changes;
   });
-  return toLink({ script: script.slice(0, LONGEST_IN_LINK), look, swaps, mood });
+  return toLink({ script: script.slice(0, LONGEST_IN_LINK), look, swaps, mood, start });
 }
 const LONGEST_IN_LINK = 12_000; // letters. A reel uses 4,000 at most
 
@@ -158,6 +151,35 @@ export async function openLink(hash) {
   loadPictures(picturesIn(board.scenes));
   return checkBoard(board).ok ? { script, look, board, mood } : null;
 }
+
+// ---------- the directory ----------
+const base = import.meta.env?.BASE_URL ?? './';
+export const openFront = (signal) => catalog.openFront({ base, signal });
+export const openCategory = (id, signal) => catalog.openCategory({ base, id, signal });
+export const openCreators = (id, page, signal) => catalog.openCreators({ base, id, page, signal });
+export const openCreator = (id, signal) => catalog.openCreator({ base, id, signal });
+export const openGuide = catalog.openGuide;
+export { draft, find, isSaved, keepDraft, opened, recent, saved, toggle };
+
+export const styleOf = async ({ kind, id }) => (await (kind === 'creator' ? openCreator(id) : openCategory(id))).style;
+
+// Who makes the pictures of a style: one of our looks, 'film' for a video model, or null when nobody can yet.
+// In: a recipe, or a category from the front file
+export function makerOf({ pictures = [], renderer }) {
+  const look = renderer?.id ?? renderer;
+  if (Object.hasOwn(TURN, look ?? '') && canDraw(look)) return look;
+  return pictures.includes('generated') ? 'film' : null;
+}
+export const planOf = (work) => route({ ...work, canDraw: ![null, 'film'].includes(makerOf(work.recipe)) });
+// The part of an address that brings words along to the board. The rest of the address says whose style it is.
+export const startLink = ({ script, look }) =>
+  makeLink({
+    script,
+    look: Object.hasOwn(TURN, look) ? look : 'paper',
+    board: makeBoard(script).board,
+    mood: 'auto',
+    start: true,
+  });
 
 // ---------- one frame ----------
 const END = 1.5; // seconds that the closing line shows
@@ -178,11 +200,12 @@ export async function drawFilm(ctx, board, film, t, { endLine, captions } = {}) 
 }
 
 // ---------- AI video with ImagineArt ----------
-export const shotsOf = (board, style) =>
+// look: what a style says about its look, in style.json
+export const shotsOf = (board, { name, look }) =>
   planShots({
     lines: board.scenes.map((s) => ({ text: s.line, start: s.start, seconds: s.dur })),
     title: board.title,
-    style,
+    style: `${name}. ${look.texture} ${look.light} ${look.motion} ${look.camera}`,
   });
 // Clips that are finished already cost nothing more.
 export const filmPrice = (shots, signal) => price({ signal, seconds: unmade({ shots }).map((s) => s.seconds) });

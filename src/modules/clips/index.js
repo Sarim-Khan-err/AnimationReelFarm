@@ -7,7 +7,7 @@
 // openFilm   In: [Blob]   Out: { frame(shot, t) => Promise<picture>, close() }
 // It uses ImagineArt's official SDK. The key is passed in for each call and is never kept or written anywhere.
 import { lengthOf } from './shots.js';
-export { FILM_STYLES, planShots } from './shots.js';
+export { planShots } from './shots.js';
 
 const MODEL = 'minimax-h3-turbo';
 const SIZE = '768P';

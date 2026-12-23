@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "membership.schema.json",
+  "title": "membership",
+  "description": "Which categories a profile belongs to. Counted from its videos, so one channel can hold several formats.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "membership/1"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/membership_id"
+    },
+    "made": {
+      "$ref": "common.schema.json#/$defs/made"
+    },
+    "profile": {
+      "$ref": "common.schema.json#/$defs/profile_id"
+    },
+    "places": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "$ref": "common.schema.json#/$defs/category_id"
+          },
+          "share": {
+            "$ref": "common.schema.json#/$defs/share",
+            "description": "The part of this profile's videos in the category."
+          },
+          "confidence": {
+            "$ref": "common.schema.json#/$defs/share"
+          },
+          "samples": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/sample_id"
+            },
+            "maxItems": 100,
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": ["category", "share", "confidence", "samples"],
+        "additionalProperties": false
+      },
+      "maxItems": 50,
+      "minItems": 1,
+      "description": "Largest share first. The first is the main category. Shares add up to 1."
+    }
+  },
+  "required": ["schema", "id", "made", "profile", "places"],
+  "additionalProperties": false
+}

@@ -10,68 +10,9 @@ body.guest #steps,
 body:not([data-state='done']) main {
   padding-top: 0;
 }
-body[data-state='write'] .sub {
-  margin-bottom: 44px;
-}
 body:not([data-state='done']) h1 {
   font-size: clamp(30px, 3.5vw, 50px);
   margin-bottom: 8px;
-}
-.go {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
-  gap: 20px;
-  align-items: start;
-}
-.voice,
-.music {
-  min-width: 0;
-  align-items: center;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  row-gap: 8px;
-  column-gap: 6px;
-}
-.go label {
-  font-size: 15px;
-  margin: 0;
-  text-align: left;
-}
-.go .link {
-  font-size: 14px;
-  min-height: 24px; /* big enough to tap */
-  padding: 0;
-  white-space: nowrap;
-}
-#morevoices.link,
-#sample {
-  grid-column: 2;
-  grid-row: 1;
-}
-#sample:disabled {
-  text-decoration: none;
-  opacity: 0.6;
-  cursor: default;
-}
-.go select {
-  font: inherit;
-  font-size: 15px;
-  grid-column: 1/-1;
-  min-width: 0;
-  width: 100%;
-  padding: 10px 44px 10px 16px;
-  color: white;
-  border: 1px solid rgba(217, 204, 255, 0.4);
-  border-radius: 14px;
-  background-color: rgb(11 11 12 / 0.42);
-}
-#voiceline {
-  grid-column: 1/-1;
-  text-align: left;
-  font-size: 14px;
-}
-#hear-voice {
-  margin-right: 6px;
 }
 #advance {
   margin: 0 0 18px;
@@ -79,20 +20,8 @@ body:not([data-state='done']) h1 {
 body[data-current='export'] #swap {
   display: none;
 }
-.primary-actions {
-  display: grid;
-  gap: 6px;
-  justify-items: center;
-}
-.primary-actions #make {
-  margin: 0;
-  padding: 12px 26px;
-}
-#review {
-  line-height: 1.4;
-}
 #steps button:not(:disabled):hover {
-  background: rgb(255 255 255 / 0.055);
+  background: var(--raised);
 }
 #steps button:focus-visible {
   outline-offset: 0;
@@ -106,15 +35,6 @@ body[data-state='making'] .box {
 body[data-state='done'] #steps {
   margin-bottom: 24px;
 }
-body.guided .head,
-body.guided #review {
-  display: none;
-}
-.step-heading {
-  text-align: center;
-  margin: 4px auto 52px;
-}
-#step-title,
 #export-info h2 {
   font-weight: 600;
   margin: 0;
@@ -122,126 +42,26 @@ body.guided #review {
   line-height: 1.15;
   letter-spacing: -0.035em;
 }
-#step-title:focus {
-  outline: none;
-}
-.step-heading p,
 #export-info p {
   margin: 10px auto 0;
-  color: #bdbcc8;
+  color: var(--muted);
   line-height: 1.5;
-}
-body.guided .stage {
-  max-width: 740px;
-}
-body.guided .write {
-  grid-template-columns: minmax(0, 1fr);
-}
-body.guided:not([data-current='script']) .in,
-body.guided:not([data-current='style']) .styles,
-body.guided:not([data-current='voice']) .voice,
-body.guided:not([data-current='music']) .music,
-body.guided:not([data-current='create']) .primary-actions,
-body.guided:is([data-current='script'], [data-current='style']) .go,
-body.guided:is([data-current='voice'], [data-current='music'], [data-current='create']) .write {
-  display: none;
-}
-body.guided .go {
-  display: block;
-  margin: 0;
-}
-body.guided .go .voice,
-body.guided .go .music {
-  max-width: 450px;
-  margin: 30px auto 44px;
-}
-body.guided #looks {
-  --tile-width: 100%;
-  --tile-ratio: 1.36;
-  max-width: 590px;
-  margin: auto;
-  gap: 16px;
-}
-body.guided .look canvas {
-  object-fit: cover;
-  object-position: 50% 68%;
-}
-body.guided .styles {
-  width: min(590px, 100%);
-  margin: auto;
-}
-body.guided textarea#script {
-  min-height: 220px;
-}
-#wizard-controls {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  border-top: 1px solid rgb(255 255 255 / 0.19);
-  padding-top: 20px;
-  margin-top: 22px;
-}
-#wizard-controls #previous {
-  margin: 0;
-}
-#next {
-  font-size: 16px;
-  padding: 12px 23px;
-}
-#overview {
-  font-size: 14px;
-}
-#summary {
-  display: grid;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-#summary button {
-  border: 1px solid rgb(255 255 255 / 0.2);
-  display: grid;
-  grid-template-columns: 85px minmax(0, 1fr) 15px;
-  text-align: left;
-  gap: 14px;
-  align-items: center;
-  border-radius: 13px;
-  background-color: rgb(11 11 12 / 0.34);
-  padding: 14px 18px;
-}
-#summary button:hover {
-  border-color: white;
-}
-#summary button b {
-  color: var(--pale);
-  font-size: 14px;
-}
-#summary button span {
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
-}
-#summary button i {
-  font: 24px/1 sans-serif;
-}
-#summary p {
-  margin: 0;
-  font-size: 14px;
-  color: var(--pale);
-}
-body.guided #make {
-  width: 100%;
 }
 #export-info {
   align-self: start;
   padding: 32px;
   border-radius: 22px;
-  background: var(--card);
+  background: var(--bar);
   border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: var(--frost);
+  backdrop-filter: var(--frost);
 }
 #export-info:not([hidden]) + .right {
   display: none;
 }
 #export-info #export-format {
-  color: var(--lavender);
+  color: var(--link);
 }
 #export-info dl {
   display: grid;
@@ -263,88 +83,18 @@ body.guided #make {
 #return-edit {
   margin-top: 18px;
 }
-@media (min-width: 821px) {
-  .head h1 span {
-    display: inline;
-    padding-left: 0.25em;
-  }
-  .go .voice {
-    justify-content: stretch;
-  }
-}
 @media (min-width: 821px) and (max-height: 890px) {
-  header {
-    padding-block: 10px;
-  }
   #steps {
     margin-bottom: 10px;
-  }
-  body[data-state='write'] .sub {
-    margin-bottom: 37px;
-  }
-  .go {
-    margin-top: 16px;
-  }
-  body:not(.guided) #looks {
-    --tile-width: clamp(102px, 14.5vh, 124px);
-  }
-  body:not(.guided) .box {
-    padding-block: 18px;
   }
 }
 @media (max-width: 820px) {
   #steps {
     margin-bottom: 13px;
   }
-  .go {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-  }
-  .primary-actions {
-    justify-items: stretch;
-  }
-  body[data-state='write'] .sub {
-    margin-bottom: 34px;
-    font-size: 15px;
-  }
-  .step-heading {
-    margin-bottom: 40px;
-  }
-  .step-heading p {
-    font-size: 15px;
-  }
-  body.guided .go .voice,
-  body.guided .go .music {
-    margin: 18px auto 28px;
-  }
-  body.guided #looks {
-    --tile-ratio: 0.9;
-    gap: 12px;
-  }
-  #summary button {
-    grid-template-columns: 55px minmax(0, 1fr) 9px;
-    padding: 12px;
-    font-size: 14px;
-    gap: 8px;
-  }
-  #wizard-controls {
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  #wizard-controls #previous,
-  #wizard-controls #next {
-    padding: 10px 14px;
-    font-size: 14px;
-  }
   #export-info {
     margin-top: 20px;
     padding: 22px;
-    width: 100%;
-  }
-}
-@media (max-width: 380px) {
-  #wizard-controls #overview {
-    order: 1;
     width: 100%;
   }
 }
@@ -365,12 +115,12 @@ body[data-state='done'] #timeline {
   height: 38px;
   display: grid;
   place-items: center;
-  background: rgb(11 11 12 / 0.25);
+  background: var(--brand-quiet);
   border: 0;
   border-radius: 50%;
 }
 #playback:hover {
-  background: rgb(11 11 12 / 0.5);
+  background: var(--brand-louder);
 }
 #playback svg {
   width: 19px;
@@ -387,7 +137,7 @@ body[data-state='done'] #timeline {
   width: 100%;
   min-width: 0;
   height: 38px;
-  accent-color: #d0ff42;
+  accent-color: var(--link);
   cursor: pointer;
 }
 #position {
@@ -416,12 +166,12 @@ body[data-state='done'] #timeline {
   font-weight: 550;
   font-size: 14px;
   border-radius: 13px;
-  background: rgb(124 92 255 / 0.1);
-  border: 1px solid rgb(201 179 255 / 0.24);
+  background: var(--raised);
+  border: 1px solid var(--line-strong);
 }
 #downloads button:hover:not(:disabled) {
-  background: rgb(124 92 255 / 0.23);
-  border-color: var(--lavender);
+  background: var(--quieter);
+  border-color: var(--link);
 }
 #downloads button:disabled,
 #export-info[inert] #downloads {
@@ -429,7 +179,7 @@ body[data-state='done'] #timeline {
 }
 #downloads span {
   display: block;
-  color: var(--lavender);
+  color: var(--link);
   font-weight: 500;
   letter-spacing: 0.06em;
   font-size: 12px;
@@ -440,7 +190,7 @@ body[data-state='done'] #timeline {
   font-size: 14px;
 }
 #export-info #download-status {
-  color: #d0ff42;
+  color: var(--good);
 }
 #download-status:empty {
   display: none;

@@ -1,0 +1,36 @@
+{
+  "schema": "fingerprint/1",
+  "id": "fp_zcgumxpmgf32hbwfhdxxlwzqoq",
+  "made": {
+    "at": "2026-12-23T09:00:00Z",
+    "by": {
+      "station": "measure",
+      "version": "1.0.0"
+    },
+    "from": ["sa_ea7rsyv754wwfjtqf4fci7xemi"]
+  },
+  "sample": "sa_ea7rsyv754wwfjtqf4fci7xemi",
+  "vector": {
+    "space": "look-1",
+    "data": "WBTmOQzRDwk="
+  },
+  "facts": {
+    "shot_seconds": 3.4,
+    "words_per_minute": 158,
+    "caption_words": 4,
+    "colours": ["#8FCBD6", "#23306B", "#EA6A3C", "#F4C542"]
+  },
+  "guesses": {
+    "picture": {
+      "drawn": 0.9,
+      "stills": 0.06,
+      "generated": 0.03,
+      "filmed": 0.01
+    },
+    "voice": {
+      "none": 0.02,
+      "narration": 0.95,
+      "dialogue": 0.03
+    }
+  }
+}

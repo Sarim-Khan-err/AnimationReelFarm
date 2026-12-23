@@ -1,0 +1,19 @@
+{
+  "schema": "category/1",
+  "id": "ct_ul5l53aayqzsn5pfeul26hc6wu",
+  "made": {
+    "at": "2026-12-23T10:00:00Z",
+    "by": {
+      "station": "group",
+      "version": "0.1.0"
+    },
+    "from": []
+  },
+  "state": "new",
+  "parent": null,
+  "founder": "sa_463k2ssrbc37rlaevr5dxptmd4",
+  "name": "Toy worlds",
+  "about": "Rounded 3D figures and simple props in small, bright sets.",
+  "picture": "drawn",
+  "voice": "narration"
+}

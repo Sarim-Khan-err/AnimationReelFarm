@@ -1,19 +1,20 @@
 # Try AnimationReelFarm on a real device
 
-Use v0.2.1 or newer for these checks. Try the web build in Safari on an iPhone and a Mac, then Chrome on Android. Repeat on a computer with the desktop build from the same source. Record the device, browser version, build and any step that fails.
+Use v0.3.0 or newer for these checks. Try the web build in Safari on an iPhone and a Mac, then Chrome on Android. Repeat on a computer with the desktop build from the same source. Record the device, browser version, build and any step that fails.
 
-Open a new tab. Rotate the phone or resize the window. All eight steps should fit without scrolling sideways. The first five should be available right away. Check that the full settings view lets you make a reel directly, then select **Script** to try the guide.
+Open a new tab. Rotate the phone or resize the window. Nothing should scroll sideways.
 
-## Make a reel in eight steps
+## Make a video
 
-1. In **Script**, choose **Help me write one** and enter a topic. Copy the request into Notes and check that it includes the topic. Paste a few numbered sentences into the answer field. **Use this script** should remove the numbers. Choose **Use an example** for the rest of this run.
-2. In **Style**, pick Paper. Without WebGL 2, Paper should come first and Toy and Clay should be absent. On the web build, check that **Desktop version** opens the download dialog.
-3. In **Voice**, try **Preview voice** for Bella, Fenrir and Emma. Each should play a short sample without a model download. Change voices during playback and check that the old sample stops. Choose **No voice, music only**.
-4. In **Music**, try **Play sample** with **Match the style**, **Curious**, **Calm** and **Quest**. With **No music** selected, the sample button should be disabled. Choose **Calm**, go **Back**, then return to Music and check the choice.
-5. In **Create**, check the script, style, voice and music. Open the style row, change the look and check the summary again. Try **All settings** and **Review settings**. Press **Make my reel** and time the first frame. Aim for 15 seconds or less on Android.
-6. In **Watch**, tap the reel to pause and resume. Check that the captions fit and that you hear Calm. Watch, Edit and Export should now be available.
-7. In **Edit**, try each available look. Tap a line and change a picture. Change the words in a different line and make the reel again. Your picture should stay.
-8. In **Export**, try **Back to editing**, then return and choose **Save video**. Switch to another app briefly and come back. Check the downloaded file for sound, captions and smooth playback at the start, middle and end. If saving fails, check for a useful message.
+1. On the homepage, press a creator's card. A window should open on the same page, with the real profile and the best videos. Play one. Close the window and check that you are where you were. **See profile** should be the only way to Instagram.
+2. Press **Create a video like this**. The board should name the creator and ask only what the video is about and where to make it. Press **Create video** with nothing written: it should ask for the words.
+3. Type an idea without a full stop and press **Create video**. Without an account it should ask who writes the script. Under **Use another AI chat**, copy the request, paste a few numbered sentences as the answer and go on. The video should start by itself, without the numbers.
+4. Press **Change the words**, then **Change**, and pick Paper cutouts. Without WebGL 2, Toy worlds and Claymation should only be there as files. The line under the button should say what happens and what it costs.
+5. On the website, choose **My computer** and **Both**. The button should lead to the desktop app.
+6. Open **Voice and music**. Try **Preview voice** for Bella, Fenrir and Emma. Each should play a short sample without a download. Try **Play sample** with each music. Choose **No voice, music only** and **Calm**.
+7. Press **Create video** and time the first frame. Aim for 15 seconds or less on Android. In **Watch**, tap the reel to pause and resume. Check that the captions fit and that you hear Calm.
+8. In **Edit**, try each look. Tap a line and change a picture. Change the words in a different line and make the video again. Your picture should stay.
+9. In **Export**, try **Back to editing**, then return and choose **Save video**. Switch to another app briefly and come back. Check the downloaded file for sound, captions and smooth playback at the start, middle and end. If saving fails, check for a useful message.
 
 ## Check the downloads
 

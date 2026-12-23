@@ -1,0 +1,19 @@
+{
+  "schema": "category/1",
+  "id": "ct_7ixl4x6mby3iueduiyi7e4veau",
+  "made": {
+    "at": "2026-12-23T10:00:00Z",
+    "by": {
+      "station": "group",
+      "version": "0.1.0"
+    },
+    "from": []
+  },
+  "state": "new",
+  "parent": null,
+  "founder": "sa_47wkibtq5s4ssiliesq5la6myy",
+  "name": "Motion graphics",
+  "about": "Text, thin glowing lines and simple shapes that move with the voice, with few or no characters.",
+  "picture": "drawn",
+  "voice": "narration"
+}

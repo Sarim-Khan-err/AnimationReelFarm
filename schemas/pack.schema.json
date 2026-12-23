@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pack.schema.json",
+  "title": "pack",
+  "description": "The folder behind one category or profile, with everything in it. A page or an agent reads this list first.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "pack/1"
+    },
+    "release": {
+      "$ref": "common.schema.json#/$defs/release_number"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/pack_id"
+    },
+    "owner": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/category_id"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/profile_id"
+        }
+      ]
+    },
+    "style": {
+      "$ref": "common.schema.json#/$defs/style_id"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^([a-z0-9][a-z0-9-]*/)?[A-Za-z0-9][A-Za-z0-9._-]*$",
+            "maxLength": 200
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "$ref": "common.schema.json#/$defs/sha256"
+          },
+          "kind": {
+            "$ref": "common.schema.json#/$defs/slug",
+            "description": "Known today: style, skill, design, look, videos, accounts, art, film, small, screenshot, asset. This list is open. A page that does not know a kind offers it as a plain download."
+          },
+          "shows": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "What is in the picture, for people who cannot see it."
+          },
+          "from": {
+            "enum": ["our_reel", "sample"],
+            "description": "our_reel: a frame from a video we made in this style. sample: a frame from the creator, only when the basis of that sample allows a copy."
+          },
+          "sample": {
+            "$ref": "common.schema.json#/$defs/sample_id"
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8000,
+            "description": "Of the picture, in pixels, so that a page can leave room for it."
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8000
+          },
+          "film": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "The file with the moving version of a piece of art. It has the same shape and no sound."
+          },
+          "small": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "The file with a small square version of a piece of art, for menus and lists."
+          }
+        },
+        "required": ["path", "bytes", "sha256", "kind"],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "screenshot"
+                }
+              }
+            },
+            "then": {
+              "type": "object",
+              "required": ["shows", "from"]
+            }
+          },
+          {
+            "if": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "const": "sample"
+                }
+              },
+              "required": ["from"]
+            },
+            "then": {
+              "type": "object",
+              "required": ["sample"]
+            }
+          },
+          {
+            "if": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "art"
+                }
+              }
+            },
+            "then": {
+              "required": ["shows", "from", "width", "height"]
+            }
+          }
+        ]
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "allOf": [
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "style"
+              }
+            },
+            "required": ["kind"]
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "skill"
+              }
+            },
+            "required": ["kind"]
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "design"
+              }
+            },
+            "required": ["kind"]
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "look"
+              }
+            },
+            "required": ["kind"]
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "accounts"
+              }
+            },
+            "required": ["kind"]
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "videos"
+              }
+            },
+            "required": ["kind"]
+          }
+        }
+      ],
+      "description": "Must hold at least one of each kind that every pack has."
+    },
+    "zip": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^([a-z0-9][a-z0-9-]*/)?[A-Za-z0-9][A-Za-z0-9._-]*$",
+          "maxLength": 200
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "$ref": "common.schema.json#/$defs/sha256"
+        }
+      },
+      "required": ["path", "bytes", "sha256"],
+      "additionalProperties": false,
+      "description": "All the files above in one download."
+    }
+  },
+  "required": ["schema", "release", "id", "owner", "style", "files", "zip"],
+  "additionalProperties": false
+}

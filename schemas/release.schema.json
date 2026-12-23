@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "release.schema.json",
+  "title": "release",
+  "description": "Which version of each station counts right now. Going back means publishing the older numbers again.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "release/1"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/release_id"
+    },
+    "made": {
+      "$ref": "common.schema.json#/$defs/made"
+    },
+    "number": {
+      "$ref": "common.schema.json#/$defs/release_number"
+    },
+    "stations": {
+      "type": "object",
+      "properties": {
+        "intake": {
+          "type": "object",
+          "properties": {
+            "live": {
+              "$ref": "common.schema.json#/$defs/version"
+            },
+            "trial": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "$ref": "common.schema.json#/$defs/version"
+                },
+                "share": {
+                  "$ref": "common.schema.json#/$defs/share",
+                  "description": "The part of all records that uses the trial version, picked by ID so it stays the same part."
+                }
+              },
+              "required": ["version", "share"],
+              "additionalProperties": false
+            }
+          },
+          "required": ["live"],
+          "additionalProperties": false
+        },
+        "measure": {
+          "type": "object",
+          "properties": {
+            "live": {
+              "$ref": "common.schema.json#/$defs/version"
+            },
+            "trial": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "$ref": "common.schema.json#/$defs/version"
+                },
+                "share": {
+                  "$ref": "common.schema.json#/$defs/share",
+                  "description": "The part of all records that uses the trial version, picked by ID so it stays the same part."
+                }
+              },
+              "required": ["version", "share"],
+              "additionalProperties": false
+            }
+          },
+          "required": ["live"],
+          "additionalProperties": false
+        },
+        "group": {
+          "type": "object",
+          "properties": {
+            "live": {
+              "$ref": "common.schema.json#/$defs/version"
+            },
+            "trial": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "$ref": "common.schema.json#/$defs/version"
+                },
+                "share": {
+                  "$ref": "common.schema.json#/$defs/share",
+                  "description": "The part of all records that uses the trial version, picked by ID so it stays the same part."
+                }
+              },
+              "required": ["version", "share"],
+              "additionalProperties": false
+            }
+          },
+          "required": ["live"],
+          "additionalProperties": false
+        },
+        "describe": {
+          "type": "object",
+          "properties": {
+            "live": {
+              "$ref": "common.schema.json#/$defs/version"
+            },
+            "trial": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "$ref": "common.schema.json#/$defs/version"
+                },
+                "share": {
+                  "$ref": "common.schema.json#/$defs/share",
+                  "description": "The part of all records that uses the trial version, picked by ID so it stays the same part."
+                }
+              },
+              "required": ["version", "share"],
+              "additionalProperties": false
+            }
+          },
+          "required": ["live"],
+          "additionalProperties": false
+        },
+        "publish": {
+          "type": "object",
+          "properties": {
+            "live": {
+              "$ref": "common.schema.json#/$defs/version"
+            },
+            "trial": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "$ref": "common.schema.json#/$defs/version"
+                },
+                "share": {
+                  "$ref": "common.schema.json#/$defs/share",
+                  "description": "The part of all records that uses the trial version, picked by ID so it stays the same part."
+                }
+              },
+              "required": ["version", "share"],
+              "additionalProperties": false
+            }
+          },
+          "required": ["live"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["publish"],
+      "additionalProperties": false,
+      "description": "A station that is not built yet is left out."
+    },
+    "lookup_depth": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 8,
+      "description": "Letters in a lookup file name. One more letter splits the files 32 ways."
+    },
+    "scores": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "pairs": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Pairs of videos that people marked as same or different."
+            },
+            "same_right": {
+              "$ref": "common.schema.json#/$defs/share",
+              "description": "Of the pairs we call the same, the part that people agree with."
+            },
+            "same_found": {
+              "$ref": "common.schema.json#/$defs/share",
+              "description": "Of the pairs people call the same, the part that we find."
+            },
+            "picture_right": {
+              "$ref": "common.schema.json#/$defs/share",
+              "description": "How often we name the right picture source."
+            }
+          },
+          "required": ["pairs", "same_right", "same_found", "picture_right"],
+          "additionalProperties": false
+        }
+      ],
+      "description": "Shown to visitors. null until the test set exists."
+    },
+    "top": {
+      "description": "The widest categories. Browsing starts here.",
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/category_id"
+      },
+      "minItems": 1,
+      "maxItems": 100
+    }
+  },
+  "required": ["schema", "id", "made", "number", "stations", "lookup_depth", "scores", "top"],
+  "additionalProperties": false
+}

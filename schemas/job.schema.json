@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "job.schema.json",
+  "title": "job",
+  "description": "One press of Create video. Lives on the person's device. It has no place for a key, on purpose.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "job/1"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/job_id"
+    },
+    "made": {
+      "$ref": "common.schema.json#/$defs/made"
+    },
+    "style": {
+      "$ref": "common.schema.json#/$defs/style_id"
+    },
+    "mode": {
+      "enum": ["api", "local", "hybrid"]
+    },
+    "edition": {
+      "enum": ["web", "desktop"]
+    },
+    "idea": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "script": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "language": {
+      "$ref": "common.schema.json#/$defs/language"
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "enum": ["write", "code", "speak", "picture", "clip", "draw", "sound", "save"]
+          },
+          "engine": {
+            "$ref": "common.schema.json#/$defs/slug",
+            "description": "Missing for draw, sound and save, which our own code does on the device."
+          },
+          "state": {
+            "enum": ["waiting", "running", "done", "failed"]
+          },
+          "error": {
+            "$ref": "common.schema.json#/$defs/slug"
+          }
+        },
+        "required": ["name", "state"],
+        "additionalProperties": false
+      },
+      "maxItems": 8,
+      "minItems": 1,
+      "description": "In the order they run."
+    }
+  },
+  "required": ["schema", "id", "made", "style", "mode", "edition", "language", "steps"],
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "type": "object",
+      "required": ["idea"]
+    },
+    {
+      "type": "object",
+      "required": ["script"]
+    }
+  ]
+}
