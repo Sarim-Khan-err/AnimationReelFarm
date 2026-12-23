@@ -6,22 +6,25 @@ const root = document.documentElement;
 
 export function startTheme() {
   const button = $('#theme');
+  let worn = 'light'; // the last choice. The page itself follows a moment later
   function wear(theme) {
-    root.dataset.theme = theme;
+    root.dataset.theme = worn = theme;
     const next = theme === 'dark' ? 'light' : 'dark';
     button.setAttribute('aria-label', `Switch to the ${next} design`);
     button.title = next === 'dark' ? 'Dark' : 'Light';
     $('meta[name="theme-color"]').content = getComputedStyle(root).getPropertyValue('--bg').trim();
   }
   button.addEventListener('click', () => {
-    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    const theme = worn === 'dark' ? 'light' : 'dark';
     try {
       localStorage.setItem(KEY, theme); // before the page changes, because the change can come a moment later
     } catch {
       // Storage is off, so the choice holds for this page only.
     }
-    if (document.startViewTransition) document.startViewTransition(() => wear(theme));
-    else wear(theme);
+    if (!document.startViewTransition) return wear(theme);
+    worn = theme;
+    // A newer change takes over from one that still moves. The browser reports that as an error, but nothing is wrong.
+    document.startViewTransition(() => wear(worn)).ready.catch(() => {});
   });
   // The Back button can bring a page back as it was, and another tab can change the choice.
   const follow = () => {

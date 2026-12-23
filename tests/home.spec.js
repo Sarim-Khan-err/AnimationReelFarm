@@ -28,6 +28,18 @@ test('the homepage shows trending creators, top categories and videos in every b
   expect(issues).toEqual([]);
 });
 
+test('changing the theme twice in a moment keeps the last choice and breaks nothing', async ({ page }) => {
+  const issues = watch(page);
+  await open(page, '/');
+  await page.locator('#theme').evaluate((button) => {
+    button.click();
+    button.click();
+    button.click();
+  });
+  await expect.poll(() => theme(page)).toBe('dark');
+  expect(issues).toEqual([]);
+});
+
 test('the chosen theme stays on every page, and after Back', async ({ page }) => {
   const issues = watch(page);
   await open(page, '/');
