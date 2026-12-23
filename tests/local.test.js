@@ -100,6 +100,11 @@ test('refuses other websites, bad input and files outside the page folder', asyn
   const other = await fetch(`${url}/local/status`, { headers: { Origin: 'https://example.com' } });
   assert.equal(other.status, 403);
   assert.equal((await fetch(`${url}/local/voice`, { method: 'POST', body: 'nonsense' })).status, 400);
+  for (const body of ['null', '5', '[]', '{}']) {
+    const answer = await fetch(`${url}/local/voice`, { method: 'POST', body });
+    assert.equal(answer.status, 400, body);
+    assert.deepEqual(await answer.json(), { error: 'bad request' }, body);
+  }
   assert.equal((await fetch(`${url}/..%2Fsecret.txt`)).status, 404);
   assert.equal((await fetch(`${url}/%E0%A4%A`)).status, 400);
 });

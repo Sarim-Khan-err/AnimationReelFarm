@@ -72,7 +72,7 @@ export function createServer({ folder, voicebox = 'http://127.0.0.1:17493' }) {
 
     if (req.method === 'POST' && pathname === '/local/voice') {
       try {
-        const { text, voice } = await readJson(req);
+        const { text, voice } = (await readJson(req)) ?? {}; // null is JSON too
         if (typeof text !== 'string' || !text.trim() || typeof voice !== 'string') throw new Error('bad request');
         const answer = await fetch(`${voicebox}/v1/audio/speech`, {
           method: 'POST',
