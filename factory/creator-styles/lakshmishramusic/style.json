@@ -1,0 +1,113 @@
+{
+  "schema": "style/1",
+  "id": "st_huvw5gzpu6x5lstc3oy43twcne",
+  "made": {
+    "at": "2026-12-23T14:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["pr_uvuxcgd6lsjjiry2bwgvrmowc4"]
+  },
+  "owner": "pr_uvuxcgd6lsjjiry2bwgvrmowc4",
+  "name": "Sing-along notes",
+  "recipe": {
+    "pictures": ["filmed", "drawn"],
+    "renderer": {
+      "id": "motion",
+      "settings": {},
+      "fit": 0
+    },
+    "voice": "none",
+    "captions": false,
+    "music": false
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#241A12"
+      },
+      {
+        "role": "ink",
+        "value": "#F5EAD2"
+      },
+      {
+        "role": "accent",
+        "value": "#D9A441"
+      },
+      {
+        "role": "caption",
+        "value": "#F5EAD2"
+      },
+      {
+        "role": "highlight",
+        "value": "#1F7A72"
+      }
+    ],
+    "font": {
+      "family": "Georgia",
+      "feel": "warm and clear"
+    },
+    "light": "Warm stage light on the singer, with a dark background.",
+    "texture": "Real footage under a clean, flat layer of notes. A soft glow on the note being sung.",
+    "motion": "Each note lights up exactly when it is sung, and a line follows the pitch.",
+    "camera": "One steady shot with hardly any cuts.",
+    "captions": "No captions for speech. Note names appear in the singer's script and in Roman letters."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "title",
+        "size": 72,
+        "weight": 600
+      },
+      {
+        "role": "label",
+        "size": 48,
+        "weight": 600
+      }
+    ],
+    "layout": [
+      "Keep the singer's face above the notes.",
+      "Put the notes in one row, in order.",
+      "Make the note being sung the brightest thing on screen.",
+      "Put the title at the top."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 30,
+      "usual": 45,
+      "max": 60
+    },
+    "shot_seconds": 30,
+    "words_per_minute": 0,
+    "hook": "Start singing at once, with the title on screen.",
+    "beats": [
+      "Show the title while the singing starts.",
+      "Light up the first notes.",
+      "Build to the hardest phrase.",
+      "Hold the last note."
+    ],
+    "rules": ["Record a real performance and time the notes to it.", "Use music that you have the right to use."],
+    "avoid": [
+      "An invented voice shown as a live performance",
+      "Notes that light up early or late",
+      "Moving the camera during a hard phrase"
+    ],
+    "example": "Title: Yaman, slowly. Ni Re Ga. Ga Re Sa. Ni Re Ga Ma. Dha Ni Sa. Hold the last Sa."
+  },
+  "prompts": {},
+  "assets": []
+}

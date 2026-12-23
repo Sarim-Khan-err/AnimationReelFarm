@@ -1,0 +1,108 @@
+{
+  "schema": "style/1",
+  "id": "st_tpjh3e3djlarprlnwm2bozdfoe",
+  "made": {
+    "at": "2026-12-23T14:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["pr_tojzvgloiegxk3cijdo7rbppcy"]
+  },
+  "owner": "pr_tojzvgloiegxk3cijdo7rbppcy",
+  "name": "Pixel machine cutaway",
+  "recipe": {
+    "pictures": ["drawn"],
+    "renderer": {
+      "id": "pixel",
+      "settings": {},
+      "fit": 0
+    },
+    "voice": "none",
+    "captions": false,
+    "music": false
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#1B1F24"
+      },
+      {
+        "role": "ink",
+        "value": "#5B6670"
+      },
+      {
+        "role": "accent",
+        "value": "#F97316"
+      },
+      {
+        "role": "caption",
+        "value": "#FFFFFF"
+      },
+      {
+        "role": "highlight",
+        "value": "#22D3EE"
+      }
+    ],
+    "font": {
+      "family": "Silkscreen",
+      "feel": "blocky, like an old game"
+    },
+    "light": "Flat, with a glow on hot parts.",
+    "texture": "Large square pixels, with one flat colour for each part.",
+    "motion": "Parts run in a loop, faster and faster, while a counter climbs.",
+    "camera": "One fixed cutaway with a slight zoom.",
+    "captions": "No captions. Small part labels and one large number."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "title",
+        "size": 80,
+        "weight": 400
+      },
+      {
+        "role": "label",
+        "size": 40,
+        "weight": 400
+      }
+    ],
+    "layout": [
+      "Open the housing so every moving part shows.",
+      "Put the counter at the top.",
+      "Keep labels in place while the parts move.",
+      "Turn hot parts from grey to orange to red."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 30,
+      "usual": 38,
+      "max": 45
+    },
+    "shot_seconds": 38,
+    "words_per_minute": 0,
+    "hook": "Show the whole machine and its counter in the first three seconds.",
+    "beats": ["Show the machine at rest.", "Start it.", "Raise the speed.", "Show the heat.", "Reach the top speed."],
+    "rules": [
+      "Make the parts move together as they do in the real machine.",
+      "Use a real range for the counter.",
+      "Record or license the machine sound."
+    ],
+    "avoid": ["Cuts away from the machine", "A closed housing", "Parts that change place"],
+    "example": "Counter: 800 turns a minute. Label: piston. Label: crankshaft. Counter: 3,000. Counter: 6,000. The exhaust side glows orange. Counter: 8,000."
+  },
+  "prompts": {},
+  "assets": []
+}

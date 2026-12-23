@@ -1,0 +1,114 @@
+{
+  "schema": "style/1",
+  "id": "st_td6ckwkcqkvby6yctlw64bqnce",
+  "made": {
+    "at": "2026-12-23T14:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["pr_pu2tmr765rfdtm7hufokadihtq"]
+  },
+  "owner": "pr_pu2tmr765rfdtm7hufokadihtq",
+  "name": "Space simulation",
+  "recipe": {
+    "pictures": ["drawn"],
+    "renderer": {
+      "id": "diagram",
+      "settings": {},
+      "fit": 0
+    },
+    "voice": "none",
+    "captions": false,
+    "music": true
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#000000"
+      },
+      {
+        "role": "ink",
+        "value": "#FFFFFF"
+      },
+      {
+        "role": "accent",
+        "value": "#F97316"
+      },
+      {
+        "role": "caption",
+        "value": "#FFFFFF"
+      },
+      {
+        "role": "highlight",
+        "value": "#22D3EE"
+      }
+    ],
+    "font": {
+      "family": "Geist",
+      "feel": "large and bold"
+    },
+    "light": "One strong source inside the object, with glow and flare.",
+    "texture": "Realistic surfaces and a fine field of stars.",
+    "motion": "Slow turning, with now and then a burst of energy. Counters show size or time.",
+    "camera": "Slow moves in and slow orbits.",
+    "captions": "No captions. A large white title at the start and small labels with numbers."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "title",
+        "size": 96,
+        "weight": 800
+      },
+      {
+        "role": "label",
+        "size": 42,
+        "weight": 500
+      }
+    ],
+    "layout": [
+      "Show one object at a time.",
+      "Put the title at the top in the first shot only.",
+      "Keep counters small and close to the object.",
+      "Leave space around the object to show its size."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 30,
+      "usual": 45,
+      "max": 60
+    },
+    "shot_seconds": 10,
+    "words_per_minute": 0,
+    "hook": "Put a huge title over the best shot in the first three seconds.",
+    "beats": [
+      "Show the title and the object.",
+      "Move closer.",
+      "Show one number that gives the scale.",
+      "Let something happen.",
+      "Pull back."
+    ],
+    "rules": [
+      "Check every number and its unit.",
+      "Say when something is a simulation.",
+      "Let the picture do the explaining."
+    ],
+    "avoid": ["Flat cartoon shading", "Diagrams that cover the object", "Fast cuts"],
+    "example": "Title: One spoon of a neutron star. Label: about 20 kilometres wide. Label: more mass than the Sun. Label: one teaspoon, billions of tonnes."
+  },
+  "prompts": {},
+  "assets": []
+}

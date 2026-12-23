@@ -1,0 +1,115 @@
+{
+  "schema": "style/1",
+  "id": "st_rmpaxybfo2fw6hkyfxs2u4xhim",
+  "made": {
+    "at": "2026-12-23T14:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["pr_f3loj45w2m2qrimsoairo2i5la"]
+  },
+  "owner": "pr_f3loj45w2m2qrimsoairo2i5la",
+  "name": "Paper puppet horror",
+  "recipe": {
+    "pictures": ["drawn"],
+    "renderer": {
+      "id": "paper",
+      "settings": {},
+      "fit": 0
+    },
+    "voice": "narration",
+    "speaker": "fenrir",
+    "captions": false,
+    "music": true
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#D8C3A5"
+      },
+      {
+        "role": "ink",
+        "value": "#3A2A1E"
+      },
+      {
+        "role": "accent",
+        "value": "#6E2434"
+      },
+      {
+        "role": "caption",
+        "value": "#F2E8D5"
+      },
+      {
+        "role": "highlight",
+        "value": "#C9A227"
+      }
+    ],
+    "font": {
+      "family": "Georgia",
+      "feel": "like an old plaque"
+    },
+    "light": "Warm candlelight indoors and cool blue at night, darker toward the edges.",
+    "texture": "Old paper and wood, with visible cut edges and pins at the joints.",
+    "motion": "Puppets tilt a little at each joint. Shadows grow as danger gets close.",
+    "camera": "Slow pans and zooms across the layers.",
+    "captions": "No running captions. Short lines sit on cream paper plaques inside the scene."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "title",
+        "size": 80,
+        "weight": 600
+      },
+      {
+        "role": "label",
+        "size": 50,
+        "weight": 500
+      }
+    ],
+    "layout": [
+      "Separate the layers with soft shadows.",
+      "Show the pins at elbows, knees and necks.",
+      "Pin the plaque inside the scene and off the faces.",
+      "Keep the host in the same chair every time."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 150,
+      "usual": 165,
+      "max": 180
+    },
+    "shot_seconds": 6,
+    "words_per_minute": 130,
+    "hook": "Hold one eerie picture with the title on a plaque.",
+    "beats": [
+      "Show the title and the strangest moment.",
+      "Let the host open the tale.",
+      "Tell it in the order it happened.",
+      "Slow down before the worst part.",
+      "Ask the viewer a question."
+    ],
+    "rules": [
+      "Let the shadow arrive before the danger.",
+      "Lower the voice for the frightening line.",
+      "Say if the tale is folklore."
+    ],
+    "avoid": ["Bright cartoon colours", "Fast cuts", "Another creator's host or story"],
+    "example": "The lighthouse keeper logged every ship that passed. One night he wrote a name he had never seen. By morning the ink was wet again. He crossed it out. The next night the ship came closer. On its side he read his own name. The last page has only a time, five minutes from now. Would you have looked out of the window?"
+  },
+  "prompts": {},
+  "assets": []
+}

@@ -1,0 +1,115 @@
+{
+  "schema": "style/1",
+  "id": "st_4i2fx6emf22sktlkhuvchyfkea",
+  "made": {
+    "at": "2026-12-23T14:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["pr_lqlxg4ynwtejeqptvccyz5rjhu"]
+  },
+  "owner": "pr_lqlxg4ynwtejeqptvccyz5rjhu",
+  "name": "Puzzle on a board",
+  "recipe": {
+    "pictures": ["drawn"],
+    "renderer": {
+      "id": "cartoon",
+      "settings": {},
+      "fit": 0
+    },
+    "voice": "narration",
+    "speaker": "emma",
+    "captions": false,
+    "music": true
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#0F2440"
+      },
+      {
+        "role": "ink",
+        "value": "#FFFFFF"
+      },
+      {
+        "role": "accent",
+        "value": "#14B8A6"
+      },
+      {
+        "role": "caption",
+        "value": "#FFFFFF"
+      },
+      {
+        "role": "highlight",
+        "value": "#EAB308"
+      }
+    ],
+    "font": {
+      "family": "Gabarito",
+      "feel": "round and friendly"
+    },
+    "light": "Flat, with a slight glow on the piece that moves.",
+    "texture": "Flat colour with soft outlines on a tilted board.",
+    "motion": "One piece moves at a time, one step after another.",
+    "camera": "Still, from a raised angle. It moves in for the key step.",
+    "captions": "No running captions. Large numbers on the pieces and short labels on the board."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "title",
+        "size": 76,
+        "weight": 700
+      },
+      {
+        "role": "label",
+        "size": 50,
+        "weight": 700
+      }
+    ],
+    "layout": [
+      "Keep the whole board in view.",
+      "Use gold for the goal and red for the opponent.",
+      "Number the pieces.",
+      "Make the active piece brighter than the rest."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 90,
+      "usual": 120,
+      "max": 150
+    },
+    "shot_seconds": 5.5,
+    "words_per_minute": 145,
+    "hook": "Show the situation on the board and say what is at stake in the first three seconds.",
+    "beats": [
+      "Show the situation.",
+      "State the rules.",
+      "Try the obvious move.",
+      "Show why it fails.",
+      "Play the right move, step by step."
+    ],
+    "rules": [
+      "Change one thing in each step.",
+      "Give the viewer a moment to try.",
+      "Check the solution by playing every case."
+    ],
+    "avoid": ["Two moves at once", "Characters who have no part in the puzzle", "Small numbers"],
+    "example": "A fox, a goose and a sack of grain have to cross a river. The boat holds you and one of them. Leave the fox with the goose, and the goose is gone. Leave the goose with the grain, and the grain is gone. So take the goose first. Go back for the fox. Now the trick. Bring the goose back with you. Take the grain across. Then fetch the goose."
+  },
+  "prompts": {},
+  "assets": []
+}

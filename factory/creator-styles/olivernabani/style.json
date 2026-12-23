@@ -1,0 +1,111 @@
+{
+  "schema": "style/1",
+  "id": "st_kbe6z6bzmhj5vzthvcf3tier2a",
+  "made": {
+    "at": "2026-12-23T14:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["pr_w55mv6tng2wwpwpcksbfq57xfa"]
+  },
+  "owner": "pr_w55mv6tng2wwpwpcksbfq57xfa",
+  "name": "Particle build",
+  "recipe": {
+    "pictures": ["drawn"],
+    "renderer": {
+      "id": "diagram",
+      "settings": {},
+      "fit": 0
+    },
+    "voice": "narration",
+    "speaker": "fenrir",
+    "captions": true,
+    "music": true
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#000000"
+      },
+      {
+        "role": "ink",
+        "value": "#22D3EE"
+      },
+      {
+        "role": "accent",
+        "value": "#2563EB"
+      },
+      {
+        "role": "caption",
+        "value": "#FFFFFF"
+      },
+      {
+        "role": "highlight",
+        "value": "#F97316"
+      }
+    ],
+    "font": {
+      "family": "Geist",
+      "feel": "plain and exact"
+    },
+    "light": "A glow where the points are dense, fading into black.",
+    "texture": "Thousands of small points or cubes, and nothing else.",
+    "motion": "Points stream into place until the object is whole. Counters run with them.",
+    "camera": "Slow orbits and flights through the object.",
+    "captions": "Short lines in the language of the voice, with small labels near the object."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "caption",
+        "size": 62,
+        "weight": 600
+      },
+      {
+        "role": "label",
+        "size": 40,
+        "weight": 500
+      }
+    ],
+    "layout": [
+      "Put one object in the middle.",
+      "Give each colour one meaning.",
+      "Keep the counter in one corner.",
+      "Leave the background black."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 60,
+      "usual": 100,
+      "max": 150
+    },
+    "shot_seconds": 10,
+    "words_per_minute": 155,
+    "hook": "Show the finished object with one big claim, then take it apart.",
+    "beats": [
+      "Show the finished object and the claim.",
+      "Start again from one point.",
+      "Build it up layer by layer.",
+      "Compare the size with something familiar.",
+      "Return to the whole."
+    ],
+    "rules": ["Say what one point stands for.", "Use real data and name the source.", "Write the units."],
+    "avoid": ["Photos behind the points", "One colour with two meanings", "Cuts that hide the build"],
+    "example": "Every point here is one star, and this cloud holds one thousand. Our galaxy has at least one hundred billion. So make each of these points stand for one hundred million stars. Now the thousand points are one galaxy. The Sun is somewhere inside just one of them."
+  },
+  "prompts": {},
+  "assets": []
+}

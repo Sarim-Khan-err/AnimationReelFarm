@@ -1,0 +1,115 @@
+{
+  "schema": "style/1",
+  "id": "st_x6dlw4ra2n6tu7ulj4wqliek2q",
+  "made": {
+    "at": "2026-12-23T14:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["pr_utawul2y6ngm6jg23pitcqvoga"]
+  },
+  "owner": "pr_utawul2y6ngm6jg23pitcqvoga",
+  "name": "Muted case list",
+  "recipe": {
+    "pictures": ["drawn"],
+    "renderer": {
+      "id": "stickman",
+      "settings": {},
+      "fit": 0
+    },
+    "voice": "narration",
+    "speaker": "fenrir",
+    "captions": false,
+    "music": true
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#E8DCC8"
+      },
+      {
+        "role": "ink",
+        "value": "#111111"
+      },
+      {
+        "role": "accent",
+        "value": "#8B7355"
+      },
+      {
+        "role": "caption",
+        "value": "#111111"
+      },
+      {
+        "role": "highlight",
+        "value": "#DC2626"
+      }
+    ],
+    "font": {
+      "family": "Patrick Hand",
+      "feel": "handwritten"
+    },
+    "light": "Flat and even.",
+    "texture": "Plain flat colour, with now and then a photo pasted in.",
+    "motion": "Figures walk and gesture in small loops.",
+    "camera": "Slow zooms into one panel, then a cut to the next case.",
+    "captions": "No running captions. Handwritten labels name people, places and dates."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "title",
+        "size": 76,
+        "weight": 400
+      },
+      {
+        "role": "label",
+        "size": 50,
+        "weight": 400
+      }
+    ],
+    "layout": [
+      "Open on a grid with every case.",
+      "Tell people apart by hair and clothes.",
+      "Use red for one detail in each panel.",
+      "Put labels beside the figure they name."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 90,
+      "usual": 150,
+      "max": 240
+    },
+    "shot_seconds": 5.5,
+    "words_per_minute": 150,
+    "hook": "Show the grid with all the cases in the first three seconds.",
+    "beats": [
+      "Show the grid.",
+      "Open the first case.",
+      "Say what happened, in order.",
+      "Say what is still unknown.",
+      "Go to the next case."
+    ],
+    "rules": [
+      "Separate what is known from what people guess.",
+      "Give the place and the year.",
+      "Treat victims with respect."
+    ],
+    "avoid": ["Bright, cheerful colours", "Drawing violence in detail", "Naming a suspect who was never convicted"],
+    "example": "Three ships with strange endings. Number one, the Mary Celeste. In 1872 another crew found her drifting in the Atlantic. The cargo was still on board. So was plenty of food. The lifeboat was gone, and so were all ten people. Nobody ever found them, and nobody knows why they left."
+  },
+  "prompts": {},
+  "assets": []
+}

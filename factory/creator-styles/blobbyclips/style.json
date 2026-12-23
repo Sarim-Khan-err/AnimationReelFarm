@@ -1,0 +1,106 @@
+{
+  "schema": "style/1",
+  "id": "st_nq5ccxerwmyqcgxdu55umboiyq",
+  "made": {
+    "at": "2026-12-23T14:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["pr_qqo7hkvnbucjylsj2ii5woihhm"]
+  },
+  "owner": "pr_qqo7hkvnbucjylsj2ii5woihhm",
+  "name": "Blob comedy skit",
+  "recipe": {
+    "pictures": ["drawn"],
+    "renderer": {
+      "id": "cartoon",
+      "settings": {},
+      "fit": 0
+    },
+    "voice": "dialogue",
+    "speaker": "fenrir",
+    "captions": true,
+    "music": false
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#7EC8F7"
+      },
+      {
+        "role": "ink",
+        "value": "#111111"
+      },
+      {
+        "role": "accent",
+        "value": "#5FBF3F"
+      },
+      {
+        "role": "caption",
+        "value": "#FFFFFF"
+      },
+      {
+        "role": "highlight",
+        "value": "#8A5A33"
+      }
+    ],
+    "font": {
+      "family": "Gabarito",
+      "feel": "huge and loud"
+    },
+    "light": "Flat, with no shadows.",
+    "texture": "Smooth round heads and thick black lines in front of large square blocks.",
+    "motion": "Bobbing, shaking and sudden poses. The end returns to the first pose.",
+    "camera": "Quick zooms onto the face that reacts.",
+    "captions": "Huge white words with a black outline in the middle of the frame. The funny word is in capitals."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "caption",
+        "size": 104,
+        "weight": 900
+      }
+    ],
+    "layout": [
+      "Show two characters at most.",
+      "Put the one who reacts in the middle.",
+      "Keep the background to ground, sky and one prop.",
+      "Keep captions off the eyes."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 25,
+      "usual": 28,
+      "max": 30
+    },
+    "shot_seconds": 2,
+    "words_per_minute": 180,
+    "hook": "Say the setup of the joke in the first three seconds.",
+    "beats": [
+      "Say the setup.",
+      "Let the other one react too much.",
+      "Make it worse.",
+      "Say the punchline.",
+      "Return to the first pose."
+    ],
+    "rules": ["Tell one joke.", "Give each character a different voice.", "Draw your own blocks and characters."],
+    "avoid": ["Pictures or logos from a real game", "Slow shots", "A punchline that needs explaining"],
+    "example": "I fixed the door. It has no handle. Correct. So how do we get out? We don't. That's called security. How did YOU get in? Through the window. We have a window? We HAD a window. I fixed that too."
+  },
+  "prompts": {},
+  "assets": []
+}
