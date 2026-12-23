@@ -1,0 +1,28 @@
+{
+  "schema": "kit/1",
+  "about": "A stick figure on squared paper, with a line that shakes eight times a second and 202 objects that draw themselves. From a script to a finished vertical video with voice, captions and sound.",
+  "shared": ["explainer-engine"],
+  "needs": ["Node.js 22", "Python 3.10 or newer with numpy, scipy and pillow", "ffmpeg", "Google Chrome", "94 MB for the voice model, downloaded once when you change the script"],
+  "tools": [
+    { "name": "explainer-video", "url": "https://github.com/doorlessai/explainer-video", "licence": "MIT", "use": "The shared engine: the stage, the renderer, the check for readable text, the sounds and the music.", "commit": "54a75ec737d3f184998b5efeff1e823d6253c048" },
+    { "name": "Stickman Kino", "url": "https://github.com/dsauce/stickman-kino", "licence": "MIT", "use": "Drawings of 202 objects. The kit traces them with its own shaking line and lets them draw themselves.", "commit": "d3d665301c0b62f04c885785e6bd6044de0785c6", "copied": "engine/third_party/stickman-kino" },
+    { "name": "HeadTTS", "url": "https://github.com/met4citizen/HeadTTS", "licence": "MIT", "use": "Speaks the script on your computer and gives the time of every word and every mouth shape." },
+    { "name": "Kokoro-82M", "url": "https://huggingface.co/hexgrad/Kokoro-82M", "licence": "Apache-2.0", "use": "The voice model behind HeadTTS. English only in this kit." },
+    { "name": "Patrick Hand", "url": "https://github.com/google/fonts/tree/main/ofl/patrickhand", "licence": "OFL-1.1", "use": "The handwriting of the captions. It is in engine/fonts with its licence." },
+    { "name": "AnimatedDrawings", "url": "https://github.com/facebookresearch/AnimatedDrawings", "licence": "MIT", "use": "The second choice, when a drawing on real paper should walk. Not part of the kit." }
+  ],
+  "sources": [
+    { "title": "How to Create Line Boil Animations", "url": "https://www.premiumbeat.com/blog/how-to-create-line-boil-animations", "by": "PremiumBeat", "kind": "tutorial", "teaches": "Trace one drawing three more times and play the four at 8 frames a second. Loose tracing shakes more." },
+    { "title": "Wiggle text with a line boil", "url": "https://www.premiumbeat.com/blog/wiggle-text-line-boil", "by": "PremiumBeat", "kind": "tutorial", "teaches": "The same shake by software: how strong, how large, and the calm (4) and nervous (12) number of drawings a second." },
+    { "title": "Stickman Kino", "url": "https://github.com/dsauce/stickman-kino", "by": "dsauce", "kind": "repo", "teaches": "How a small set of poses and simple line objects can carry a whole story, and how objects are built from a few strokes." },
+    { "title": "stickman-video-director", "url": "https://github.com/doorlessai/stickman-video-director", "by": "doorlessai", "kind": "repo", "teaches": "Story plans from hook to turn to last word for 25 to 60 seconds, and the rule to draw a new picture when the meaning changes, not to wave the arms." },
+    { "title": "sketchling", "url": "https://github.com/AnayGarodia/sketchling", "by": "AnayGarodia", "kind": "repo", "teaches": "How a line drawn by code can look like a hand: small shakes, ends that do not quite meet, a changing width, outline first and colour after." },
+    { "title": "How to animate a walk cycle", "url": "https://www.adobe.com/creativecloud/animation/discover/animation-walk-cycle", "by": "Adobe", "kind": "tutorial", "teaches": "The four main poses of a walk, and why the points where the feet touch the ground stay the same." },
+    { "title": "Water-immersion finger-wrinkling improves grip efficiency in handling wet objects", "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0253185", "by": "Nick J. Davis", "kind": "paper", "teaches": "The facts in the example: water in the sweat pores starts it, small vessels get narrower, and wrinkled fingers need less force on a wet object." }
+  ],
+  "tested": {
+    "on": "2026-12-23",
+    "how": "On a Mac with Apple silicon: made the voice, the sound and the picture of examples/wrinkles (27 s, about 33 s to render), looked at 30 frames, and the check for readable text passed. The tool for own recordings was tested on a made voice: words start 0.08 s off on average, 0.22 s at most. The two other looks were checked as single pictures.",
+    "not": "Windows and Linux. A recording of a real person. All 202 objects one by one: we looked at 8 of them. AnimatedDrawings, of which we only read the description."
+  }
+}

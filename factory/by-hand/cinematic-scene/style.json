@@ -42,14 +42,14 @@
       }
     ],
     "font": {
-      "family": "Georgia",
-      "feel": "quiet and serious"
+      "family": "Manrope",
+      "feel": "bold and plain"
     },
     "light": "One strong beam in a dark room, or a low sun.",
     "texture": "Real wood, stone and sand, with dust in the light.",
     "motion": "Slow and heavy. Only one thing moves.",
     "camera": "Half a circle around the subject, very slowly.",
-    "captions": "Up to three short lines, with the last ones in gold."
+    "captions": "Bold white words at the top left, with the important ones in gold."
   },
   "design": {
     "canvas": {
@@ -65,14 +65,14 @@
       {
         "role": "caption",
         "size": 62,
-        "weight": 500
+        "weight": 700
       }
     ],
     "layout": [
       "Put one subject in the middle of the light.",
       "Let the edges of the frame go dark.",
       "Keep the horizon in the lower half.",
-      "Place the words in the dark part."
+      "Place the words in the dark part, at the top left."
     ]
   },
   "story": {
