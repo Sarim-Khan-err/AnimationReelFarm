@@ -15,6 +15,7 @@ skills-lock.json
 # Private planning files. Never publish these.
 build-pack/
 public/headtts/
+public/catalog/
 demo-dist/
 
 # Keys and passwords. None are needed to build this project.

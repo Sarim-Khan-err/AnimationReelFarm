@@ -1,0 +1,22 @@
+{
+  "schema": "profile/1",
+  "id": "pr_laf4knu7kghoptx46xtrjhx4g4",
+  "made": {
+    "at": "2026-12-23T09:00:00Z",
+    "by": {
+      "station": "intake",
+      "version": "1.0.0"
+    },
+    "from": []
+  },
+  "state": "live",
+  "platform": "exampletok",
+  "account_id": "778812",
+  "handle": "tinywhycraft",
+  "name": "Tiny Why Craft",
+  "url": "https://exampletok.example/@tinywhycraft",
+  "basis": {
+    "kind": "creator_joined",
+    "proof": "Example only"
+  }
+}

@@ -1,0 +1,438 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "style.schema.json",
+  "title": "style",
+  "description": "Everything needed to make a new video this way. SKILL.md, DESIGN.md and LOOK.md are written from it.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "style/1"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/style_id"
+    },
+    "made": {
+      "$ref": "common.schema.json#/$defs/made"
+    },
+    "owner": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/profile_id"
+        },
+        {
+          "$ref": "common.schema.json#/$defs/category_id"
+        }
+      ],
+      "description": "A profile with enough videos gets its own style. Everyone else uses the one from their main category."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "recipe": {
+      "type": "object",
+      "properties": {
+        "pictures": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/picture_source"
+          },
+          "maxItems": 4,
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "How we make the pictures. filmed asks the person for their own footage."
+        },
+        "renderer": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "common.schema.json#/$defs/slug"
+            },
+            "settings": {
+              "type": "object",
+              "description": "Read only by that renderer, which checks it."
+            },
+            "fit": {
+              "$ref": "common.schema.json#/$defs/share",
+              "description": "How close this renderer gets to the real thing."
+            }
+          },
+          "required": ["id", "settings", "fit"],
+          "additionalProperties": false,
+          "description": "The code that draws. Needed for drawn and stills."
+        },
+        "voice": {
+          "$ref": "common.schema.json#/$defs/voice"
+        },
+        "captions": {
+          "type": "boolean"
+        },
+        "music": {
+          "type": "boolean"
+        }
+      },
+      "required": ["pictures", "voice", "captions", "music"],
+      "additionalProperties": false,
+      "description": "The hidden decision. Create video follows it and the person never has to."
+    },
+    "look": {
+      "type": "object",
+      "properties": {
+        "colours": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "enum": ["background", "ink", "accent", "caption", "highlight"]
+              },
+              "value": {
+                "$ref": "common.schema.json#/$defs/colour"
+              }
+            },
+            "required": ["role", "value"],
+            "additionalProperties": false
+          },
+          "maxItems": 12,
+          "minItems": 1
+        },
+        "font": {
+          "type": "object",
+          "properties": {
+            "family": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "feel": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          "required": ["family", "feel"],
+          "additionalProperties": false
+        },
+        "light": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "texture": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "motion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "camera": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "captions": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": ["colours", "font", "light", "texture", "motion", "camera", "captions"],
+      "additionalProperties": false
+    },
+    "design": {
+      "type": "object",
+      "properties": {
+        "canvas": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": ["width", "height"],
+          "additionalProperties": false
+        },
+        "keep_clear": {
+          "type": "object",
+          "properties": {
+            "top": {
+              "$ref": "common.schema.json#/$defs/share"
+            },
+            "bottom": {
+              "$ref": "common.schema.json#/$defs/share"
+            },
+            "sides": {
+              "$ref": "common.schema.json#/$defs/share"
+            }
+          },
+          "required": ["top", "bottom", "sides"],
+          "additionalProperties": false,
+          "description": "The parts of the frame that the app covers with its own buttons."
+        },
+        "type": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "enum": ["title", "caption", "label"]
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "weight": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 900
+              }
+            },
+            "required": ["role", "size", "weight"],
+            "additionalProperties": false
+          },
+          "maxItems": 6,
+          "minItems": 1
+        },
+        "layout": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "maxItems": 20,
+          "minItems": 1
+        }
+      },
+      "required": ["canvas", "keep_clear", "type", "layout"],
+      "additionalProperties": false,
+      "description": "Rules for placing things on the frame. DESIGN.md is written from it."
+    },
+    "story": {
+      "type": "object",
+      "properties": {
+        "shape": {
+          "$ref": "common.schema.json#/$defs/shape"
+        },
+        "seconds": {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "number"
+            },
+            "usual": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            }
+          },
+          "required": ["min", "usual", "max"],
+          "additionalProperties": false
+        },
+        "shot_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "words_per_minute": {
+          "type": "number",
+          "minimum": 0
+        },
+        "hook": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "beats": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "maxItems": 12,
+          "minItems": 1
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "maxItems": 20
+        },
+        "avoid": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "maxItems": 20
+        },
+        "example": {
+          "description": "A script that shows the style well. The page plays it, and SKILL.md teaches with it.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "shape",
+        "seconds",
+        "shot_seconds",
+        "words_per_minute",
+        "hook",
+        "beats",
+        "rules",
+        "avoid",
+        "example"
+      ],
+      "additionalProperties": false
+    },
+    "prompts": {
+      "type": "object",
+      "properties": {
+        "still": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "clip": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "{scene} marks where each scene goes. Needed for stills and generated."
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^assets/[a-z0-9][a-z0-9._-]*$"
+          },
+          "use": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "licence": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        },
+        "required": ["path", "use", "licence", "source"],
+        "additionalProperties": false
+      },
+      "maxItems": 200,
+      "description": "Made by us or openly licensed. Never copied from the creator."
+    }
+  },
+  "required": ["schema", "id", "made", "owner", "name", "recipe", "look", "design", "story", "prompts", "assets"],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "type": "object",
+        "properties": {
+          "recipe": {
+            "type": "object",
+            "properties": {
+              "pictures": {
+                "type": "array",
+                "contains": {
+                  "const": "stills"
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "prompts": {
+            "type": "object",
+            "required": ["still"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "properties": {
+          "recipe": {
+            "type": "object",
+            "properties": {
+              "pictures": {
+                "type": "array",
+                "contains": {
+                  "const": "generated"
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "prompts": {
+            "type": "object",
+            "required": ["clip"]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "type": "object",
+        "properties": {
+          "recipe": {
+            "type": "object",
+            "properties": {
+              "pictures": {
+                "type": "array",
+                "contains": {
+                  "enum": ["drawn", "stills"]
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "type": "object",
+        "properties": {
+          "recipe": {
+            "type": "object",
+            "required": ["renderer"]
+          }
+        }
+      }
+    }
+  ]
+}

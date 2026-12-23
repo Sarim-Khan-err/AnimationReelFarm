@@ -1,0 +1,21 @@
+{
+  "schema": "membership/1",
+  "id": "mb_77zunptlm4mwr4hzirhxda42j4",
+  "made": {
+    "at": "2026-12-23T09:00:00Z",
+    "by": {
+      "station": "group",
+      "version": "1.0.0"
+    },
+    "from": ["fp_zcgumxpmgf32hbwfhdxxlwzqoq"]
+  },
+  "profile": "pr_laf4knu7kghoptx46xtrjhx4g4",
+  "places": [
+    {
+      "category": "ct_fsq7xpkkkrzfys2gy6vi3uqowu",
+      "share": 1,
+      "confidence": 0.91,
+      "samples": ["sa_ea7rsyv754wwfjtqf4fci7xemi"]
+    }
+  ]
+}

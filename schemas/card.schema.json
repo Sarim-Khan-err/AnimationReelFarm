@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "card.schema.json",
+  "title": "card",
+  "description": "What the page about one profile loads. One file, no joins.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "card/1"
+    },
+    "release": {
+      "$ref": "common.schema.json#/$defs/release_number"
+    },
+    "profile": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/profile_id"
+        },
+        "platform": {
+          "$ref": "common.schema.json#/$defs/slug"
+        },
+        "handle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "url": {
+          "$ref": "common.schema.json#/$defs/url"
+        }
+      },
+      "required": ["id", "platform", "handle", "name", "url"],
+      "additionalProperties": false
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/category_id"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "share": {
+            "$ref": "common.schema.json#/$defs/share"
+          },
+          "confidence": {
+            "$ref": "common.schema.json#/$defs/share"
+          }
+        },
+        "required": ["id", "name", "share", "confidence"],
+        "additionalProperties": false
+      },
+      "maxItems": 50,
+      "minItems": 1
+    },
+    "pack": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/pack_id"
+        },
+        "from": {
+          "enum": ["profile", "category"],
+          "description": "category: this profile has no pack of its own yet and borrows one."
+        }
+      },
+      "required": ["id", "from"],
+      "additionalProperties": false
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/url"
+      },
+      "maxItems": 12,
+      "description": "Videos to watch on the platform itself."
+    }
+  },
+  "required": ["schema", "release", "profile", "categories", "pack", "links"],
+  "additionalProperties": false
+}

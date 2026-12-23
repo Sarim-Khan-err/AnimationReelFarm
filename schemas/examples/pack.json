@@ -1,0 +1,68 @@
+{
+  "schema": "pack/1",
+  "release": 1,
+  "id": "pk_prujfopldqqptjwqzzcpm3v5zi",
+  "owner": "ct_fsq7xpkkkrzfys2gy6vi3uqowu",
+  "style": "st_e5736jxdrt26ileqonqr6ee774",
+  "files": [
+    {
+      "path": "style.json",
+      "kind": "style",
+      "bytes": 2898,
+      "sha256": "4c75c3c5cdebfabfd3ec1ea40be337c6d78b7c9ba97da9b5ef4cfa2e7f63f0f9"
+    },
+    {
+      "path": "SKILL.md",
+      "kind": "skill",
+      "bytes": 972,
+      "sha256": "d21e0e34c87329e402f087ad11b55f38554b241ca07f2dba5330bc5f954faf29"
+    },
+    {
+      "path": "DESIGN.md",
+      "kind": "design",
+      "bytes": 618,
+      "sha256": "930ccf559deed94e42e6f9ea5d3aa67ecd4891903c620338951a4e74bd71622f"
+    },
+    {
+      "path": "LOOK.md",
+      "kind": "look",
+      "bytes": 645,
+      "sha256": "23df20c0d1a084658e3691a50bdb1bb07a658eb089bbf97b7605d295af436f26"
+    },
+    {
+      "path": "ACCOUNTS.md",
+      "kind": "accounts",
+      "bytes": 536,
+      "sha256": "1cd02b1b1d754e23339eb1700c212521425ee3d6e825d7c81b16260b7b4375ab"
+    },
+    {
+      "path": "screenshots/01.webp",
+      "kind": "screenshot",
+      "shows": "A worried paper character beside a large sticking plaster, under the words hurt so much",
+      "from": "our_reel",
+      "bytes": 10834,
+      "sha256": "1312ffd1cd6583474583b7ba45f52639b323e47191db49949bdb2347e3cc91b5"
+    },
+    {
+      "path": "screenshots/02.webp",
+      "kind": "screenshot",
+      "shows": "The scene tears down the middle as a paper hand slides in",
+      "from": "our_reel",
+      "bytes": 15298,
+      "sha256": "ddfdcf1e2448fd337a458dfe8d58e6437bbef1ed89a0fb9ba2aab6397388dce0"
+    },
+    {
+      "path": "screenshots/03.webp",
+      "kind": "screenshot",
+      "shows": "Torn strips of the next scene close over the character",
+      "from": "our_reel",
+      "bytes": 15692,
+      "sha256": "b3b67e6754303c4f74e72f1c782ee69dc41b6941b4a7591164abde0eda643762"
+    }
+  ],
+  "zip": {
+    "path": "pack.zip",
+    "bytes": 45486,
+    "sha256": "abb28c8eb88885a135c8421d8c017a6cc123aed29cae4d2b372251afb8757c58"
+  }
+}

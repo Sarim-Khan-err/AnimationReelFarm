@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "category.schema.json",
+  "title": "category",
+  "description": "Videos made the same way. The ID never changes meaning, whatever the name becomes.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "category/1"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/category_id"
+    },
+    "made": {
+      "$ref": "common.schema.json#/$defs/made"
+    },
+    "state": {
+      "enum": ["new", "settled", "merged"],
+      "description": "new: fewer than two creators so far. settled: two or more. merged: read moved_to instead."
+    },
+    "moved_to": {
+      "$ref": "common.schema.json#/$defs/category_id"
+    },
+    "parent": {
+      "anyOf": [
+        {
+          "$ref": "common.schema.json#/$defs/category_id"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The wider category above this one. null at the top."
+    },
+    "founder": {
+      "$ref": "common.schema.json#/$defs/sample_id",
+      "description": "The first video in it. The ID comes from this video, so one video can never start two categories."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "about": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 400
+    },
+    "centre": {
+      "description": "Missing until measure has seen a video in it, as in a category written by hand.",
+      "$ref": "common.schema.json#/$defs/vector"
+    },
+    "reach": {
+      "$ref": "common.schema.json#/$defs/share",
+      "description": "How far from the centre a video may sit and still belong. Cosine distance."
+    },
+    "picture": {
+      "$ref": "common.schema.json#/$defs/picture_source"
+    },
+    "voice": {
+      "$ref": "common.schema.json#/$defs/voice"
+    }
+  },
+  "required": ["schema", "id", "made", "state", "parent", "founder", "name", "about", "picture", "voice"],
+  "additionalProperties": false,
+  "if": {
+    "type": "object",
+    "properties": {
+      "state": {
+        "const": "merged"
+      }
+    }
+  },
+  "then": {
+    "type": "object",
+    "required": ["moved_to"]
+  },
+  "else": {
+    "type": "object",
+    "properties": {
+      "moved_to": false
+    }
+  },
+  "dependentRequired": {
+    "centre": ["reach"],
+    "reach": ["centre"]
+  }
+}

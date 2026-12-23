@@ -1,0 +1,24 @@
+{
+  "schema": "sample/1",
+  "id": "sa_ea7rsyv754wwfjtqf4fci7xemi",
+  "made": {
+    "at": "2026-12-23T09:00:00Z",
+    "by": {
+      "station": "intake",
+      "version": "1.0.0"
+    },
+    "from": ["pr_laf4knu7kghoptx46xtrjhx4g4"]
+  },
+  "state": "live",
+  "profile": "pr_laf4knu7kghoptx46xtrjhx4g4",
+  "platform": "exampletok",
+  "video_id": "99120",
+  "url": "https://exampletok.example/watch/99120",
+  "seconds": 36,
+  "shape": "vertical",
+  "language": "en",
+  "basis": {
+    "kind": "creator_joined",
+    "proof": "Example only"
+  }
+}

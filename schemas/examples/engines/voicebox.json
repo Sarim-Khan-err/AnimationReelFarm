@@ -1,0 +1,14 @@
+{
+  "schema": "engine/1",
+  "id": "voicebox",
+  "name": "Voicebox",
+  "does": ["speech"],
+  "where": "device",
+  "editions": ["desktop"],
+  "sign_in": "none",
+  "cost": "free",
+  "hosts": ["http://127.0.0.1:17493"],
+  "needs": {
+    "app": "Voicebox"
+  }
+}

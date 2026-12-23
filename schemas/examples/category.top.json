@@ -1,0 +1,24 @@
+{
+  "schema": "category/1",
+  "id": "ct_mzyredeeksgna5rcqloe62s42u",
+  "made": {
+    "at": "2026-12-23T09:00:00Z",
+    "by": {
+      "station": "group",
+      "version": "1.0.0"
+    },
+    "from": []
+  },
+  "state": "settled",
+  "parent": null,
+  "founder": "sa_46e4mndk7oqd4hcotxsoj2gl7i",
+  "name": "Explainers",
+  "about": "Videos that answer one question.",
+  "centre": {
+    "space": "look-1",
+    "data": "Rhn2MBTiCgw="
+  },
+  "reach": 0.4,
+  "picture": "drawn",
+  "voice": "narration"
+}

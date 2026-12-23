@@ -1,0 +1,41 @@
+{
+  "schema": "job/1",
+  "id": "jb_k4m2x7q5w3e6r2t5y7u3i6o4pa",
+  "made": {
+    "at": "2026-12-23T09:00:00Z",
+    "by": {
+      "station": "route",
+      "version": "1.0.0"
+    },
+    "from": ["st_e5736jxdrt26ileqonqr6ee774"]
+  },
+  "style": "st_e5736jxdrt26ileqonqr6ee774",
+  "mode": "api",
+  "edition": "web",
+  "idea": "Why does metal feel colder than wood?",
+  "language": "en",
+  "steps": [
+    {
+      "name": "write",
+      "engine": "openrouter",
+      "state": "done"
+    },
+    {
+      "name": "speak",
+      "engine": "kokoro",
+      "state": "running"
+    },
+    {
+      "name": "draw",
+      "state": "waiting"
+    },
+    {
+      "name": "sound",
+      "state": "waiting"
+    },
+    {
+      "name": "save",
+      "state": "waiting"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "engine.schema.json",
+  "title": "engine",
+  "description": "One service or model that can do a step. Adding an engine is one of these files and one adapter.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "engine/1"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "does": {
+      "type": "array",
+      "items": {
+        "enum": ["text", "image", "video", "speech"]
+      },
+      "maxItems": 4,
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "where": {
+      "enum": ["api", "device"],
+      "description": "api: a company runs it. device: the person does."
+    },
+    "editions": {
+      "type": "array",
+      "items": {
+        "enum": ["web", "desktop"]
+      },
+      "maxItems": 2,
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "sign_in": {
+      "enum": ["none", "oauth", "key"],
+      "description": "oauth: one button, and the service sends the person back. key: they paste one."
+    },
+    "cost": {
+      "enum": ["free", "free_account", "paid"]
+    },
+    "hosts": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^https?://[A-Za-z0-9.*:-]+$"
+      },
+      "maxItems": 20,
+      "description": "Every address it calls. The page may connect to these and nothing else."
+    },
+    "needs": {
+      "type": "object",
+      "properties": {
+        "download_mb": {
+          "type": "number",
+          "minimum": 0
+        },
+        "app": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "description": "Told to the person before anything starts."
+    }
+  },
+  "required": ["schema", "id", "name", "does", "where", "editions", "sign_in", "cost", "hosts", "needs"],
+  "additionalProperties": false
+}

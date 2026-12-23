@@ -1,0 +1,12 @@
+{
+  "schema": "engine/1",
+  "id": "imagineart",
+  "name": "ImagineArt",
+  "does": ["video"],
+  "where": "api",
+  "editions": ["web", "desktop"],
+  "sign_in": "key",
+  "cost": "paid",
+  "hosts": ["https://api.imagine.art"],
+  "needs": {}
+}

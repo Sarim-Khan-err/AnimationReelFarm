@@ -1,0 +1,19 @@
+{
+  "schema": "creator/1",
+  "id": "cr_mk7h4gfvygyeuo3g7qebfqdlua",
+  "made": {
+    "at": "2026-12-23T09:00:00Z",
+    "by": {
+      "station": "intake",
+      "version": "1.0.0"
+    },
+    "from": ["pr_msvuxrredycfsaq4bgqnye5euu"]
+  },
+  "name": "Paper Cut Physics",
+  "profiles": [
+    {
+      "id": "pr_msvuxrredycfsaq4bgqnye5euu",
+      "proof": "first"
+    }
+  ]
+}

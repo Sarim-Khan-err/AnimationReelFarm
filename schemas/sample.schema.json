@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sample.schema.json",
+  "title": "sample",
+  "description": "One public video that we may study. Holds a link and basic facts, never the video.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "sample/1"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/sample_id"
+    },
+    "made": {
+      "$ref": "common.schema.json#/$defs/made"
+    },
+    "state": {
+      "enum": ["live", "gone", "removed"],
+      "description": "gone: the platform no longer has it. removed: someone asked us to take it out. Only the ID stays, so it cannot come back in."
+    },
+    "profile": {
+      "$ref": "common.schema.json#/$defs/profile_id"
+    },
+    "platform": {
+      "$ref": "common.schema.json#/$defs/slug"
+    },
+    "video_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "url": {
+      "$ref": "common.schema.json#/$defs/url"
+    },
+    "seconds": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "shape": {
+      "$ref": "common.schema.json#/$defs/shape"
+    },
+    "language": {
+      "$ref": "common.schema.json#/$defs/language"
+    },
+    "published_at": {
+      "$ref": "common.schema.json#/$defs/time"
+    },
+    "basis": {
+      "$ref": "common.schema.json#/$defs/basis"
+    }
+  },
+  "required": ["schema", "id", "made", "state"],
+  "additionalProperties": false,
+  "if": {
+    "type": "object",
+    "properties": {
+      "state": {
+        "const": "removed"
+      }
+    }
+  },
+  "then": {
+    "type": "object",
+    "properties": {
+      "profile": false,
+      "platform": false,
+      "video_id": false,
+      "url": false,
+      "seconds": false,
+      "shape": false,
+      "language": false,
+      "published_at": false,
+      "basis": false
+    }
+  },
+  "else": {
+    "type": "object",
+    "required": ["profile", "platform", "video_id", "url", "seconds", "shape", "basis"]
+  }
+}

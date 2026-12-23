@@ -1,0 +1,24 @@
+{
+  "schema": "card/1",
+  "release": 1,
+  "profile": {
+    "id": "pr_msvuxrredycfsaq4bgqnye5euu",
+    "platform": "exampletube",
+    "handle": "papercutphysics",
+    "name": "Paper Cut Physics",
+    "url": "https://exampletube.example/@papercutphysics"
+  },
+  "categories": [
+    {
+      "id": "ct_fsq7xpkkkrzfys2gy6vi3uqowu",
+      "name": "Paper cutout explainers",
+      "share": 1,
+      "confidence": 0.94
+    }
+  ],
+  "pack": {
+    "id": "pk_prujfopldqqptjwqzzcpm3v5zi",
+    "from": "category"
+  },
+  "links": ["https://exampletube.example/watch/v-1001"]
+}

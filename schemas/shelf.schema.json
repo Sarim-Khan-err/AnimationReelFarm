@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "shelf.schema.json",
+  "title": "shelf",
+  "description": "One page of a category, best matches first.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "shelf/1"
+    },
+    "release": {
+      "$ref": "common.schema.json#/$defs/release_number"
+    },
+    "category": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/category_id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "about": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "$ref": "common.schema.json#/$defs/category_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pack": {
+          "$ref": "common.schema.json#/$defs/pack_id"
+        }
+      },
+      "required": ["id", "name", "about", "parent", "pack"],
+      "additionalProperties": false
+    },
+    "counts": {
+      "type": "object",
+      "properties": {
+        "profiles": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "samples": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": ["profiles", "samples"],
+      "additionalProperties": false
+    },
+    "children": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/category_id"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "profiles": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": ["id", "name", "profiles"],
+        "additionalProperties": false
+      },
+      "maxItems": 100
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/profile_id"
+          },
+          "platform": {
+            "$ref": "common.schema.json#/$defs/slug"
+          },
+          "handle": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "confidence": {
+            "$ref": "common.schema.json#/$defs/share"
+          },
+          "url": {
+            "$ref": "common.schema.json#/$defs/url"
+          }
+        },
+        "required": ["id", "platform", "handle", "name", "url", "confidence"],
+        "additionalProperties": false
+      },
+      "maxItems": 100
+    },
+    "page": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "more": {
+      "type": "boolean"
+    }
+  },
+  "required": ["schema", "release", "category", "counts", "children", "profiles", "page", "more"],
+  "additionalProperties": false
+}

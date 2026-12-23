@@ -1,0 +1,12 @@
+{
+  "schema": "engine/1",
+  "id": "browser-ai",
+  "name": "The browser's own AI",
+  "does": ["text"],
+  "where": "device",
+  "editions": ["web", "desktop"],
+  "sign_in": "none",
+  "cost": "free",
+  "hosts": [],
+  "needs": {}
+}

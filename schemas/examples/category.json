@@ -1,0 +1,24 @@
+{
+  "schema": "category/1",
+  "id": "ct_fsq7xpkkkrzfys2gy6vi3uqowu",
+  "made": {
+    "at": "2026-12-23T09:00:00Z",
+    "by": {
+      "station": "group",
+      "version": "1.0.0"
+    },
+    "from": ["fp_u36rnaztwjxnv4xg4lfu6e2mdi", "fp_zcgumxpmgf32hbwfhdxxlwzqoq"]
+  },
+  "state": "settled",
+  "parent": "ct_mzyredeeksgna5rcqloe62s42u",
+  "founder": "sa_6tz2iajuvy3jzh75oajuef24ke",
+  "name": "Paper cutout explainers",
+  "about": "Short science answers acted out by torn-paper characters, with a calm narrator and big captions.",
+  "centre": {
+    "space": "look-1",
+    "data": "WhHkOwrSEgc="
+  },
+  "reach": 0.08,
+  "picture": "drawn",
+  "voice": "narration"
+}

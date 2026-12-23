@@ -1,0 +1,109 @@
+{
+  "schema": "style/1",
+  "id": "st_e5736jxdrt26ileqonqr6ee774",
+  "made": {
+    "at": "2026-12-23T09:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "1.0.0"
+    },
+    "from": ["ct_fsq7xpkkkrzfys2gy6vi3uqowu", "fp_u36rnaztwjxnv4xg4lfu6e2mdi", "fp_zcgumxpmgf32hbwfhdxxlwzqoq"]
+  },
+  "owner": "ct_fsq7xpkkkrzfys2gy6vi3uqowu",
+  "name": "Paper cutout explainer",
+  "recipe": {
+    "pictures": ["drawn"],
+    "renderer": {
+      "id": "paper",
+      "settings": {},
+      "fit": 0.8
+    },
+    "voice": "narration",
+    "captions": true,
+    "music": true
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#8FCBD6"
+      },
+      {
+        "role": "ink",
+        "value": "#23306B"
+      },
+      {
+        "role": "accent",
+        "value": "#EA6A3C"
+      },
+      {
+        "role": "caption",
+        "value": "#FFF6E3"
+      },
+      {
+        "role": "highlight",
+        "value": "#F4C542"
+      }
+    ],
+    "font": {
+      "family": "Gabarito",
+      "feel": "round and heavy"
+    },
+    "light": "Flat, with a soft shadow under each piece of paper.",
+    "texture": "Torn edges and visible paper grain.",
+    "motion": "Pieces drop or slide in, then settle. Movement steps at 12 frames a second.",
+    "camera": "Still. The scene changes with a paper tear.",
+    "captions": "Up to four words, high in the frame, with the spoken word highlighted."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "caption",
+        "size": 84,
+        "weight": 700
+      }
+    ],
+    "layout": [
+      "Put the character on one side and the object on the other.",
+      "Keep one empty area so the frame can breathe.",
+      "Never let a caption cover a face.",
+      "Use the accent colour for one thing in each scene."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 25,
+      "usual": 40,
+      "max": 60
+    },
+    "shot_seconds": 3.4,
+    "words_per_minute": 158,
+    "hook": "Open with a question about something everyone has felt.",
+    "beats": [
+      "Ask the question",
+      "Show the everyday moment",
+      "Zoom in on the hidden cause",
+      "Give the answer in one line",
+      "End on a small surprise"
+    ],
+    "rules": [
+      "One idea for each sentence.",
+      "Name something that can be drawn in every line.",
+      "Check every fact before writing it."
+    ],
+    "avoid": ["Jargon without a picture", "More than two objects in a scene"],
+    "example": "Why do paper cuts hurt so much? Think about turning a page in a book. Your fingertips can feel the tiniest crease. They are packed with nerve endings. Even a shallow paper cut can set them off. Then you bend that finger again. Ouch."
+  },
+  "prompts": {},
+  "assets": []
+}

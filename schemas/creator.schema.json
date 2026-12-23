@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "creator.schema.json",
+  "title": "creator",
+  "description": "A person, team or brand. Joins their profiles on different platforms.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "creator/1"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/creator_id"
+    },
+    "made": {
+      "$ref": "common.schema.json#/$defs/made"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/profile_id"
+          },
+          "proof": {
+            "enum": ["first", "self_linked", "claimed"],
+            "description": "first: the profile that started this record. self_linked: a proven profile links to it. claimed: the creator proved it. Never a guess from a face, voice or name."
+          }
+        },
+        "required": ["id", "proof"],
+        "additionalProperties": false
+      },
+      "maxItems": 100,
+      "minItems": 1
+    }
+  },
+  "required": ["schema", "id", "made", "name", "profiles"],
+  "additionalProperties": false
+}
