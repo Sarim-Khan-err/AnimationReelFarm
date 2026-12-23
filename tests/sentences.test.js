@@ -42,6 +42,15 @@ test('words that only look like a picture word get none, and small wounds get a 
   assert.deepEqual(picked('She swims every morning.'), ['swimming', 'sunrise']);
 });
 
+test('a quote mark or dash at the end of a word does not hide its picture', () => {
+  assert.deepEqual(picked("'Coffee' wakes you up."), ['coffee']);
+  assert.deepEqual(picked('‘Coffee’ wakes you up.'), ['coffee']);
+  assert.deepEqual(picked("He said 'ice cream' melts."), ['ice-cream']);
+  assert.deepEqual(picked('My rocket- it flew.'), ['rocket']);
+  assert.deepEqual(picked("The dogs' ball."), picked('The dogs ball.'));
+  assert.deepEqual(picked("The rocket's engine."), ['rocket']);
+});
+
 test('every picture in the word list exists', () => {
   for (const name of picturesUsed) assert.ok(Object.hasOwn(vocabulary, name), name);
 });
