@@ -1,0 +1,111 @@
+{
+  "schema": "style/1",
+  "id": "st_4hxgjz4kr57txszs72q4hkor5y",
+  "made": {
+    "at": "2026-12-23T14:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["pr_3sqeaccop2krws44b3xn7tthdu"]
+  },
+  "owner": "pr_3sqeaccop2krws44b3xn7tthdu",
+  "name": "Iceberg collage",
+  "recipe": {
+    "pictures": ["drawn"],
+    "renderer": {
+      "id": "stickman",
+      "settings": {},
+      "fit": 0
+    },
+    "voice": "narration",
+    "speaker": "fenrir",
+    "captions": true,
+    "music": true
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#0A0A0A"
+      },
+      {
+        "role": "ink",
+        "value": "#FFFFFF"
+      },
+      {
+        "role": "accent",
+        "value": "#D7263D"
+      },
+      {
+        "role": "caption",
+        "value": "#FFD23F"
+      },
+      {
+        "role": "highlight",
+        "value": "#7EC8F7"
+      }
+    ],
+    "font": {
+      "family": "Patrick Hand",
+      "feel": "rough and handmade"
+    },
+    "light": "None. Flat shapes on black.",
+    "texture": "Rough paint-program shapes beside grainy pictures and papers with black bars.",
+    "motion": "Pictures slide in, and the host slides in and out instead of walking.",
+    "camera": "Slow zooms over still pictures.",
+    "captions": "Large yellow words with a black outline."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "caption",
+        "size": 92,
+        "weight": 700
+      },
+      {
+        "role": "label",
+        "size": 48,
+        "weight": 600
+      }
+    ],
+    "layout": [
+      "Split the iceberg into named levels.",
+      "Show one level at a time.",
+      "Keep the host small and at the side.",
+      "Black out names and faces."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 70,
+      "usual": 80,
+      "max": 90
+    },
+    "shot_seconds": 3,
+    "words_per_minute": 170,
+    "hook": "Show the name or the strangest picture first.",
+    "beats": [
+      "Show the name or picture.",
+      "Tell the creepy story.",
+      "Go down one level.",
+      "Go down again.",
+      "Say where the story really came from."
+    ],
+    "rules": ["Always give the true origin.", "Draw your own host.", "Make your own pictures and papers."],
+    "avoid": ["Ending on the scary version as if it were true", "Clean, glossy pictures", "Photos of real victims"],
+    "example": "Sailors swore this ship had no crew. Level one: a light on the water at night. Level two: a ship floating above the sea. Level three: it sails toward you, then it is gone. Here is what is really there. Cold air sits on the sea under warmer air. That bends light, and a real ship far away seems to float. It's a mirage. The crew was fine."
+  },
+  "prompts": {},
+  "assets": []
+}

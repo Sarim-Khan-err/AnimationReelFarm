@@ -1,0 +1,117 @@
+{
+  "schema": "style/1",
+  "id": "st_3l7jmgfbklyaxskhbvm5m5fhku",
+  "made": {
+    "at": "2026-12-23T14:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["pr_7yx5wv67fotp4s6bnilv4t5r64"]
+  },
+  "owner": "pr_7yx5wv67fotp4s6bnilv4t5r64",
+  "name": "Delft tile question",
+  "recipe": {
+    "pictures": ["stills"],
+    "renderer": {
+      "id": "motion",
+      "settings": {},
+      "fit": 0
+    },
+    "voice": "narration",
+    "speaker": "emma",
+    "captions": true,
+    "music": true
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#F7F3E8"
+      },
+      {
+        "role": "ink",
+        "value": "#1D4E9E"
+      },
+      {
+        "role": "accent",
+        "value": "#1D4E9E"
+      },
+      {
+        "role": "caption",
+        "value": "#2B2B2B"
+      },
+      {
+        "role": "highlight",
+        "value": "#E8DCC0"
+      }
+    ],
+    "font": {
+      "family": "Georgia",
+      "feel": "like an old book"
+    },
+    "light": "Even, like a photo of a tiled wall, with no strong shadows.",
+    "texture": "Glazed tile with fine cracks, grout lines and engraved shading.",
+    "motion": "Tile panels slide or wipe in. Nothing bounces or spins.",
+    "camera": "Slow zooms and pans across one panel at a time.",
+    "captions": "Black serif words in a white box, with the spoken phrase marked. Title cards for the question and the last line."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "title",
+        "size": 84,
+        "weight": 600
+      },
+      {
+        "role": "caption",
+        "size": 58,
+        "weight": 500
+      }
+    ],
+    "layout": [
+      "Put a portrait in an oval frame with small figures beside it.",
+      "Keep everything blue on off-white.",
+      "Let the grout lines show in every scene.",
+      "Give the question a tile of its own."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 75,
+      "usual": 80,
+      "max": 85
+    },
+    "shot_seconds": 4.5,
+    "words_per_minute": 135,
+    "hook": "Ask the question on a title tile in the first three seconds.",
+    "beats": [
+      "Ask the question.",
+      "Give one thinker's answer.",
+      "Raise an objection.",
+      "Give a modern reply.",
+      "Close with one thing to do."
+    ],
+    "rules": [
+      "Name the thinker and check that they said it.",
+      "Give the objection a fair hearing.",
+      "Keep each idea to one panel."
+    ],
+    "avoid": ["Full colour scenes", "Quotes that nobody can source", "Fast cuts"],
+    "example": "If every plank of a ship is replaced, is it still the same ship? Plutarch wrote about this puzzle nearly two thousand years ago. One side says yes, because the ship never stopped sailing. The other side asks about the old planks. Rebuild those, and which ship is the real one? Your own body replaces many of its cells too. So decide what you mean by the same before you answer."
+  },
+  "prompts": {
+    "still": "Blue and white Delft ceramic tiles, cobalt ink engraving on off-white cracked glaze, grout lines, corner flourishes. Vertical picture. {scene} Small figures, even light, only blue on white. No text, no captions, no logos."
+  },
+  "assets": []
+}

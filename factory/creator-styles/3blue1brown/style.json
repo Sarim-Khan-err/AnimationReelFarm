@@ -1,0 +1,119 @@
+{
+  "schema": "style/1",
+  "id": "st_znl5gjgyq5ssfttw2aap5yf4ay",
+  "made": {
+    "at": "2026-12-23T14:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["pr_xztuv4unxw3cqc3qgeen4at7g4"]
+  },
+  "owner": "pr_xztuv4unxw3cqc3qgeen4at7g4",
+  "name": "Dark diagram puzzle",
+  "recipe": {
+    "pictures": ["drawn"],
+    "renderer": {
+      "id": "diagram",
+      "settings": {},
+      "fit": 0
+    },
+    "voice": "narration",
+    "speaker": "emma",
+    "captions": false,
+    "music": true
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#0B0B10"
+      },
+      {
+        "role": "ink",
+        "value": "#E8E8E8"
+      },
+      {
+        "role": "accent",
+        "value": "#3B82C4"
+      },
+      {
+        "role": "caption",
+        "value": "#E8E8E8"
+      },
+      {
+        "role": "highlight",
+        "value": "#D96C33"
+      }
+    ],
+    "font": {
+      "family": "Georgia",
+      "feel": "like a printed formula"
+    },
+    "light": "None. Thin lines with a slight glow on a dark background.",
+    "texture": "Clean and flat, with see-through fills only where they show an inner part.",
+    "motion": "Points follow their paths exactly and shapes change without a cut. Counters update live.",
+    "camera": "Still. The diagram moves instead.",
+    "captions": "No captions for the voice. The words on screen are the numbers, formulas and short labels."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "title",
+        "size": 72,
+        "weight": 500
+      },
+      {
+        "role": "label",
+        "size": 46,
+        "weight": 500
+      }
+    ],
+    "layout": [
+      "Leave most of the frame empty.",
+      "Use the warm colour for one thing at a time.",
+      "Put a formula beside the shape it describes.",
+      "Keep every number up long enough to read it aloud."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 30,
+      "usual": 60,
+      "max": 90
+    },
+    "shot_seconds": 8,
+    "words_per_minute": 140,
+    "hook": "Show the setup and ask the question at the same time.",
+    "beats": [
+      "Show the setup.",
+      "State the rule.",
+      "Let it run.",
+      "Point to the one thing to watch.",
+      "Leave the exact question on screen."
+    ],
+    "rules": [
+      "Motion has to obey the rule you state.",
+      "Name each quantity before you use it.",
+      "Check the answer with a calculation."
+    ],
+    "avoid": [
+      "Two highlighted things at once",
+      "Characters that carry no maths",
+      "A formula that is gone before it can be read"
+    ],
+    "example": "Pick two points on a circle and join them. The circle has two regions. Take three points and join every pair. Four regions. Four points give eight. Five points give sixteen. So six points should give thirty-two. Count them. There are never more than thirty-one. Where did the pattern break?"
+  },
+  "prompts": {},
+  "assets": []
+}

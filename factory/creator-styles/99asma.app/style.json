@@ -1,0 +1,108 @@
+{
+  "schema": "style/1",
+  "id": "st_hdkuiwvyxe74yqex3nja65f45a",
+  "made": {
+    "at": "2026-12-23T14:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["pr_4up42k4a6sglopdlijwzl5jlm4"]
+  },
+  "owner": "pr_4up42k4a6sglopdlijwzl5jlm4",
+  "name": "Quiet glow reminder",
+  "recipe": {
+    "pictures": ["drawn"],
+    "renderer": {
+      "id": "motion",
+      "settings": {},
+      "fit": 0
+    },
+    "voice": "none",
+    "captions": true,
+    "music": true
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#050505"
+      },
+      {
+        "role": "ink",
+        "value": "#FFFFFF"
+      },
+      {
+        "role": "accent",
+        "value": "#2DD4BF"
+      },
+      {
+        "role": "caption",
+        "value": "#FFFFFF"
+      },
+      {
+        "role": "highlight",
+        "value": "#D4AF37"
+      }
+    ],
+    "font": {
+      "family": "Georgia",
+      "feel": "calm and large"
+    },
+    "light": "A soft white glow around one figure and the words.",
+    "texture": "Flat black and mostly empty.",
+    "motion": "The figure walks slowly. Lines fade in one by one, and small dots count along.",
+    "camera": "Almost still.",
+    "captions": "One large statement in white, with the words that matter in gold. The source sits below in small type."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "title",
+        "size": 80,
+        "weight": 600
+      },
+      {
+        "role": "label",
+        "size": 40,
+        "weight": 500
+      }
+    ],
+    "layout": [
+      "Use one figure.",
+      "Leave at least half the frame black.",
+      "Put the statement above the figure.",
+      "Show the source on screen."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 20,
+      "usual": 30,
+      "max": 40
+    },
+    "shot_seconds": 7.5,
+    "words_per_minute": 0,
+    "hook": "Show the whole statement in the first three seconds.",
+    "beats": ["Show the statement.", "Let the figure walk.", "Add one line at a time.", "Show the source."],
+    "rules": [
+      "Hold each line long enough to read it twice.",
+      "Copy quotes exactly and name the source.",
+      "Have somebody who knows the text check it."
+    ],
+    "avoid": ["Busy backgrounds", "More than one glowing figure", "A quote without a source"],
+    "example": "Before you answer, wait. One breath. Two breaths. Three. The anger is still there. Now it is walking behind you."
+  },
+  "prompts": {},
+  "assets": []
+}

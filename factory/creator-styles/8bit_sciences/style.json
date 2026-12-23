@@ -1,0 +1,114 @@
+{
+  "schema": "style/1",
+  "id": "st_7dku2ampbiaajshkuwc364lxq4",
+  "made": {
+    "at": "2026-12-23T14:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["pr_3m5pexqflnyvnrayknmoffln64"]
+  },
+  "owner": "pr_3m5pexqflnyvnrayknmoffln64",
+  "name": "Pixel healing timeline",
+  "recipe": {
+    "pictures": ["drawn"],
+    "renderer": {
+      "id": "pixel",
+      "settings": {},
+      "fit": 0
+    },
+    "voice": "none",
+    "captions": false,
+    "music": true
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#20242A"
+      },
+      {
+        "role": "ink",
+        "value": "#E8A87C"
+      },
+      {
+        "role": "accent",
+        "value": "#D6336C"
+      },
+      {
+        "role": "caption",
+        "value": "#FFFFFF"
+      },
+      {
+        "role": "highlight",
+        "value": "#F4C542"
+      }
+    ],
+    "font": {
+      "family": "Silkscreen",
+      "feel": "blocky, like an old game"
+    },
+    "light": "Even and flat, with bright tissue on a near-black background.",
+    "texture": "Large square pixels and flat colour, with no soft shading.",
+    "motion": "One repair step changes at a time while the time label jumps ahead.",
+    "camera": "One long zoom from the outside of the body to the inside, then back out at the end.",
+    "captions": "No spoken words to show. Small blocky labels name the part and the day."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "label",
+        "size": 46,
+        "weight": 400
+      },
+      {
+        "role": "title",
+        "size": 70,
+        "weight": 400
+      }
+    ],
+    "layout": [
+      "Stack the layers of tissue in the same order all the way through.",
+      "Give each layer one flat colour.",
+      "Put the day or hour in the same corner every time.",
+      "Keep labels beside the part and off the wound."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 20,
+      "usual": 40,
+      "max": 60
+    },
+    "shot_seconds": 4,
+    "words_per_minute": 0,
+    "hook": "Show the injury from outside in the first seconds.",
+    "beats": [
+      "Show the injury from outside.",
+      "Zoom into the layers.",
+      "Name the first thing the body does.",
+      "Jump ahead and show each repair step.",
+      "Zoom out to the healed outside."
+    ],
+    "rules": [
+      "Change one thing in each stage.",
+      "Label the time and the part at every stage.",
+      "Check every stage against a medical source."
+    ],
+    "avoid": ["Realistic gore", "A layout that changes between stages", "Ending inside the body"],
+    "example": "Paper cut. First minute: the vessels narrow. Minutes later: platelets make a plug. Day one: white cells clear out germs. Day three: new skin cells move across the gap. After about a week: the surface is closed."
+  },
+  "prompts": {},
+  "assets": []
+}

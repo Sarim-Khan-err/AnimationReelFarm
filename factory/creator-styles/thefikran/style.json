@@ -1,0 +1,111 @@
+{
+  "schema": "style/1",
+  "id": "st_2iu6b5cjfz5rcw6azxclbfgtqq",
+  "made": {
+    "at": "2026-12-23T14:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["pr_brzms4bm2lbyhm7antg4iny2cm"]
+  },
+  "owner": "pr_brzms4bm2lbyhm7antg4iny2cm",
+  "name": "Brand history cartoon",
+  "recipe": {
+    "pictures": ["drawn"],
+    "renderer": {
+      "id": "cartoon",
+      "settings": {},
+      "fit": 0
+    },
+    "voice": "narration",
+    "speaker": "fenrir",
+    "captions": false,
+    "music": true
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#F3E5CF"
+      },
+      {
+        "role": "ink",
+        "value": "#6B4226"
+      },
+      {
+        "role": "accent",
+        "value": "#C0392B"
+      },
+      {
+        "role": "caption",
+        "value": "#6B4226"
+      },
+      {
+        "role": "highlight",
+        "value": "#E9B44C"
+      }
+    ],
+    "font": {
+      "family": "Gabarito",
+      "feel": "round and heavy"
+    },
+    "light": "Warm and even, with soft shadows.",
+    "texture": "Flat cartoon on a cream background, with now and then a framed card for a product or a place.",
+    "motion": "People walk, point and hand things over in small loops.",
+    "camera": "Slow pans along a street or a line of years.",
+    "captions": "No running captions. Large titles and the year for each era."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "title",
+        "size": 88,
+        "weight": 800
+      },
+      {
+        "role": "label",
+        "size": 56,
+        "weight": 700
+      }
+    ],
+    "layout": [
+      "Put the year in the same place every time.",
+      "Show one era in each shot.",
+      "Use one strong colour for the brand in the story.",
+      "Leave the top clear for titles."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 90,
+      "usual": 105,
+      "max": 120
+    },
+    "shot_seconds": 4.5,
+    "words_per_minute": 150,
+    "hook": "Open on the founder, the shop or the surprising fact.",
+    "beats": [
+      "Show the surprising fact.",
+      "Go back to the first shop.",
+      "Show the choice that changed it.",
+      "Show what nearly ended it.",
+      "Come back to today."
+    ],
+    "rules": ["Check every year and name in two sources.", "Tell it in order.", "Draw signs without real logos."],
+    "avoid": ["Copying the face of a real founder", "Two eras in one shot", "Dark, dramatic light"],
+    "example": "This tea stall began with one kettle. In the first year the owner knew every customer by name. In the second year he wrote the names on the cups. People started bringing friends to see their cup on the shelf. By the tenth year the shelf was a wall. Then the roof leaked, and half the names washed off. The next morning there was a line outside. Everyone had brought a pen."
+  },
+  "prompts": {},
+  "assets": []
+}

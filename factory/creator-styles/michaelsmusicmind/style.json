@@ -1,0 +1,111 @@
+{
+  "schema": "style/1",
+  "id": "st_qrreyxjlpltkr5jluwy2suwvsy",
+  "made": {
+    "at": "2026-12-23T14:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["pr_u3ldjqys2bp5i3j5wye64hdila"]
+  },
+  "owner": "pr_u3ldjqys2bp5i3j5wye64hdila",
+  "name": "Neon music diagram",
+  "recipe": {
+    "pictures": ["drawn"],
+    "renderer": {
+      "id": "diagram",
+      "settings": {},
+      "fit": 0
+    },
+    "voice": "narration",
+    "speaker": "fenrir",
+    "captions": true,
+    "music": false
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#05070F"
+      },
+      {
+        "role": "ink",
+        "value": "#22D3EE"
+      },
+      {
+        "role": "accent",
+        "value": "#E879F9"
+      },
+      {
+        "role": "caption",
+        "value": "#FFFFFF"
+      },
+      {
+        "role": "highlight",
+        "value": "#FACC15"
+      }
+    ],
+    "font": {
+      "family": "Geist",
+      "feel": "plain and exact"
+    },
+    "light": "Only the glow of the lines on black.",
+    "texture": "Clean lines with a soft bloom.",
+    "motion": "A waveform stretches into notes, and each note lights up when it sounds.",
+    "camera": "Slow zooms, with one shape turning into the next.",
+    "captions": "White words and note names, clear of the diagram and short enough to read while listening."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "caption",
+        "size": 62,
+        "weight": 600
+      },
+      {
+        "role": "label",
+        "size": 44,
+        "weight": 500
+      }
+    ],
+    "layout": [
+      "Give each musical idea one colour.",
+      "Make one shape bright and dim the rest.",
+      "Use yellow for the answer.",
+      "Keep words off the waveform."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 70,
+      "usual": 85,
+      "max": 100
+    },
+    "shot_seconds": 5.5,
+    "words_per_minute": 145,
+    "hook": "Ask what the viewer hears while the diagram is already moving.",
+    "beats": [
+      "Ask the question.",
+      "Play the sound.",
+      "Show it as a shape.",
+      "Change one thing and play it again.",
+      "Say what made the difference."
+    ],
+    "rules": ["Play every idea that you draw.", "Change one note at a time.", "Use recordings you made yourself."],
+    "avoid": ["Two colours for the same idea", "Talking over the example", "Characters that carry no sound"],
+    "example": "Listen to these two chords. One sounds bright. One sounds sad. Only one note moved. Here is the first chord: C, E and G. Now watch the middle note. It slides down by the smallest step on the piano. E becomes E flat. That one step turns C major into C minor."
+  },
+  "prompts": {},
+  "assets": []
+}

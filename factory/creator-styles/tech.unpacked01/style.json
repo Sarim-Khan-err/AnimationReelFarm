@@ -1,0 +1,114 @@
+{
+  "schema": "style/1",
+  "id": "st_cqrwzwho6eqia72k5mtv7mhjc4",
+  "made": {
+    "at": "2026-12-23T14:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["pr_lu4jf5jpqqz4kf24evrqe3fuoa"]
+  },
+  "owner": "pr_lu4jf5jpqqz4kf24evrqe3fuoa",
+  "name": "Safety diagram in 3D",
+  "recipe": {
+    "pictures": ["drawn"],
+    "renderer": {
+      "id": "model",
+      "settings": {},
+      "fit": 0
+    },
+    "voice": "none",
+    "captions": false,
+    "music": true
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#0B1D33"
+      },
+      {
+        "role": "ink",
+        "value": "#F8FAFC"
+      },
+      {
+        "role": "accent",
+        "value": "#22D3EE"
+      },
+      {
+        "role": "caption",
+        "value": "#F8FAFC"
+      },
+      {
+        "role": "highlight",
+        "value": "#EAB308"
+      }
+    ],
+    "font": {
+      "family": "Geist",
+      "feel": "bold and clear"
+    },
+    "light": "Soft studio light on a dark background.",
+    "texture": "Smooth and matte, like a model in a manual.",
+    "motion": "Parts move apart, or a gauge sweeps, to show how it works.",
+    "camera": "A slow orbit, then a view from above.",
+    "captions": "No captions. A large title at the start, then short labels and numbers beside the parts."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "title",
+        "size": 92,
+        "weight": 800
+      },
+      {
+        "role": "label",
+        "size": 42,
+        "weight": 600
+      }
+    ],
+    "layout": [
+      "Put one model in the middle.",
+      "Use red or yellow for danger and cyan for safe.",
+      "Connect each label to its part with a line.",
+      "Leave the background empty."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 30,
+      "usual": 38,
+      "max": 45
+    },
+    "shot_seconds": 4.5,
+    "words_per_minute": 0,
+    "hook": "Put a large title over the model in the first three seconds.",
+    "beats": [
+      "Show the title and the model.",
+      "Turn it around.",
+      "Take it apart or show the danger.",
+      "Give the number that matters.",
+      "Show the safe way."
+    ],
+    "rules": [
+      "Take safety advice from an official source and name it.",
+      "Show one danger in each video.",
+      "Use models that you may use, and credit them."
+    ],
+    "avoid": ["A danger without a warning colour", "A camera that never moves", "Realistic injuries"],
+    "example": "Title: Why the headrest matters. Label: hit from behind, the seat pushes your body forward. Label: your head stays back. Red: the neck bends. Label: raise the headrest to the top of your head. Cyan: head and body move together."
+  },
+  "prompts": {},
+  "assets": []
+}

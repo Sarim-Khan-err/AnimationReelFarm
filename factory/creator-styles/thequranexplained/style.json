@@ -1,0 +1,112 @@
+{
+  "schema": "style/1",
+  "id": "st_pjakmpwvrilqolnh4ka2nu5ixa",
+  "made": {
+    "at": "2026-12-23T14:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["pr_zfdxxp3qc3foxlykxjf7qhd5fy"]
+  },
+  "owner": "pr_zfdxxp3qc3foxlykxjf7qhd5fy",
+  "name": "Lit window parable",
+  "recipe": {
+    "pictures": ["generated"],
+    "voice": "narration",
+    "speaker": "emma",
+    "captions": true,
+    "music": true
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#1E2A4A"
+      },
+      {
+        "role": "ink",
+        "value": "#F5EFE0"
+      },
+      {
+        "role": "accent",
+        "value": "#2A9D8F"
+      },
+      {
+        "role": "caption",
+        "value": "#FFFFFF"
+      },
+      {
+        "role": "highlight",
+        "value": "#D4A017"
+      }
+    ],
+    "font": {
+      "family": "Georgia",
+      "feel": "calm and clear"
+    },
+    "light": "Dusk, with warm light from the windows.",
+    "texture": "Matte, simple shapes with few edges.",
+    "motion": "Small, slow changes: a plant grows, a light goes on, a hand opens.",
+    "camera": "Slow moves in, with the focus passing from one window or person to the next.",
+    "captions": "White words low in the frame. Names and sources sit in small cream labels."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "caption",
+        "size": 68,
+        "weight": 600
+      },
+      {
+        "role": "label",
+        "size": 40,
+        "weight": 600
+      }
+    ],
+    "layout": [
+      "Show everyone in one frame at the start.",
+      "Leave faces blank.",
+      "Use gold for the choice that matters.",
+      "Keep captions below the figures."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 45,
+      "usual": 60,
+      "max": 85
+    },
+    "shot_seconds": 4.5,
+    "words_per_minute": 135,
+    "hook": "Set up all the characters in one frame in the first three seconds.",
+    "beats": [
+      "Show everyone.",
+      "Ask what makes them different.",
+      "Follow the first one.",
+      "Follow the second one.",
+      "Show what the comparison means."
+    ],
+    "rules": [
+      "Compare two things, no more.",
+      "Name the source of anything you quote.",
+      "Have religious or legal claims checked by somebody qualified."
+    ],
+    "avoid": ["Detailed faces", "Bright daylight", "Fast cuts"],
+    "example": "Two neighbours each planted a tree. One watered it every day for a week, then forgot. The other gave it a little water every Friday. By summer the first tree was dry. The second one was taller than the wall. Neither of them had more time. One of them had a day for it."
+  },
+  "prompts": {
+    "clip": "Soft low-poly 3D animation at dusk, matte shapes, faceless figures in plain robes, navy and teal evening with warm gold window light. Vertical video. {scene} One clear action, slow push in, the same character in every shot. No text, no captions, no logos."
+  },
+  "assets": []
+}

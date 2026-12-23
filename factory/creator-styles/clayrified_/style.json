@@ -1,0 +1,107 @@
+{
+  "schema": "style/1",
+  "id": "st_c252jfnrufb7bpoob3heuist5y",
+  "made": {
+    "at": "2026-12-23T14:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["pr_nzxtehcnpse6jbc2fr5ykljxhm"]
+  },
+  "owner": "pr_nzxtehcnpse6jbc2fr5ykljxhm",
+  "name": "Clay parable",
+  "recipe": {
+    "pictures": ["generated"],
+    "voice": "narration",
+    "speaker": "fenrir",
+    "captions": true,
+    "music": true
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#3B2F2F"
+      },
+      {
+        "role": "ink",
+        "value": "#F2E8D5"
+      },
+      {
+        "role": "accent",
+        "value": "#B3392E"
+      },
+      {
+        "role": "caption",
+        "value": "#E8B04A"
+      },
+      {
+        "role": "highlight",
+        "value": "#2E5EAA"
+      }
+    ],
+    "font": {
+      "family": "Georgia",
+      "feel": "large and warm"
+    },
+    "light": "Warm, like a small film set. The speaker is sharp and the room behind is soft.",
+    "texture": "Matte clay with visible dents on faces, hands and clothes. Never shiny plastic.",
+    "motion": "Smooth and continuous. It does not step like stop motion.",
+    "camera": "Close to faces and important props, moving in slowly. Cut when the story turns.",
+    "captions": "Large yellow words near the bottom that repeat the narration in short phrases."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "caption",
+        "size": 88,
+        "weight": 800
+      }
+    ],
+    "layout": [
+      "Give each main character one strong clothing colour.",
+      "Make the prop that matters bigger than in real life.",
+      "Put only the furniture that the scene needs in the room.",
+      "Keep the caption band clear of hands and props."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 30,
+      "usual": 60,
+      "max": 90
+    },
+    "shot_seconds": 3,
+    "words_per_minute": 140,
+    "hook": "Show the problem or the strange act in the first seconds, before anyone explains it.",
+    "beats": [
+      "Show the problem.",
+      "Let one person make a choice.",
+      "Show what the others think of it.",
+      "Reveal what was really going on.",
+      "Tie the lesson to daily life in one line."
+    ],
+    "rules": ["Keep the lesson for the end.", "Let a prop carry the twist.", "Use period clothes and a small set."],
+    "avoid": [
+      "Explaining the lesson before the reveal",
+      "Two main characters in the same colour",
+      "Flat light with everything in focus"
+    ],
+    "example": "A baker sold every loaf a little too light. A widow noticed, and said nothing. Each week she paid with one coin less. After a year he counted the drawer and shouted, someone is cheating me. She put his loaf on the scale. I only paid for what you gave me. We often see the missing coin before we see the missing bread."
+  },
+  "prompts": {
+    "clip": "Cinematic clay animation in a miniature set, matte sculpted clay with small dents, period clothing, warm light, shallow depth of field, smooth motion. Vertical video. {scene} One clear action, slow push in, the same character in every shot. No text, no captions, no logos."
+  },
+  "assets": []
+}

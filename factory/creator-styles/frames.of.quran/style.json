@@ -1,0 +1,119 @@
+{
+  "schema": "style/1",
+  "id": "st_ksgysfevxafmczz6ux52gapmmy",
+  "made": {
+    "at": "2026-12-23T14:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["pr_63snpsjprljsl5ggpduwhpdvua"]
+  },
+  "owner": "pr_63snpsjprljsl5ggpduwhpdvua",
+  "name": "Gold script on stars",
+  "recipe": {
+    "pictures": ["drawn"],
+    "renderer": {
+      "id": "motion",
+      "settings": {},
+      "fit": 0
+    },
+    "voice": "narration",
+    "captions": true,
+    "music": false
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#05070F"
+      },
+      {
+        "role": "ink",
+        "value": "#F5EFE0"
+      },
+      {
+        "role": "accent",
+        "value": "#1F8A8C"
+      },
+      {
+        "role": "caption",
+        "value": "#F5EFE0"
+      },
+      {
+        "role": "highlight",
+        "value": "#D4AF37"
+      }
+    ],
+    "font": {
+      "family": "Georgia",
+      "feel": "quiet and formal"
+    },
+    "light": "Soft beams through cloud, with a gentle glow on the gold.",
+    "texture": "Fine stars and slow cloud.",
+    "motion": "Thin gold lines draw themselves, and points light up in order.",
+    "camera": "One slow zoom or pan.",
+    "captions": "One large line in the original script, the translation in smaller type and the reference below it."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "title",
+        "size": 110,
+        "weight": 600
+      },
+      {
+        "role": "caption",
+        "size": 50,
+        "weight": 400
+      },
+      {
+        "role": "label",
+        "size": 34,
+        "weight": 400
+      }
+    ],
+    "layout": [
+      "Make the original line the largest thing in the frame.",
+      "Put the translation under it, then the reference.",
+      "Draw a line only if it means something.",
+      "Leave the sky empty around the words."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 45,
+      "usual": 58,
+      "max": 70
+    },
+    "shot_seconds": 10,
+    "words_per_minute": 90,
+    "hook": "Show the main line large in the first three seconds.",
+    "beats": [
+      "Show the main line.",
+      "Let the reading begin.",
+      "Bring in the translation.",
+      "Draw the idea with gold lines.",
+      "Hold the reference."
+    ],
+    "rules": [
+      "Copy the text and the translation from a trusted edition.",
+      "Credit the reader and get permission for the recording.",
+      "Never let an AI write or read out scripture."
+    ],
+    "avoid": ["Bouncing words", "Music over a recitation", "Small main text"],
+    "example": "Look up. The light from that star left long ago. It crossed the dark without a sound. Tonight it reached you."
+  },
+  "prompts": {},
+  "assets": []
+}

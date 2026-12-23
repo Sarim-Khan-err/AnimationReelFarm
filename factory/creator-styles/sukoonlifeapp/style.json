@@ -1,0 +1,112 @@
+{
+  "schema": "style/1",
+  "id": "st_dbgbaygrf3dj4ynu4mjs7ty6ja",
+  "made": {
+    "at": "2026-12-23T14:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["pr_u5kpdxyozgdhq4d6mm4tf3szi4"]
+  },
+  "owner": "pr_u5kpdxyozgdhq4d6mm4tf3szi4",
+  "name": "Tabletop question",
+  "recipe": {
+    "pictures": ["generated"],
+    "voice": "dialogue",
+    "speaker": "bella",
+    "captions": true,
+    "music": true
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#F7EBD9"
+      },
+      {
+        "role": "ink",
+        "value": "#8B5E34"
+      },
+      {
+        "role": "accent",
+        "value": "#2A9D8F"
+      },
+      {
+        "role": "caption",
+        "value": "#FFFFFF"
+      },
+      {
+        "role": "highlight",
+        "value": "#D4A017"
+      }
+    ],
+    "font": {
+      "family": "Gabarito",
+      "feel": "round and friendly"
+    },
+    "light": "Warm indoor light with gentle shadows.",
+    "texture": "Rounded, glossy props like toys, with painted backgrounds behind them.",
+    "motion": "Props are swapped in and out. A tick or a cross pops up to settle each point.",
+    "camera": "From the front, moving in gently on the prop being discussed.",
+    "captions": "Bold white words with a dark edge. Sources sit in small labels."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "caption",
+        "size": 80,
+        "weight": 800
+      },
+      {
+        "role": "label",
+        "size": 40,
+        "weight": 600
+      }
+    ],
+    "layout": [
+      "Show all the props in the first shot.",
+      "Show only the prop being discussed after that.",
+      "Use gold for the right answer and teal for the other one.",
+      "Keep captions off the props."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 70,
+      "usual": 90,
+      "max": 110
+    },
+    "shot_seconds": 4,
+    "words_per_minute": 150,
+    "hook": "Ask the question over the full table of props.",
+    "beats": [
+      "Ask the question.",
+      "Let one voice say what most people think.",
+      "Let the other voice check it.",
+      "Settle each point with a tick or a cross.",
+      "Give the short answer."
+    ],
+    "rules": [
+      "Have one voice ask and the other answer.",
+      "Show the source on screen for every claim.",
+      "Have religious or medical claims checked by somebody qualified."
+    ],
+    "avoid": ["Dark, moody rooms", "More props than you talk about", "One voice doing all the talking"],
+    "example": "Does bread stay fresh in the fridge? It must. It's cold. Look at this slice. Two days in the fridge, and it's hard. But there's no mould on it. Right, cold slows mould. It also makes bread go stale faster. So where do I keep it? Two days or less, on the counter. Longer than that, in the freezer."
+  },
+  "prompts": {
+    "clip": "Soft 3D cartoon tabletop, chunky rounded props like toys, glossy surfaces, warm painted background, gentle indoor light. Vertical video. {scene} One clear action, slow move in, the same table in every shot. No text, no captions, no logos."
+  },
+  "assets": []
+}
