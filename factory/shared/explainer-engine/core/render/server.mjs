@@ -125,8 +125,9 @@ export function startStaticServer({ rootDir = REPO_ROOT, extraMount = null, port
       });
       fs.createReadStream(targetPath).pipe(res);
     } catch (err) {
+      console.error(err);
       res.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
-      res.end(String(err));
+      res.end("This file could not be read. The terminal says why.");
     }
   });
 

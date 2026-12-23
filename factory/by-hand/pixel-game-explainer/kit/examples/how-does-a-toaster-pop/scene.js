@@ -20,7 +20,7 @@ const SAY = [
   [16.9, 19.6, "It lets go.\nThe spring wins."],
 ];
 const events = [{ t: 0.02, sfx: "pop" }, { t: 1.42, sfx: "land" }, { t: OPEN, sfx: "scan" }, { t: PUSH, sfx: "stretch" }, { t: CLACK, sfx: "clack" }, { t: HEAT, sfx: "hum", time: ZERO - HEAT }, ...[0, 1, 2, 3, 4].map((i) => ({ t: HEAT + 0.4 + i, sfx: "tick" })), { t: ZERO, sfx: "bell" }, { t: ZERO + 0.3, sfx: "off" }, { t: ZERO, sfx: "silence", time: POP + FREEZE - ZERO }, { t: POP, sfx: "clack" }, { t: POP + FREEZE, sfx: "boing" }, { t: SIGN, sfx: "win" }];
-const stage = new ExplainerStage({ id: "how-does-a-toaster-pop", title: "How does a toaster pop?", duration: END, fps: 30, aspect: "9:16", bg: "#161226", events, captions: [{ start: 0, end: 2.9, text: "How does a toaster pop?" }, ...SAY.map(([start, end, text]) => ({ start, end, text: text.replace("\n", " ") })), { start: SIGN, end: END, text: "No motor. One spring." }] });
+const stage = new ExplainerStage({ id: "how-does-a-toaster-pop", title: "How does a toaster pop?", duration: END, fps: 30, aspect: "9:16", bg: "#161226", events, captions: [{ start: 0, end: 2.9, text: "How does a toaster pop?" }, ...SAY.map(([start, end, text]) => ({ start, end, text: text.replaceAll("\n", " ") })), { start: SIGN, end: END, text: "No motor. One spring." }] });
 const S = new Screen(stage, K.colours, "normal"), { px } = S;
 const HITS = [{ t: 0.0, size: 4, time: 0.25 }, { t: 1.42, size: 2, time: 0.12 }, { t: CLACK, size: 3, time: 0.2 }, { t: POP + FREEZE, size: 6, time: 0.3 }];
 

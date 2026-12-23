@@ -151,11 +151,9 @@ const windows = {
 
 // ---------- Linux ----------
 const FILE = 'creativefarmpedia.desktop';
-const quoted = (text) =>
-  `"${text
-    .replace(/(["`$\\])/g, '\\$1')
-    .replaceAll('\\', '\\\\')
-    .replaceAll('%', '%%')}"`;
+// The file is read twice: first as text, where \\ means \, and then as a command, where \ protects these letters.
+const SAFE = { '"': String.raw`\\"`, '`': '\\\\`', $: String.raw`\\$`, '\\': String.raw`\\\\`, '%': '%%' };
+const quoted = (text) => `"${text.replace(/["`$\\%]/g, (letter) => SAFE[letter])}"`;
 const FAVOURITES = ['org.gnome.shell', 'favorite-apps'];
 const favourites = async () => [...(await quiet('gsettings', ['get', ...FAVOURITES])).matchAll(/'([^']+)'/g)];
 const pin = (names) => quiet('gsettings', ['set', ...FAVOURITES, `[${names.map((name) => `'${name}'`).join(', ')}]`]);

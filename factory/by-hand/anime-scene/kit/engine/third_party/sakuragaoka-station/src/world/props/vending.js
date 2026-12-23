@@ -120,7 +120,7 @@ export function buildVending(ctx, H) {
     k.plane(0.125, 0.70, M.liner, [0.4595, 1.205, 0.3125], [0, -Math.PI / 2, 0]);
     k.plane(0.92, 0.125, M.liner, [0, 1.5535, 0.3125], [Math.PI / 2, 0, 0]);
     const railTex = tx.rails(v.id, cfg.rows.map((row, r) => row.map((key, i) => {
-      const hot = key.endsWith('*'); const p = PRODUCTS[key.replace('*', '')];
+      const hot = key.endsWith('*'); const p = PRODUCTS[key.replaceAll('*', '')];
       return { price: p.price, hot, sold: cfg.sold && cfg.sold.some(([rr, ii]) => rr === r && ii === i) };
     })), SLOT_X);
     const railMat = mat.emissive('#ffffff', 0.9, { map: railTex });
@@ -132,7 +132,7 @@ export function buildVending(ctx, H) {
       k.mesh(pg, railMat, [0, ry + RAIL_H / 2, 0.3658]).castShadow = false;
       // products (instanced later)
       row.forEach((key0, i) => {
-        const key = key0.replace('*', '');
+        const key = key0.replaceAll('*', '');
         const m = new T3.Matrix4().compose(new T3.Vector3(SLOT_X[i], ry + RAIL_H, 0.305), new T3.Quaternion(), new T3.Vector3(1, 1, 1));
         machines.push({ g, key, m });
       });
