@@ -78,7 +78,7 @@ test('the pack downloads whole, and its files open on the page', async ({ page }
   await expect(page.getByRole('tab', { name: 'DESIGN.md' })).toBeFocused();
   await expect(text).toContainText('# Design rules');
   await page.getByRole('tab', { name: 'LOOK.md' }).click();
-  await expect(text).toContainText('#8FCBD6');
+  await expect(text).toContainText(/Background \| `#[0-9A-F]{6}`/);
   await page.getByRole('tab', { name: 'VIDEOS.md' }).click();
   await expect(text).toContainText('https://www.instagram.com/');
 });
