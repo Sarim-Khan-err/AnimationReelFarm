@@ -27,7 +27,7 @@ With outside requests blocked, Chrome opened 30 seconds of test audio in MP3, M4
 
 ## Built-in voices
 
-Both the desktop and web builds offer three free English voices in v0.2.0. Choose Bella, Fenrir or Emma. **Preview voice** plays a small MP3 bundled with the app. Choosing a voice or playing its sample doesn't start the model download.
+Both the desktop and web builds offer three free English voices. Choose Bella, Fenrir or Emma. **Preview voice** plays a small MP3 bundled with the app. Choosing a voice or playing its sample doesn't start the model download.
 
 ### The first narrated reel
 

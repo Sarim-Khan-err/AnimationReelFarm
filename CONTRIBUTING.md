@@ -82,7 +82,7 @@ Stop each server with Ctrl+C when you're done. For a change to the page, include
 
 The local Pages preview uses the ZIP in `pages/`. The published site links to the latest GitHub release, so publish the desktop app first.
 
-1. In GitHub Actions, select **Draft desktop release** ([release.yml](.github/workflows/release.yml)) and choose **Run workflow**. This manual workflow (`workflow_dispatch`) takes the version in `package.json` with a leading `v`. For example, enter `v0.2.0` for `0.2.0`.
+1. In GitHub Actions, select **Draft desktop release** ([release.yml](.github/workflows/release.yml)) and choose **Run workflow**. This manual workflow (`workflow_dispatch`) takes the version in `package.json` with a leading `v`. For example, enter `v0.3.0` for `0.3.0`.
 2. Wait for all three runners to extract the same ZIP and start the app using the Windows, macOS and Linux launchers. Resolve any failures before releasing.
 3. Review the draft release, including its tag, notes, `AnimationReelFarm-local.zip` and `SHA256SUMS`. Publish it manually as the latest release and check that both download links work.
 4. For a Pages deployment, run **publish site** ([pages.yml](.github/workflows/pages.yml)) from the same code. On the published site, choose **Desktop version** and check that **Download ZIP** gets the release you just published.
