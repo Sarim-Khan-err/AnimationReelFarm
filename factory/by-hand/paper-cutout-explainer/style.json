@@ -27,7 +27,7 @@
     "colours": [
       {
         "role": "background",
-        "value": "#8FCBD6"
+        "value": "#7F9BB0"
       },
       {
         "role": "ink",
@@ -35,7 +35,7 @@
       },
       {
         "role": "accent",
-        "value": "#EA6A3C"
+        "value": "#A65A3A"
       },
       {
         "role": "caption",
@@ -51,10 +51,10 @@
       "feel": "round and heavy"
     },
     "light": "Flat, with a soft shadow under each piece of paper.",
-    "texture": "Folded paper in the sky and pale torn edges around every piece.",
-    "motion": "Objects pop, drop or float in, then settle. Movement steps at 12 frames a second, like stop motion.",
+    "texture": "Grain, folds and pale torn edges around every piece, with old pictures from museums between them.",
+    "motion": "Puppets with brass pins at the joints. Pieces drop in, then settle, 12 poses a second, like stop motion.",
     "camera": "Still inside a scene. The next scene arrives through a paper tear.",
-    "captions": "Up to five words at a time, high in the frame, with the spoken word in the highlight colour."
+    "captions": "Up to five words on a torn strip of paper, high in the frame, with the spoken word marked in the highlight colour."
   },
   "design": {
     "canvas": {

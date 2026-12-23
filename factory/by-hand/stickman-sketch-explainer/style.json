@@ -51,8 +51,8 @@
       "feel": "handwritten"
     },
     "light": "None. It is ink on paper.",
-    "texture": "Cream squared paper, black ink and loose pencil shading.",
-    "motion": "Lines wobble a little all the time, and objects draw themselves in.",
+    "texture": "A black ink line that shakes a little, on paper, in a pastel room or on a black page with a grid.",
+    "motion": "The line is traced again 8 times a second, so it never stands still.",
     "camera": "Still. The page turns into a grey pencil sketch before the next scene.",
     "captions": "Handwritten and without an outline. Words fade in as they are spoken, and the spoken word is red."
   },

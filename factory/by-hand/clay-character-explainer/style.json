@@ -50,11 +50,11 @@
       "family": "Gabarito",
       "feel": "round and heavy"
     },
-    "light": "Soft daylight with gentle shadows in the dents of the clay.",
-    "texture": "Rough clay with fingerprints, small dents and soft edges.",
+    "light": "One soft, warm lamp from the upper left, and shadows in the dents of the clay.",
+    "texture": "Rough clay with fingerprints, small dents and soft edges, in small sets of real looking bricks and boards.",
     "motion": "Movement steps at 12 frames a second, like stop motion.",
-    "camera": "Close to the character. The scene turns into a printed photo before the next one.",
-    "captions": "Up to five words at a time, high in the frame, with the spoken word in the highlight colour."
+    "camera": "Close, from the chest up. It moves in when the face has something to say.",
+    "captions": "A title of thick clay letters at the top, and up to three yellow and white words below the face."
   },
   "design": {
     "canvas": {
@@ -74,10 +74,11 @@
       }
     ],
     "layout": [
-      "Keep the character large, from the knees up.",
-      "Put the object at the height of the face.",
-      "Use at most two objects in a scene.",
-      "Keep the grass clear in the bottom quarter, where apps put their buttons."
+      "Keep the character large, from the chest up.",
+      "Make the eyes very big and half shut.",
+      "Build one small set for each place: a street, a room, a shop.",
+      "Set the title at the top, in pale blue or yellow clay letters.",
+      "Keep the lowest fifth clear, where apps put their buttons."
     ]
   },
   "story": {
@@ -89,13 +90,13 @@
     },
     "shot_seconds": 3,
     "words_per_minute": 150,
-    "hook": "Open with a fact that sounds made up.",
+    "hook": "Open with an odd fact from history that sounds made up.",
     "beats": [
-      "Say the surprising fact.",
-      "Explain the first part.",
-      "Explain the second part.",
-      "Ask the viewer to guess.",
-      "Give the answer and the reason."
+      "Say the odd fact.",
+      "Show the person who did it.",
+      "Show how it worked.",
+      "Ask the question everybody has by now.",
+      "End on a short answer with a twist."
     ],
     "rules": [
       "Put one idea in each sentence.",
@@ -103,7 +104,7 @@
       "Check every fact before you write it."
     ],
     "avoid": ["Words that need a definition", "Sentences longer than twelve words"],
-    "example": "An octopus has three hearts. Two pump blood through the gills to pick up oxygen. The third heart sends that blood around the body. And guess what color it is? Octopus blood turns blue as it picks up oxygen. The oxygen rides on a protein that contains copper."
+    "example": "Before alarm clocks, you could pay a person to wake you up. He was called the knocker-upper. He walked through the dark streets with a pea shooter. It cost you a few pence a week. So who woke the knocker-upper? Nobody. Many of them slept all day, and got up at four in the afternoon."
   },
   "prompts": {},
   "assets": []
