@@ -13,12 +13,12 @@ test(
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'local edition '));
     t.after(() => fs.rmSync(root, { recursive: true, force: true }));
     for (const dir of ['dist/assets', 'pages', 'local']) fs.mkdirSync(path.join(root, dir), { recursive: true });
-    fs.copyFileSync('local/server.mjs', path.join(root, 'local/server.mjs'));
+    fs.cpSync('local', path.join(root, 'local'), { recursive: true });
     fs.writeFileSync(path.join(root, 'dist/index.html'), 'local app');
     fs.writeFileSync(path.join(root, 'dist/assets/test.js'), 'local asset');
     fs.writeFileSync(path.join(root, 'pages/index.html'), 'online only');
     fs.writeFileSync(path.join(root, 'LICENSE'), 'license');
-    fs.writeFileSync(path.join(root, 'local/private'), 'excluded');
+    fs.writeFileSync(path.join(root, 'local/private.key'), 'excluded');
     fs.writeFileSync(path.join(root, '.env'), 'excluded');
     for (const dir of ['factory', 'schemas', 'scripts', 'src', 'public', 'tests', 'vendor', 'build-pack']) {
       fs.mkdirSync(path.join(root, dir));
@@ -84,12 +84,22 @@ test(
     ]) {
       assert.deepEqual(fs.readFileSync(path.join(source, file)), fs.readFileSync(path.join(root, file)));
     }
-    for (const file of ['build-pack', 'local/private', '.env', 'pages', 'dist'])
+    for (const file of ['build-pack', 'local/private.key', '.env', 'pages', 'dist'])
       assert.equal(fs.existsSync(path.join(source, file)), false);
-    assert.deepEqual(fs.readdirSync(path.join(app, 'local')), ['server.mjs']);
+    assert.deepEqual(
+      fs.readdirSync(path.join(app, 'local')),
+      fs.readdirSync('local').filter((name) => !name.startsWith('.')),
+    );
+    const packed = execFileSync('tar', ['-tzf', path.join(root, 'pages/AnimationReelFarm-local.tar.gz')], {
+      encoding: 'utf8',
+    });
+    assert.match(packed, /^AnimationReelFarm\/local\/setup\.mjs$/m);
     assert.match(fs.readFileSync(path.join(app, 'README.txt'), 'utf8'), /Node.js 22\.12/);
     fs.accessSync(path.join(app, 'Start Mac.command'), fs.constants.X_OK);
-    const server = spawn(path.join(app, 'Start Linux.sh'), { cwd: extracted, env: { ...process.env, NO_OPEN: '1' } });
+    const server = spawn(path.join(app, 'Start Linux.sh'), {
+      cwd: extracted,
+      env: { ...process.env, NO_OPEN: '1', PORT: '0' },
+    });
     try {
       const [first] = await once(server.stdout, 'data', { signal: AbortSignal.timeout(5000) });
       const url = String(first).match(/http:\/\/localhost:\d+\//)[0];

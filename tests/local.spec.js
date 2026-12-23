@@ -66,8 +66,10 @@ async function openVoicebox({ answer = () => 200, seconds = 1 } = {}) {
 
 const running = [];
 test.afterEach(() => running.splice(0).forEach(stop));
-async function openLocal(page, box) {
-  const helper = createServer({ folder: DIST, voicebox: box?.url ?? 'http://127.0.0.1:9' });
+// The real writer is a large download, so the tests bring a pretend one.
+const NO_WRITER = { status: () => ({ state: 'none', mb: 0 }) };
+async function openLocal(page, box, writer = NO_WRITER) {
+  const helper = createServer({ folder: DIST, voicebox: box?.url ?? 'http://127.0.0.1:9', writer });
   running.push(helper, ...(box ? [box.server] : []));
   await page.goto(`http://localhost:${await listen(helper)}${board()}`);
   await page.waitForFunction(() => window.ready);
@@ -286,4 +288,58 @@ test('a static copy of the full app works in a subfolder and never asks for the 
   expect(asked.filter((url) => url.includes('/local/'))).toEqual([]);
   expect(missing).toEqual([]);
   expect(asked.some((url) => url.endsWith('.glb'))).toBe(true);
+});
+
+test('this computer alone turns an idea into a video, after it has downloaded its writer once', async ({ page }) => {
+  let has = false;
+  let arrive;
+  const asked = [];
+  const writer = {
+    status: () => ({ state: has ? 'ready' : 'missing', mb: 3367 }),
+    async get({ onProgress }) {
+      onProgress(0.42);
+      await new Promise((done) => (arrive = done));
+      has = true;
+    },
+    ask: async ({ text }) => (asked.push(text), `1. ${LINES.join('\n2. ')}`),
+  };
+  await openLocal(page, undefined, writer);
+  await choose(page, 'Paper');
+  await useVoice(page, '');
+  await page.getByRole('radio', { name: 'Only this computer' }).check();
+  await expect(page.locator('#plan')).toContainText('The writer is downloaded once, 3.4 GB.');
+  await idea(page).fill('Why does coffee wake you up?');
+  await button(page, 'Create video').click();
+  await expect(say(page)).toContainText('Downloading the free writer to this computer');
+  await expect(say(page)).toContainText('42%');
+  arrive();
+  await expect(button(page, 'Save video')).toBeVisible();
+  expect(asked).toHaveLength(1);
+  expect(asked[0]).toContain('about: Why does coffee wake you up?');
+  await page.getByRole('button', { name: 'Change the words' }).click();
+  await expect(idea(page)).toHaveValue(LINES.join('\n'));
+  await expect(page.locator('#plan')).not.toContainText('downloaded once');
+});
+
+test('when the writer on this computer stops, the board says why and keeps the idea', async ({ page }) => {
+  const status = () => ({ state: 'ready', mb: 3367 });
+  const ask = () => Promise.reject(Object.assign(new Error('x'), { code: 'WRITER_FAILED' }));
+  await openLocal(page, undefined, { status, get: async () => {}, ask });
+  await choose(page, 'Paper');
+  await page.getByRole('radio', { name: 'Only this computer' }).check();
+  await idea(page).fill('Why does coffee wake you up?');
+  await button(page, 'Create video').click();
+  await expect(page.locator('#writersay')).toContainText('Close other big programs and try again.');
+  await page.keyboard.press('Escape');
+  await expect(idea(page)).toHaveValue('Why does coffee wake you up?');
+});
+
+test('a computer that the writer does not run on says so, and a whole script still works', async ({ page }) => {
+  await openLocal(page);
+  await choose(page, 'Paper');
+  await page.getByRole('radio', { name: 'Only this computer' }).check();
+  await idea(page).fill('Why does coffee wake you up?');
+  await expect(page.locator('#plan')).toContainText('does not run on this kind of computer');
+  await idea(page).fill(LINES.join(' '));
+  await expect(page.locator('#plan')).toContainText('Free.');
 });

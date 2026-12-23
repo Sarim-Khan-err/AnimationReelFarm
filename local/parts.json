@@ -1,0 +1,42 @@
+{
+  "engine": {
+    "name": "llama.cpp",
+    "from": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/",
+    "licence": "MIT",
+    "files": {
+      "darwin-arm64": {
+        "file": "llama-b13368-bin-macos-arm64.tar.gz",
+        "bytes": 17629551,
+        "sha256": "615d610946ca893197d29d6fe4fced29db4a65aafc06c6883617902cdf8b066c"
+      },
+      "linux-arm64": {
+        "file": "llama-b13368-bin-ubuntu-arm64.tar.gz",
+        "bytes": 19904357,
+        "sha256": "d8d87879ea308f4f3e6bfcd2ed2b913e39da20d1da890958607be6aa51494580"
+      },
+      "linux-x64": {
+        "file": "llama-b13368-bin-ubuntu-x64.tar.gz",
+        "bytes": 24501903,
+        "sha256": "20bc773e5520fd593df1cd7f51d9845f4b7e565296fbda940db739727358ba83"
+      },
+      "win32-arm64": {
+        "file": "llama-b13368-bin-win-cpu-arm64.zip",
+        "bytes": 15285060,
+        "sha256": "657c75770f99e64ad1be8714244af0889e68fa77cb12fc080867e497286c7598"
+      },
+      "win32-x64": {
+        "file": "llama-b13368-bin-win-cpu-x64.zip",
+        "bytes": 27446602,
+        "sha256": "6ddc1b22f4d41c191097cb1474e6ccc64d76f006c2b178cb04c61e64cddc103f"
+      }
+    }
+  },
+  "model": {
+    "name": "Gemma 4 E2B",
+    "from": "https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf/resolve/675cff42a74c774d6cb76f76d8eacb49b48c9b93/",
+    "licence": "Apache-2.0",
+    "file": "gemma-4-E2B_q4_0-it.gguf",
+    "bytes": 3349516256,
+    "sha256": "fa401b55b07ee70a54c6dae3903c783a6e65064312529ea57175cb5f8dec6634"
+  }
+}

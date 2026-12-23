@@ -1,10 +1,14 @@
 // Who turns an idea into a script. With an account, or with the AI of this browser, that happens by itself while the
 // video is made. This dialog opens only when nobody can write yet.
 import * as reel from '../conductor.js';
-import { $, copy, openDialog, wait } from './page.js';
+import { $, PAGES, copy, openDialog, wait } from './page.js';
 import { pack, unpack } from './trip.js';
 import { wordsFor } from './words.js';
 
+const GETTING = {
+  browser: 'Getting the AI of your browser ready,',
+  computer: 'Downloading the free writer to this computer, once,',
+};
 const PATIENCE = 12_000; // milliseconds for better pictures. Without them the page keeps the ones that it found itself
 
 // onReady() runs when somebody can write, or when the words are there, so that the video can go on
@@ -14,6 +18,9 @@ export function startWriter({ box, voice, music, onReady }) {
   const key = $('#writerkey');
   let account; // { service, key }. The key lives here and nowhere else, so it is gone with the tab
   let builtIn = 'unavailable'; // the AI inside this browser
+  let computer = null; // the writer in the app on this computer: { state, mb }, or null on the website
+
+  const hasComputer = () => Boolean(computer && computer.state !== 'none');
 
   function say(text) {
     $('#keysay').textContent = '';
@@ -25,13 +32,15 @@ export function startWriter({ box, voice, music, onReady }) {
     $('#ownai').hidden = $('#ownai-note').hidden = builtIn !== 'downloadable';
     $('#openrouter').hidden = $('#openrouter-note').hidden = location.protocol === 'file:'; // nobody can come back to a file
     $('#use').classList.toggle('quiet', !answer.value.trim());
-    const can = Boolean(account) || builtIn === 'available'; // it only did not work this time
+    const can = Boolean(account) || builtIn === 'available' || hasComputer(); // it only did not work this time
     $('#oncemore').hidden = !can;
     $('#openrouter').className = can ? 'mid quiet' : 'big';
     $('#copy').textContent = 'Copy the request';
     $('#connected').hidden = !account;
     $('#connected span').textContent = account?.service === 'deepseek' ? 'DeepSeek' : 'OpenRouter';
   }
+  // Without an account. The one in the browser is there already, so it comes first.
+  const serviceHere = () => (builtIn === 'available' || !hasComputer() ? 'browser' : 'computer');
   function open(message = '') {
     show();
     say(message);
@@ -85,6 +94,13 @@ export function startWriter({ box, voice, music, onReady }) {
     show();
     box.refresh();
   });
+  async function lookForComputer() {
+    if (PAGES) return; // the website never asks what runs on somebody's computer
+    computer = await reel.computerAi();
+    show();
+    box.refresh();
+  }
+  lookForComputer();
 
   // ---------- without an account ----------
   answer.addEventListener('input', show);
@@ -144,17 +160,24 @@ export function startWriter({ box, voice, music, onReady }) {
     cameBack: Boolean(trip),
     resume: () => trip && finish(trip), // once the rest of the board is there
     open,
-    canUse: (engine) => account?.service === engine || (engine === 'browser-ai' && builtIn === 'available'),
+    canUse: (engine) =>
+      account?.service === engine ||
+      (engine === 'browser-ai' && builtIn === 'available') ||
+      (engine === 'computer-ai' && hasComputer()),
+    get computer() {
+      return computer;
+    },
     get signedIn() {
       return account ? [account.service] : [];
     },
     // The AI of the browser can need a large download. That one asks first.
     get missing() {
-      return builtIn === 'available' ? [] : ['browser-ai'];
+      return [...(builtIn === 'available' ? [] : ['browser-ai']), ...(hasComputer() ? [] : ['computer-ai'])];
     },
     // Puts the script on the board, with pictures that fit it. Answers false when there is none, and then it says why.
     async write({ signal, progress }) {
-      const onProgress = (k) => k < 1 && !signal.aborted && progress('Getting the AI of your browser ready,', k);
+      const getting = GETTING[account ? 'account' : serviceHere()];
+      const onProgress = (k) => k < 1 && !signal.aborted && progress(getting, k);
       $('#stop').hidden = false;
       try {
         await write({ signal, onProgress });
@@ -164,6 +187,7 @@ export function startWriter({ box, voice, music, onReady }) {
         return false;
       } finally {
         $('#stop').hidden = true;
+        lookForComputer(); // it may have arrived now, or be gone
       }
     },
   };
@@ -181,7 +205,7 @@ export function startWriter({ box, voice, music, onReady }) {
     key.focus();
   }
   async function write({ onProgress, signal }) {
-    const { service } = account ?? { service: 'browser' };
+    const { service } = account ?? { service: serviceHere() };
     const secret = await account?.key; // right after OpenRouter it can still be on its way
     const script = await reel.writeScript({ topic: box.script, service, key: secret, onProgress, signal });
     signal.throwIfAborted();

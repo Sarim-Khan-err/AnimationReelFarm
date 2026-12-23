@@ -1,18 +1,63 @@
 // "Set it up on my computer": the way from the website to the same video in the app on somebody's own computer.
 import * as reel from '../conductor.js';
-import { $, PAGES, copy } from './page.js';
+import { $, PAGES, copy, element } from './page.js';
 import { boardOf } from './tiles.js';
 
 const APP = 'http://localhost:4321/'; // where local/server.mjs starts
+const DOES = 'It installs the app, starts it, opens it and puts a shortcut on your desktop';
+const THEN = 'Then it downloads the free writer, 3.4 GB. Nothing needs your password.';
+const at = (file) => new URL(file, location.origin + location.pathname).href;
+const shell = () => `curl -fsSL ${at('install.sh')} | sh`;
+const SYSTEMS = {
+  mac: {
+    name: 'Mac',
+    first: 'Open Terminal: press ⌘ and Space, type Terminal and press Enter.',
+    command: shell,
+    does: `${DOES} and in the Dock. ${THEN}`,
+  },
+  windows: {
+    name: 'Windows',
+    first: 'Open PowerShell: press the Windows key, type PowerShell and press Enter.',
+    command: () => `irm ${at('install.ps1')} | iex`,
+    does: `${DOES}. ${THEN} Windows lets only you pin it: right-click the shortcut and choose Pin to taskbar.`,
+  },
+  linux: {
+    name: 'Linux',
+    first: 'Open a terminal.',
+    command: shell,
+    does: `${DOES}. On Ubuntu it is pinned too. ${THEN}`,
+  },
+};
+function systemHere() {
+  const name = navigator.userAgentData?.platform || navigator.platform || '';
+  if (/win/i.test(name)) return 'windows';
+  return /linux/i.test(name) && !/android/i.test(navigator.userAgent) ? 'linux' : 'mac';
+}
 
 export function startDesktop({ box, source }) {
   if (!PAGES) return;
-  const way = $('#open-there');
-  $('#copyall').addEventListener('click', async (e) => {
-    if (await copy($('#command').textContent.trim().replace(/\s+/g, ' '))) e.target.textContent = 'Copied';
+  const button = $('#copyall');
+  function show(id) {
+    const { first, command, does } = SYSTEMS[id];
+    $('#terminal').textContent = first;
+    $('#command').textContent = command();
+    $('#setup-does').textContent = does;
+    button.textContent = 'Copy the command';
+  }
+  const mine = systemHere();
+  $('#systems').append(
+    ...Object.entries(SYSTEMS).map(([id, { name }]) => {
+      const choice = element('input', { type: 'radio', name: 'system', value: id, checked: id === mine });
+      choice.addEventListener('change', () => show(id));
+      return element('label', {}, choice, element('span', {}, name));
+    }),
+  );
+  show(mine);
+  button.addEventListener('click', async () => {
+    button.textContent = (await copy($('#command').textContent)) ? 'Copied' : 'Select the command and copy it';
   });
   // The words travel in the part of the address after #, which a browser sends to nobody.
-  way.addEventListener('click', async (e) => {
+  $('#open-there').addEventListener('click', async (e) => {
     e.preventDefault();
     const { script, look } = box;
     const words = script ? await reel.startLink({ script, look }) : '';

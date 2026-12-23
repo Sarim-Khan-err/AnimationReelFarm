@@ -59,6 +59,6 @@ test('an answer is cut to 4,000 letters at the end of a word', () => {
 });
 
 test('the request holds the topic, or the example when the field is empty', () => {
-  assert.match(requestText({ topic: '  black holes ' }), /video about: black holes\.\nRules: 8 short sentences\./);
+  assert.match(requestText({ topic: '  black holes ' }), /video about: black holes\.\nRules: 8 short sentences,/);
   assert.match(requestText({ topic: ' ' }), /about: why cats purr\./);
 });

@@ -88,7 +88,7 @@ textarea::placeholder {
 #where-title {
   margin-top: 24px;
 }
-#where {
+.switch {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
@@ -97,21 +97,21 @@ textarea::placeholder {
   border-radius: 14px;
   background: var(--quiet);
 }
-#where label {
+.switch label {
   position: relative;
   margin: 0;
   cursor: pointer;
   font-size: 15px;
   font-weight: 500;
 }
-#where input {
+.switch input {
   position: absolute;
   inset: 0;
   margin: 0;
   opacity: 0;
   cursor: pointer;
 }
-#where span {
+.switch span {
   display: grid;
   place-items: center;
   height: 42px;
@@ -120,15 +120,15 @@ textarea::placeholder {
   color: var(--muted);
   white-space: nowrap;
 }
-#where label:hover span {
+.switch label:hover span {
   color: var(--text);
 }
-#where input:checked + span {
+.switch input:checked + span {
   background: var(--raised);
   color: var(--text);
   box-shadow: 0 0 0 1px var(--hairline);
 }
-#where input:focus-visible + span {
+.switch input:focus-visible + span {
   outline: 2px solid var(--link);
 }
 #where-note,
@@ -353,14 +353,35 @@ dialog details {
   padding-top: 12px;
   border-top: 1px solid var(--line);
 }
+#systems {
+  margin: 20px 0 0;
+  border: 0;
+}
+#desktop li > :is(a, button) {
+  display: flex;
+  width: fit-content;
+  margin-top: 12px;
+}
+#desktop .hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+}
+#desktop details .mid {
+  margin-top: 12px;
+}
 #command {
   display: block;
-  margin: 8px 0 12px;
+  margin-top: 10px;
   padding: 12px 14px;
   border-radius: 12px;
   background: var(--quieter);
   font-size: 13px;
+  line-height: 20px;
+  white-space: normal;
   overflow-wrap: anywhere;
+  user-select: all;
 }
 
 @media (max-width: 1000px) {
@@ -389,7 +410,7 @@ dialog details {
   }
 }
 @media (max-width: 380px) {
-  #where span {
+  .switch span {
     padding: 0 4px;
     font-size: 14px;
   }

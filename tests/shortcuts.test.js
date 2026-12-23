@@ -1,0 +1,49 @@
+// The shortcut and the pin that the one command makes, in folders of their own, so that nobody's desktop changes.
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import { addShortcuts, removeShortcuts } from '../local/shortcuts.mjs';
+
+test('one shortcut, one pin, and both go away again', async (t) => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), "it's a home "));
+  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  const places = { desktop: path.join(home, 'Desktop'), apps: path.join(home, 'Apps') };
+  for (const folder of Object.values(places)) fs.mkdirSync(folder);
+  const mac = process.platform === 'darwin';
+  if (mac) {
+    places.dock = path.join(home, 'bar.plist');
+    fs.writeFileSync(
+      places.dock,
+      '<plist version="1.0"><dict><key>persistent-apps</key><array><string>Mail</string></array></dict></plist>',
+    );
+  }
+  const mine = path.join(places.desktop, 'My notes.txt');
+  fs.writeFileSync(mine, 'mine');
+  const app = path.resolve('.');
+  for (let twice = 0; twice < 2; twice++) await addShortcuts({ places, home, node: process.execPath, app });
+  assert.equal(fs.readdirSync(places.desktop).length, 2);
+  assert.equal(fs.readdirSync(places.apps).length, 1);
+  if (mac) {
+    const pins = () => execFileSync('defaults', ['read', places.dock, 'persistent-apps'], { encoding: 'utf8' });
+    assert.equal(pins().match(/"file-label"/g).length, 1);
+    const bundle = path.join(places.apps, 'CreativeFarmPedia.app/Contents');
+    execFileSync('plutil', ['-lint', path.join(bundle, 'Info.plist')]);
+    execFileSync('sh', ['-n', path.join(bundle, 'MacOS/CreativeFarmPedia')]);
+    assert.equal(fs.readFileSync(path.join(bundle, 'Resources/icon.icns')).toString('latin1', 0, 4), 'icns');
+    await removeShortcuts({ places, home });
+    assert.doesNotMatch(pins(), /CreativeFarmPedia/);
+    assert.match(pins(), /Mail/);
+  } else await removeShortcuts({ places, home });
+  assert.deepEqual(fs.readdirSync(places.desktop), ['My notes.txt']);
+  assert.deepEqual(fs.readdirSync(places.apps), []);
+});
+
+test('both commands bring the same Node.js, and nothing runs when only a part of the file arrives', () => {
+  const [sh, ps] = ['sh', 'ps1'].map((end) => fs.readFileSync(`public/install.${end}`, 'utf8'));
+  assert.equal(/^NODE=(v22\.\d+\.\d+)$/m.exec(sh)[1], /\$version = '(v[\d.]+)'/.exec(ps)[1]);
+  assert.equal(sh.trim().split('\n').at(-1), 'main "$@"');
+  assert.equal(ps.trim().split('\n').at(-1), 'Install-CreativeFarmPedia');
+});

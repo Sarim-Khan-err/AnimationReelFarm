@@ -1,4 +1,5 @@
-// The Pages build offers the full local app, ready to run without npm.
+// The Pages build offers the full local app, ready to run without npm: as a ZIP for people, and as a .tar.gz for the one
+// command in public/install.sh and public/install.ps1, because every system can open that without another program.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -18,9 +19,12 @@ You can also run node local/server.mjs from this folder on any of these systems.
 If the browser stays closed, open the address in the terminal in Chrome.
 Keep the terminal open while you make your reel. Press Ctrl+C there to stop.
 
-For offline use, write the whole script and choose Only this computer. Under Voice and
-music, choose No voice or your own audio. Built-in voices need a download. If you have Voicebox,
-start it before opening the page to see its voices in the menu.
+Choose Only this computer and everything is made here: a free AI writes the script and a free
+voice reads it. The first time, the app downloads the writer (3.4 GB) and the voice. If you have
+Voicebox, start it before opening the page to see its voices in the menu.
+
+For a shortcut on your desktop, run node local/setup.mjs from this folder. It also pins the app
+to the bar at the bottom on Mac and Ubuntu. node local/setup.mjs --remove takes it all away again.
 
 The app opens on the homepage of CreativeFarmPedia. Press a creator's card, then Create a
 video like this, or press New video and choose a creator or category there. Say what your
@@ -78,7 +82,7 @@ function copySource(app) {
     'vite.config.js',
     'vite.demo.config.js',
     'playwright.config.js',
-    'local/server.mjs',
+    'local',
     'factory',
     'public',
     'schemas',
@@ -111,10 +115,9 @@ function copySource(app) {
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'arf-'));
 try {
   const app = path.join(tmp, 'AnimationReelFarm');
-  fs.mkdirSync(path.join(app, 'local'), { recursive: true });
-  fs.copyFileSync('local/server.mjs', path.join(app, 'local/server.mjs'));
-  fs.copyFileSync('LICENSE', path.join(app, 'LICENSE'));
   copySource(app);
+  fs.cpSync(path.join(app, 'source/local'), path.join(app, 'local'), { recursive: true });
+  fs.copyFileSync('LICENSE', path.join(app, 'LICENSE'));
   fs.cpSync('dist', path.join(app, 'dist'), { recursive: true });
   fs.writeFileSync(path.join(app, 'README.txt'), readme);
   fs.writeFileSync(path.join(app, 'Start Windows.cmd'), windows.replaceAll('\n', '\r\n'));
@@ -124,6 +127,7 @@ try {
   const file = 'AnimationReelFarm-local.zip';
   execFileSync('zip', ['-qr', file, 'AnimationReelFarm'], { cwd: tmp });
   fs.copyFileSync(path.join(tmp, file), path.join('pages', file));
+  execFileSync('tar', ['-czf', path.resolve('pages/AnimationReelFarm-local.tar.gz'), '-C', tmp, 'AnimationReelFarm']);
 } finally {
   fs.rmSync(tmp, { recursive: true, force: true });
 }

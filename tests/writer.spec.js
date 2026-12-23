@@ -1,6 +1,7 @@
 // From an idea to a script, with pretend AI services. No test ever talks to a real one.
 import { createHash } from 'node:crypto';
 import { expect } from '@playwright/test';
+import { requestText } from '../src/modules/writer/index.js';
 import { board, choose, copies, idea, outsideOf, test, useVoice } from './directory.js';
 
 const KEY = 'sk-secret-key-123';
@@ -113,9 +114,7 @@ test('with another AI chat: copy the request, paste the answer, and no outside a
   await page.getByText('Use another AI chat').click();
   await press(page, 'Copy the request');
   await expect(page.locator('#copy')).toHaveText('Copied. Now paste it into a chat');
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-    'Write a script for a 30 second vertical video about: Why do cats purr?\nRules: 8 short sentences. The first one is a question or a surprising fact. Everyday words. One clear thing to picture in every sentence. No emojis, no headings, no camera directions. Reply with the script only.',
-  );
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(requestText({ topic: 'Why do cats purr?' }));
   await byHand(page);
   await made(page); // the video goes on by itself
   await expect(page.locator('#scenes li')).toHaveCount(2);

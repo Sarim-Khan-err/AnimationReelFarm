@@ -15,7 +15,8 @@ const PLACES = PAGES
     ];
 const BOTH = `“${PLACES.find(([mode]) => mode === 'hybrid')[1]}”`;
 const LACKS = {
-  write: `Your computer alone can’t write a script yet. Type the whole script yourself, or choose ${BOTH}.`,
+  write: `The free writer does not run on this kind of computer. Type the whole script yourself, or choose ${BOTH}.`,
+  closed: 'The app on your computer was closed. Open CreativeFarmPedia again, then press Create video.',
   clip: `This style needs a video tool that works online. Choose ${BOTH}.`,
   picture: `This style needs a picture tool that works online. Choose ${BOTH}.`,
 };
@@ -34,19 +35,24 @@ export function startAsk({ box, voice, music, writer }) {
   let coming = Promise.resolve(); // the style of the one that was chosen
   let mode = PLACES[0][0];
 
-  const work = () =>
+  const planFor = (words) =>
     reel.planOf({
       recipe: { ...recipe, voice: voice.chosen ? recipe.voice : 'none' },
-      words: box.script || (mode === 'local' ? 'A whole script.' : 'an idea'), // before anybody has written anything
+      words,
       asIs: box.asIs || voice.chosen?.kind === 'own', // somebody already said the words
       mode,
       edition: PAGES && mode === 'api' ? 'web' : 'desktop',
       signedIn: writer.signedIn,
       missing: writer.missing,
     });
+  function work() {
+    const plan = planFor(box.script || 'an idea'); // before anybody has written anything
+    return box.script || plan.lacks !== 'write' ? plan : planFor('A whole script.');
+  }
   const here = () => !PAGES || mode === 'api';
 
   function says({ steps, lacks }) {
+    if (lacks === 'write' && !PAGES && !writer.computer) return LACKS.closed;
     if (lacks) return LACKS[lacks] ?? 'We can’t make this style here yet. Its files are on its page.';
     const names = steps.map(({ name }) => name);
     const parts = names.map((name) => DOES[name]);
@@ -55,9 +61,11 @@ export function startAsk({ box, voice, music, writer }) {
     parts[names.indexOf('sound')] = recipe.captions ? 'add music and captions' : 'add music';
     const paid = steps.map(({ engine }) => PAID[engine]).filter(Boolean);
     const size = voice.download;
+    const writes = steps.some(({ engine }) => engine === 'computer-ai') && writer.computer?.state === 'missing';
     return [
       `We ${list([...new Set(parts.filter(Boolean))])}.`,
       ...(paid.length ? paid : ['Free.']),
+      ...(writes ? [`The writer is downloaded once, ${(writer.computer.mb / 1000).toFixed(1)} GB.`] : []),
       ...(size && here() ? [`The voice is downloaded once, ${size} MB.`] : []),
     ].join(' ');
   }
