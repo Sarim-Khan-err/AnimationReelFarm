@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src 'self' blob: data:; connect-src 'self' blob:"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Creator · CreativeFarmPedia</title>
+    <meta name="description" content="See how a creator makes their videos and make your own the same way." />
+    <meta name="theme-color" content="#ECEEFB" />
+    <link rel="icon" type="image/svg+xml" href="/mark.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/app.css" />
+    <link rel="stylesheet" href="/src/detail.css" />
+  </head>
+  <body class="app" data-state="loading" data-place="creators">
+    <!-- part shell -->
+    <main id="detail">
+      <!-- part problem -->
+      <article id="page" hidden>
+        <!-- part details -->
+        <div class="body">
+          <!-- part style -->
+          <section id="also" aria-labelledby="also-title" hidden>
+            <h2 id="also-title">Creators with a similar style</h2>
+            <ul id="creators" class="creators"></ul>
+          </section>
+        </div>
+      </article>
+    </main>
+    <!-- part large -->
+    <p id="heard" role="status" class="offscreen"></p>
+    <script type="module" src="/src/creator.js"></script>
+  </body>
+</html>

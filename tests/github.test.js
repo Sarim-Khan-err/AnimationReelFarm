@@ -13,7 +13,7 @@ test('GitHub Pages links to the release in the publishing repository and carries
     env: { ...process.env, GITHUB_REPOSITORY: 'Example/film' },
     stdio: 'pipe',
   });
-  const html = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
+  const html = fs.readFileSync(path.join(out, 'editor.html'), 'utf8');
   assert.match(
     html,
     /href="https:\/\/github.com\/Example\/film\/releases\/latest\/download\/AnimationReelFarm-local.zip"/,
@@ -24,9 +24,13 @@ test('GitHub Pages links to the release in the publishing repository and carries
   assert.equal(fs.existsSync(path.join(out, 'AnimationReelFarm-local.zip')), false);
   for (const item of ['headtts/modules/worker-tts.mjs', 'headtts/dictionaries/en-us.txt', 'cores-worker.js'])
     assert.ok(fs.statSync(path.join(out, item)).size, item);
-  // The directory is on the site too, and its page connects to nothing but the site.
-  const category = fs.readFileSync(path.join(out, 'category.html'), 'utf8');
-  assert.ok(category.includes("default-src 'self';"));
-  assert.doesNotMatch(category, /connect-src|huggingface|jsdelivr/);
+  // The directory is on the site too, and its pages connect to nothing but the site.
+  for (const name of ['index', 'browse', 'category', 'creator']) {
+    const page = fs.readFileSync(path.join(out, `${name}.html`), 'utf8');
+    assert.ok(page.includes("default-src 'self';"), name);
+    assert.ok(page.includes("connect-src 'self' blob:"), name);
+    assert.ok(page.includes('href="https://github.com/Example/film"'), name);
+    assert.doesNotMatch(page, /huggingface|jsdelivr|<!-- (part|local|pages)/, name);
+  }
   assert.ok(fs.statSync(path.join(out, 'catalog/release.json')).size);
 });

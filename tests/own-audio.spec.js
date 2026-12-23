@@ -10,7 +10,7 @@ const note = (page) => page.locator('#voicenote');
 const menu = (page) => page.locator('#voice');
 
 async function open(page, script = SCRIPT) {
-  await page.goto('/');
+  await page.goto('/editor.html');
   await page.waitForFunction(() => window.ready);
   await expect(menu(page).locator('option')).toHaveCount(5);
   await menu(page).selectOption('');

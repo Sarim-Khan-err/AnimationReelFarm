@@ -1,0 +1,19 @@
+{
+  "schema": "category/1",
+  "id": "ct_ul5l53aayqzsn5pfeul26hc6wu",
+  "made": {
+    "at": "2026-12-23T10:00:00Z",
+    "by": {
+      "station": "group",
+      "version": "0.1.0"
+    },
+    "from": []
+  },
+  "state": "new",
+  "parent": null,
+  "founder": "sa_463k2ssrbc37rlaevr5dxptmd4",
+  "name": "Toy world explainers",
+  "about": "Everyday questions answered by a small 3D toy hero who walks through bright, chunky sets.",
+  "picture": "drawn",
+  "voice": "narration"
+}

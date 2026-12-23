@@ -108,6 +108,15 @@
           },
           "url": {
             "$ref": "common.schema.json#/$defs/url"
+          },
+          "followers": {
+            "$ref": "common.schema.json#/$defs/followers"
+          },
+          "growth": {
+            "$ref": "common.schema.json#/$defs/growth"
+          },
+          "sample": {
+            "$ref": "common.schema.json#/$defs/invented"
           }
         },
         "required": ["id", "platform", "handle", "name", "url", "confidence"],

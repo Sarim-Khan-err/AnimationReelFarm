@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 
 async function openExport(page) {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('/editor.html');
   await page.waitForFunction(() => window.ready);
   await page.locator('#voice').selectOption('');
   await page.locator('#script').fill('Coffee wakes you up. The cat stays asleep.');

@@ -1,0 +1,27 @@
+<section class="stage" aria-label="Try this style">
+  <!-- part screen -->
+  <div class="try">
+    <label for="words">What should your video say?</label>
+    <textarea id="words" dir="auto" rows="7" maxlength="4000" aria-describedby="length"></textarea>
+    <p id="length" role="status"></p>
+  </div>
+</section>
+<section aria-labelledby="shots-title">
+  <h2 id="shots-title">Screenshots</h2>
+  <ul id="shots" aria-labelledby="shots-title"></ul>
+</section>
+<section aria-labelledby="files-title">
+  <h2 id="files-title">Files</h2>
+  <div id="files">
+    <div id="tabs" role="tablist" aria-labelledby="files-title"></div>
+    <div id="guide" role="tabpanel" tabindex="0">
+      <div class="bar">
+        <p id="guide-about"></p>
+        <button class="mid quiet" id="copy" type="button">Copy</button>
+        <a class="mid quiet" id="download" download>Download</a>
+      </div>
+      <pre id="text" dir="auto"></pre>
+    </div>
+  </div>
+  <ul id="others" hidden></ul>
+</section>

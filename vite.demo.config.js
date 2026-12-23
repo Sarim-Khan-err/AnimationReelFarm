@@ -32,7 +32,7 @@ const inlinePublic = {
     order: 'pre',
     handler: (html) => {
       const notices = `"${data('THIRD-PARTY-NOTICES.txt')}" download="THIRD-PARTY-NOTICES.txt"`; // they travel with the file
-      const alone = swap(html, '<a href="./category.html">Styles</a>', ''); // the directory is not in this file
+      const alone = swap(html, '<a href="./">Home</a>', ''); // the directory is not in this file
       const page = swap(swap(alone, '"/mark.svg"', `"${data('mark.svg')}"`), '"./THIRD-PARTY-NOTICES.txt"', notices);
       // The website's list of allowed addresses would block the code and pictures that are inside this file.
       return page.replace(/<meta[^>]*http-equiv="Content-Security-Policy"[^>]*>/i, '');
@@ -40,10 +40,16 @@ const inlinePublic = {
   },
 };
 
+// The editor is the whole demo, so it gets the name that people look for.
+const asIndex = {
+  name: 'as-index',
+  writeBundle: ({ dir }) => fs.renameSync(`${dir}/editor.html`, `${dir}/index.html`),
+};
+
 export default mergeConfig(
-  { ...base, build: { target: base.build.target } }, // one page only
+  { ...base, build: { target: base.build.target, rolldownOptions: { input: 'editor.html' } } }, // one page only
   defineConfig({
-    plugins: [inlinePublic, viteSingleFile()],
+    plugins: [inlinePublic, viteSingleFile(), asIndex],
     build: { outDir: 'demo-dist', assetsInlineLimit: 1e9, copyPublicDir: false, cssCodeSplit: false },
   }),
 );

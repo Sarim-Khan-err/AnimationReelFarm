@@ -1,0 +1,19 @@
+{
+  "schema": "category/1",
+  "id": "ct_7fwzijnjzuij236dpfffm5gnhe",
+  "made": {
+    "at": "2026-12-23T10:00:00Z",
+    "by": {
+      "station": "group",
+      "version": "0.1.0"
+    },
+    "from": []
+  },
+  "state": "new",
+  "parent": null,
+  "founder": "sa_hky3cd4u7wpatw5rginxadcmty",
+  "name": "Cartoon street stories",
+  "about": "Short, funny stories with a flat cartoon character, thick outlines and comic-strip cuts.",
+  "picture": "drawn",
+  "voice": "narration"
+}

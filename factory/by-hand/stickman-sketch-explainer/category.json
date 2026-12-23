@@ -1,0 +1,19 @@
+{
+  "schema": "category/1",
+  "id": "ct_xr7j42ktn7lyetil2pwuje6hea",
+  "made": {
+    "at": "2026-12-23T10:00:00Z",
+    "by": {
+      "station": "group",
+      "version": "0.1.0"
+    },
+    "from": []
+  },
+  "state": "new",
+  "parent": null,
+  "founder": "sa_luv76uwrxidcuyi5a3csdroj7a",
+  "name": "Stickman sketch explainers",
+  "about": "Quick explanations drawn like notes in a school book, with a stick figure in a red scarf.",
+  "picture": "drawn",
+  "voice": "narration"
+}

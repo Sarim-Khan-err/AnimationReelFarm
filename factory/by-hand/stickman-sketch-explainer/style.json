@@ -1,0 +1,109 @@
+{
+  "schema": "style/1",
+  "id": "st_rcjngkak42zagszr7gqia4rdtu",
+  "made": {
+    "at": "2026-12-23T10:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["ct_xr7j42ktn7lyetil2pwuje6hea"]
+  },
+  "owner": "ct_xr7j42ktn7lyetil2pwuje6hea",
+  "name": "Stickman sketch explainer",
+  "recipe": {
+    "pictures": ["drawn"],
+    "renderer": {
+      "id": "stickman",
+      "settings": {},
+      "fit": 1
+    },
+    "voice": "narration",
+    "captions": true,
+    "music": true
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#FCF8ED"
+      },
+      {
+        "role": "ink",
+        "value": "#191919"
+      },
+      {
+        "role": "accent",
+        "value": "#CF3032"
+      },
+      {
+        "role": "caption",
+        "value": "#191919"
+      },
+      {
+        "role": "highlight",
+        "value": "#CF3032"
+      }
+    ],
+    "font": {
+      "family": "Patrick Hand",
+      "feel": "handwritten"
+    },
+    "light": "None. It is ink on paper.",
+    "texture": "Cream squared paper, black ink and loose pencil shading.",
+    "motion": "Lines wobble a little all the time, and objects draw themselves in.",
+    "camera": "Still. The page turns into a grey pencil sketch before the next scene.",
+    "captions": "Handwritten and without an outline. Words fade in as they are spoken, and the spoken word is red."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "caption",
+        "size": 92,
+        "weight": 400
+      }
+    ],
+    "layout": [
+      "Leave most of the page empty.",
+      "Draw one object at a time, at the height of the head.",
+      "Use colour only for objects and the scarf.",
+      "Keep the bottom quarter empty, where apps put their buttons."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 15,
+      "usual": 20,
+      "max": 60
+    },
+    "shot_seconds": 3,
+    "words_per_minute": 150,
+    "hook": "Open with a question about something everyone has seen.",
+    "beats": [
+      "Ask the question.",
+      "Say what happens first.",
+      "Say what it causes.",
+      "Compare two senses or two sizes.",
+      "End with a trick people can use."
+    ],
+    "rules": [
+      "Put one idea in each sentence.",
+      "Name something that can be drawn in every line.",
+      "Check every fact before you write it."
+    ],
+    "avoid": ["Words that need a definition", "Sentences longer than twelve words"],
+    "example": "Why does thunder come after lightning? A flash heats the air so fast that it suddenly expands. That makes a sound wave. Your eyes see the flash almost at once. Your ears have to wait. A five second gap means the lightning was about a mile away."
+  },
+  "prompts": {},
+  "assets": []
+}

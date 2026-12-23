@@ -1,8 +1,10 @@
 // The only file that knows the modules. It calls them in order and hands each one just the data it needs.
 // The page in src/ui/ talks to this file and to nothing else.
-import { openCategory as categoryAt, openCreators as creatorsAt, openGuide } from './modules/catalog/index.js';
+import * as catalog from './modules/catalog/index.js';
 import { FILM_STYLES, makeClips, openFilm, planShots, price, unmade } from './modules/clips/index.js';
 import { canDraw, draw, drawEndLine, drawOver, FPS, H, loadShapes, prepare, sceneAt, W } from './modules/draw/index.js';
+import { find } from './modules/find/index.js';
+import { isSaved, opened, recent, saved, toggle } from './modules/keep/index.js';
 import { hasPicture, pathsOf, search, vocabulary } from './modules/pictures/index.js';
 import {
   carryPictures,
@@ -163,9 +165,12 @@ export async function openLink(hash) {
 
 // ---------- the directory ----------
 const base = import.meta.env?.BASE_URL ?? './';
-export { openGuide };
-export const openCategory = (id, signal) => categoryAt({ base, id, signal });
-export const openCreators = (id, page, signal) => creatorsAt({ base, id, page, signal });
+export const openFront = (signal) => catalog.openFront({ base, signal });
+export const openCategory = (id, signal) => catalog.openCategory({ base, id, signal });
+export const openCreators = (id, page, signal) => catalog.openCreators({ base, id, page, signal });
+export const openCreator = (id, signal) => catalog.openCreator({ base, id, signal });
+export const openGuide = catalog.openGuide;
+export { find, isSaved, opened, recent, saved, toggle };
 
 // The look in this app that draws a style, or null when there is none yet.
 export function lookOf({ recipe }) {
@@ -176,7 +181,7 @@ export function lookOf({ recipe }) {
 export async function editorFor({ script, style }) {
   const look = lookOf(style);
   const mood = style.recipe.music ? 'auto' : 'none';
-  return `${base}${await makeLink({ script, look, board: makeBoard(script).board, mood, start: true })}`;
+  return `${base}editor.html${await makeLink({ script, look, board: makeBoard(script).board, mood, start: true })}`;
 }
 
 // ---------- one frame ----------

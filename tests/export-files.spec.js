@@ -7,7 +7,7 @@ const script = line + ' The dog runs home. A small bird sings a very long song.'
 
 async function open(page, words = script) {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('/editor.html');
   await page.waitForFunction(() => window.ready);
   await page.locator('#voice').selectOption('');
   await page.locator('#script').fill(words);

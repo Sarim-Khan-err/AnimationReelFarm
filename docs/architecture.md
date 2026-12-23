@@ -5,10 +5,10 @@ CreativeFarmPedia is a directory of creators, sorted by how their videos are mad
 This page is the plan. These parts exist today:
 
 - the [schemas](../schemas/), their examples and [their tests](../tests/schemas.test.js)
-- [`publish`](../factory/publish/), which writes the catalog, and [one category](../factory/by-hand/paper-cutout-explainer/) written by hand
-- the page of a category, `category.html`, with its pack to download and **Create video**, which opens the editor
+- [`publish`](../factory/publish/), which writes the catalog, and [six categories](../factory/by-hand/) written by hand, one for each look of the editor
+- the site: a homepage with a search, the lists, a page for each category and each creator, and the editor behind **Create video**
 
-`measure`, `group`, `describe`, cards, lookup and the three modes are not built yet.
+`measure`, `group`, `describe`, lookup and the three modes are not built yet. Fetching isn't either, so the creators are [invented samples](../factory/samples.json). Every page marks them, `publish` leaves them out of the counts and the packs, and they go away when that file does.
 
 ## The whole machine
 
@@ -20,7 +20,7 @@ flowchart LR
     G -->|category, membership| D[describe]
     D -->|style| P[publish]
   end
-  P -->|card, shelf, lookup, pack| C[(Catalog: plain files)]
+  P -->|front, card, shelf, lookup, pack| C[(Catalog: plain files)]
   subgraph Site
     C --> B[browse]
     B -->|style and idea| R[route]
@@ -41,16 +41,16 @@ The **factory** fills the directory and runs in batches. The **site** reads the 
 
 ## Stations
 
-| Station    | In                           | Out                             | Its one job                               |
-| ---------- | ---------------------------- | ------------------------------- | ----------------------------------------- |
-| `measure`  | one sample                   | one fingerprint                 | Turn a video into numbers                 |
-| `group`    | fingerprints                 | categories, one membership each | Decide which videos are made the same way |
-| `describe` | one category or profile      | one style                       | Say how to make a new one                 |
-| `publish`  | everything above             | card, shelf, lookup, pack       | Write the files that the site reads       |
-| `browse`   | a handle or a category       | a card, a shelf or a pack       | Read the catalog                          |
-| `accounts` | an engine                    | a key, kept in the tab's memory | Sign people in                            |
-| `route`    | a style, a mode, the engines | a job                           | Choose who does each step                 |
-| `make`     | a job                        | a video                         | Run the steps                             |
+| Station    | In                           | Out                              | Its one job                               |
+| ---------- | ---------------------------- | -------------------------------- | ----------------------------------------- |
+| `measure`  | one sample                   | one fingerprint                  | Turn a video into numbers                 |
+| `group`    | fingerprints                 | categories, one membership each  | Decide which videos are made the same way |
+| `describe` | one category or profile      | one style                        | Say how to make a new one                 |
+| `publish`  | everything above             | front, card, shelf, lookup, pack | Write the files that the site reads       |
+| `browse`   | a handle or a category       | a card, a shelf or a pack        | Read the catalog                          |
+| `accounts` | an engine                    | a key, kept in the tab's memory  | Sign people in                            |
+| `route`    | a style, a mode, the engines | a job                            | Choose who does each step                 |
+| `make`     | a job                        | a video                          | Run the steps                             |
 
 Fetching hands over a `profile` and its `sample` records. How it gets them is outside this plan. Each one must say why we may hold it, in `basis`.
 
@@ -85,10 +85,11 @@ erDiagram
 | [job](../schemas/job.schema.json)                 | One press of **Create video**                                        |
 | [release](../schemas/release.schema.json)         | Which version of each station is live                                |
 
-The site never reads those directly. `publish` turns them into four kinds of ready-made file, so a page opens one or two files and joins nothing.
+The site never reads those directly. `publish` turns them into five kinds of ready-made file, so a page opens one or two files and joins nothing.
 
 | File                                    | Used by                                   |
 | --------------------------------------- | ----------------------------------------- |
+| [front](../schemas/front.schema.json)   | The homepage, the lists and the search    |
 | [card](../schemas/card.schema.json)     | A profile's page                          |
 | [shelf](../schemas/shelf.schema.json)   | One page of a category, with 100 accounts |
 | [lookup](../schemas/lookup.schema.json) | Search by handle                          |
@@ -99,6 +100,22 @@ The site never reads those directly. `publish` turns them into four kinds of rea
 An ID is a hash of what the record is about, made by [schemas/id.js](../schemas/id.js). The same account gets the same ID on every computer. Workers don't need a central counter, and doing the same work twice writes the same record twice instead of making a duplicate.
 
 An ID has 128 bits. With a trillion records, the chance of any two clashing is about 1 in 700 trillion.
+
+## The site
+
+| Page            | What it shows                                                                        | What it loads              |
+| --------------- | ------------------------------------------------------------------------------------ | -------------------------- |
+| `index.html`    | A playing style, the top categories, the trending creators and the colour schemes    | front, one shelf, one pack |
+| `browse.html`   | Every category. `?show=creators` and `?show=saved` show the other two lists          | front                      |
+| `category.html` | The details at the side, a preview to type into, the screenshots, files and creators | front, shelf, pack         |
+| `creator.html`  | The same page for one creator, with the share of their work in each category         | front, card, pack          |
+| `editor.html`   | The video editor. `#r=` and `#m=` links open a shared reel or an idea                | nothing from the catalog   |
+
+The pages share pieces of HTML from `src/parts/`, which the build puts in place. A link from before the homepage existed still opens the editor.
+
+The search runs in the browser over the front file, which holds the 100 largest categories and the 100 fastest growing creators. Beyond that, a handle needs the lookup files. What someone saves or opens stays in their browser.
+
+Only the editor may load anything from another host. The other pages have a stricter security policy.
 
 ## Categories
 
@@ -212,6 +229,7 @@ The catalog is a folder of files with predictable addresses:
 
 ```text
 release.json
+front.json
 cards/ab/cd/pr_abcd….json
 shelves/ab/cd/ct_abcd…/0.json
 packs/ab/cd/pk_abcd…/pack.json, style.json, SKILL.md, …
@@ -241,13 +259,18 @@ schemas/            the contracts, their examples and id.js
 factory/
   conductor.js      the only file that knows the stations
   by-hand/          categories that a person wrote
+  samples.json      invented creators, until fetching brings real ones
   publish/          writes public/catalog/
   measure/ group/ describe/        later
-category.html       the page of one category
+index.html          the homepage. browse, category, creator and editor.html sit beside it
 src/
+  parts/            HTML that several pages share
+  ui/               what the pages do. It talks only to the conductor
   conductor.js      the only file that knows the modules
   modules/
     catalog/        browse
+    find/           the search
+    keep/           what someone saved and opened
     accounts/       later, takes over sign-in from writer
     route/          later
     writer/ plan/ pictures/ timing/ draw/ voice/ clips/ sound/ save/ share/
@@ -263,7 +286,7 @@ engines/            later, one JSON file for each engine
 
 ## Build order
 
-1. **One category by hand.** Done, with the Paper look. The other five looks can follow the same way.
+1. **The site, with categories by hand.** Done, with one category for each of the six looks.
 2. **Create video in API mode.** Build `accounts` and `route` with OpenRouter, Kokoro and the current renderers.
 3. **Local and Hybrid.** Add the one command and the job link.
 4. **The factory.** Mark the test pairs first, then build `measure`, `group`, `describe` and `publish` against them.

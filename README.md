@@ -51,9 +51,11 @@ Save [SHA256SUMS](https://github.com/imagine-art/AnimationReelFarm/releases/late
 
 ## Make your first reel
 
-Leave the script box empty and press **Make my reel**. You'll get a short explanation of why coffee wakes you up. Switch from Toy to Paper while it plays to see the same story in a different style.
+The app opens on the homepage of the directory. Choose **New video** to open the editor, leave the script box empty and press **Make my reel**. You'll get a short explanation of why coffee wakes you up. Switch from Toy to Paper while it plays to see the same story in a different style.
 
 For your own reel, paste a few sentences or choose **Help me write one**. Give each line something to draw. "A cat taps a mug" works better than "Something happened."
+
+To start from a style instead, search for a category or a creator, open the page and press **Create video**. The creators are samples for now.
 
 ### Make a reel in eight steps
 

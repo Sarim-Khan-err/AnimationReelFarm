@@ -75,6 +75,7 @@ test('the examples point at each other', () => {
   const ids = new Set(examples.map((e) => e.id));
   const [card, shelf, job, style] = ['card', 'shelf', 'job', 'style'].map(one);
   const pack = one('pack');
+  const front = one('front');
   for (const id of [
     card.profile.id,
     card.pack.id,
@@ -85,6 +86,8 @@ test('the examples point at each other', () => {
     shelf.category.parent,
     job.style,
     style.owner,
+    ...front.categories.flatMap((category) => [category.id, category.pack]),
+    ...front.creators.flatMap((creator) => [creator.id, creator.category.id]),
   ])
     assert.ok(ids.has(id), `${id} is missing`);
   for (const { engine } of job.steps.filter((s) => s.engine))

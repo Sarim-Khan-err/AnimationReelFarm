@@ -1,0 +1,75 @@
+<aside id="side" aria-label="CreativeFarmPedia">
+  <a class="brand" href="./"><img src="/mark.svg" alt="" width="30" height="30" /><b>CreativeFarmPedia</b></a>
+  <nav id="places" aria-label="Main">
+    <a href="./" data-place="home"
+      ><svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 12l-2 0l9 -9l9 9l-2 0" />
+        <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
+        <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" /></svg
+      ><span>Home</span></a
+    >
+    <a href="./browse.html" data-place="categories"
+      ><svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" />
+        <path d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" />
+        <path d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" />
+        <path d="M14 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" /></svg
+      ><span>Categories</span></a
+    >
+    <a href="./browse.html?show=creators" data-place="creators"
+      ><svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+        <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /></svg
+      ><span>Creators</span></a
+    >
+    <a href="./browse.html?show=saved" data-place="saved"
+      ><svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M18 7v14l-6 -4l-6 4v-14a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4" /></svg
+      ><span>Saved</span><i id="saved-count"></i
+    ></a>
+    <a href="./editor.html" data-place="editor"
+      ><svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M15 10l4.553 -2.276a1 1 0 0 1 1.447 .894v6.764a1 1 0 0 1 -1.447 .894l-4.553 -2.276v-4" />
+        <path d="M3 8a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2l0 -8" />
+        <path d="M7 12l4 0" />
+        <path d="M9 10l0 4" /></svg
+      ><span>New video</span></a
+    >
+  </nav>
+  <div id="shelf">
+    <h2 id="shelf-title">Top categories</h2>
+    <ul id="side-categories" aria-labelledby="shelf-title"></ul>
+  </div>
+  <p id="small">
+    <a href="https://github.com/imagine-art/AnimationReelFarm" target="_blank" rel="noopener">GitHub</a>
+    <a href="./THIRD-PARTY-NOTICES.txt">Licenses</a>
+  </p>
+</aside>
+<header id="top">
+  <button id="back" type="button" aria-label="Back" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6l6 6" /></svg>
+  </button>
+  <div id="finder" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+      <path d="M21 21l-6 -6" />
+    </svg>
+    <input
+      id="find"
+      type="search"
+      role="combobox"
+      aria-label="Search categories and creators"
+      aria-controls="found"
+      aria-expanded="false"
+      aria-autocomplete="list"
+      placeholder="Search categories and creators"
+      autocomplete="off"
+      spellcheck="false"
+      maxlength="200"
+    />
+    <kbd id="hot" aria-hidden="true"></kbd>
+    <div id="found" role="listbox" aria-label="Results" hidden></div>
+  </div>
+</header>

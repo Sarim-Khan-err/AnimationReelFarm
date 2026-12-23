@@ -511,9 +511,9 @@ select {
 }
 .voice select {
   font: inherit;
-  color: #fff;
-  background-color: rgba(11, 11, 12, 0.42);
-  border: 1px solid rgba(217, 204, 255, 0.32);
+  color: var(--text);
+  background-color: var(--field);
+  border: 1px solid var(--field-line);
   border-radius: 999px;
   padding: 8px 42px 8px 18px;
   min-width: 230px; /* room for its longest choice, so it does not jump when the choice changes */

@@ -5,7 +5,7 @@ import { toLink } from '../src/modules/share/index.js';
 const SHORT = 'Coffee has a fake key. It jams the lock.';
 const NO_SAVE = 'This browser cannot save video. Open this page in Chrome, Edge or Safari 26.';
 const button = (page, name) => page.getByRole('button', { name, exact: true });
-async function open(page, { script = SHORT, look = 'Stickman', address = '/' } = {}) {
+async function open(page, { script = SHORT, look = 'Stickman', address = '/editor.html' } = {}) {
   await page.goto(address);
   await page.waitForFunction(() => window.ready);
   await page.locator('#voice').selectOption('');
@@ -70,7 +70,7 @@ test('every browser: a shared link plays the same reel', async ({ page }) => {
     };
   });
   const link = await toLink({ script: SHORT, look: 'cartoon', swaps: [] });
-  await page.goto(`/${link}`);
+  await page.goto(`/editor.html${link}`);
   await expect(button(page, 'Make your own')).toBeVisible();
   expect(await page.evaluate(() => window.previewDecodes)).toBe(0);
   const before = await picture(page);
@@ -98,7 +98,7 @@ const watchFocus = (page) =>
 
 test('the whole flow works with the keyboard alone, and the focus is never lost', async ({ page }) => {
   await watchFocus(page);
-  await page.goto('/');
+  await page.goto('/editor.html');
   await page.waitForFunction(() => window.ready);
   const press = (...keys) =>
     keys.reduce((before, key) => before.then(() => page.keyboard.press(key)), Promise.resolve());
@@ -205,7 +205,7 @@ test('every control has a name, and headings and landmarks are in order on each 
   await page.locator('.pic').first().click();
   await checkOutline(page, 'the reel');
   await page.goto('about:blank');
-  await page.goto(`/${await toLink({ script: SHORT, look: 'cartoon', swaps: [] })}`);
+  await page.goto(`/editor.html${await toLink({ script: SHORT, look: 'cartoon', swaps: [] })}`);
   await expect(button(page, 'Make your own')).toBeVisible();
   await checkOutline(page, 'a shared reel');
   // Its words are there as text too, because the list beside the reel is not shown.
@@ -271,7 +271,7 @@ test('with less movement asked for, nothing moves by itself', async ({ page }) =
   expect(await page.evaluate(() => [...new Set(window.moved)])).toEqual([]);
 
   await page.goto('about:blank');
-  await page.goto(`/${await toLink({ script: SHORT, look: 'cartoon', swaps: [] })}`);
+  await page.goto(`/editor.html${await toLink({ script: SHORT, look: 'cartoon', swaps: [] })}`);
   await button(page, 'Play the reel').waitFor(); // a link does not start by itself then
   await page.waitForTimeout(600);
   const held = await picture(page);

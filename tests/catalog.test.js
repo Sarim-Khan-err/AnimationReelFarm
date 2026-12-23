@@ -57,6 +57,29 @@ test('from the release, every file can be found, and it is what the list says', 
   }
 });
 
+test('every creator has a card that leads to a pack, and invented ones are marked and stay out of packs', () => {
+  const { all, json } = open(makeCatalog());
+  const front = json('front.json');
+  assert.ok(front.categories.length >= 6);
+  assert.deepEqual(
+    front.creators.map((creator) => creator.growth),
+    front.creators.map((creator) => creator.growth).sort((a, b) => b - a),
+  );
+  for (const { id, name, sample, handle } of front.creators) {
+    const card = json(`cards/${folder(id)}.json`);
+    assert.equal(card.profile.name, name);
+    assert.ok(all.has(`packs/${folder(card.pack.id)}/pack.json`));
+    assert.ok(Math.abs(card.categories.reduce((sum, place) => sum + place.share, 0) - 1) < 1e-9);
+    if (!sample) continue;
+    assert.match(handle, /^sample-/);
+    for (const [file, data] of all)
+      if (file.startsWith('packs/')) assert.ok(!data.includes(name), `${name} in ${file}`);
+  }
+  for (const { pack, shots } of front.categories)
+    for (const shot of shots) assert.ok(all.has(`packs/${folder(pack)}/${shot}`), shot);
+  assert.equal(front.counts.profiles, front.creators.filter((creator) => !creator.sample).length);
+});
+
 test('the same input gives the same bytes', () => {
   const [one, two] = [makeCatalog(), makeCatalog()];
   assert.deepEqual(one, two);
@@ -69,7 +92,6 @@ const entry = (more = {}) => {
     category: hand(name, 'category.json'),
     style: hand(name, 'style.json'),
     screenshots: [shot],
-    accounts: [],
     samples: 0,
     ...more,
   };
@@ -81,12 +103,14 @@ const accounts = (count) =>
     handle: `maker${i}`,
     name: `Maker ${i}`,
     url: `https://exampletube.example/@maker${i}`,
-    confidence: i / count,
+    links: [],
+    places: [{ category: entry().category.id, share: 1, confidence: i / count }],
   }));
-const run = (...categories) => open(publish({ number: 1, at: '2026-12-23T10:00:00Z', categories, hash, idOf }));
+const run = (category, profiles = []) =>
+  open(publish({ number: 1, at: '2026-12-23T10:00:00Z', categories: [category], profiles, hash, idOf }));
 
 test('a long list of creators is split into pages, best matches first', () => {
-  const { json } = run(entry({ accounts: accounts(201), samples: 400 }));
+  const { json } = run(entry({ samples: 400 }), accounts(201));
   const pages = [0, 1, 2].map((page) => json(`shelves/${folder(entry().category.id)}/${page}.json`));
   pages.forEach(fits);
   assert.deepEqual(

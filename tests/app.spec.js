@@ -6,7 +6,7 @@ const SHORT = 'Coffee has a fake key. It jams the lock.';
 test('layout: nothing is wider than the screen and nothing breaks', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/');
+  await page.goto('/editor.html');
   await page.locator('#voice').selectOption('');
   await page.getByRole('button', { name: 'Make my reel' }).click();
   await expect(page.getByRole('button', { name: 'Save video' })).toBeVisible();
@@ -15,7 +15,7 @@ test('layout: nothing is wider than the screen and nothing breaks', async ({ pag
 });
 
 test('layout: the arrow of every menu has room on its right and never covers the words', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/editor.html');
   for (const menu of ['#voice', '#filmstyle']) {
     const style = await page.locator(menu).evaluate((el) => {
       const { appearance, backgroundImage, backgroundPositionX, paddingRight } = getComputedStyle(el);
@@ -29,7 +29,7 @@ test('layout: the arrow of every menu has room on its right and never covers the
 });
 
 test('layout: the voice menu opens upwards in our own style, inside the screen', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/editor.html');
   const menu = page.locator('#voice');
   await expect(menu.locator('option')).toHaveCount(5);
   await menu.selectOption('');
@@ -64,7 +64,7 @@ test('layout: the voice menu opens upwards in our own style, inside the screen',
 });
 
 test('layout: choosing a voice never squeezes the button or moves the link beside the menu', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/editor.html');
   const menu = page.locator('#voice');
   await expect(menu.locator('option')).toHaveCount(5);
   for (const width of [390, 768, 900, 1024, 1180, 1280]) {
@@ -83,7 +83,7 @@ test('layout: choosing a voice never squeezes the button or moves the link besid
 });
 
 test('the voice menu works from the keyboard', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/editor.html');
   const menu = page.locator('#voice');
   await expect(menu.locator('option')).toHaveCount(5);
   await menu.selectOption('');
@@ -100,7 +100,7 @@ test('the voice menu works from the keyboard', async ({ page }) => {
 });
 
 test('the footer leads to ImagineArt on GitHub', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/editor.html');
   const link = page.locator('footer').getByRole('link', { name: 'ImagineArt' });
   await expect(link).toHaveAttribute('href', 'https://github.com/imagine-art');
 });
@@ -108,7 +108,7 @@ test('the footer leads to ImagineArt on GitHub', async ({ page }) => {
 test('no request leaves the site while making a reel', async ({ page, baseURL }) => {
   const outside = [];
   page.on('request', (r) => /^https?:/.test(r.url()) && !r.url().startsWith(baseURL) && outside.push(r.url()));
-  await page.goto('/');
+  await page.goto('/editor.html');
   await page.locator('#voice').selectOption('');
   await page.getByLabel('Your script').fill(SHORT);
   await page.getByRole('button', { name: 'Make my reel' }).click();
@@ -117,7 +117,7 @@ test('no request leaves the site while making a reel', async ({ page, baseURL })
 });
 
 test('text from a script is never run as HTML', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/editor.html');
   await page.locator('#voice').selectOption('');
   await page.getByLabel('Your script').fill('<img src=x onerror=alert(1)> Buy now.');
   await page.getByRole('button', { name: 'Make my reel' }).click();
@@ -126,7 +126,7 @@ test('text from a script is never run as HTML', async ({ page }) => {
 });
 
 test('all six looks can be picked', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/editor.html');
   await expect(page.getByRole('radio')).toHaveCount(6);
   await page.locator('#voice').selectOption('');
   await page.getByLabel('Your script').fill(SHORT);
@@ -138,7 +138,7 @@ test('all six looks can be picked', async ({ page }) => {
 });
 
 test('Save video downloads a real MP4', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/editor.html');
   await page.locator('#voice').selectOption('');
   await page.getByLabel('Your script').fill(SHORT);
   await page.getByRole('radio', { name: 'Stickman' }).click();

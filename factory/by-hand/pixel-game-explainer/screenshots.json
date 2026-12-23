@@ -1,0 +1,22 @@
+[
+  {
+    "path": "screenshots/01.webp",
+    "shows": "A pixel character points at the moon at night",
+    "from": "our_reel"
+  },
+  {
+    "path": "screenshots/02.webp",
+    "shows": "The character shrugs as waves float in the sky",
+    "from": "our_reel"
+  },
+  {
+    "path": "screenshots/03.webp",
+    "shows": "A pixel sun shines over green hills",
+    "from": "our_reel"
+  },
+  {
+    "path": "screenshots/04.webp",
+    "shows": "Waves and the moon float on either side of the character",
+    "from": "our_reel"
+  }
+]

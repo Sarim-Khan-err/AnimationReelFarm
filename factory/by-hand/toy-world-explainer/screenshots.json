@@ -1,0 +1,22 @@
+[
+  {
+    "path": "screenshots/01.webp",
+    "shows": "A toy wizard thinks beside a floating mug",
+    "from": "our_reel"
+  },
+  {
+    "path": "screenshots/02.webp",
+    "shows": "The same hero under a full moon at night",
+    "from": "our_reel"
+  },
+  {
+    "path": "screenshots/03.webp",
+    "shows": "A golden key and lock float over a green meadow",
+    "from": "our_reel"
+  },
+  {
+    "path": "screenshots/04.webp",
+    "shows": "The hero stands between a mug and a lock",
+    "from": "our_reel"
+  }
+]

@@ -50,7 +50,7 @@ async function filesAsked(page, adapter, { library = LIBRARY, files = 1 } = {}) 
     if (pathname === '/asked/started') return r.fulfill({ headers, body: String(asked.length) });
     return r.fulfill({ headers, body: Buffer.alloc(510 * 256 * 4) }); // the size of a real voice file
   });
-  await page.goto('/');
+  await page.goto('/editor.html');
   await expect(page.locator('#voice option')).toHaveCount(5);
   await expect(page.locator('#voice')).toHaveValue('');
   await page.locator('#voice').selectOption('builtin/af_bella');

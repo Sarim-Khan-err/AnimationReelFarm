@@ -1,0 +1,19 @@
+{
+  "schema": "category/1",
+  "id": "ct_qm75aoxggwriopeebc66gxwz7y",
+  "made": {
+    "at": "2026-12-23T10:00:00Z",
+    "by": {
+      "station": "group",
+      "version": "0.1.0"
+    },
+    "from": []
+  },
+  "state": "new",
+  "parent": null,
+  "founder": "sa_crl7maxny2nqgsj2ofzc35vnba",
+  "name": "Clay character explainers",
+  "about": "Surprising facts told by a hand-made clay character, with the small jumps of stop motion.",
+  "picture": "drawn",
+  "voice": "narration"
+}

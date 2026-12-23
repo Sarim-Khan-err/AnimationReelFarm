@@ -6,7 +6,7 @@ const current = (page, id) => expect(page.locator('#steps [aria-current="step"]'
 
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('/editor.html');
   await page.waitForFunction(() => window.ready);
   await page.locator('#voice').selectOption('');
 });

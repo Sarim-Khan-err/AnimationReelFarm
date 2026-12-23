@@ -30,7 +30,7 @@ async function pretend(page, { answer = () => 200, wait = 0 } = {}) {
 }
 const TWO = 'Coffee has a fake key that jams the little lock. The dog ran all the way home in the rain.';
 async function open(page, script = TWO) {
-  await page.goto('/');
+  await page.goto('/editor.html');
   await page.waitForFunction(() => window.ready);
   await page.locator('#voice').selectOption('');
   await page.getByLabel('Your script').fill(script);

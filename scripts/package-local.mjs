@@ -22,7 +22,10 @@ For offline use, paste a script, choose No voice or Use my own audio, and
 pick a drawn look. Built-in voices need a download. If you have Voicebox,
 start it before opening the page to see its voices in the menu.
 
-Choose Script for the step-by-step guide or press Make my reel to try the example.
+The app opens on the homepage. Search for a category or a creator and open it, or
+press New video to start with your own script.
+
+There, choose Script for the step-by-step guide or press Make my reel to try the example.
 In Export, drag the slider to pick a cover. You can save that frame as a PNG,
 timed captions as an SRT file, and any narration as a separate WAV file.
 
@@ -65,7 +68,10 @@ function copySource(app) {
   const inputs = [
     'LICENSE',
     'index.html',
+    'browse.html',
     'category.html',
+    'creator.html',
+    'editor.html',
     'looks-sheet.html',
     'package.json',
     'package-lock.json',

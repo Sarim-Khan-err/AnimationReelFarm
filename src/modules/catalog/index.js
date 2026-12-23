@@ -1,7 +1,9 @@
 // Job: read the directory. It is a folder of plain files, and every address follows from an ID.
+// openFront      In: { base, signal }              Out: { counts, categories, creators }   the best of the directory
 // openCategory   In: { base, id, signal }          Out: { category, counts, creators, more, page, files, zip, style }
 //                Without an id it opens the first category. Each of the files has its url, and so has zip
 // openCreators   In: { base, id, page, signal }    Out: { creators, more, page }   the next page of accounts
+// openCreator    In: { base, id, signal }          Out: { profile, categories, links, files, zip, style }
 // openGuide      In: { url, signal }               Out: the text of one file
 // Fails with the code NOT_FOUND or OFFLINE.
 const ID = /^[a-z]{2}_[a-z2-7]{26}$/;
@@ -42,26 +44,39 @@ export async function openCreators({ base, id, page, signal }) {
   return { creators: profiles, more, page };
 }
 
-export async function openCategory({ base, id, signal }) {
-  const wanted = id ?? (await record('release', `${base}catalog/release.json`, { signal, fresh: true })).top[0];
-  if (!ID.test(wanted)) throw fail('NOT_FOUND');
-  const { category, counts, profiles, more } = await shelf({ base, id: wanted, page: 0, signal });
-  const home = `${base}catalog/packs/${folder(category.pack)}/`;
+const packAt = (base, id) => `${base}catalog/packs/${folder(id)}/`;
+export async function openFront({ base, signal }) {
+  const { counts, categories, creators } = await record('front', `${base}catalog/front.json`, { signal, fresh: true });
+  const withPictures = ({ shots, ...category }) => ({
+    ...category,
+    shots: shots.filter((path) => FILE.test(path)).map((path) => packAt(base, category.pack) + path),
+  });
+  return { counts, categories: categories.map(withPictures), creators };
+}
+
+async function openPack({ base, id, signal }) {
+  const home = packAt(base, id);
   const [pack, style] = await Promise.all([
     record('pack', `${home}pack.json`, { signal }),
     record('style', `${home}style.json`, { signal }),
   ]);
   const placed = (file) => ({ ...file, url: home + file.path });
-  return {
-    category,
-    counts,
-    creators: profiles,
-    more,
-    page: 0,
-    files: pack.files.filter((file) => FILE.test(file.path)).map(placed),
-    zip: placed(pack.zip),
-    style,
-  };
+  return { files: pack.files.filter((file) => FILE.test(file.path)).map(placed), zip: placed(pack.zip), style };
+}
+
+export async function openCategory({ base, id, signal }) {
+  const wanted = id ?? (await record('release', `${base}catalog/release.json`, { signal, fresh: true })).top[0];
+  if (!ID.test(wanted)) throw fail('NOT_FOUND');
+  const { category, counts, profiles, more } = await shelf({ base, id: wanted, page: 0, signal });
+  const pack = await openPack({ base, id: category.pack, signal });
+  return { category, counts, creators: profiles, more, page: 0, ...pack };
+}
+
+export async function openCreator({ base, id, signal }) {
+  if (!ID.test(id ?? '')) throw fail('NOT_FOUND');
+  const card = await record('card', `${base}catalog/cards/${folder(id)}.json`, { signal, fresh: true });
+  const { profile, categories, links } = card;
+  return { profile, categories, links, ...(await openPack({ base, id: card.pack.id, signal })) };
 }
 
 export const openGuide = ({ url, signal }) => get(url, { signal });

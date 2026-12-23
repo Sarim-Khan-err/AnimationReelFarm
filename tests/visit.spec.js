@@ -13,7 +13,7 @@ test('a first visit fits in 350 KB before the person touches the page', async ({
       })),
     );
   });
-  await page.goto('/');
+  await page.goto('/editor.html');
   await page.waitForFunction(() => window.ready);
   await page.waitForLoadState('networkidle');
   const sizes = await Promise.all(files);
@@ -29,7 +29,7 @@ test('the security policy blocks requests to an unlisted host', async ({ page })
     sent.push(route.request().url());
     return route.fulfill({ body: 'unexpected' });
   });
-  await page.goto('/');
+  await page.goto('/editor.html');
   await page.evaluate(async () => {
     window.blocked = [];
     document.addEventListener('securitypolicyviolation', (e) => window.blocked.push(e.effectiveDirective));
@@ -44,7 +44,7 @@ test('the security policy blocks requests to an unlisted host', async ({ page })
 test('layout: the script field and Make my reel stay in place while the previews load', async ({ page }) => {
   let release;
   const ready = new Promise((done) => (release = done));
-  await page.route('**/assets/index-*.js', async (route) => {
+  await page.route('**/assets/editor-*.js', async (route) => {
     await ready;
     await route.continue();
   });
@@ -55,7 +55,7 @@ test('layout: the script field and Make my reel stay in place while the previews
         return [width, y, height].map(Math.round);
       }),
     );
-  await page.goto('/', { waitUntil: 'commit' });
+  await page.goto('/editor.html', { waitUntil: 'commit' });
   await page.locator('#make').waitFor();
   await page.evaluate(() => document.fonts.ready);
   const before = await positions();

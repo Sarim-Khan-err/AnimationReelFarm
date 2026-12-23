@@ -35,7 +35,9 @@ A category explains a style and offers its files as a pack. Copy [factory/by-han
 1. In `category.json`, write the name and a one-sentence description. Get a new ID with `idOf` in [schemas/id.js](schemas/id.js), as the tests explain when it's wrong.
 2. In `style.json`, set `recipe.renderer.id` to a look in this app. Fill in the colours, layout rules, story and an example script. `SKILL.md`, `DESIGN.md` and `LOOK.md` are written from this file.
 3. Add vertical screenshots from a reel we made. Say what each one shows in `screenshots.json`.
-4. Run `node factory/conductor.js`, then `npm test`. Open `category.html?id=` followed by the category's ID.
+4. Run `node factory/conductor.js`, then `npm test`. The category is now on the homepage, in the search and on its own page.
+
+The creators in [factory/samples.json](factory/samples.json) are invented. Keep `sample-` at the start of their handles, and never put a real person in that file.
 
 [The architecture](docs/architecture.md) explains how the parts fit together.
 
@@ -87,11 +89,13 @@ The local Pages preview uses the ZIP in `pages/`. The published site links to th
 
 ## Where the code lives
 
-[src/main.js](src/main.js) starts the controls in [src/ui/](src/ui/). They call [src/conductor.js](src/conductor.js), which passes data between the folders in [src/modules/](src/modules/). Each module can import files within its own folder. Keep calls between modules in the conductor.
+Each page has a small file that starts it: [main.js](src/main.js) for the editor, and `home.js`, `browse.js`, `category.js` and `creator.js` for the directory. They start the controls in [src/ui/](src/ui/), which call [src/conductor.js](src/conductor.js), which passes data between the folders in [src/modules/](src/modules/). Each module can import files within its own folder. Keep calls between modules in the conductor.
 
 | Module                       | Job                                                                                           |
 | ---------------------------- | --------------------------------------------------------------------------------------------- |
 | `catalog`                    | Reads the categories and packs that [factory/](factory/) writes to `public/catalog/`.         |
+| `find`                       | Finds what someone typed among the names of categories and creators.                          |
+| `keep`                       | Remembers in the browser what someone saved and opened.                                       |
 | `writer`                     | Builds a writing prompt and cleans the answer. The local app also supports one-click writing. |
 | `plan`, `pictures`, `timing` | Turn sentences into scenes, choose pictures and time the words.                               |
 | `draw`                       | Draws previews, transitions and captions for playback and export.                             |

@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 async function open(page, script = 'Coffee has a fake key. It jams the lock.', look = 'Stickman') {
-  await page.goto('/');
+  await page.goto('/editor.html');
   await page.waitForFunction(() => window.ready);
   await page.locator('#voice').selectOption('');
   if (script) await page.getByLabel('Your script').fill(script);
@@ -15,7 +15,7 @@ async function make(page) {
 }
 
 test('screen 1 uses the exact words', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/editor.html');
   await page.waitForFunction(() => window.ready);
   await expect(page.locator('h1')).toHaveText('Paste a script.Get an animated reel.');
   await expect(page.locator('.sub')).toHaveText('Free, with no sign-up. Your video is made on your own device.');
@@ -55,6 +55,7 @@ test('screen 3 uses the exact words', async ({ page }) => {
 });
 
 test('the buttons under the reel line up, are easy to press and stay on one line', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' }); // so that nothing is still on its way
   await open(page);
   await make(page);
   for (const width of [320, 390, 1280]) {
@@ -176,7 +177,7 @@ test('a copied link opens the same reel somewhere else', async ({ page, context,
 test('a damaged link opens the normal box', async ({ page }) => {
   for (const hash of ['#r=AAAA', '#r=', '#r=%3Cscript%3E']) {
     await page.goto('about:blank');
-    await page.goto(`/${hash}`);
+    await page.goto(`/editor.html${hash}`);
     await expect(button(page, 'Make my reel')).toBeVisible();
     await expect(page.locator('#count')).toHaveText('Example shown');
   }

@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 const say = (page) => page.locator('#say');
 async function make(page) {
-  await page.goto('/');
+  await page.goto('/editor.html');
   await page.waitForFunction(() => window.ready);
   await page.locator('#voice').selectOption('');
   await page.getByLabel('Your script').fill('Coffee has a fake key.');

@@ -20,15 +20,27 @@ const byHand = (name) => ({
     ...shot,
     data: fs.readFileSync(path.join(HAND, name, shot.path)),
   })),
-  accounts: [], // fetching brings these
-  samples: 0,
+  samples: 0, // fetching brings these
 });
+// Until fetching brings real creators, invented ones show how the pages look. Every page marks them as samples.
+const invented = (idByName) =>
+  JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'samples.json'), 'utf8')).map(({ places, ...about }) => ({
+    ...about,
+    id: idOf('profile', [about.platform, about.handle]),
+    url: `https://example.com/${about.handle}`,
+    sample: true,
+    links: [],
+    places: Object.entries(places).map(([name, share]) => ({ category: idByName[name], share, confidence: 1 })),
+  }));
 
 export function makeCatalog() {
   const names = fs.readdirSync(HAND, { withFileTypes: true }).filter((entry) => entry.isDirectory());
+  const found = Object.fromEntries(names.map(({ name }) => [name, byHand(name)]));
+  const idByName = Object.fromEntries(Object.entries(found).map(([name, { category }]) => [name, category.id]));
   return publish({
     ...RELEASE,
-    categories: names.map(({ name }) => byHand(name)),
+    categories: Object.values(found),
+    profiles: invented(idByName),
     hash: (data) => createHash('sha256').update(data).digest('hex'),
     idOf,
   });

@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "front.schema.json",
+  "title": "front",
+  "description": "What the homepage, the lists and the search load. One file, no joins.",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "front/1"
+    },
+    "release": {
+      "$ref": "common.schema.json#/$defs/release_number"
+    },
+    "counts": {
+      "type": "object",
+      "properties": {
+        "categories": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "profiles": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Real ones only. Invented creators are not counted."
+        }
+      },
+      "required": ["categories", "profiles"],
+      "additionalProperties": false
+    },
+    "categories": {
+      "type": "array",
+      "maxItems": 100,
+      "description": "The largest first.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/category_id"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "about": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          },
+          "pack": {
+            "$ref": "common.schema.json#/$defs/pack_id"
+          },
+          "profiles": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "seconds": {
+            "type": "object",
+            "properties": {
+              "min": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "max": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": ["min", "max"],
+            "additionalProperties": false
+          },
+          "colours": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/colour"
+            },
+            "minItems": 1,
+            "maxItems": 8
+          },
+          "shots": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^screenshots/[A-Za-z0-9._-]+$"
+            },
+            "maxItems": 3,
+            "description": "Files in the pack."
+          }
+        },
+        "required": ["id", "name", "about", "pack", "profiles", "seconds", "colours", "shots"],
+        "additionalProperties": false
+      }
+    },
+    "creators": {
+      "type": "array",
+      "maxItems": 100,
+      "description": "The fastest growing first.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/profile_id"
+          },
+          "platform": {
+            "$ref": "common.schema.json#/$defs/slug"
+          },
+          "handle": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "category": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "common.schema.json#/$defs/category_id"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
+            },
+            "required": ["id", "name"],
+            "additionalProperties": false
+          },
+          "colours": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/colour"
+            },
+            "minItems": 1,
+            "maxItems": 8,
+            "description": "From the main category, for the round picture with initials."
+          },
+          "followers": {
+            "$ref": "common.schema.json#/$defs/followers"
+          },
+          "growth": {
+            "$ref": "common.schema.json#/$defs/growth"
+          },
+          "sample": {
+            "$ref": "common.schema.json#/$defs/invented"
+          }
+        },
+        "required": ["id", "platform", "handle", "name", "category", "colours"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["schema", "release", "counts", "categories", "creators"],
+  "additionalProperties": false
+}

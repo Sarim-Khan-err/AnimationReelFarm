@@ -1,4 +1,4 @@
-// Plays the words in the field in the category's own look. It holds still when asked to, and rests when out of sight.
+// Plays a script in the category's own look. It holds still when asked to, and rests when out of sight.
 import * as reel from '../conductor.js';
 import { $, still } from './page.js';
 
@@ -51,6 +51,7 @@ export async function startPreview({ look }) {
       board = next;
       at = playing ? 0 : Math.min(1.8, board.duration / 2);
       paint();
+      $('.screen').dataset.live = ''; // it fades in over the still picture
     },
   };
 }

@@ -1,0 +1,109 @@
+{
+  "schema": "style/1",
+  "id": "st_g6vou7hegpgoegkjdi25ets3my",
+  "made": {
+    "at": "2026-12-23T10:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["ct_xojtpgs7m32fd4myrdtvawghj4"]
+  },
+  "owner": "ct_xojtpgs7m32fd4myrdtvawghj4",
+  "name": "Pixel game explainer",
+  "recipe": {
+    "pictures": ["drawn"],
+    "renderer": {
+      "id": "pixel",
+      "settings": {},
+      "fit": 1
+    },
+    "voice": "narration",
+    "captions": true,
+    "music": true
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#131630"
+      },
+      {
+        "role": "ink",
+        "value": "#131630"
+      },
+      {
+        "role": "accent",
+        "value": "#B82F46"
+      },
+      {
+        "role": "caption",
+        "value": "#FFF7D9"
+      },
+      {
+        "role": "highlight",
+        "value": "#FFDE65"
+      }
+    ],
+    "font": {
+      "family": "Silkscreen",
+      "feel": "blocky, like an old game"
+    },
+    "light": "Flat. Day and night change the whole palette.",
+    "texture": "Large square pixels and only 24 colours.",
+    "motion": "Movement steps at 12 frames a second, on the pixel grid.",
+    "camera": "Still, from the side, like a platform game. The scene breaks into large pixels before the next one.",
+    "captions": "Capital letters in a pixel font, up to five words at a time, with the spoken word in the highlight colour."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "caption",
+        "size": 70,
+        "weight": 400
+      }
+    ],
+    "layout": [
+      "Stand the character on the brick floor.",
+      "Snap every object to the pixel grid.",
+      "Switch between day and night to mark a change.",
+      "Let the bricks fill the bottom quarter, where apps put their buttons."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 15,
+      "usual": 20,
+      "max": 60
+    },
+    "shot_seconds": 3,
+    "words_per_minute": 150,
+    "hook": "Open with a what-if question.",
+    "beats": [
+      "Ask the what-if question.",
+      "Show the first thing that changes.",
+      "Ask about the bigger effect.",
+      "Bring in what else is at work.",
+      "Answer the question."
+    ],
+    "rules": [
+      "Put one idea in each sentence.",
+      "Name something that can be drawn in every line.",
+      "Check every fact before you write it."
+    ],
+    "avoid": ["Words that need a definition", "Sentences longer than twelve words"],
+    "example": "What if the moon vanished tonight? No more moonlight on the sea. But would the tides disappear too? The sun also pulls on our oceans. Its pull on the tides is weaker than the moon's. So even without the moon, the sea would still rise and fall."
+  },
+  "prompts": {},
+  "assets": []
+}

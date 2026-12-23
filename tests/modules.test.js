@@ -27,7 +27,7 @@ test('the page talks only to the conductor', () => {
   for (const name of fs.readdirSync(ui))
     for (const target of local(path.join(ui, name)))
       assert.ok(target === '../conductor.js' || /^\.\/[\w-]+\.js$/.test(target), `ui/${name} imports ${target}`);
-  for (const start of ['main.js', 'category.js'])
+  for (const start of ['main.js', 'home.js', 'browse.js', 'category.js', 'creator.js'])
     for (const target of local(path.join(root, 'src', start)))
       assert.ok(/^\.\/ui\/[\w-]+\.js$/.test(target), `${start} imports ${target}`);
 });

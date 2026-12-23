@@ -27,7 +27,7 @@ test('a first visit gets several cores after one more load, and a second visit h
   const outside = [];
   context.on('request', (r) => /^https?:/.test(r.url()) && !r.url().startsWith(baseURL) && outside.push(r.url()));
   const loads = await countLoads(page);
-  await page.goto('/');
+  await page.goto('/editor.html');
   await expect.poll(() => isolated(page).catch(() => false)).toBe(true);
   await page.waitForFunction(() => window.ready);
   await page.waitForTimeout(500);
@@ -41,7 +41,7 @@ test('a first visit gets several cores after one more load, and a second visit h
 
   const later = await context.newPage();
   const again = await countLoads(later);
-  await later.goto('/');
+  await later.goto('/editor.html');
   expect(await isolated(later)).toBe(true);
   await later.waitForTimeout(800);
   expect(again).toHaveLength(1);
@@ -49,7 +49,7 @@ test('a first visit gets several cores after one more load, and a second visit h
 
 test('a script that someone has started is never lost', async ({ page }) => {
   const loads = await countLoads(page, { defer: true });
-  await page.goto('/');
+  await page.goto('/editor.html');
   await page.waitForFunction(() => window.ready);
   await page.getByLabel('Your script').fill('My own words.');
   await page.evaluate(() => window.finishProbe());
@@ -60,7 +60,7 @@ test('a script that someone has started is never lost', async ({ page }) => {
 
 test('a computer with a good graphics chip does not need it, so nothing is added', async ({ page }) => {
   const loads = await countLoads(page, { features: ['shader-f16'] });
-  await page.goto('/');
+  await page.goto('/editor.html');
   await page.waitForFunction(() => window.ready);
   await page.waitForTimeout(800);
   expect(loads).toHaveLength(1);

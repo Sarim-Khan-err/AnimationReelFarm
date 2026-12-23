@@ -54,7 +54,7 @@ test('the public site makes, saves and remixes reels without an account or a voi
     navigator.clipboard.writeText = async (text) => (window.copied = text);
   });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(origin);
+  await page.goto(origin + '/editor.html');
   await page.waitForFunction(() => window.ready);
   const button = (name) => page.getByRole('button', { name, exact: true });
   const policy = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');
@@ -105,7 +105,7 @@ test('the public site makes, saves and remixes reels without an account or a voi
   await button('Copy a link to this reel').click();
   await expect(button('Link copied')).toBeVisible();
   const link = await page.evaluate(() => window.copied);
-  expect(link.startsWith(origin + '/#r=')).toBe(true);
+  expect(link.startsWith(origin + '/editor.html#r=')).toBe(true);
   await page.goto('about:blank');
   await page.goto(link);
   await button('Make your own').click();
@@ -149,7 +149,7 @@ test('a free voice loads only on request and reuses its files on the next visit'
   await page.addInitScript(() => Object.defineProperty(navigator, 'gpu', { value: undefined }));
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const visit of [1, 2]) {
-    await page.goto(origin);
+    await page.goto(origin + '/editor.html');
     await page.waitForFunction(() => window.ready);
     await expect(page.locator('#voice')).toHaveValue('');
     await page.locator('#voice').selectOption('builtin/af_bella');

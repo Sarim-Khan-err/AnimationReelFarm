@@ -68,7 +68,7 @@ test.afterEach(() => running.splice(0).forEach(stop));
 async function openLocal(page, box) {
   const helper = createServer({ folder: DIST, voicebox: box?.url ?? 'http://127.0.0.1:9' });
   running.push(helper, ...(box ? [box.server] : []));
-  await page.goto(`http://localhost:${await listen(helper)}/`);
+  await page.goto(`http://localhost:${await listen(helper)}/editor.html`);
   await page.waitForFunction(() => window.ready);
 }
 async function make(page, voice) {
@@ -271,7 +271,7 @@ test('a static copy of the full app works in a subfolder and never asks for the 
     missing.push(url);
     return route.fulfill({ status: 404 });
   });
-  await page.goto(SITE);
+  await page.goto(SITE + 'editor.html');
   await page.waitForFunction(() => window.ready);
   await expect(page.locator('#voice option')).toHaveText([...BUILTIN, 'Use my own audio']);
   await make(page, '');

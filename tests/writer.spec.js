@@ -16,7 +16,7 @@ const script = (page) => page.getByLabel('Your script');
 const answer = (page) => page.getByLabel('Paste the answer here');
 const white = (page) => dialog(page).locator('.mid:not(.quiet):visible');
 
-async function open(page, path = '/') {
+async function open(page, path = '/editor.html') {
   await page.goto(path);
   await page.waitForFunction(() => window.ready);
   await page.locator('#voice').selectOption('');
@@ -259,9 +259,9 @@ test('no answer in 60 seconds, and closing the dialog stops the writing', async 
   await expect(script(page)).toHaveValue(MINE);
 });
 
-for (const folder of ['/', '/AnimationReelFarm/', '/AnimationReelFarm/index.html'])
+for (const folder of ['/editor.html', '/AnimationReelFarm/editor.html'])
   test(`OpenRouter connects and the box is as it was, at ${folder}`, async ({ page, baseURL }) => {
-    if (folder !== '/')
+    if (folder !== '/editor.html')
       await page.route('**/AnimationReelFarm/**', (route) =>
         route.continue({ url: route.request().url().replace('/AnimationReelFarm/', '/') }),
       );
@@ -316,7 +316,7 @@ for (const [what, options, words] of [
     await goToOpenRouter(page);
     await page.getByText('Authorize').click();
     await expect(page.locator('#writersay')).toHaveText(words);
-    expect(page.url()).toBe(`${baseURL}/`);
+    expect(page.url()).toBe(`${baseURL}/editor.html`);
     await expect(script(page)).toHaveValue(MINE);
     await expect(white(page)).toHaveText(['Copy request']);
     await expect(page.getByRole('button', { name: 'Connect OpenRouter (free)' })).toBeVisible();
@@ -334,7 +334,7 @@ test('saying no to OpenRouter, or pressing Back, keeps the words and shows no er
     await expect(white(page)).toHaveText(['Copy request']);
     await expect(page.locator('#writersay')).toHaveText('');
     expect(await page.evaluate(() => sessionStorage.length)).toBe(0);
-    await page.goto('/');
+    await page.goto('/editor.html');
     await page.waitForFunction(() => window.ready);
     await script(page).fill(MINE);
     await press(page, 'Help me write one');
@@ -343,9 +343,9 @@ test('saying no to OpenRouter, or pressing Back, keeps the words and shows no er
 
 test('a link with a foreign code opens the normal box and sends nothing', async ({ page, baseURL }) => {
   const seen = await pretendOpenRouter(page);
-  await page.goto('/?code=foreign&state=x');
+  await page.goto('/editor.html?code=foreign&state=x');
   await page.waitForFunction(() => window.ready);
-  expect(page.url()).toBe(`${baseURL}/`);
+  expect(page.url()).toBe(`${baseURL}/editor.html`);
   await expect(dialog(page)).toBeHidden();
   expect(seen.codes).toEqual([]);
 });
@@ -360,7 +360,7 @@ test.describe('with the helper for several processor cores', () => {
       Object.defineProperty(navigator, 'gpu', { value: { requestAdapter } });
     });
     await pretendOpenRouter(page);
-    await page.goto('/');
+    await page.goto('/editor.html');
     await page.waitForFunction(() => window.ready);
     await press(page, 'Help me write one');
     await goToOpenRouter(page);
@@ -494,7 +494,7 @@ test('an invalid draft cannot break the box on the way back from OpenRouter', as
   await page.addInitScript(() => {
     sessionStorage.setItem('arf-draft', JSON.stringify({ board: {}, look: 'missing', script: 'Hello.' }));
   });
-  await page.goto('/');
+  await page.goto('/editor.html');
   await page.waitForFunction(() => window.ready, null, { timeout: 5000 });
   await expect(page.getByRole('radio', { checked: true })).toHaveCount(1);
   await expect(page.getByRole('button', { name: 'Make my reel' })).toBeVisible();

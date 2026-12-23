@@ -39,6 +39,7 @@ const SIGNS = {
   share: ['M13 4v4c-6.575 1.028 -9.02 6.788 -10 12c-.037 .206 5.384 -5.962 10 -6v4l8 -7l-8 -7'],
   plus: ['M12 5l0 14', 'M5 12l14 0'],
   check: ['M5 12l5 5l10 -10'],
+  bookmark: ['M18 7v14l-6 -4l-6 4v-14a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4'],
 };
 
 export function icon(name) {

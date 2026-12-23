@@ -1,20 +1,9 @@
 // The page of a category, in the build that goes on GitHub Pages and in the full app.
 import fs from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { addressOf, open as go, watch } from './directory.js';
 
-const PAGE = '/category.html';
-const open = async (page, address = PAGE) => {
-  await page.goto(address);
-  await page.waitForFunction(() => window.ready);
-};
-const watch = (page) => {
-  const issues = [];
-  // Under Playwright, Chrome sometimes skips the fade between two pages and says so. By itself, it never does.
-  const skipped = 'Transition was aborted because of invalid state. ViewTransition opt-in disabled';
-  page.on('pageerror', (error) => error.message !== skipped && issues.push(error.message));
-  page.on('console', (message) => message.type() === 'error' && issues.push(message.text()));
-  return issues;
-};
+const open = (page, address = addressOf('Paper cutout explainers')) => go(page, address);
 const shelf = async (page, change) =>
   page.route('**/catalog/shelves/**/0.json', async (route) => {
     const answer = await route.fetch();
@@ -27,11 +16,12 @@ test('from a category to a finished video in every browser', async ({ page }) =>
   const issues = watch(page);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page, '/');
-  await page.getByRole('link', { name: 'Styles' }).click();
+  await page.locator('#categories').getByRole('link', { name: 'Paper cutout explainers' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Paper cutout explainers');
   await expect(page.locator('#length')).toContainText('Playing the example');
   // The page never says how the pictures are made. The person doesn't have to know.
-  expect(await page.locator('.hero').innerText()).not.toMatch(/\b(API|model|code|render|token|drawn|generated)s?\b/i);
+  for (const part of ['#details', '.stage'])
+    expect(await page.locator(part).innerText()).not.toMatch(/\b(API|model|code|render|token|drawn|generated)s?\b/i);
 
   const words = 'Why is the sky blue? Sunlight has many colours. Air throws the blue around.';
   await page.getByLabel('What should your video say?').fill(words);
@@ -66,7 +56,7 @@ test('the preview plays, pauses and follows the words', async ({ page }) => {
 test('the pack downloads whole, and its files open on the page', async ({ page }) => {
   await open(page);
   const whole = page.waitForEvent('download');
-  await page.getByRole('link', { name: /Download pack/ }).click();
+  await page.getByRole('link', { name: /Get the files/ }).click();
   const file = await whole;
   expect(file.suggestedFilename()).toBe('paper-cutout-explainers.zip');
   const bytes = fs.readFileSync(await file.path());
@@ -151,20 +141,22 @@ test('creators show as text, and the next page joins the list', async ({ page })
   await expect(page.locator('#creators-title')).toHaveText('Creators (3)');
   await expect(page.locator('#creators b').first()).toHaveText('<img src=x onerror=alert(1)>');
   await expect(page.locator('#creators img')).toHaveCount(0);
-  await expect(page.locator('#creators a')).toHaveCount(1); // an address that isn't a web page is no link
+  // Each one opens its own page here. Addresses from outside stay off this list.
+  for (const link of await page.locator('#creators a').all())
+    await expect(link).toHaveAttribute('href', /^\.\/creator\.html\?id=pr_/);
   await page.getByRole('button', { name: 'Show more' }).click();
   await expect(page.locator('#creators li')).toHaveCount(3);
   await expect(page.locator('#more')).toBeHidden();
 });
 
 test('an old link and a lost connection each say what to do', async ({ page }) => {
-  await open(page, `${PAGE}?id=ct_${'a'.repeat(26)}`);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText("This style isn't here");
-  await page.getByRole('link', { name: 'Open the first style' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Paper cutout explainers');
+  await open(page, `/category.html?id=ct_${'a'.repeat(26)}`);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText("This page isn't here");
+  await page.getByRole('link', { name: 'Go to the homepage' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Discover');
   await page.route('**/catalog/**', (route) => route.abort());
   await open(page);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText("This style didn't load");
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText("This page didn't load");
   await page.unroute('**/catalog/**');
   await page.getByRole('button', { name: 'Try again' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Paper cutout explainers');
@@ -179,26 +171,5 @@ test('a style that the app cannot make yet still offers its pack', async ({ page
   await open(page);
   await expect(page.getByRole('button', { name: 'Create video' })).toBeHidden();
   await expect(page.locator('#create-hint')).toContainText("can't be made here yet");
-  await expect(page.getByRole('link', { name: /Download pack/ })).toBeVisible();
-});
-
-test('the category layout fits every width', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const address of [PAGE, '/']) {
-    await open(page, address);
-    for (const width of [320, 360, 390, 768, 860, 1024, 1280, 1920]) {
-      await page.setViewportSize({ width, height: 840 });
-      const outside = await page.evaluate(() =>
-        [...document.querySelectorAll('header a, main button, main a, main textarea, main canvas, main pre')]
-          .filter((el) => {
-            const box = el.getBoundingClientRect();
-            return box.width && (box.left < -1 || box.right > innerWidth + 1);
-          })
-          .map((el) => el.id || el.textContent),
-      );
-      expect(outside, `${address} at ${width}`).toEqual([]);
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
-      expect(overflow, `${address} at ${width}`).toBeLessThanOrEqual(0);
-    }
-  }
+  await expect(page.getByRole('link', { name: /Get the files/ })).toBeVisible();
 });

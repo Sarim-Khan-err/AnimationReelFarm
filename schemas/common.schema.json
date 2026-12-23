@@ -167,6 +167,20 @@
     },
     "shape": {
       "enum": ["vertical", "square", "wide"]
+    },
+    "followers": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Only from a source that lets us show it. See basis."
+    },
+    "growth": {
+      "type": "number",
+      "minimum": -1,
+      "description": "How much the views changed in the last 7 days. 0.12 is 12% up. Only from a source that lets us show it."
+    },
+    "invented": {
+      "const": true,
+      "description": "An invented creator that shows how the page looks. It is always marked on the page and never goes into a pack."
     }
   }
 }

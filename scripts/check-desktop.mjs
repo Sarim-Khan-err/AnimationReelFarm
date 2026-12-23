@@ -54,10 +54,14 @@ try {
     assert.equal(response.status, 200, file);
     if (file.endsWith('.mp3')) assert.equal(response.headers.get('content-type'), 'audio/mpeg', file);
     const bytes = Buffer.from(await response.arrayBuffer());
-    assert(bytes.length && bytes.equals(read('dist/' + (file || 'index.html'))), file || 'editor');
+    assert(bytes.length && bytes.equals(read('dist/' + (file || 'index.html'))), file || 'homepage');
     return bytes.toString();
   }
-  const html = await check('');
+  const home = await check('');
+  assert(home.includes('id="find"'), 'search');
+  for (const page of ['browse', 'category', 'creator']) await check(`${page}.html`);
+  await check('catalog/release.json');
+  const html = await check('editor.html');
   const controls = [
     'steps',
     'script',
@@ -74,7 +78,7 @@ try {
   ];
   for (const id of controls) assert(html.includes(`id="${id}"`), id);
   for (const type of ['js', 'css']) {
-    const asset = html.match(new RegExp(`"\\./(assets/index-[\\w-]+\\.${type})"`));
+    const asset = html.match(new RegExp(`"\\./(assets/editor-[\\w-]+\\.${type})"`));
     assert(asset, `Missing ${type} entry`);
     await check(asset[1]);
   }
