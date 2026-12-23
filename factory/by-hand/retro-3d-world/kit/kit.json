@@ -104,7 +104,7 @@
   ],
   "tested": {
     "on": "2026-12-23",
-    "how": "On macOS we rendered both examples to MP4 with sound (28.4 s and 13.8 s, 1080x1920, 30 fps), looked at frames of both, and ran the text check on both: passed. The fog and star rooms and the VHS setting: single frames only. ps1_clip.py: one 3 second clip.",
-    "not": "Nobody ran the spoken voice: the download addresses answer, but we did not download the model. The prompts were not run on an image or video service. Windows and Linux were not tried."
+    "how": "On macOS we rendered both examples to MP4 with sound (28.4 s and 13.8 s, 1080x1920, 30 fps), looked at frames of both, and ran the text check on both: passed. The fog and star rooms and the VHS setting: single frames only. ps1_clip.py: one 3 second clip. The breakfast example once more with the spoken voice, with the model downloaded from scratch.",
+    "not": "Nobody listened to the spoken voice. The prompts were not run on an image or video service. Windows and Linux were not tried."
   }
 }
