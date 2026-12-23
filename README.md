@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/imagine-art/AnimationReelFarm/releases/tag/v0.3.0"><img src="https://img.shields.io/badge/release-v0.3.0-7046db" alt="Release v0.3.0"></a>
+  <a href="https://github.com/imagine-art/AnimationReelFarm/releases/tag/v0.4.0"><img src="https://img.shields.io/badge/release-v0.4.0-7046db" alt="Release v0.4.0"></a>
   <a href="https://github.com/imagine-art/AnimationReelFarm/actions/workflows/test.yml"><img src="https://github.com/imagine-art/AnimationReelFarm/actions/workflows/test.yml/badge.svg?branch=main" alt="CI tests on main"></a>
   <a href="https://github.com/imagine-art/AnimationReelFarm/actions/workflows/release.yml"><img src="https://github.com/imagine-art/AnimationReelFarm/actions/workflows/release.yml/badge.svg?branch=main" alt="Windows, macOS and Linux release checks"></a>
   <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/Node.js-22.12%2B-377a41" alt="Node.js 22.12 or newer"></a>
@@ -78,9 +78,15 @@ You don't choose tools. The style says what its videos need, and the app picks t
 | -------------------------------------------------------------------- | ---------------------------------------------------------------------- |
 | Cartoons, Claymation, Paper cutouts, Pixel art, Stickman, Toy worlds | Animated on your device, free                                          |
 | 3D cartoons, Anime, Cinematic                                        | By ImagineArt, with credits from your account. You see the price first |
-| 3D explainers, Math and data, Motion graphics, Retro 3D              | Not yet. Their pages have the files                                    |
+| 3D explainers, Math and data, Motion graphics, Retro 3D              | With the files on their pages, by you or your AI agent                 |
 
-The guides and most of the creators are samples for now. The animated styles use six simple looks of our own, so they come close to a creator's style but don't match it yet.
+The six animated styles use simple looks of our own in the app, so they come close to a creator's style but don't match it yet. The files on the page of a category go much further.
+
+### Everything to make it yourself
+
+Every category has a working folder. Open it on the page, file by file, or press **Get the files** for the ZIP. In it are the code that draws the style, a recipe with numbers, skills for AI agents and an example that runs. `README.md` has the few commands from there to a finished vertical video.
+
+`kit.json` names every repository, tutorial and paper that a kit builds on, with its licence, and says what was tested and what wasn't. We only copy what a licence allows. Nothing in a kit comes from the creators themselves.
 
 When the video is ready, **Watch** it, **Edit** a picture or turn off the closing credit, and **Export** it. **Voice and music** on the board lets you change the voice, use your own recording or pick other music.
 

@@ -5,10 +5,12 @@ CreativeFarmPedia is a directory of creators, sorted by how their videos are mad
 This page is the plan. These parts exist today:
 
 - the [schemas](../schemas/), their examples and [their tests](../tests/schemas.test.js)
-- [`publish`](../factory/publish/), which writes the catalog, and [six categories](../factory/by-hand/) written by hand, one for each look of the editor
+- [`publish`](../factory/publish/), which writes the catalog, and [13 categories](../factory/by-hand/) written and researched for this project, each with its [kit](../factory/KITS.md)
+- [the creators](../factory/creators.json), real ones that a person picked
 - the site: a homepage with a search, the lists, a page for each category and each creator, and the editor behind **Create video**
+- [the three places to make a video](#on-one-computer): online, on one computer, or both
 
-`measure`, `group`, `describe`, lookup and the three modes are not built yet. Fetching isn't either, so the creators are [invented samples](../factory/samples.json). Every page marks them, `publish` leaves them out of the counts and the packs, and they go away when that file does.
+`measure`, `group`, `describe` and lookup are not built yet. Fetching isn't either, so new creators and their numbers are added by hand.
 
 ## The whole machine
 
