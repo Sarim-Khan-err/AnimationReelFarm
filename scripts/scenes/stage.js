@@ -36,7 +36,7 @@ export function say(
   pen.save();
   pen.textAlign = align;
   pen.textBaseline = 'middle';
-  pen.font = font.replace('$', `${size}px`);
+  pen.font = font.replaceAll('$', `${size}px`);
   pen.lineJoin = 'round';
   lines.forEach((line, i) => {
     const [text, own] = Array.isArray(line) ? line : [line];
