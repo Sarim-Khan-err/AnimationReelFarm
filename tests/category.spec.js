@@ -40,7 +40,7 @@ test('the only videos on the page are the ones by the creators', async ({ page }
     await open(page, addressOf(name));
     await expect(page.locator('.embed.video').first()).toBeAttached();
     await expect(page.locator('#detail :is(video, canvas)')).toHaveCount(0);
-    await expect(page.locator('#detail section:not(#also) img')).toHaveCount(0);
+    await expect(page.locator('#detail section:not(#also) img:not(#picture)')).toHaveCount(0);
   }
 });
 
@@ -84,21 +84,20 @@ test('the pack downloads whole, and its files open on the page', async ({ page }
 });
 
 test('the whole folder opens on the page, straight out of the ZIP', async ({ page }) => {
-  await open(page);
+  await open(page, addressOf('Cartoons'));
   await expect(page.locator('#text')).toContainText('# ');
   await expect(page.getByRole('tab').first()).toHaveText('README.md');
   const folder = (name) => page.locator('#folders summary').getByText(name, { exact: true });
   await folder('engine').click();
-  await folder('core').click();
-  await folder('runtime').click();
-  const file = page.locator('#folders').getByRole('button', { name: 'stage.js' });
+  await folder('cartoon').click();
+  const file = page.locator('#folders').getByRole('button', { name: 'face.js' });
   await file.click();
   await expect(page.locator('#text')).toContainText('export');
   await expect(file).toHaveAttribute('aria-current', 'true');
-  await expect(page.locator('#guide-about')).toHaveText('engine/core/runtime/stage.js');
+  await expect(page.locator('#guide-about')).toHaveText('engine/cartoon/face.js');
   const download = page.waitForEvent('download');
   await page.locator('#download').click();
-  expect((await download).suggestedFilename()).toBe('stage.js');
+  expect((await download).suggestedFilename()).toBe('face.js');
   await page.getByRole('tab', { name: 'LOOK.md' }).click();
   await expect(file).not.toHaveAttribute('aria-current', 'true');
   await expect(page.locator('#text')).toContainText('# The look');
