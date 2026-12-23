@@ -31,7 +31,7 @@
       "draw": [
         {
           "id": "gb",
-          "y": -345,
+          "y": -415,
           "size": 0.72,
           "over": 0.7,
           "sound": "whoosh"
@@ -40,8 +40,8 @@
           "id": "list",
           "shape": "window",
           "title": "Storage",
-          "y": 240,
-          "h": 760,
+          "y": 140,
+          "h": 690,
           "wait": 0.25,
           "over": 0.6,
           "on": 0,
@@ -97,11 +97,11 @@
           "shape": "cursor",
           "from": {
             "x": 620,
-            "y": 820,
+            "y": 750,
             "press": 0
           },
           "x": 250,
-          "y": 520,
+          "y": 390,
           "over": 1.4,
           "sound": false
         }
@@ -122,12 +122,13 @@
           "id": "list",
           "gone": 4,
           "from": {
-            "gone": 3,
+            "gone": 4,
             "on": 4
           },
           "on": 5,
           "wait": 0.45,
-          "over": 0.6
+          "over": 0.6,
+          "less": 1
         },
         {
           "id": "gb",
@@ -148,7 +149,7 @@
       "draw": [
         {
           "id": "gb",
-          "y": -60,
+          "y": -130,
           "size": 1,
           "over": 0.8,
           "sound": "shimmer"

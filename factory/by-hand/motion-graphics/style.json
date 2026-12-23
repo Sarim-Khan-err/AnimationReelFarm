@@ -47,14 +47,14 @@
       }
     ],
     "font": {
-      "family": "Georgia",
+      "family": "Lora",
       "feel": "calm and elegant"
     },
     "light": "A soft glow around the lines.",
     "texture": "Smooth, with a few points of dust in the dark.",
     "motion": "One line draws itself from start to end, and the words arrive with it.",
     "camera": "Still. The shapes do the moving.",
-    "captions": "Two short centred lines, with the second one in gold."
+    "captions": "Two short centred lines near the top, with the key phrase in gold."
   },
   "design": {
     "canvas": {

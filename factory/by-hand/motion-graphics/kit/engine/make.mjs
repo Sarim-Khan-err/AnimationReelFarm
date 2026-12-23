@@ -93,7 +93,7 @@ for (let i = 0; i < 40; i++) {
   const { texts } = await page.evaluate((s) => window.__EXPLAINER_READCHECK__(s), t);
   // Kinetic type is stacked on purpose: its role is "stamp"
   const seen = texts.filter((box) => box.alpha > 0.5 && box.role !== 'stamp');
-  for (const box of seen) if (box.x0 < 40 || box.x1 > 1040 || box.y0 < 100 || box.y1 > 1720) found.add(`${t.toFixed(1)} s: "${box.text}" is too close to the edge`);
+  for (const box of seen) if (box.x0 < 40 || box.x1 > 1040 || box.y0 < 150 || box.y1 > 1560) found.add(`${t.toFixed(1)} s: "${box.text}" is too close to the edge`);
   seen.forEach((a, k) =>
     seen.slice(k + 1).forEach((b) => {
       const w = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0);

@@ -37,7 +37,7 @@ Work in this order. Look at pictures before every long render.
 **glow-lines, shapes:** `fold` (folds, skip, open, heart), `circle` (count, lit, every, mark), `star` (points, skip), `path` (d: an SVG path in a box of 1000 by 1000), `line` (x2, y2), `grid` (count, across), `sparks` (text made of light), `number` (value), `word` (text), `orb` (round, go).
 Colours: `gold`, `white`, `silver`, `teal`, `ink`.
 
-**app-demo, shapes:** `window` (title, rows, on, gone), `code` (lines, mark), `counter` (value, of, before, after, label), `cursor` (press), `screen` (glow, side), `card` (icon, text, note), `button` (text, press).
+**app-demo, shapes:** `window` (title, rows, on, and to take row 4 away: `"from": { "gone": 4 }, "gone": 4, "less": 1`), `code` (lines, mark), `counter` (value, of, before, after, label), `cursor` (press), `screen` (glow, side), `card` (icon, text, note), `button` (text, press).
 
 **phone-3d:** `screens` holds the screens: `{ "picture": "home.png" }` from the project folder (720 by 1520 fits), or `title`, `under`, `rows`, `button`. A scene has `screen`, `done` (rows with a tick), `turn`, `tilt`, `roll`, `near` (12 is close, 18 is far), `up`.
 

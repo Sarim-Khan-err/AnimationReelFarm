@@ -50,7 +50,7 @@ In `glow-lines`, `app-demo` and `phone-3d` there are none. Things keep their `id
 
 - At most 8 words in two lines. A word appears when it is said, in 0.2 seconds.
 - 72 to 80 pixels. Nothing below 26 pixels except a source.
-- Keep 40 pixels free at the sides, 100 at the top and 200 at the bottom. `make.mjs` looks at 40 moments and names every word that touches another word or leaves this frame.
+- Keep 40 pixels free at the sides, 150 at the top and 360 at the bottom, where the apps put their buttons. `make.mjs` looks at 40 moments and names every word that touches another word or leaves this frame.
 
 ## 7. Sound
 

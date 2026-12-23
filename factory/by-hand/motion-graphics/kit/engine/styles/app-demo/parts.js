@@ -66,9 +66,9 @@ function arrive(g, age) {
 const inkOf = (look) => (look.light ? '#17171A' : '#F2F3F5');
 
 export const PARTS = {
-  // A window with rows. on = 3 marks a row, gone = 3 takes one away
+  // A window with rows. on = 3 marks row 3. gone = 4 names the row that leaves, and less goes from 0 to 1 while it leaves
   window: {
-    start: { w: 860, h: 720, title: '', rows: [], on: 0, gone: 0 },
+    start: { w: 860, h: 720, title: '', rows: [], on: 0, gone: 0, less: 0 },
     draw({ g, stage, state, look }) {
       arrive(g, state.age);
       const { w, h } = state;
@@ -87,7 +87,7 @@ export const PARTS = {
       state.rows.forEach((row, i) => {
         const p = outExpo((state.age - 0.18 - i * 0.07) / 0.5);
         if (p <= 0) return;
-        const lost = state.gone > i && state.gone <= i + 1 ? outCubic(state.gone - i) : 0;
+        const lost = state.gone === i + 1 ? outCubic(state.less) : 0;
         const y = top + 88 + 20 + room * (i + 0.5);
         const marked = clamp(1 - Math.abs(state.on - (i + 1)) * 2.2);
         g.save();

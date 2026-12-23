@@ -47,8 +47,8 @@
       }
     ],
     "font": {
-      "family": "Geist",
-      "feel": "plain and exact"
+      "family": "Computer Modern",
+      "feel": "like a printed formula. Space Grotesk for charts"
     },
     "light": "None. The lines glow a little against the dark.",
     "texture": "Clean, with a faint grid behind the drawing.",
