@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Why do clock hands turn this way?</title>
+<body>
+<script type="module">
+import { cut, disc, image, photo, pin, poly, rect, smooth, tape } from '/paper/paper.js';
+import { puppet } from '/paper/puppet.js';
+import { PAPER, loadVoice, put, show, swing, thing } from '/paper/show.js';
+import { clamp, lerp } from '/core/runtime/motion.js';
+
+const voice = await loadVoice(), { when } = voice, TAU = Math.PI * 2;
+const [dialPhoto, clockPhoto, tree, cloud] = await Promise.all([image('pictures/met-8026.jpg'), image('pictures/met-895523.jpg'), thing('tree'), thing('cloud')]);
+
+// ---- sheets and pieces, cut once
+const sheet = (colour, seed, folds = [[[0, 640], [1080, 646]], [[0, 1280], [1080, 1274]], [[540, 0], [544, 1920]]]) => cut(rect(-60, -60, 1200, 2040), { colour, edge: 'smooth', seed, folds });
+const hill = (points, colour, seed) => cut(smooth([...points, [1180, 2000], [-100, 2000]]), { colour, seed, rim: 13 });
+const strip = (w, h, colour, seed, edge = 'scissors') => cut(rect(-w / 2, -h / 2, w, h), { colour, seed, edge });
+const label = (text, seed, size = 54) => cut(rect(-text.length * size * 0.27 - 26, -size * 0.72, text.length * size * 0.54 + 52, size * 1.44), { colour: PAPER.cream, seed, rim: 7, print: (c) => { c.fillStyle = PAPER.black; c.font = `700 ${size}px Gabarito`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, 0, size * 0.04); } });
+const letter = (text, seed, colour = PAPER.red) => cut(disc(0, 0, 44), { colour, seed, rim: 6, print: (c) => { c.fillStyle = PAPER.white; c.font = '800 58px Gabarito'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, 0, 4); } });
+
+// A clock face. mirrored: the numbers run the other way
+const face = (r, mirrored, seed) => cut(disc(0, 0, r), { colour: PAPER.white, edge: 'scissors', seed, print: (c) => {
+  c.fillStyle = c.strokeStyle = PAPER.black; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = `800 ${r * 0.21}px Gabarito`;
+  for (let i = 0; i < 60; i++) { const a = (i / 60) * TAU, big = i % 5 === 0; c.lineWidth = big ? 7 : 3; c.beginPath(); c.moveTo(Math.sin(a) * r * 0.93, -Math.cos(a) * r * 0.93); c.lineTo(Math.sin(a) * r * (big ? 0.85 : 0.89), -Math.cos(a) * r * (big ? 0.85 : 0.89)); c.stroke(); }
+  for (let i = 1; i <= 12; i++) { const a = (i / 12) * TAU * (mirrored ? -1 : 1); c.fillText(i, Math.sin(a) * r * 0.7, -Math.cos(a) * r * 0.7 + r * 0.01); }
+} });
+const hand = (long, w, colour, seed) => cut(poly([[-w, 34], [w, 34], [w * 0.7, -long * 0.8], [0, -long], [-w * 0.7, -long * 0.8]]), { colour, edge: 'scissors', seed });
+const ring = cut(disc(0, 0, 330), { colour: PAPER.brown, seed: 11, rim: 12 }), faceA = face(290, false, 12), faceB = face(290, true, 13), hour = hand(150, 15, PAPER.black, 14), minute = hand(232, 11, PAPER.red, 15);
+function clock(c, x, y, s, turns, back, lift = 2) { c.save(); c.translate(x, y); c.scale(s, s); ring.draw(c, { lift: lift + 1 }); (back ? faceB : faceA).draw(c, { lift: 1 }); hour.draw(c, { turn: (turns / 12 + (back ? -1 : 1) / 6 * 1) * TAU, lift: 1.2 }); minute.draw(c, { turn: turns * TAU, lift: 1.8 }); pin(c, 0, 0, 17); c.restore(); }
+
+// An arrow that bends around the clock
+function bow(r, from, to, w, colour, seed) { // angles from the top, clockwise
+  const p = [], d = Math.sign(to - from), at = (a, k) => [Math.sin(a) * k, -Math.cos(a) * k]; for (let i = 0; i <= 24; i++) p.push(at(from + ((to - from) * i) / 24, r + w)); p.push(at(to, r + w * 2.3), at(to + (d * w * 3.6) / r, r), at(to, r - w * 2.3)); for (let i = 24; i >= 0; i--) p.push(at(from + ((to - from) * i) / 24, r - w)); return cut(poly(p), { colour, seed, edge: 'scissors', rim: 6 });
+}
+const bowRight = bow(392, -0.75, 0.55, 17, PAPER.yellow, 16), bowLeft = bow(392, 0.75, -0.55, 17, PAPER.yellow, 17);
+
+// The sun
+const sunDisc = cut(disc(0, 0, 78), { colour: PAPER.yellow, seed: 21, rim: 9 }), ray = cut(poly([[-15, -92], [15, -92], [0, -142]]), { colour: PAPER.orange, seed: 22, edge: 'scissors' });
+const sun = (c, x, y, s, t) => { c.save(); c.translate(x, y); c.scale(s, s); for (let i = 0; i < 12; i++) ray.draw(c, { turn: (i / 12) * TAU + Math.round(t * 3) * 0.09, lift: 1 }); sunDisc.draw(c, { lift: 2 }); c.restore(); };
+
+// A sundial from above. In the north the hours run clockwise, in the south the other way
+const HOURS = ['VI', 'VIII', 'X', 'XII', 'II', 'IV', 'VI'];
+const plate = (south, seed) => cut(disc(0, 0, 300), { colour: PAPER.cream, seed, rim: 12, print: (c) => {
+  c.strokeStyle = c.fillStyle = PAPER.coffee; c.lineWidth = 4; c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = '800 52px Gabarito'; c.beginPath(); c.arc(0, 0, 190, 0, TAU); c.stroke();
+  for (let i = 0; i <= 12; i++) { const a = Math.PI + (i / 12) * Math.PI * (south ? -1 : 1), k = i % 2 ? 172 : 190; c.lineWidth = i % 2 ? 2.5 : 5; c.beginPath(); c.moveTo(Math.cos(a) * 46, Math.sin(a) * 46); c.lineTo(Math.cos(a) * k, Math.sin(a) * k); c.stroke(); if (i % 2 === 0) c.fillText(HOURS[i / 2], Math.cos(a) * 240, Math.sin(a) * 240 + 2); }
+} });
+const plateN = plate(false, 31), plateS = plate(true, 32), base = cut(disc(0, 0, 344), { colour: PAPER.kraft, seed: 33, rim: 13 }), shadow = cut(poly([[0, -20], [0, 20], [206, 9], [206, -9]]), { colour: PAPER.graphite, edge: 'scissors', rim: 0, seed: 34 }), gnomon = cut(poly([[-18, 26], [18, 26], [0, -128]]), { colour: PAPER.ochre, edge: 'scissors', seed: 35 });
+const DIAL = [540, 1000];
+function sundial(c, a, south) { c.save(); c.translate(...DIAL); base.draw(c, { lift: 3 }); (south ? plateS : plateN).draw(c, { lift: 1 }); shadow.draw(c, { turn: a + Math.PI, lift: 0, alpha: 0.82 }); gnomon.draw(c, { turn: south ? Math.PI : 0, lift: 2 }); pin(c, 0, 0, 13); c.restore(); }
+
+// The two pictures from the museum, as printed dots
+const card = cut(rect(-235, -235, 470, 470), { colour: PAPER.white, seed: 41, rim: 9, print: (c) => c.drawImage(photo(dialPhoto, 430, 430), -215, -215, 430, 430) });
+const OUTLINE = [[122, 33], [129, 50], [127, 68], [142, 78], [159, 95], [167, 113], [174, 118], [176, 158], [182, 166], [180, 186], [184, 218], [181, 262], [177, 284], [182, 292], [175, 303], [162, 303], [159, 287], [86, 287], [81, 303], [67, 303], [61, 292], [68, 280], [64, 262], [60, 220], [62, 188], [64, 165], [67, 118], [76, 112], [84, 95], [101, 78], [116, 68], [115, 50]].map(([x, y]) => [(x - 122) * 2.25, (y - 303) * 2.25]);
+const oldClock = cut(poly(OUTLINE), { colour: '#e2c98c', seed: 42, rim: 9, edge: 'scissors', print: (c) => c.drawImage(photo(clockPhoto, 461 * 1.191, 624 * 1.191, { ink: '#33211c', paper: '#f0d58e', contrast: 1.35, light: 1.2 }), -122 * 2.25, -303 * 2.25, 461 * 1.191, 624 * 1.191) });
+
+const S = { teal: sheet(PAPER.teal, 1), floor: hill([[-100, 1500], [300, 1484], [760, 1502], [1180, 1488]], PAPER.kraft, 2), sky: sheet(PAPER.sky, 3), far: hill([[-100, 1240], [180, 1130], [460, 1230], [760, 1090], [1180, 1230]], '#d9a867', 4), mid: hill([[-100, 1390], [240, 1310], [620, 1380], [1180, 1300]], PAPER.ochre, 5), near: hill([[-100, 1530], [400, 1480], [800, 1520], [1180, 1470]], PAPER.kraft, 6), night: sheet(PAPER.navy, 7), dusk: sheet(PAPER.purple, 8), brick: sheet(PAPER.brick, 9), table: cut(rect(-60, 0, 1200, 700), { colour: PAPER.brown, seed: 10, rim: 14, print: (c) => { c.strokeStyle = '#1c102030'; c.lineWidth = 6; for (const y of [70, 190, 330]) { c.beginPath(); c.moveTo(-60, y); c.quadraticCurveTo(540, y + 14, 1140, y - 4); c.stroke(); } } }) };
+const post = cut(poly([[-17, 0], [-11, -330], [0, -352], [11, -330], [17, 0]]), { colour: PAPER.coffee, edge: 'scissors', seed: 51 }), onGround = cut(poly([[0, -15], [0, 15], [330, 7], [330, -7]]), { colour: PAPER.coffee, edge: 'scissors', rim: 0, seed: 52 });
+const L = { about: label('sundial, about 1800', 61, 46), made: label('clock, about 1700', 62, 46), N: letter('N', 63), E: letter('E', 64, PAPER.teal), W: letter('W', 65, PAPER.teal), S: letter('S', 66) };
+const stringPaper = cut(poly([[0, -8], [0, 8], [240, 8], [240, 26], [290, 0], [240, -26], [240, -8]]), { colour: PAPER.yellow, edge: 'scissors', seed: 67 });
+
+// ---- the cast
+const t2 = when('before') - 0.2, t3 = when('north') - 0.2, t4 = when('copy') - 0.2, t5 = when('south') - 0.2, t6 = when('end') - 0.2, other = when('ask', 'not');
+const NORA = { skin: '#c48e64', hair: '#2c2026', style: 'long', top: PAPER.orange, legs: PAPER.navy, shoes: PAPER.coffee, scale: 1.12, seed: 1, print: (c) => { c.fillStyle = PAPER.yellow; for (const y of [40, 96, 152]) c.fillRect(-90, y, 180, 20); } };
+const nora1 = puppet(NORA, [{ t: 0, x: 235, pose: 'stand', feel: 'doubt', look: [0.9, -0.2] }, { t: when('ask', 'hands'), pose: 'point', feel: 'happy' }, { t: other, pose: 'shrug', feel: 'doubt', look: [0.2, -0.3] }]);
+const elder = puppet({ skin: '#8e5f43', beard: PAPER.silver, hair: PAPER.silver, style: null, hat: 'turban', hatColour: PAPER.cream, top: PAPER.moss, robe: PAPER.moss, shoes: PAPER.coffee, scale: 1.05, seed: 2 }, [{ t: t2, x: -120 }, { t: t2 + 0.1, walk: 215, for: 1.1 }, { t: t2 + 1.2, pose: 'think', look: [0.9, 0.7], feel: 'calm' }, { t: when('before', 'shadow'), pose: 'point', feel: 'happy', look: [1, 0.3] }]);
+const maker = puppet({ skin: '#e3b48d', beard: '#7b5337', hair: '#7b5337', style: 'short', hat: 'cap', hatColour: PAPER.red, top: PAPER.sand, sleeve: PAPER.white, scale: 1.15, seed: 3, print: (c) => { c.fillStyle = PAPER.coffee; c.fillRect(-46, 44, 92, 170); c.fillRect(-40, -30, 12, 80); c.fillRect(28, -30, 12, 80); } }, [{ t: t4, x: 400, pose: 'think', look: [-0.9, -0.7], feel: 'doubt' }, { t: when('copy', 'makers'), pose: { near: [168, 6], far: [-40, 150], head: 0.03, lean: 0.03 }, look: [0.9, 0.1], feel: 'happy' }]);
+const nora6 = puppet(NORA, [{ t: t6, x: 235, pose: 'stand', feel: 'calm', look: [0.9, -0.2] }, { t: when('end', 'yours'), pose: 'scared', feel: 'shocked', look: [0.9, -0.2] }, { t: when('end', 'end') + 0.35, look: [0, 0], pose: 'shrug', feel: 'doubt' }]);
+
+show({
+  title: 'Why do clock hands turn this way?', voice, look: { y: 320, size: 82, most: 4 },
+  sounds: [
+    { t: 0.1, paper: 'drop', gain: 0.5 }, { t: when('ask', 'this'), paper: 'pop', gain: 0.5 }, { t: other, paper: 'strip', gain: 0.5 }, { t: t2 + 0.2, paper: 'hop', gain: 0.5 }, { t: t2 + 0.6, paper: 'hop', gain: 0.5 }, { t: when('before', 'time'), paper: 'drop', gain: 0.6 },
+    { t: when('north', 'sun'), paper: 'slide', gain: 0.4 }, { t: when('turn', 'turns'), paper: 'pop', gain: 0.5 }, { t: t4 + 0.4, paper: 'drop', gain: 0.6 }, { t: when('copy', 'copied'), paper: 'pop', gain: 0.5 }, { t: when('south', 'shadow'), paper: 'slide', gain: 0.4 }, { t: when('end', 'yours'), paper: 'strip', gain: 0.5 },
+  ],
+  scenes: [
+    { at: 0, draw(c, t) {
+        S.teal.draw(c, { lift: 0 }); S.floor.draw(c, { lift: 2 });
+        const k = t < other ? t * 0.42 : other * 0.42 - (t - other) * 0.62; clock(c, 700, 960, 0.98, k, false);
+        const a = put(t, when('ask', 'this')), b = put(t, when('ask', 'other')); if (a.on && t < other) bowRight.draw(c, { x: 700, y: 960, lift: a.lift, scale: a.scale }); if (b.on) bowLeft.draw(c, { x: 700, y: 960, lift: b.lift, scale: b.scale });
+        nora1.draw(c, t, voice, 1590);
+      } },
+    { at: t2, draw(c, t) {
+        const d = t - t2; S.sky.draw(c, { lift: 0 }); sun(c, 905, 580 + d * 4, 0.86, t); cloud.draw(c, { x: 200 + d * 14, y: 600, size: 270, lift: 2 }); S.far.draw(c, { lift: 2 }); S.mid.draw(c, { lift: 2 }); tree.draw(c, { x: 965, y: 1230, size: 300 }); S.near.draw(c, { lift: 3 });
+        onGround.draw(c, { x: 560, y: 1590, turn: Math.PI - 0.32 + d * 0.05, lift: 0, alpha: 0.7 }); post.draw(c, { x: 560, y: 1596, lift: 2 }); elder.draw(c, t, voice, 1640);
+        const p = put(t, when('before', 'read')); if (p.on) { c.save(); c.translate(755, 945); c.rotate(0.05 + p.turn); c.scale(p.scale, p.scale); card.draw(c, { lift: p.lift + 0.4 }); if (p.k >= 1) { tape(c, -170, -232, 130, -0.5); tape(c, 180, -228, 130, 0.45); } c.restore(); }
+        const q = put(t, when('before', 'time')); if (q.on) L.about.draw(c, { x: 756, y: 1206, turn: -0.03, scale: q.scale, lift: q.lift });
+      } },
+    { at: t3, draw(c, t) { // north: the sun is in the south, at the bottom
+        S.night.draw(c, { lift: 0 }); const k = clamp((t - when('north', 'sun')) / (when('turn', 'end') + 0.2 - when('north', 'sun')), 0, 1), a = lerp(0.12, Math.PI - 0.12, k);
+        sundial(c, a, false); L.N.draw(c, { x: 540, y: 678, lift: 2 }); L.E.draw(c, { x: 862, y: 1000, lift: 2 }); L.W.draw(c, { x: 218, y: 1000, lift: 2 });
+        const p = put(t, when('turn', 'turns')); if (p.on) bowRight.draw(c, { ...{ x: DIAL[0], y: DIAL[1] }, turn: 0.72, scale: p.scale * 1.08, lift: p.lift });
+        sun(c, DIAL[0] + Math.cos(a) * 450, DIAL[1] + Math.sin(a) * 456, 0.58, t);
+      } },
+    { at: t4, draw(c, t) {
+        S.brick.draw(c, { lift: 0 }); c.save(); c.translate(245, 700); c.rotate(-0.05 + swing(t, t4 + 0.2, 0.06, 6)); c.scale(0.8, 0.8); card.draw(c, { lift: 2 }); pin(c, 0, -212, 15); c.restore();
+        maker.draw(c, t, voice, 1640); S.table.draw(c, { y: 1400, lift: 3 });
+        const p = put(t, t4 + 0.4); if (p.on) { oldClock.draw(c, { x: 800, y: 1440, scale: p.scale * 1.08, lift: p.lift }); } const q = put(t, t4 + 0.8); if (q.on) L.made.draw(c, { x: 790, y: 1500, turn: 0.03, scale: q.scale, lift: q.lift });
+        const s = put(t, when('copy', 'copied')); if (s.on) stringPaper.draw(c, { x: 440, y: 650, turn: 0.2, scale: s.scale, lift: s.lift });
+      } },
+    { at: t5, draw(c, t) { // south: the sun is in the north, at the top
+        S.dusk.draw(c, { lift: 0 }); const k = clamp((t - when('south', 'equator')) / (when('south', 'end') + 0.2 - when('south', 'equator')), 0, 1), a = lerp(-0.12, -Math.PI + 0.12, k);
+        sundial(c, a, true); L.S.draw(c, { x: 540, y: 1322, lift: 2 }); L.E.draw(c, { x: 862, y: 1000, lift: 2 }); L.W.draw(c, { x: 218, y: 1000, lift: 2 });
+        const p = put(t, when('south', 'turns')); if (p.on) bowLeft.draw(c, { x: DIAL[0], y: DIAL[1], turn: Math.PI + 0.72, scale: p.scale * 1.08, lift: p.lift });
+        sun(c, DIAL[0] + Math.cos(a) * 450, DIAL[1] + Math.sin(a) * 440, 0.58, t);
+      } },
+    { at: t6, draw(c, t) {
+        S.teal.draw(c, { lift: 0 }); S.floor.draw(c, { lift: 2 }); const at = when('end', 'yours'), back = t >= at - 0.1; clock(c, 700, 960, 0.98, back ? -(t - at) * 0.6 : (t - at) * 0.4, back);
+        const p = put(t, when('end', 'backwards')); if (p.on) bowLeft.draw(c, { x: 700, y: 960, scale: p.scale, lift: p.lift }); nora6.draw(c, t, voice, 1590);
+      } },
+  ],
+});
+</script>
+</body>
+</html>

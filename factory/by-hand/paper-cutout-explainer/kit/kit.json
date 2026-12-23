@@ -1,0 +1,31 @@
+{
+  "schema": "kit/1",
+  "about": "Torn paper with a white core, real shadows, puppets on brass pins and free museum pictures, at 12 poses a second. From a script to a finished vertical video with voice, captions and paper sounds.",
+  "shared": ["explainer-engine"],
+  "needs": ["Node.js 22", "Python 3.10 or newer with numpy, scipy and pillow", "ffmpeg", "Google Chrome", "94 MB for the voice model, downloaded once when you change the script"],
+  "tools": [
+    { "name": "explainer-video", "url": "https://github.com/doorlessai/explainer-video", "licence": "MIT", "use": "The shared engine: the stage, the renderer, the check for readable text and the music.", "commit": "54a75ec737d3f184998b5efeff1e823d6253c048" },
+    { "name": "collage-motion", "url": "https://github.com/eydrenn/collage-motion", "licence": "MIT", "use": "41 paper objects, 27 paper colours and 7 paper sounds. The kit cuts the objects with its own edges and shadows.", "commit": "4f55b2297d34e6ec2acc8744e2f0be4116259ef3", "copied": "engine/third_party/collage-motion" },
+    { "name": "HeadTTS", "url": "https://github.com/met4citizen/HeadTTS", "licence": "MIT", "use": "Speaks the script on your computer and gives the time of every word and every mouth shape." },
+    { "name": "Kokoro-82M", "url": "https://huggingface.co/hexgrad/Kokoro-82M", "licence": "Apache-2.0", "use": "The voice model behind HeadTTS. English only in this kit." },
+    { "name": "The Met Collection API", "url": "https://metmuseum.github.io/", "licence": "CC0-1.0", "use": "Old pictures without a key. The kit takes only works that the museum marks as public domain." },
+    { "name": "Cleveland Museum of Art Open Access", "url": "https://openaccess-api.clevelandart.org/", "licence": "CC0-1.0", "use": "The second museum of the picture finder, also without a key. The kit takes only works marked CC0." },
+    { "name": "Gabarito", "url": "https://github.com/naipefoundry/gabarito", "licence": "OFL-1.1", "use": "The letters of the captions and labels. It is in engine/fonts with its licence." }
+  ],
+  "sources": [
+    { "title": "Collage animation in After Effects", "url": "https://photography.tutsplus.com/articles/collage-animation-in-after-effects--cms-93666", "by": "Tom Graham, Envato Tuts+", "kind": "tutorial", "teaches": "12 poses a second, rough edges, and a shadow that gets wider when a piece is lifted." },
+    { "title": "Terry Gilliam reveals the secrets of Monty Python animations", "url": "https://www.openculture.com/2014/07/terry-gilliam-reveals-the-secrets-of-monty-python-animations.html", "by": "Open Culture", "kind": "post", "teaches": "What cut paper can and can't do: quick and sudden moves work, graceful ones hardly do. Write the scenes for that." },
+    { "title": "Paper rip transition", "url": "https://www.nobledesktop.com/learn/after-effects/paper-rip-transition", "by": "Noble Desktop", "kind": "tutorial", "teaches": "A tear is two halves that turn a few degrees and then leave, with a second, slightly different edge as the white core." },
+    { "title": "collage-motion", "url": "https://github.com/eydrenn/collage-motion", "by": "eydrenn", "kind": "repo", "teaches": "How shadows of three heights, a rough cut and a set of fitting paper colours make flat shapes look like paper." },
+    { "title": "vox-director", "url": "https://github.com/Alisa0808/vox-director", "by": "Alisa0808", "kind": "repo", "teaches": "The rhythm of collage explainers: a new picture every few seconds, and pieces that go a little too far and settle." },
+    { "title": "paper-cutout-layered-animation-skill", "url": "https://github.com/majiabin2020/paper-cutout-layered-animation-skill", "by": "majiabin2020", "kind": "repo", "teaches": "How to plan a picture in layers before moving it, and that white rims must not have the same width everywhere." },
+    { "title": "Free to Use and Reuse: making public domain and rights-clear content easier to find", "url": "https://blogs.loc.gov/loc/2018/02/free-to-use-and-reuse-making-public-domain-and-rights-clear-content-easier-to-find/", "by": "Library of Congress", "kind": "post", "teaches": "What the Library means by free to use, and why you still read the rights statement of each collection." },
+    { "title": "Why clocks are designed to rotate the way they do", "url": "https://www.irishtimes.com/news/why-clocks-are-designed-to-rotate-the-way-they-do-1.334397", "by": "The Irish Times", "kind": "post", "teaches": "The facts in the example: the shadow on a northern sundial, the first clocks, and the other direction in the south." },
+    { "title": "Tanzil text licence", "url": "https://tanzil.net/docs/Text_License", "by": "Tanzil", "kind": "docs", "teaches": "The Quran text may be copied letter by letter with a credit and a link. It may not be changed." }
+  ],
+  "tested": {
+    "on": "2026-12-23",
+    "how": "On a Mac with Apple silicon: made the voice, the sound and the picture of examples/clockwise (27 s, about 40 s to render) and the two looks, looked at 30 frames, and the check for readable text passed. Looked at all 41 objects, 12 poses and 8 feelings. The picture finder listed and saved pictures from both museums.",
+    "not": "Windows and Linux. A recording of a real person with this kit. The other archives in the recipe. The two other skills in part 11 of the recipe, which we only read."
+  }
+}

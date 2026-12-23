@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Two more looks</title>
+<body>
+<script type="module">
+// Not a video to post: two more looks of this category, three seconds each. Copy the one that you need.
+import { ExplainerStage } from '/core/runtime/stage.js';
+import { createRng } from '/core/runtime/motion.js';
+import { cut, disc, image, photo, pin, poly, rect, smooth, tape } from '/paper/paper.js';
+import { PAPER, loadFont, put, thing } from '/paper/show.js';
+
+await loadFont(); const LONG = 3, old = await image('pictures/met-895523.jpg'), tree = await thing('tree');
+const stage = new ExplainerStage({ id: 'looks', title: 'Two more looks', aspect: '9:16', duration: LONG * 2, fps: 30, events: [], bgm: 'none' });
+const sheet = (colour, seed, folds = []) => cut(rect(-60, -60, 1200, 2040), { colour, edge: 'smooth', seed, folds });
+const say = (text, x, y, o) => stage.drawText(text, x, y, { size: 78, weight: 700, family: 'Gabarito', align: 'center', baseline: 'middle', color: PAPER.white, ...o });
+
+// 1. Calm: a city in layers, one colour in five tones, lamps in the windows, no people and no faces. For quiet and religious texts
+const city = (base, low, high, colour, seed, lamps) => { const rng = createRng(seed), p = [[-100, 2000], [-100, base]], lit = []; for (let x = -100; x < 1180;) { const w = 80 + rng() * 110, h = low + rng() * (high - low); p.push([x, base - h], [x + w, base - h]); if (lamps) for (let y = base - h + 40; y < base + 260; y += 74) for (let k = x + 22; k < x + w - 26; k += 46) if (rng() < 0.3) lit.push([k, y]); x += w; } p.push([1180, 2000]); return cut(poly(p), { colour, seed, edge: 'scissors', rim: 5, print: (c) => { for (const [x, y] of lit) { c.fillStyle = '#f0c866'; c.fillRect(x, y, 20, 32); } } }); };
+const night = sheet('#33466b', 1), moon = cut(disc(0, 0, 84), { colour: PAPER.white, seed: 2, rim: 8 }), layers = [city(1180, 60, 330, '#4b6187', 3), city(1330, 80, 330, '#3b4f77', 4, true), city(1520, 60, 300, '#26365a', 5, true)], dome = cut(smooth([[-150, 0], [-140, -90], [-60, -170], [0, -240], [60, -170], [140, -90], [150, 0]]), { colour: '#5b7299', seed: 6, rim: 6 }), haze = cut(smooth([[-100, 40], [240, 0], [640, 60], [1180, 20], [1180, 160], [-100, 150]]), { colour: '#7f93b4', seed: 7, rim: 8 });
+
+// 2. A map: old paper, a road that grows, a photo with tape, labels
+const page = sheet('#e6dcc3', 11, [[[0, 640], [1080, 640]], [[0, 1280], [1080, 1280]], [[540, 0], [540, 1920]]]), land = cut(smooth([[60, 860], [300, 800], [620, 850], [1010, 800], [1030, 1180], [980, 1540], [560, 1500], [90, 1550], [40, 1200]]), { colour: '#a9b98a', seed: 12, rim: 12 });
+const print = cut(rect(-220, -170, 440, 340), { colour: PAPER.white, seed: 13, rim: 8, print: (c) => c.drawImage(photo(old, 400, 300, { focus: [0.5, 0.62] }), -200, -150, 400, 300) }), sign = cut(rect(-150, -48, 300, 96), { colour: PAPER.moss, seed: 14, rim: 6 });
+const ROAD = [[190, 1450], [330, 1370], [300, 1240], [470, 1180], [640, 1230], [760, 1110], [720, 980], [860, 900]];
+
+stage.start((real) => {
+  const c = stage.ctx, t = Math.floor(real * 12 + 1e-6) / 12, d = t % LONG;
+  if (t < LONG) {
+    night.draw(c, { lift: 0 }); moon.draw(c, { x: 830, y: 640 - d * 5, lift: 2 }); layers[0].draw(c, { x: d * 2, lift: 1 }); dome.draw(c, { x: 330 + d * 3, y: 1130, lift: 2 }); haze.draw(c, { x: -d * 9, y: 1090, lift: 1, alpha: 0.9 }); layers[1].draw(c, { x: d * 5, lift: 2 }); layers[2].draw(c, { x: d * 9, lift: 3 });
+    say('Everybody sleeps.', 540, 320); if (d > 1) say('The city keeps its lamps on.', 540, 420, { size: 60, color: '#f0c866' });
+  } else {
+    page.draw(c, { lift: 0 }); land.draw(c, { lift: 1 }); for (const [x, y, s] of [[180, 1010, 170], [480, 960, 140], [900, 1300, 180], [620, 1420, 150], [420, 1450, 120]]) tree.draw(c, { x, y, size: s, lift: 1 });
+    const long = Math.min(1, d / 1.6) * (ROAD.length - 1); c.save(); c.lineCap = c.lineJoin = 'round'; for (const [w, col, off] of [[34, '#fbf7ec', 0], [22, PAPER.red, 0]]) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(...ROAD[0]); for (let i = 1; i <= Math.ceil(long); i++) { const k = Math.min(1, long - i + 1), a = ROAD[i - 1], b = ROAD[i]; c.lineTo(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k); } c.stroke(); } c.restore();
+    pin(c, ...ROAD[0], 20); const p = put(t, LONG + 0.2); c.save(); c.translate(560, 610); c.rotate(-0.04 + p.turn); c.scale(p.scale, p.scale); print.draw(c, { lift: p.lift }); tape(c, -190, -168, 120, -0.6); tape(c, 190, -164, 120, 0.6); c.restore();
+    const s = put(t, LONG + 1.6); if (s.on) { pin(c, ...ROAD[7], 20); sign.draw(c, { x: 850, y: 990, scale: s.scale, lift: s.lift }); say('the tower', 850, 992, { size: 58 }); } say('The road to the old clock', 540, 320, { color: PAPER.coffee, size: 80 });
+  }
+});
+</script>
+</body>
+</html>
