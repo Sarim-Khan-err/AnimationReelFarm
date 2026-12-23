@@ -1,7 +1,7 @@
 // Whose style to copy: a list of the categories and creators, with a search. The homepage has it in a window, and the
 // board has it open. An item is { kind: 'category' or 'creator', id, name, about, look, category, creator }.
 import * as reel from '../conductor.js';
-import { profileFrame } from './embeds.js';
+import { face, profileFrame } from './embeds.js';
 import { element, icon } from './page.js';
 import { addressOf, count, thumb } from './tiles.js';
 
@@ -56,23 +56,26 @@ export function startPicker({ box, choose, real = false }) {
       creator,
     };
   }
-  const face = ({ name, about, category }) => {
+  // The frame of a creator already shows their picture.
+  const pictureOf = ({ creator, category }) => (creator ? (real ? [] : [face(creator)]) : [thumb(category ?? {})]);
+  const inside = (item) => {
+    const { name, about } = item;
     const words = element('span', { className: 'who' }, element('b', { dir: 'auto' }, name));
     if (about) words.append(element('small', {}, about));
-    return [thumb(category ?? {}), words];
+    return [...pictureOf(item), words];
   };
   // On the board there is room for the creators as the platform shows them.
   const withProfile = (item, way) =>
     real && item.creator ? element('div', { className: 'real' }, profileFrame(item.creator), way) : way;
   function option(item) {
-    const button = element('button', { tabIndex: -1, onclick: () => choose(item) }, ...face(item));
+    const button = element('button', { tabIndex: -1, onclick: () => choose(item) }, ...inside(item));
     button.setAttribute('role', 'option');
     entries.push({ item, button, shell: withProfile(item, button) });
     return entries.at(-1).shell;
   }
   // A style that can't be made here yet leads to its own page, where its files are.
   function page(item) {
-    const link = element('a', { href: addressOf(item) }, ...face(item), icon('next'));
+    const link = element('a', { href: addressOf(item) }, ...inside(item), icon('next'));
     entries.push({ item, shell: withProfile(item, link) });
     return entries.at(-1).shell;
   }

@@ -240,6 +240,10 @@ summary:hover {
   height: 44px;
   border-radius: 12px;
 }
+#chosen .face {
+  --face: 44px;
+  display: none; /* the profile under it already shows the picture */
+}
 #chosen .who b {
   font-size: 16px;
   font-weight: 600;
@@ -325,11 +329,6 @@ summary:hover {
 #board > #picker .real:has(:focus-visible)::after {
   box-shadow: inset 0 0 0 2px var(--link);
 }
-#board > #picker .real .thumb {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-}
 
 /* ---------- the dialogs ---------- */
 #writer blockquote {
@@ -381,6 +380,9 @@ dialog details {
   /* The words come next on a phone, so whoever is copied takes one line. */
   #chosen > :is(.embed, .thumb, .of-category) {
     display: none;
+  }
+  #chosen .face {
+    display: grid;
   }
   .go {
     grid-template-columns: minmax(0, 1fr);

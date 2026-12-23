@@ -1,6 +1,7 @@
 // The box at the top of the homepage. Somebody chooses a category or a creator, writes what the video says if they
 // already know it, and goes on to the board.
 import * as reel from '../conductor.js';
+import { face } from './embeds.js';
 import { $, icon } from './page.js';
 import { startPicker } from './picker.js';
 import { boardOf, thumb } from './tiles.js';
@@ -18,7 +19,7 @@ export function startComposer({ categories, creators }) {
       chosen = item;
       picker.mark(item);
       need.hidden = true;
-      pick.replaceChildren(thumb(item.category), item.name, icon('open'));
+      pick.replaceChildren(item.creator ? face(item.creator) : thumb(item.category), item.name, icon('open'));
       pick.setAttribute('aria-label', `Copying ${item.name}`);
       panel.hidePopover();
       (field.value.trim() ? button : field).focus();

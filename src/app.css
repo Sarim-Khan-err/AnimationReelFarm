@@ -433,11 +433,14 @@
   letter-spacing: 0.02em;
   transition: background-color 0.2s;
 }
-#pick:has(.thumb) {
+#pick:has(.thumb, .face) {
   padding-left: 6px;
 }
 #pick:hover {
   background: var(--quiet);
+}
+#pick .face {
+  --face: 28px;
 }
 #pick .thumb {
   width: 28px;

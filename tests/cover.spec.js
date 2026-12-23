@@ -4,7 +4,7 @@ import { board, choose, test, useVoice } from './directory.js';
 
 async function openExport(page) {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(board());
+  await page.goto(board('Paper')); // every browser can draw it
   await page.waitForFunction(() => window.ready);
   await useVoice(page, '');
   await page.locator('#script').fill('Coffee wakes you up. The cat stays asleep.');

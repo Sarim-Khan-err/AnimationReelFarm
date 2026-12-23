@@ -6,7 +6,7 @@ import { board, choose, copies, idea, openOptions, test, useVoice } from './dire
 const SHORT = 'Coffee has a fake key. It jams the lock.';
 const NO_SAVE = 'This browser cannot save video. Open this page in Chrome, Edge or Safari 26.';
 const button = (page, name) => page.getByRole('button', { name, exact: true });
-async function open(page, { script = SHORT, look = 'Stickman', address = board() } = {}) {
+async function open(page, { script = SHORT, look = 'Stickman', address = board('Paper') } = {}) {
   await page.goto(address);
   await page.waitForFunction(() => window.ready);
   await useVoice(page, '');

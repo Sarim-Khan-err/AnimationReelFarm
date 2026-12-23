@@ -1,5 +1,6 @@
 // The search at the top of every page. Results open under it while you type. The arrow keys move through them.
 import * as reel from '../conductor.js';
+import { face } from './embeds.js';
 import { $, element, icon } from './page.js';
 import { addressOf, count, thumb } from './tiles.js';
 
@@ -50,7 +51,7 @@ export function startSearch({ front, words: before }) {
     href: addressOf({ kind: 'creator', id: creator.id }),
     name: creator.name,
     about: `@${creator.handle} \u00b7 ${creator.category.name}`,
-    picture: element('span', { className: 'sign' }, icon('person')),
+    picture: face(creator),
   });
   const every = (words) => ({
     href: allOf(words),

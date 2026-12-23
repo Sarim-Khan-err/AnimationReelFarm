@@ -92,3 +92,31 @@ test('layout: the window fits every screen', async ({ page }) => {
     expect(over, `sideways at ${width}`).toBeLessThanOrEqual(0);
   }
 });
+
+// ---------- the picture beside a name ----------
+const instagramOf = (handle) => `https://www.instagram.com/${handle}/embed/`;
+
+test('a creator in a list has their own profile picture, and never a picture of ours', async ({ page }) => {
+  await open(page, '/');
+  await page.locator('#pick').click();
+  const row = page.getByRole('option', { name: 'Clayrified' });
+  await expect(row.locator('.face iframe')).toHaveAttribute('src', instagramOf('clayrified_'));
+  await expect(page.getByRole('group', { name: 'Creators' }).locator('.thumb')).toHaveCount(0);
+  await row.click();
+  await expect(page.locator('#pick .face iframe')).toHaveAttribute('src', instagramOf('clayrified_'));
+  await expect(page.locator('#pick .thumb')).toHaveCount(0);
+
+  await page.getByRole('combobox').fill('clayrified');
+  const found = page.locator('#found').getByRole('option', { name: 'Clayrified' });
+  await expect(found.locator('.face iframe')).toHaveAttribute('src', instagramOf('clayrified_'));
+});
+
+test('on the board a creator is shown by their profile alone', async ({ page }) => {
+  await open(page, '/editor.html');
+  const cards = page.locator('#picker .real');
+  await expect(cards.first().locator('iframe')).toHaveAttribute('src', /^https:\/\/www\.instagram\.com\//);
+  await expect(cards.locator('.thumb')).toHaveCount(0);
+  await cards.filter({ hasText: 'Clayrified' }).getByRole('option').click();
+  await copies(page, 'Clayrified');
+  await expect(page.locator('#chosen .thumb')).toHaveCount(0);
+});

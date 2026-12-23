@@ -2,7 +2,7 @@
 // or a creator. The address of the page always names the choice, so loading it again or sending it on keeps it.
 import * as reel from '../conductor.js';
 import { LOOKS } from './box.js';
-import { profileFrame, profileUrl } from './embeds.js';
+import { face, profileFrame, profileUrl } from './embeds.js';
 import { $, element, icon } from './page.js';
 import { startPicker } from './picker.js';
 import { platformName, thumb } from './tiles.js';
@@ -62,7 +62,13 @@ export function startSource({ box, front, onStyle }) {
     const words = element('span', { className: 'who' }, element('b', { dir: 'auto' }, item.name));
     if (item.about) words.append(element('small', {}, item.about));
     const change = element('button', { id: 'change', className: 'mid quiet', onclick: startChange }, 'Change');
-    const row = element('div', { className: 'row' }, thumb(item.category), words, change);
+    const row = element(
+      'div',
+      { className: 'row' },
+      item.creator ? face(creator) : thumb(item.category),
+      words,
+      change,
+    );
     if (!creator) return item.category.art?.length ? [row, thumb(item.category, 'large')] : [row];
     const way = element(
       'a',

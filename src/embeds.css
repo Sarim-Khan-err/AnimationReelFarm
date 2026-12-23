@@ -54,6 +54,53 @@
   box-shadow: inset 0 0 0 1px var(--hairline);
   pointer-events: none;
 }
+/* Only the round picture of a profile. The numbers are the same as in the whole frame. */
+.face {
+  --face: 40px;
+  --x: 52;
+  --y: 73;
+  --size: 27; /* a pixel less, so that no light line shows around it */
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--face);
+  height: var(--face);
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--quiet);
+  pointer-events: none;
+}
+.face[data-lines='0'] {
+  --y: 63.5;
+}
+.face[data-lines='2'] {
+  --y: 82;
+}
+.face > svg {
+  width: 50%;
+  height: 50%;
+  margin: 0;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.6;
+}
+.face iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 380px;
+  height: 200px;
+  border: 0;
+  opacity: 0;
+  transform-origin: 0 0;
+  transform: scale(tan(atan2(var(--face), 2px * var(--size))))
+    translate(calc((var(--size) - var(--x)) * 1px), calc((var(--size) - var(--y)) * 1px));
+  transition: opacity 0.4s;
+}
+.face[data-live] iframe {
+  opacity: 1;
+}
 /* Until it loads: the outline of what comes. */
 .embed::before {
   --left: calc(var(--x) * 1px);
