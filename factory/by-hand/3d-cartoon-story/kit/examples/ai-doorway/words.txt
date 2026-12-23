@@ -1,0 +1,10 @@
+# The voice of the AI version. The pauses leave room for the clips. Facts: ../forgot/SOURCES.md
+You get up to fetch something.
+[0.3]
+You walk into the kitchen.
+[0.5]
+[am_puck] Why am I here?
+[0.5]
+So you go back to remember.
+[am_puck] Nothing.
+[0.6]

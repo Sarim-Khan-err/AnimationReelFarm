@@ -1,0 +1,14 @@
+# The voice of the AI version. The pauses leave room for the clips. Facts: ../knocker-upper/SOURCES.md
+Before alarm clocks, you could pay a person to wake you up.
+[0.2]
+He was called the knocker-upper.
+Some of them had a pea shooter.
+[0.6]
+Tick.
+[0.25]
+Tick.
+[0.25]
+Tick.
+[1.0]
+So who woke the knocker-upper?
+[1.0]

@@ -1,0 +1,8 @@
+# The short example: one set, two people, three shots. A story that is told about many artists, in our own words.
+A rich man picked up a bowl.
+[bm_lewis] How long did this take you?
+[0.35]
+[bm_daniel] Ten minutes.
+[0.6]
+[bm_daniel] And thirty years.
+[0.9]

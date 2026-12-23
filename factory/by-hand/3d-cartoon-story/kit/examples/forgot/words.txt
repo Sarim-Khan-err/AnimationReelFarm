@@ -1,0 +1,16 @@
+# One line is one sentence. [0.5] is a pause. [am_puck] is another voice. Facts: see SOURCES.md
+You get up to fetch something.
+You walk into the kitchen.
+[0.45]
+[am_puck] Why am I here?
+[0.4]
+It is called the doorway effect.
+Your brain treats a new room like a new chapter.
+And it closes the old one.
+[0.2]
+So you go back to remember.
+[0.4]
+[am_puck] Nothing.
+[0.45]
+In the tests, going back did not help.
+[0.9]

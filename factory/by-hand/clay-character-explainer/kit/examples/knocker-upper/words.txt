@@ -1,0 +1,19 @@
+# One line is one sentence. [0.5] is a pause. Facts: see SOURCES.md
+Before alarm clocks, you could pay a person to wake you up.
+[0.15]
+He was called the knocker-upper.
+He walked through the dark streets with a pea shooter.
+[0.1]
+Tick.
+[0.2]
+Tick.
+[0.2]
+Tick.
+[0.75]
+It cost you a few pence a week.
+[0.35]
+So who woke the knocker-upper?
+[0.45]
+Nobody.
+Many of them slept all day, and got up at four in the afternoon.
+[1.0]

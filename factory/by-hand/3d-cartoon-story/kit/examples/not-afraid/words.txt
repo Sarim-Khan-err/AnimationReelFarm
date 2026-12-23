@@ -1,0 +1,6 @@
+# The look "story": a picture book. Our own small story.
+Tom was not afraid of the dark.
+[am_puck] I am not afraid.
+[0.3]
+He was only checking the clock. Again.
+[0.6]

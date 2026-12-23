@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Captions</title>
+    <link rel="icon" href="data:," />
+    <style>html, body { margin: 0; background: transparent; }</style>
+  </head>
+  <body>
+    <canvas width="1080" height="1920"></canvas>
+    <script type="module">
+      // Only the captions, on nothing: engine/ai.mjs lays them over clips.
+      import { drawCaptions, loadFonts, LOOKS, phrases } from './captions.js';
+      const query = new URLSearchParams(location.search);
+      try {
+        await loadFonts();
+        const said = await fetch(`${query.get('folder')}voice.json`).then((r) => { if (!r.ok) throw new Error('voice.json is missing: run engine/voice.py first'); return r.json(); });
+        const captions = query.get('look') || Object.keys(LOOKS)[0];
+        const groups = phrases(said.words);
+        const ctx = document.querySelector('canvas').getContext('2d');
+        window.write = (t) => drawCaptions(ctx, groups, t, { captions }, {});
+        window.READY = true;
+      } catch (error) { window.FAILED = String(error.message ?? error); }
+    </script>
+  </body>
+</html>
