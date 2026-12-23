@@ -1,0 +1,19 @@
+{
+  "title": "Why do your fingers wrinkle in the bath?",
+  "voice": "am_fenrir",
+  "speed": 1.05,
+  "start": 0.7,
+  "gap": 0.26,
+  "end": 1.2,
+  "lines": [
+    { "id": "ask", "say": "Why do your fingers wrinkle in the bath?", "after": 0.35 },
+    { "id": "not", "say": "Your skin isn't just soaking up water." },
+    { "id": "pores", "say": "Water slips into your sweat pores.", "after": 0.3 },
+    { "id": "shrink", "say": "Then tiny blood vessels squeeze tight." },
+    { "id": "sink", "say": "The skin above them sinks, and folds appear.", "after": 0.4 },
+    { "id": "grip", "say": "With wet fingers, you have to squeeze things harder." },
+    { "id": "less", "say": "With wrinkled ones, you need less force.", "after": 0.35 },
+    { "id": "tyre", "say": "The folds may work like the grooves in a tyre.", "after": 0.35 },
+    { "id": "you", "say": "Check yours after your next bath." }
+  ]
+}

@@ -1,0 +1,3 @@
+https://github.com/dsauce/stickman-kino
+commit d3d665301c0b62f04c885785e6bd6044de0785c6
+MIT. Copied without changes: engine/sm-props.js, the drawings of about 200 objects. engine/stickman/props.js draws them on a canvas with a line that shakes.

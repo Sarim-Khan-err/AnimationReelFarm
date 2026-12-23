@@ -1,0 +1,23 @@
+{
+  "id": "hiccup",
+  "title": "What happens inside you when you hiccup?",
+  "look": "bright-room",
+  "voice": "am_fenrir",
+  "speed": 0.92,
+  "music": "docu_drone",
+  "sources": [
+    "https://www.ncbi.nlm.nih.gov/books/NBK538225/",
+    "https://guinnessworldrecords.com/world-records/67619-longest-attack-of-hiccups"
+  ],
+  "shots": [
+    { "id": "hook", "say": "What really happens inside you when you hiccup?", "sfx": [["sub_drop", "hiccup"]] },
+    { "id": "dome", "say": "Under your lungs sits a thin, dome-shaped muscle.", "sfx": [["pop", "dome-shaped"]] },
+    { "id": "breath", "say": "It pulls down, and your lungs fill with air.", "sfx": [["whoosh", "pulls"]] },
+    { "id": "stomach", "say": "But eat too fast, and your swollen stomach pushes against it.", "sfx": [["riser", "swollen"]] },
+    { "id": "nerve", "say": "That irritates its nerves, and the muscle suddenly jerks.", "sfx": [["glitch", "irritates"], ["sub_drop", "jerks"]] },
+    { "id": "rush", "say": "Air rushes down your throat.", "sfx": [["whoosh", "rushes"]] },
+    { "id": "cords", "say": "But a split second later, your vocal cords slam shut.", "sfx": [["stamp", "slam"]] },
+    { "id": "hic", "say": "And that slam is the sound you hear.", "sfx": [["sub_drop", "slam"]] },
+    { "id": "record", "say": "It usually stops in minutes. But one man hiccuped for sixty-eight years.", "sfx": [["pop", "hiccuped"], ["pop", "sixty-eight"]] }
+  ]
+}

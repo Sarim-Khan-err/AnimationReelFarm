@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Moving chart</title>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+  // Charts that move through the years: "race" (bars change places), "lines" (lines draw themselves), "swarm" (all flags on one scale).
+  // The numbers come from data.json. Nothing is typed by hand, and the source is always on the screen.
+  import { clamp, lerp } from '/core/runtime/motion.js';
+  import { drawCaption, inOut, openProject, openStage, outCubic, report } from '/lib/film.js';
+  import { planScenes } from '/lib/things.js';
+
+  const LOOK = {
+    ground: '#1A1F27', ink: '#F4F6F8', soft: '#A9B1BC', quiet: '#8791A0', line: '#2C333E', year: '#F2B33D',
+    colours: ['#4C9BE8', '#F2784B', '#56C596', '#B58CF0', '#F2C14E', '#EF6F9B', '#4FC4CF', '#9CCB5A', '#E08E5B', '#7D8FEF', '#D9729B', '#62B6A0'],
+  };
+  const SANS = '"Space Grotesk"';
+  const [LEFT, RIGHT] = [76, 1004];
+
+  try {
+    const { film, timing, read } = await openProject([['Space Grotesk', 'space-grotesk-500.woff2', '500'], ['Space Grotesk', 'space-grotesk-700.woff2', '700']]);
+    const { chart } = film;
+    const data = await read(chart.file ?? 'data.json');
+    const look = { ...LOOK, ...film.colours };
+    const stage = openStage(film, timing, { bg: look.ground });
+    const { ctx, W, H } = stage;
+    const scenes = planScenes(film, timing);
+    const flags = await fetch('/styles/moving-chart/flags/flags.json').then((r) => r.json());
+    const sheet = await createImageBitmap(await fetch('/styles/moving-chart/flags/flags.webp').then((r) => r.blob()));
+
+    // The rows of the data, each with its value at any moment between two years
+    const rows = Object.entries(data.countries)
+      .filter(([code]) => !chart.codes || chart.codes.includes(code))
+      .map(([code, { name, values }]) => {
+        const years = Object.keys(values).map(Number).sort((a, b) => a - b);
+        const at = (y) => {
+          if (y < years[0] || y > years.at(-1)) return null;
+          let i = years.findLastIndex((x) => x <= y);
+          if (i >= years.length - 1) return values[years.at(-1)];
+          return lerp(values[years[i]], values[years[i + 1]], (y - years[i]) / (years[i + 1] - years[i]));
+        };
+        // A row without a number for the last years leaves the chart. It never keeps an old number
+        const here = (y) => clamp((y - years[0]) * 4 + 1) * clamp((years.at(-1) - y) * 2.5 + 1);
+        return { code, name: chart.names?.[code] ?? name, at, here, last: years.at(-1) };
+      });
+    const all = Object.values(data.countries).flatMap((c) => Object.keys(c.values).map(Number));
+    const first = chart.from ?? Math.min(...all);
+    const final = chart.to ?? Math.max(...all);
+
+    // Which year it is at every moment. Each scene says in "to" how far it goes, and the year runs evenly inside a scene
+    // Every year stands still for half of its time, with the numbers of the source. The bars glide only in between
+    const rest = (y) => Math.floor(y) + inOut(((y % 1) - 0.25) / 0.5);
+    const yearAt = (t) => rest(movingYear(t));
+    const movingYear = (t) => {
+      let from = first;
+      for (const scene of scenes) {
+        const to = scene.to ?? from;
+        const stop = scene.to === final ? scene.start + (scene.end - scene.start) * 0.72 : scene.end;
+        if (t < scene.end || scene === scenes.at(-1)) return lerp(from, to, clamp((t - scene.start) / (stop - scene.start)));
+        from = to;
+      }
+      return from;
+    };
+    const markedAt = (t) => scenes.findLast((s) => t >= s.start)?.mark ?? [];
+    const number = (v) => (chart.before ?? '') + v.toLocaleString('en-US', { minimumFractionDigits: chart.digits ?? 0, maximumFractionDigits: chart.digits ?? 0 }) + (chart.unit ?? data.unit ?? '');
+
+    function flag(code, x, y, r, edge = 'rgba(255,255,255,.75)') {
+      const i = flags.codes.indexOf(code);
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, 7);
+      ctx.fillStyle = look.line;
+      ctx.fill();
+      ctx.clip();
+      if (i >= 0) ctx.drawImage(sheet, (i % flags.across) * flags.size, Math.floor(i / flags.across) * flags.size, flags.size, flags.size, x - r, y - r, r * 2, r * 2);
+      ctx.restore();
+      ctx.strokeStyle = edge;
+      ctx.lineWidth = Math.max(2, r * 0.07);
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, 7);
+      ctx.stroke();
+    }
+    const say = (text, x, y, size, opts = {}) => stage.drawText(text, x, y, { size, family: SANS, weight: 500, color: look.ink, baseline: 'middle', role: 'label', ...opts });
+
+    // The largest value of the picture grows smoothly, looked up once for every tenth of a year
+    const topCount = chart.bars ?? 10;
+    const peaks = [];
+    for (let y = first; y <= final + 0.05; y += 0.1) peaks.push(Math.max(1e-9, ...rows.map((r) => r.at(y) ?? 0)));
+    const peakAt = (y) => {
+      const i = clamp((y - first) * 10, 0, peaks.length - 1);
+      return lerp(peaks[Math.floor(i)], peaks[Math.min(peaks.length - 1, Math.floor(i) + 1)], i % 1);
+    };
+    // A round step for the scale: 1, 2 or 5 and zeros
+    const stepFor = (top, parts = 4) => {
+      const raw = top / parts;
+      const ten = 10 ** Math.floor(Math.log10(raw));
+      return [1, 2, 5, 10].find((k) => k * ten >= raw) * ten;
+    };
+    const order = (y) => rows.filter((r) => r.here(y) > 0.5).sort((a, b) => b.at(y) - a.at(y) || a.code.localeCompare(b.code));
+    // Who stands where, worked out once from the start, 30 times a second. Two bars change places only when the lower one is
+    // clearly ahead (0.8% of the longest bar), so equal bars don't tremble. When the year stands still, the exact order counts
+    const orders = [];
+    if (chart.kind === 'race') {
+      let list = order(first).map((r) => r.code);
+      const byCode = new Map(rows.map((r) => [r.code, r]));
+      for (let f = 0; f <= timing.duration * 30; f++) {
+        const y = yearAt(f / 30);
+        const still = Math.abs(yearAt(f / 30 + 0.1) - y) < 1e-6;
+        const need = still ? 0 : peakAt(y) * 0.008;
+        const here = new Set(rows.filter((r) => r.here(y) > 0.5).map((r) => r.code));
+        list = [...list.filter((c) => here.has(c)), ...[...here].filter((c) => !list.includes(c))];
+        for (let round = 0; round < 12; round++)
+          for (let i = list.length - 1; i > 0; i--) if (byCode.get(list[i]).at(y) > byCode.get(list[i - 1]).at(y) + need) [list[i], list[i - 1]] = [list[i - 1], list[i]];
+        orders.push(new Map(list.map((c, i) => [c, i])));
+      }
+    }
+    // The place on the screen is the mean of the places in the 0.4 seconds around this moment, so a bar glides past the others
+    function placesAt(t) {
+      const sum = new Map(rows.map((r) => [r.code, 0]));
+      const N = 13;
+      for (let k = 0; k < N; k++) {
+        const place = orders[clamp(Math.round(t * 30) + k - (N - 1) / 2, 0, orders.length - 1)];
+        for (const r of rows) sum.set(r.code, sum.get(r.code) + Math.min(topCount + 1, place.get(r.code) ?? topCount + 1) / N);
+      }
+      return sum;
+    }
+
+    const box = { top: 610, bottom: 1300 };
+
+    function race(t, year, marked) {
+      const places = placesAt(t);
+      const step = (box.bottom - box.top) / topCount;
+      const tall = step * 0.7;
+      const r = tall * 0.58;
+      const zero = LEFT + (chart.name_width ?? 250);
+      const room = RIGHT - zero - r * 2 - 130;
+      const scale = room / peakAt(year);
+      const mark = stepFor(peakAt(year));
+      for (let v = 0; v * scale <= room + 30; v += mark) {
+        ctx.fillStyle = look.line;
+        ctx.fillRect(zero + v * scale - 1, box.top - 14, 2, box.bottom - box.top + 14);
+        say(number(v).replace(/\.0+(?=\D|$)/, ''), zero + v * scale, box.top - 38, 26, { align: 'center', color: look.quiet, role: 'scale' });
+      }
+      rows.forEach((row, i) => {
+        const place = places.get(row.code);
+        const alpha = clamp((topCount - 0.4 - place) / 0.6) * row.here(year);
+        const value = row.at(Math.min(year, row.last));
+        if (alpha <= 0.01 || value === null) return;
+        const y = box.top + (place + 0.5) * step;
+        const dim = marked.length && !marked.includes(row.code) ? 0.38 : 1;
+        const wide = Math.max(3, value * scale);
+        const colour = look.colours[i % look.colours.length];
+        ctx.save();
+        ctx.globalAlpha = alpha * dim;
+        const paint = ctx.createLinearGradient(zero, 0, zero + wide, 0);
+        paint.addColorStop(0, colour + '99');
+        paint.addColorStop(1, colour);
+        ctx.fillStyle = paint;
+        ctx.beginPath();
+        ctx.roundRect(zero, y - tall / 2, wide + r, tall, [4, tall / 2, tall / 2, 4]);
+        ctx.fill();
+        flag(row.code, zero + wide + r * 0.6, y, r);
+        // While two bars pass each other, the words of the lower one give way
+        const closest = Math.min(...rows.filter((o) => o !== row && places.get(o.code) <= place && (places.get(o.code) < place || o.code < row.code)).map((o) => place - places.get(o.code)), 9);
+        ctx.globalAlpha *= clamp((closest - 0.45) / 0.4);
+        say(row.name, zero - 18, y, 34, { align: 'right', weight: 500, maxWidth: (chart.name_width ?? 250) - 14, role: 'stamp' });
+        say(number(value), zero + wide + r * 1.75, y, 34, { weight: 700, role: 'stamp' });
+        ctx.restore();
+      });
+    }
+
+    function lines(t, year, marked) {
+      const zero = LEFT + 70;
+      const end = RIGHT - 150;
+      const across = (y) => lerp(zero, end, (y - first) / Math.max(1.5, year - first));
+      const top = peakAt(year) * 1.08;
+      const up = (v) => lerp(box.bottom - 50, box.top, v / top);
+      const mark = stepFor(top);
+      for (let v = 0; v <= top; v += mark) {
+        ctx.fillStyle = look.line;
+        ctx.fillRect(zero, up(v) - 1, end - zero + 60, 2);
+        say(number(v).replace(/\.0+(?=\D|$)/, ''), zero - 14, up(v), 26, { align: 'right', color: look.quiet, role: 'scale' });
+      }
+      const every = Math.max(1, Math.ceil((year - first) / 5));
+      for (let y = first; y <= year; y += every) say(String(y), across(y), box.bottom - 14, 26, { align: 'center', color: look.quiet, role: 'scale', alpha: clamp((end - across(y)) / 60 + 0.2) });
+      const shown = order(year).slice(0, chart.bars ?? 6);
+      const kept = rows.filter((r) => (chart.codes ? r.here(year) > 0 : shown.includes(r)));
+      // Names at the end of the lines push each other apart
+      const ends = kept.map((r) => ({ row: r, y: up(r.at(Math.min(year, r.last)) ?? 0) })).sort((a, b) => a.y - b.y);
+      for (let k = 0; k < 30; k++)
+        for (let i = 1; i < ends.length; i++) {
+          const push = 62 - (ends[i].y - ends[i - 1].y);
+          if (push > 0) ((ends[i].y += push / 2), (ends[i - 1].y -= push / 2));
+        }
+      for (const { row, y: place } of ends) {
+        const colour = look.colours[rows.indexOf(row) % look.colours.length];
+        const dim = marked.length && !marked.includes(row.code) ? 0.25 : 1;
+        ctx.save();
+        ctx.globalAlpha = dim * row.here(year);
+        ctx.strokeStyle = colour;
+        ctx.lineWidth = marked.includes(row.code) ? 10 : 7;
+        ctx.lineJoin = ctx.lineCap = 'round';
+        ctx.beginPath();
+        for (let y = first; ; y = Math.min(year, Math.floor(y + 1))) {
+          const v = row.at(y);
+          if (v !== null) ctx.lineTo(across(y), up(v));
+          if (y >= year) break;
+        }
+        ctx.stroke();
+        flag(row.code, end + 26, place, 27, colour);
+        say(number(row.at(Math.min(year, row.last)) ?? 0), end + 62, place, 32, { weight: 700, role: 'stamp' });
+        ctx.restore();
+      }
+    }
+
+    // Every flag lies on the scale at its value. Flags that would cover each other move up or down.
+    // The movement is worked out once, year by year from the start, so any moment of the film can be drawn alone
+    let steps = null;
+    const RADIUS = chart.radius ?? 27;
+    const PER_YEAR = 24;
+    const across = (v, top) => lerp(LEFT + 40, RIGHT - 50, (chart.root ? Math.sqrt(v / top) : v / top));
+    const topOfSwarm = (chart.top ?? Math.max(...peaks) * 1.05);
+    function settle() {
+      steps = [];
+      const y = new Map(rows.map((r, i) => [r.code, ((i * 37) % 97) - 48]));
+      for (let k = 0; k <= Math.ceil((final - first) * PER_YEAR); k++) {
+        const year = first + k / PER_YEAR;
+        const here = rows.filter((r) => r.here(year) > 0.5).map((r) => ({ code: r.code, x: across(r.at(Math.min(year, r.last)), topOfSwarm) }));
+        for (let round = 0; round < (k ? 3 : 160); round++) {
+          for (const a of here) y.set(a.code, y.get(a.code) * 0.985);
+          for (let i = 0; i < here.length; i++)
+            for (let j = i + 1; j < here.length; j++) {
+              const [a, b] = [here[i], here[j]];
+              const dx = a.x - b.x;
+              if (Math.abs(dx) > RADIUS * 1.75) continue;
+              const dy = y.get(a.code) - y.get(b.code);
+              const need = Math.sqrt((RADIUS * 1.75) ** 2 - dx * dx) - Math.abs(dy);
+              if (need <= 0) continue;
+              const s = dy >= 0 ? 1 : -1;
+              y.set(a.code, y.get(a.code) + (s * need) / 4);
+              y.set(b.code, y.get(b.code) - (s * need) / 4);
+            }
+        }
+        steps.push(new Map(y));
+      }
+    }
+    if (chart.kind === 'swarm') settle();
+    function swarm(t, year, marked) {
+      const axis = box.bottom - 40;
+      const mark = stepFor(topOfSwarm, 6);
+      ctx.fillStyle = look.line;
+      ctx.fillRect(LEFT, axis - 36, RIGHT - LEFT, 2);
+      for (let v = 0; v <= topOfSwarm; v += mark) say(number(v).replace(/\.0+(?=\D|$)/, ''), across(v, topOfSwarm), axis, 28, { align: 'center', color: look.quiet, role: 'scale' });
+      const k = clamp((year - first) * PER_YEAR, 0, steps.length - 1);
+      const [a, b] = [steps[Math.floor(k)], steps[Math.min(steps.length - 1, Math.floor(k) + 1)]];
+      const middle = (box.top + axis - 36) / 2;
+      const list = [...rows].sort((p, q) => marked.includes(p.code) - marked.includes(q.code));
+      const named = [];
+      for (const row of list) {
+        const here = row.here(year);
+        if (here <= 0) continue;
+        const on = marked.includes(row.code);
+        ctx.save();
+        ctx.globalAlpha = here * (marked.length && !on ? 0.35 : 1);
+        const x = across(row.at(Math.min(year, row.last)), topOfSwarm);
+        const y = middle + clamp(lerp(a.get(row.code), b.get(row.code), k % 1), box.top - middle + RADIUS, axis - 40 - middle - RADIUS);
+        flag(row.code, x, y, RADIUS * (on ? 1.5 : 1));
+        if (on) {
+          // Names that would cover each other stand above each other
+          const nx = clamp(x, LEFT + 150, RIGHT - 150);
+          let ny = y - RADIUS * 1.5 - 32;
+          while (named.some(([ox, oy]) => Math.abs(ox - nx) < 320 && Math.abs(oy - ny) < 44)) ny -= 44;
+          named.push([nx, ny]);
+          say(`${row.name} ${number(row.at(Math.min(year, row.last)))}`, nx, ny, 34, { align: 'center', weight: 700, role: 'stamp' });
+        }
+        ctx.restore();
+      }
+    }
+
+    // Short sounds: every full year, and louder when somebody new takes the lead
+    const ticks = [];
+    let leader = null;
+    for (let t = 0, last = first; t < timing.duration; t += 1 / 30) {
+      const y = yearAt(t);
+      const now = order(y)[0]?.code;
+      if (chart.kind !== 'swarm' && leader && now !== leader) ticks.push({ t, sfx: 'shimmer', gain: 0.7 });
+      leader = now;
+      if (Math.round(y) > last) ticks.push({ t, sfx: 'tick', gain: 0.5 });
+      last = Math.round(y);
+    }
+    window.EV.push(...ticks);
+
+    const DRAW = { race, lines, swarm };
+    if (!DRAW[chart.kind]) throw new Error(`"kind" in film.json is race, lines or swarm, not ${chart.kind}`);
+    const titleLines = [chart.title].flat();
+    const underLines = [chart.subtitle ?? []].flat();
+
+    stage.start((t) => {
+      ctx.fillStyle = look.ground;
+      ctx.fillRect(0, 0, W, H);
+      const year = yearAt(t);
+      const show = inOut(t / 0.5 + 0.35);
+      ctx.fillStyle = look.year;
+      const high = titleLines.length * 76 + underLines.length * 46 + 16;
+      ctx.fillRect(LEFT - 22, 186, 8, high * show);
+      titleLines.forEach((text, i) => say(text, LEFT + 14, 226 + i * 76, 68, { weight: 700, maxWidth: RIGHT - LEFT - 14, role: 'title' }));
+      underLines.forEach((text, i) => say(text, LEFT + 14, 226 + titleLines.length * 76 + 6 + i * 46, 36, { color: look.soft, maxWidth: RIGHT - LEFT - 14, role: 'title' }));
+      const { mark = [] } = scenes.findLast((s) => t >= s.start) ?? {};
+      ctx.save();
+      ctx.globalAlpha = outCubic(t / 0.5 + 0.3);
+      DRAW[chart.kind](t, year, markedAt(t) ?? mark);
+      ctx.restore();
+      say(String(Math.round(year)), RIGHT, box.top - 132, 130, { align: 'right', weight: 700, color: look.year, role: 'year', letterSpacing: -2 });
+      say(film.source ?? `Source: ${data.source}`, LEFT, box.bottom + 40, 28, { color: look.quiet, maxWidth: RIGHT - LEFT, role: 'source' });
+      const card = scenes.findLast((s) => t >= s.start)?.cards.findLast((c) => t >= c.start - 0.06);
+      if (card) drawCaption(stage, t, card, { size: 64, family: SANS, weight: 500, keyWeight: 700, ink: look.ink, key: look.year, y: 1452, kind: 'glow' });
+    });
+  } catch (error) {
+    report(error);
+  }
+</script>
+</body>
+</html>

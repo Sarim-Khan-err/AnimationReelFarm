@@ -1,0 +1,40 @@
+{
+  "schema": "kit/1",
+  "about": "3D videos that open a body, a machine or an everyday object and show how it works. From a script to a finished vertical video with voice, captions and sound. Runs in the browser engine, or in Blender for the best picture.",
+  "shared": ["explainer-engine"],
+  "needs": [
+    "Node.js 22",
+    "Python 3.10 to 3.12",
+    "ffmpeg",
+    "Google Chrome and a computer with a graphics chip",
+    "About 330 MB for the voice model, downloaded once when you change the script",
+    "For the best picture: Blender 4.4 or newer (free)"
+  ],
+  "tools": [
+    { "name": "explainer-video", "url": "https://github.com/doorlessai/explainer-video", "commit": "54a75ec737d3f184998b5efeff1e823d6253c048", "licence": "MIT", "use": "The shared engine: stage, readable text check, sounds and music. Six of its 3D styles are in engine/styles.", "copied": "engine/styles" },
+    { "name": "Human Reference Atlas, 3D Reference Object Library", "url": "https://humanatlas.io/3d-reference-library", "licence": "CC BY 4.0", "use": "Lungs, heart, windpipe, voice box, mouth and skin of one body. engine/tools/get-organs.mjs gets more. Credit lines in engine/models." },
+    { "name": "BodyParts3D 4.0", "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html", "licence": "CC BY 4.0", "use": "Diaphragm, stomach, ribs, spine. engine/tools/get-bodyparts.mjs gets single parts out of the big archive." },
+    { "name": "MakeHuman and MPFB", "url": "https://static.makehumancommunity.org/mpfb.html", "licence": "People CC0, add-on GPL", "use": "Made the dressed man in engine/models. blender/make_person.py makes other people. The add-on is not in the kit." },
+    { "name": "three.js", "url": "https://github.com/mrdoob/three.js", "licence": "MIT", "use": "Draws the scenes. Soft light, depth of field, motion blur and the cut are our own code in engine/studio." },
+    { "name": "Kokoro-82M", "url": "https://github.com/hexgrad/kokoro", "licence": "Apache-2.0", "use": "The narrator. Runs on your computer and gives the time of every word. Not in the kit, installed by requirements.txt." },
+    { "name": "Montserrat", "url": "https://github.com/JulietaUla/Montserrat", "licence": "OFL-1.1", "use": "The caption font, in engine/studio/fonts with its licence." },
+    { "name": "Blender", "url": "https://www.blender.org", "licence": "GPL, not in the kit", "use": "The second way, with real light through skin. blender/cutaway.py renders a finished cutaway shot." },
+    { "name": "blender-skills", "url": "https://github.com/arjun988/blender-skills", "commit": "7b6c2b12b00c9774d4e504f785db32ce9761f250", "licence": "MIT", "use": "About 28 skills that teach an AI agent light, materials, cameras and rendering in Blender. Linked, not copied." },
+    { "name": "claude-blender-skills", "url": "https://github.com/mromidev/claude-blender-skills", "commit": "567116bf3514ce0e469c2cb5cb04fa974fca217a", "licence": "MIT", "use": "Three film workflows with a bridge that lets an agent work in an open Blender. Linked, not copied." }
+  ],
+  "sources": [
+    { "title": "How Zack D. Films makes his videos", "url": "https://townrule.com/guides/how-zack-d-films-makes-his-videos/", "by": "Townrule", "kind": "breakdown", "teaches": "Length of 48 Shorts, words per second, and the order of the story: event, but, steps that get worse, but, last fact." },
+    { "title": "Portfolio: more than 100 Shorts for Zack D. Films", "url": "https://supersets.chrisreillyportfolio.com/zackdfilms.php", "by": "Chris Reilly", "kind": "breakdown", "teaches": "The tools of a real animator of the channel: Blender, Cascadeur, BlenderKit, EmberGen, After Effects, templates and a render farm." },
+    { "title": "Paid 3D generalist opportunity", "url": "https://blenderartists.org/t/paid-3d-generalist-opportunity-1000-per-project-multiple-candidates-welcome/1595106", "kind": "post", "teaches": "What such channels ask an animator to do: clips of 20 to 45 seconds, cameras, light, shaders and simulations." },
+    { "title": "How Zack D. Films built billions of views with 35 second 3D Shorts", "url": "https://vehamarket.us/blog/how-zack-d-films-built-84-billion-views-with-35-second-3d-shorts", "kind": "breakdown", "teaches": "How often the channel posts, how long the videos are, and that new animators need Blender." },
+    { "title": "BodyParts3D licence", "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html", "by": "The Database Center for Life Science", "kind": "assets", "teaches": "About 2,000 bones, muscles, vessels and organs are free to use, also in videos that earn money, with one credit line." },
+    { "title": "MakeHuman licence", "url": "https://static.makehumancommunity.org/about/license.html", "by": "MakeHuman Community", "kind": "assets", "teaches": "Why the people you make with MakeHuman and its core assets are CC0." },
+    { "title": "Hiccups", "url": "https://www.ncbi.nlm.nih.gov/books/NBK538225/", "by": "StatPearls", "kind": "paper", "teaches": "The facts of the example: the diaphragm jerks, then the vocal cords close. A full stomach is a common cause." },
+    { "title": "Pin tumbler lock", "url": "https://en.wikipedia.org/wiki/Pin_tumbler_lock", "by": "Wikipedia", "kind": "docs", "teaches": "The parts and the movement of the second example: key pins, driver pins, springs and the line where the cylinder turns." }
+  ],
+  "tested": {
+    "on": "2026-12-23",
+    "how": "Rendered both examples to 1080x1920 at 30 frames a second on an Apple M4 Pro with macOS: hiccup, 25 s and 9 shots, about 0.1 s a frame, and lock, 14 s and 5 shots. Looked at every shot and ran the text check of the engine: passed. Installed the kit in an empty folder: new voice and a draft of lock, one picture of each of the six styles, the tools for organs and bones. Blender 5.2: ten frames of cutaway.py at 720x1280, about 25 s each, and the man with make_person.py.",
+    "not": "Windows, Linux and graphics cards of other makers. Other people than the man in the kit: women and children need a run of make_person.py. The looks navy-tech and sunset have no finished example. A whole Blender shot at full size. Nobody has listened to the sound mix on a phone."
+  }
+}

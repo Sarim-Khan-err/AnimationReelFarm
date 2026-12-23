@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Four more looks</title>
+<body>
+<script type="module">
+// Not a video to post: four looks of this category, two and a half seconds each. Copy the one that you need.
+import { ExplainerStage } from '/core/runtime/stage.js';
+import { actor } from '/cartoon/rig.js';
+import { loadFont } from '/cartoon/captions.js';
+import { box, curve, ellipse, shape } from '/cartoon/draw.js';
+import { LOOKS, balloon, counter, inWindow, title } from '/cartoon/looks.js';
+import { loadProps, prop } from '/cartoon/props.js';
+import { parchment, room, view } from '/cartoon/sets.js';
+
+await Promise.all([loadFont(), loadProps()]);
+const home = room(), paper = parchment(), LONG = 2.5;
+const stage = new ExplainerStage({ id: 'looks', title: 'Four more looks', aspect: '9:16', duration: LONG * 4, fps: 30, events: [], bgm: 'none' });
+
+// 1. White strip, ball heads, thin limbs, a coloured body
+const stick = (o) => ({ kind: 'person', head: 'ball', limbs: 'thin', skin: '#ffffff', ink: '#141414', line: 8, size: { w: 236, h: 236 }, eyes: { r: 0.12, pupil: 0.42, gap: 0.24 }, ...o });
+const ann = actor(stick({ top: '#5aa9e6', scale: 1.15 }), [{ t: 0, x: 300, pose: 'explain', feel: 'worried', look: [1, 0], mouth: 'C' }, { t: 0.9, pose: 'shrug', mouth: null, feel: 'doubt' }]);
+const ben = actor(stick({ top: '#f28c5b', scale: 1.15, seed: 4 }), [{ t: 0, x: 800, dir: -1, pose: 'stand', feel: 'calm', look: [0.8, 0] }, { t: 1.2, pose: 'hold', feel: 'happy', hold: (c) => prop(c, 'coffee', { x: 8, y: -46, size: 120, colour: '#d9433b', line: 8, ink: '#141414' }) }]);
+
+// 2. Flat shapes on an island, a yellow number
+const kim = actor({ kind: 'person', line: 0, skin: '#e8a77c', hair: { style: 'short', colour: '#2d2a4a' }, top: '#ff6b6b', legs: '#2d4a7c', shoes: '#ffffff', scale: 0.82 }, [{ t: LONG, x: 400, feel: 'happy' }, { t: LONG, walk: 660, for: 1.9 }]);
+
+// 3. Black template, a mascot with thin limbs
+const heart = actor({ kind: 'mascot', shape: 'heart', skin: '#e2454f', scale: 1.35, seed: 3 }, [{ t: LONG * 2, x: 540, pose: 'hips', feel: 'happy' }, { t: LONG * 2 + 0.7, pose: 'stretch', feel: 'smug' }, { t: LONG * 2 + 1.5, pose: 'cheer', feel: 'happy', jump: 90 }]);
+
+// 4. Aged paper, thin brown lines, few colours. Faces are left out on purpose: see the rules for religious topics in RECIPE.md
+const tent = (c) => {
+  const ink = '#5a3a1e', y = 1290;
+  shape(c, curve([[40, y + 40], [300, y - 70], [560, y - 14], [820, y - 90], [1060, y + 30], [1060, y + 220], [40, y + 220]], true), '#e3cc9b', ink, 4);
+  const p = new Path2D('M330 1290 L560 930 L820 1290 Z'); shape(c, p, '#d8b98a', ink, 5);
+  const door = new Path2D('M560 930 L500 1290 L640 1290 Z'); shape(c, door, '#8a5a34', ink, 5);
+  shape(c, ellipse(800, 640, 74, 74), '#e7a94a', ink, 4);
+  prop(c, 'fire', { x: 250, y: 1270, size: 110, colour: '#d9743a', second: '#e7a94a', line: 5, ink });
+  for (const [x, s] of [[930, 1], [170, 0.75]]) { shape(c, curve([[x, 1300], [x + 6 * s, 1150], [x - 6 * s, 1000 + (1 - s) * 200]]), null, ink, 14 * s); for (let i = 0; i < 6; i++) { const a = -2.9 + i * 0.52; shape(c, curve([[x - 6 * s, 1000 + (1 - s) * 200], [x + Math.cos(a) * 70 * s, 975 + (1 - s) * 200 + Math.sin(a) * 60 * s], [x + Math.cos(a) * 125 * s, 1010 + (1 - s) * 200 + Math.sin(a) * 40 * s]]), null, '#6f7a3a', 9 * s); } }
+};
+
+stage.start((t) => {
+  const c = stage.ctx, n = Math.min(3, Math.floor(t / LONG)), d = t - n * LONG;
+  if (n === 0) {
+    view(c, home, { x: 700, y: 960, zoom: 1.02 + d * 0.01 }, (k) => { k.translate(160, 0); ann.draw(k, t, null, 1480); ben.draw(k, t, null, 1480); });
+    title(stage, LOOKS.strip, 'Why does coffee\nwake you up?');
+  } else if (n === 1) {
+    c.fillStyle = '#7fd4e8'; c.fillRect(0, 0, 1080, 1920);
+    for (const [x, y, s] of [[180, 560, 1], [860, 480, 1.3], [620, 1650, 1.2]]) { c.fillStyle = '#ffffffcc'; c.fill(ellipse(x + d * 14 * s, y, 120 * s, 34 * s)); c.fill(ellipse(x + 30 + d * 14 * s, y - 26 * s, 64 * s, 40 * s)); }
+    const float = Math.sin(t * 1.6) * 10; c.translate(0, float);
+    c.fillStyle = '#8a5b3d'; c.fill(new Path2D('M170 1240 L910 1240 L760 1440 L620 1500 L520 1590 L430 1470 L270 1410 Z')); c.fillStyle = '#6fbf6a'; c.fill(box(140, 1190, 800, 84, 42)); c.fillStyle = '#5aa957'; c.fill(box(140, 1236, 800, 38, 19));
+    for (const [x, s] of [[230, 1], [860, 1.25]]) { c.fillStyle = '#7a4e33'; c.fillRect(x - 12, 1200 - 150 * s, 24, 150 * s); c.fillStyle = '#3f9d63'; c.fill(ellipse(x, 1200 - 200 * s, 84 * s, 100 * s)); c.fillStyle = '#52b577'; c.fill(ellipse(x - 20, 1200 - 226 * s, 52 * s, 62 * s)); }
+    kim.draw(c, t, null, 1206); c.translate(0, -float);
+    counter(stage, t, LONG + 0.2, { to: 7500, y: 330, size: 180 });
+    stage.drawText('steps a day', 540, 470, { size: 74, weight: 800, family: 'Gabarito', align: 'center', baseline: 'middle', color: '#ffffff', strokeColor: '#16151a', strokeWidth: 18 });
+  } else if (n === 2) {
+    inWindow(c, LOOKS.template, (k) => {
+      k.fillStyle = '#ffd9cf'; k.fillRect(0, 0, 1080, 1080); k.fillStyle = '#ffc4b5'; k.fillRect(0, 860, 1080, 220);
+      heart.draw(k, t, null, 960);
+      if (d > 0.5 && d < 1.45) { balloon(k, 250, 170, 330, 150, [390, 330]); k.fillStyle = '#3a2015'; k.font = '800 62px Gabarito'; k.textAlign = 'center'; k.textBaseline = 'middle'; k.fillText('Hello!', 250, 174); }
+    });
+    title(stage, LOOKS.template, 'What does your heart\ndo when you run?');
+  } else {
+    view(c, paper, { x: 540, y: 960, zoom: 1 }, tent);
+    title(stage, LOOKS.paper, 'Life in the desert');
+  }
+});
+</script>
+</body>
+</html>

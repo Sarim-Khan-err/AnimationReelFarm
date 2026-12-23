@@ -5,7 +5,7 @@ import { engine, isIdea, route } from '../src/modules/route/index.js';
 
 const drawn = { pictures: ['drawn'], voice: 'narration', captions: true, music: true };
 const generated = { ...drawn, pictures: ['generated'] };
-const web = { mode: 'api', edition: 'web', canDraw: true, missing: ['browser-ai'] };
+const web = { mode: 'api', edition: 'web', canDraw: true, missing: ['browser-ai', 'computer-ai'] };
 const plan = (recipe, words, change) => {
   const { steps, lacks } = route({ recipe, words, ...web, ...change });
   return [steps.map(({ name, engine }) => (engine ? `${name}: ${engine}` : name)).join(', '), lacks];
@@ -48,7 +48,12 @@ test('a style that needs a video model gets one, except on the computer alone', 
     'speak: kokoro, draw, sound, save',
     null,
   ]);
-  assert.equal(plan(drawn, 'why cats purr', alone)[1], 'write');
+  assert.equal(plan(drawn, 'why cats purr', alone)[1], 'write'); // the app is closed
+  const withApp = { ...alone, missing: ['browser-ai', 'voicebox'] };
+  assert.deepEqual(plan(drawn, 'why cats purr', withApp), [
+    'write: computer-ai, speak: kokoro, draw, sound, save',
+    null,
+  ]);
   assert.equal(plan(generated, 'why cats purr', { mode: 'hybrid', edition: 'desktop' })[1], null);
 });
 

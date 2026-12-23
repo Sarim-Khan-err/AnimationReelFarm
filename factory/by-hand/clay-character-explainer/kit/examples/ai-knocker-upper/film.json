@@ -1,0 +1,27 @@
+{
+  "title": "The human alarm clock",
+  "captions": "clay",
+  "style": "A frame of a handmade stop-motion film, photographed with a real camera: sculpted modelling clay, matt surface with fingerprints, small dents and tool marks, slightly uneven edges, one soft warm lamp from the upper left, a real miniature set a few centimetres deep, 50 mm lens, only the face in focus. Not a smooth 3D render, no plastic shine",
+  "motion": "Stop-motion animation on twos, 12 poses a second: short clear moves, then a held pose of 4 to 8 frames, a blink of 2 poses, the clay surface shimmers a little from pose to pose. No motion blur, no morphing, no smooth floating",
+  "people": {
+    "Alf": {
+      "look": "a tall egg-shaped clay head on a small body, two very big cream eyeballs with small black bead pupils, thick upper lids that are half shut, a clay roll under each eye, thick brown eyebrows with tool lines, a big pink-orange nose, a brown moustache in three strands, a flat brown cap with a short brim, a red scarf wound in ridges, a blue-grey coat with two flat lapels and two buttons",
+      "short": "egg-shaped clay head, very big half-shut eyes, brown moustache, flat brown cap, red scarf, blue-grey coat"
+    },
+    "Ned": {
+      "look": "a wide egg-shaped clay head on a small body, two very big cream eyeballs with small black bead pupils, thick upper lids, light brown eyebrows, a round pink nose, no beard, a long blue night cap that falls to the right and ends in a cream ball, a cream night shirt",
+      "short": "wide clay head, very big eyes, long blue night cap with a cream ball, cream night shirt"
+    }
+  },
+  "places": {
+    "bedroom": "a small bedroom at night, blue-grey striped clay wall, a wooden headboard, a big cream pillow, a patchwork blanket in red, yellow, green and purple, a candle at the right edge",
+    "street": "a narrow street at night, two brick houses made of single clay bricks, some windows with warm yellow light, round cobbles, a street lamp, a pale moon",
+    "window": "a brick wall seen from outside, one white window frame in the middle, red curtains and warm light behind it, a small flower pot on the sill at the right"
+  },
+  "shots": [
+    { "people": ["Ned"], "place": "bedroom", "frame": "Head and chest of Ned in the bed, seen from the foot of the bed at eye level, empty wall above his cap for a title", "camera": "The camera stands on a tripod and moves in by a very small step", "action": "Ned sleeps. His chest rises and falls twice, his mouth opens a little when he breathes out", "sound": "slow breathing, a clock far away", "seconds": 5, "file": "clips/01.mp4", "to": 3.7 },
+    { "people": ["Alf"], "place": "street", "frame": "Head and chest of Alf in the middle of the street, eye level, a thin wooden tube in his right hand", "camera": "The camera stands still on a tripod", "action": "Alf looks to the left, holds, looks to the right, holds, then lifts the tube to his mouth and blows once", "sound": "wind, one short puff of air", "seconds": 6, "file": "clips/02.mp4", "to": 5.0 },
+    { "people": ["Ned"], "place": "window", "frame": "Head and chest of Ned behind the glass of the window, his head leaning to one side, eyes shut", "camera": "The camera stands still on a tripod", "action": "Three green peas hit the glass, one after the other. After the third one Ned opens his eyes very wide and lifts his eyebrows", "sound": "three small clicks on glass", "seconds": 5, "file": "clips/03.mp4", "to": 3.2 },
+    { "people": ["Alf"], "place": "street", "frame": "Close shot of the face of Alf, he looks straight at us", "camera": "The camera moves in slowly from the chest to the eyes", "action": "Alf lifts one eyebrow, holds, then blinks once", "says": { "who": "Alf", "voice": "a dry, quiet old British voice", "text": "So who woke the knocker-upper?" }, "sound": "wind", "seconds": 5, "file": "clips/04.mp4", "to": 4.2 }
+  ]
+}

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Phone in 3D</title>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+  // A phone that turns in space and shows your screens: a picture from the project folder, or a simple list that is drawn here.
+  // A scene of film.json says only what changes: "screen", "done", "turn", "tilt", "roll", "near", "up".
+  import * as THREE from 'three';
+  import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+  import { clamp, lerp } from '/core/runtime/motion.js';
+  import { drawCaption, inOut, openProject, openStage, outCubic, outExpo, report } from '/lib/film.js';
+  import { planScenes } from '/lib/things.js';
+
+  const LOOKS = {
+    dark: { ground: ['#1B2130', '#090B10'], ink: '#F5F7FA', key: '#FFC94D', accent: '#5B8CFF', body: '#2B2F38', page: '#F6F7F9', words: '#14171C', quiet: '#7A828F', card: '#FFFFFF' },
+    light: { ground: ['#FFFFFF', '#E3E6EC'], ink: '#12151B', key: '#2F5BEA', accent: '#2F5BEA', body: '#D9DCE2', page: '#F6F7F9', words: '#14171C', quiet: '#7A828F', card: '#FFFFFF' },
+  };
+  const [SW, SH] = [720, 1520]; // the screen in pixels
+  const [PW, PH, PR] = [3.0, 6.2, 0.46]; // the phone in the world
+
+  try {
+    const { film, timing, folder } = await openProject([['Figtree', 'figtree-600.woff2', '600'], ['Figtree', 'figtree-800.woff2', '800']]);
+    const look = { ...LOOKS[film.look ?? 'dark'], ...film.colours };
+    const stage = openStage(film, timing, { bg: look.ground[1] });
+    const { ctx, W, H } = stage;
+
+    const pictures = {};
+    for (const [name, screen] of Object.entries(film.screens)) {
+      if (!screen.picture) continue;
+      pictures[name] = new Image();
+      pictures[name].src = `${folder}/${screen.picture}`;
+      await pictures[name].decode();
+    }
+    let known = { screen: Object.keys(film.screens)[0], done: 0, turn: -24, tilt: 6, roll: 0, near: 15, up: 0 };
+    const scenes = planScenes(film, timing).map((scene) => {
+      const before = known;
+      known = { ...known };
+      for (const key of Object.keys(known)) if (scene[key] !== undefined) known[key] = scene[key];
+      return { ...scene, before, now: known };
+    });
+    for (const s of scenes) {
+      if (s.screen) window.EV.push({ t: s.start, sfx: 'whoosh', gain: 0.5 });
+      if (s.done !== undefined) for (let k = s.before.done; k < s.now.done; k++) window.EV.push({ t: s.start + 0.35 + (k - s.before.done) * 0.35, sfx: 'click', gain: 0.6 });
+    }
+
+    // The screen is a picture that is painted again for every frame
+    const paper = document.createElement('canvas');
+    [paper.width, paper.height] = [SW, SH];
+    const g = paper.getContext('2d');
+    const put = (text, x, y, size, colour, weight = 600, align = 'left') => {
+      g.font = `${weight} ${size}px Figtree`;
+      g.fillStyle = colour;
+      g.textAlign = align;
+      g.textBaseline = 'middle';
+      g.fillText(text, x, y);
+    };
+    function paintScreen(name, done, age) {
+      const screen = film.screens[name];
+      g.fillStyle = look.page;
+      g.fillRect(0, 0, SW, SH);
+      if (pictures[name]) {
+        const im = pictures[name];
+        const k = Math.max(SW / im.width, SH / im.height);
+        g.drawImage(im, (SW - im.width * k) / 2, 0, im.width * k, im.height * k);
+        return;
+      }
+      put('9:41', 70, 62, 32, look.words, 800);
+      put(screen.title ?? '', 56, 190, 74, look.words, 800);
+      if (screen.under) put(screen.under, 58, 258, 34, look.quiet);
+      (screen.rows ?? []).forEach((row, i) => {
+        // The rows come in one after the other, 60 milliseconds apart
+        const p = outExpo((age - i * 0.06) / 0.5);
+        const y = 390 + i * 148 + (1 - p) * 60;
+        g.globalAlpha = p;
+        g.fillStyle = look.card;
+        g.shadowColor = 'rgba(20,30,60,.10)';
+        g.shadowBlur = 24;
+        g.shadowOffsetY = 8;
+        g.beginPath();
+        g.roundRect(44, y - 60, SW - 88, 124, 30);
+        g.fill();
+        g.shadowColor = 'transparent';
+        const on = outCubic((done - i) * 1.4);
+        const box = 1 + 0.25 * Math.sin(Math.PI * clamp((done - i) * 1.4));
+        g.save();
+        g.translate(112, y + 2);
+        g.scale(box, box);
+        g.lineWidth = 5;
+        g.strokeStyle = on > 0.05 ? look.accent : '#C9CED8';
+        g.fillStyle = look.accent;
+        g.beginPath();
+        g.arc(0, 0, 27, 0, 7);
+        g.globalAlpha = p * on;
+        g.fill();
+        g.globalAlpha = p;
+        g.stroke();
+        if (on > 0.1) {
+          g.strokeStyle = '#FFFFFF';
+          g.lineWidth = 7;
+          g.lineCap = g.lineJoin = 'round';
+          g.beginPath();
+          g.moveTo(-12, 1);
+          g.lineTo(-3, 10);
+          g.lineTo(13, -9);
+          g.stroke();
+        }
+        g.restore();
+        g.globalAlpha = p * lerp(1, 0.45, on);
+        put(row, 172, y + 4, 44, look.words);
+        g.globalAlpha = p;
+        if (on > 0) {
+          g.font = '600 44px Figtree';
+          g.fillStyle = look.words;
+          g.fillRect(172, y + 3, g.measureText(row).width * on, 4);
+        }
+        g.globalAlpha = 1;
+      });
+      if (screen.button) {
+        g.fillStyle = look.accent;
+        g.beginPath();
+        g.roundRect(44, SH - 210, SW - 88, 116, 58);
+        g.fill();
+        put(screen.button, SW / 2, SH - 150, 42, '#FFFFFF', 800, 'center');
+      }
+      g.fillStyle = look.words;
+      g.beginPath();
+      g.roundRect(SW / 2 - 120, SH - 34, 240, 10, 5);
+      g.fill();
+    }
+
+    const canvas = document.createElement('canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+    renderer.setSize(W, H, false);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    const world = new THREE.Scene();
+    world.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+    const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 100);
+    const light = new THREE.DirectionalLight('#FFFFFF', 2);
+    light.position.set(4, 6, 8);
+    world.add(light);
+    const rounded = (w, h, r) => {
+      const s = new THREE.Shape();
+      s.moveTo(-w / 2 + r, -h / 2);
+      s.lineTo(w / 2 - r, -h / 2).absarc(w / 2 - r, -h / 2 + r, r, -Math.PI / 2, 0);
+      s.lineTo(w / 2, h / 2 - r).absarc(w / 2 - r, h / 2 - r, r, 0, Math.PI / 2);
+      s.lineTo(-w / 2 + r, h / 2).absarc(-w / 2 + r, h / 2 - r, r, Math.PI / 2, Math.PI);
+      s.lineTo(-w / 2, -h / 2 + r).absarc(-w / 2 + r, -h / 2 + r, r, Math.PI, Math.PI * 1.5);
+      return s;
+    };
+    const phone = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.ExtrudeGeometry(rounded(PW, PH, PR), { depth: 0.2, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 6, curveSegments: 32 }), new THREE.MeshPhysicalMaterial({ color: look.body, metalness: 0.85, roughness: 0.3 }));
+    body.position.z = -0.2;
+    const glass = new THREE.Mesh(new THREE.ShapeGeometry(rounded(PW - 0.02, PH - 0.02, PR), 32), new THREE.MeshBasicMaterial({ color: '#050608' }));
+    glass.position.z = 0.056;
+    const [w, h] = [PW - 0.18, PH - 0.18];
+    const face = new THREE.ShapeGeometry(rounded(w, h, PR - 0.08), 32);
+    const uv = face.attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, face.attributes.position.getX(i) / w + 0.5, face.attributes.position.getY(i) / h + 0.5);
+    const film3d = new THREE.CanvasTexture(paper);
+    film3d.colorSpace = THREE.SRGBColorSpace;
+    film3d.anisotropy = 8;
+    const display = new THREE.Mesh(face, new THREE.MeshBasicMaterial({ map: film3d, toneMapped: false }));
+    display.position.z = 0.062;
+    const hole = new THREE.Mesh(new THREE.CircleGeometry(0.075, 32), new THREE.MeshBasicMaterial({ color: '#050608' }));
+    hole.position.set(0, PH / 2 - 0.3, 0.068);
+    phone.add(body, glass, display, hole);
+    world.add(phone);
+
+    // When a screen changes, the new one slides in over the old one
+    const old = document.createElement('canvas');
+    [old.width, old.height] = [SW, SH];
+    const o = old.getContext('2d');
+
+    stage.start((t) => {
+      const i = Math.max(0, scenes.findLastIndex((x) => t >= x.start));
+      const s = scenes[i];
+      const { before, now } = s;
+      const age = t - s.start;
+      // The change starts fast and lands softly: 0.9 seconds
+      const p = outExpo(age / 0.9);
+      const share = (name) => (i ? lerp(before[name], now[name], p) : now[name]);
+      const since = scenes.slice(0, i + 1).findLast((x) => x.screen)?.start ?? 0;
+      const first = before.screen === now.screen ? before.done : 0;
+      const done = Math.min(now.done, Math.max(Math.min(first, now.done), first + Math.max(0, age - 0.35) / 0.35));
+      const change = before.screen !== now.screen && age < 0.55;
+      if (change) {
+        paintScreen(before.screen, before.done, 9);
+        o.drawImage(paper, 0, 0);
+      }
+      paintScreen(now.screen, done, t - since + (since === 0 ? 0.35 : 0));
+      if (change) {
+        const x = (1 - inOut(age / 0.55)) * SW;
+        const next = g.getImageData(0, 0, SW, SH);
+        g.drawImage(old, -(SW - x) * 0.3, 0);
+        g.putImageData(next, x, 0);
+      }
+      film3d.needsUpdate = true;
+
+      const sway = Math.sin(t * 0.8) * 3;
+      phone.rotation.set(((share('tilt') + Math.cos(t * 0.6) * 1.5) * Math.PI) / 180, ((share('turn') + sway) * Math.PI) / 180, (share('roll') * Math.PI) / 180);
+      const rise = outExpo((t + 0.25) / 1.1);
+      phone.position.y = share('up') + (1 - rise) * -3 + Math.sin(t * 1.1) * 0.05;
+      camera.position.set(0, 0, share('near'));
+      camera.setViewOffset(W, H, 0, H * (film.lift ?? -0.05), W, H);
+      renderer.render(world, camera);
+
+      const ground = ctx.createRadialGradient(W / 2, H * 0.5, 0, W / 2, H * 0.5, H * 0.65);
+      ground.addColorStop(0, look.ground[0]);
+      ground.addColorStop(1, look.ground[1]);
+      ctx.fillStyle = ground;
+      ctx.fillRect(0, 0, W, H);
+      ctx.drawImage(canvas, 0, 0, W, H);
+      const card = s.cards.findLast((c) => t >= c.start - 0.06);
+      if (card) drawCaption(stage, t, card, { size: 72, family: 'Figtree', weight: 800, ink: look.ink, key: look.key, kind: 'glow', y: H * (film.words_at ?? 0.13) });
+    });
+  } catch (error) {
+    report(error);
+  }
+</script>
+</body>
+</html>

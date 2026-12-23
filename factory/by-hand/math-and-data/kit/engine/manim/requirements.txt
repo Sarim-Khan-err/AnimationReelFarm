@@ -1,0 +1,2 @@
+# typst brings the letters and the formulas, so LaTeX is not needed
+manim[typst]==0.22.1

@@ -1,0 +1,20 @@
+{
+  "id": "cool-town",
+  "title": "How did people stay cool before electricity?",
+  "look": "toy-day",
+  "voice": "af_bella",
+  "speed": 0.84,
+  "music": "bento_warm",
+  "captions": { "size": 88, "most": 4, "letters": 20, "at": 0.665 },
+  "sources": ["https://en.wikipedia.org/wiki/Windcatcher"],
+  "shots": [
+    { "id": "hot", "say": "How did people stay cool before electricity?", "mark": ["electricity"], "sfx": [["pop", "cool"]] },
+    { "id": "town", "say": "They built whole towns to fight the heat.", "mark": ["heat"], "sfx": [["pop", "towns"]] },
+    { "id": "street", "say": "Streets were narrow, so one wall could shade the next.", "mark": ["shade"], "sfx": [["whoosh", "shade"]] },
+    { "id": "wall", "say": "Thick mud walls soaked up the sun all day, and let the heat out at night.", "mark": ["sun", "night"], "sfx": [["chime", "night"]] },
+    { "id": "roof", "say": "But the real trick was on the roof.", "mark": ["roof"], "sfx": [["whoosh", "roof"]] },
+    { "id": "tower", "say": "A tower caught the wind, and sent it down into the room.", "mark": ["wind"], "sfx": [["whoosh", "wind"], ["whoosh", "down"]] },
+    { "id": "relax", "say": "No motor. No power bill.", "mark": ["motor", "bill"], "sfx": [["pop", "motor"], ["pop", "bill"]] },
+    { "id": "old", "say": "And the oldest picture of one is over three thousand years old.", "mark": ["three", "thousand"], "sfx": [["chime", "three"]] }
+  ]
+}

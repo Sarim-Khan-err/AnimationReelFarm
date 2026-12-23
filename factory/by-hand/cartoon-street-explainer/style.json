@@ -31,7 +31,7 @@
       },
       {
         "role": "ink",
-        "value": "#16151A"
+        "value": "#3A2015"
       },
       {
         "role": "accent",
@@ -51,8 +51,8 @@
       "feel": "round and heavy"
     },
     "light": "Bright and even, with no shadows on the character.",
-    "texture": "Flat colour with thick black outlines. The background has no outlines and stays pale.",
-    "motion": "Bouncy at 24 frames a second, with big arm movements.",
+    "texture": "Dark brown outlines around everything that acts, and painted streets and rooms without outlines behind them.",
+    "motion": "Characters change 15 times a second, the camera and the captions 30 times. Poses go a little too far and settle.",
     "camera": "Still inside a scene. Comic panels slide in to show the next one.",
     "captions": "Up to five words at a time, high in the frame, with the spoken word in the highlight colour."
   },

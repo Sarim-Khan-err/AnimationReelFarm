@@ -1,0 +1,13 @@
+{
+  "title": "A verse about the bee",
+  "style": "glow-lines",
+  "look": "gold",
+  "music": "none",
+  "scenes": [
+    {
+      "verse": "16:68",
+      "seconds": 11,
+      "draw": [{ "id": "comb", "shape": "path", "d": "M500 60 L570 100 L570 180 L500 220 L430 180 L430 100 Z M570 180 L640 220 L640 300 L570 340 L500 300 L500 220 M430 180 L360 220 L360 300 L430 340 L500 300", "size": 620, "y": -390, "alpha": 0.7, "width": 3, "over": 8, "sound": false }]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "kit-voice",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@met4citizen/headtts": "2.0.0" }
+}

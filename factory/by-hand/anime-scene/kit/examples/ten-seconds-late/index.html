@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Ten seconds late</title>
+<style>html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+<script type="module">
+  import { startFilm } from '/styles/anime-town/film.js';
+  import { shots } from './shots.js';
+  startFilm({ shots });
+</script>
+</html>

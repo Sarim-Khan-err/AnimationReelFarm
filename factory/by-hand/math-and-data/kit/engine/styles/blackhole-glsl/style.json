@@ -1,0 +1,34 @@
+{
+  "id": "blackhole-glsl",
+  "titleEn": "Relativistic Black Hole",
+  "taglineEn": "Fall feet first toward a black hole and follow the light from the far side of its disk.",
+  "palette": [
+    "#090519",
+    "#56245E",
+    "#FF5321",
+    "#FFBF52",
+    "#3865FC",
+    "#8EEBFF",
+    "#FFFDEB",
+    "#FF1015"
+  ],
+  "bgm": "editorial_pulse",
+  "bestForEn": [
+    "Astrophysics & hard-science explainers",
+    "Deep-tech & compute engine reveals",
+    "Cosmology documentary cold opens"
+  ],
+  "demoTitleEn": "What would you see falling toward a black hole?",
+  "duration": 24,
+  "supports": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Three.js",
+    "GLSL Schwarzschild ray tracing",
+    "Doppler beaming",
+    "Articulated EVA suit"
+  ],
+  "fps": 30
+}

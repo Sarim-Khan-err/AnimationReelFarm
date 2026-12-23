@@ -1,0 +1,6 @@
+# The look "desert": people without a face. Our own small story, not from a book.
+A man dug ten wells, each one a metre deep.
+He found only sand.
+[0.2]
+His neighbour dug one well, ten metres deep.
+[0.7]

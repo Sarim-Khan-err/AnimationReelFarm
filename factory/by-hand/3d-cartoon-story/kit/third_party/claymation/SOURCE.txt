@@ -1,0 +1,3 @@
+https://github.com/fournarin/claymation
+commit 1e39ece87493fc7b0c2a60609d86b2441f632ff4
+MIT, Narinthon Yangngam. One file, not changed: claykit.js. This kit uses only its shapes (sd, op) and its sculptor.

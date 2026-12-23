@@ -1,0 +1,148 @@
+{
+  "schema": "kit/1",
+  "about": "Makes vertical videos that explain mathematics, algorithms and real data: Manim for formulas and shapes, and browser styles for bar races, code and 3D spheres, with voice, captions and music.",
+  "shared": [
+    "explainer-engine"
+  ],
+  "needs": [
+    "Node 20 or newer",
+    "ffmpeg",
+    "Chrome, or the Chromium that playwright-core installs",
+    "Only for Manim: uv, Cairo and pkg-config",
+    "About 90 MB for the voice, loaded once"
+  ],
+  "tools": [
+    {
+      "name": "Manim Community",
+      "url": "https://github.com/ManimCommunity/manim",
+      "licence": "MIT",
+      "use": "The main way for mathematics. setup.sh installs version 0.22.1 with Typst, and reel.py sets it up for a phone."
+    },
+    {
+      "name": "explainer-video",
+      "url": "https://github.com/doorlessai/explainer-video",
+      "licence": "MIT",
+      "use": "Its engine draws every frame in the browser. Four finished pages come from it: algorithm-manim-canvas, engineering-force-diagram, intuitive-3d-physics and blackhole-glsl, each with its licence.",
+      "commit": "54a75ec737d3f184998b5efeff1e823d6253c048",
+      "copied": "engine/styles/algorithm-manim-canvas"
+    },
+    {
+      "name": "manim_skill",
+      "url": "https://github.com/adithya-s-k/manim_skill",
+      "licence": "MIT",
+      "use": "Rules and examples for agents that write Manim Community code.",
+      "commit": "cef045011722d285692e3381d12d4d637da56e18",
+      "copied": "third_party/manim_skill"
+    },
+    {
+      "name": "motion-skills",
+      "url": "https://github.com/iart-ai/motion-skills",
+      "licence": "MIT",
+      "use": "A skill for agents about charts that move. The times for the first picture, each year and the last picture are from there.",
+      "commit": "eaa73411fc299ef205c89ada88f0d74f018378d1",
+      "copied": "third_party/motion-skills"
+    },
+    {
+      "name": "flag-icons",
+      "url": "https://github.com/lipis/flag-icons",
+      "licence": "MIT",
+      "use": "The flags of 251 countries and areas, drawn into one picture for the charts.",
+      "commit": "0b7f5e045459dcbe10dcfa81cd8d4a03d47f3499",
+      "copied": "engine/styles/moving-chart/flags"
+    },
+    {
+      "name": "Three.js",
+      "url": "https://github.com/mrdoob/three.js",
+      "licence": "MIT",
+      "use": "Draws the spheres. npm installs it."
+    },
+    {
+      "name": "Kokoro (kokoro-js)",
+      "url": "https://github.com/hexgrad/kokoro",
+      "licence": "Apache-2.0",
+      "use": "The voice. It runs on your computer and is loaded once."
+    },
+    {
+      "name": "ffmpeg",
+      "url": "https://ffmpeg.org",
+      "licence": "LGPL or GPL",
+      "use": "Puts the picture and the sound into one file. You install it yourself."
+    },
+    {
+      "name": "Letters",
+      "url": "https://github.com/fontsource/font-files",
+      "licence": "OFL-1.1 and MIT",
+      "use": "Space Grotesk, Lato and JetBrains Mono, and the letters of KaTeX for formulas. The licence texts lie beside them."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Questions about 3Blue1Brown",
+      "url": "https://www.3blue1brown.com/faq",
+      "kind": "docs",
+      "by": "Grant Sanderson",
+      "teaches": "Almost all of his animations are made with Manim, and the Community Edition is the version for everybody else."
+    },
+    {
+      "title": "Manim: configuration",
+      "url": "https://docs.manim.community/en/stable/guides/configuration.html",
+      "kind": "docs",
+      "by": "Manim Community",
+      "teaches": "How the size in pixels and the size of the frame are set, which reel.py does for 9:16."
+    },
+    {
+      "title": "Manim: Typst",
+      "url": "https://docs.manim.community/en/stable/reference/manim.mobject.text.typst_mobject.html",
+      "kind": "docs",
+      "by": "Manim Community",
+      "teaches": "Text and formulas with Typst, so nobody has to install LaTeX."
+    },
+    {
+      "title": "Chart animation",
+      "url": "https://github.com/iart-ai/motion-skills/tree/main/skills/chart-animation",
+      "kind": "repo",
+      "by": "iart.ai",
+      "teaches": "How long the first picture, each step of the data and the last picture stay."
+    },
+    {
+      "title": "manim-skill",
+      "url": "https://github.com/Yusuke710/manim-skill",
+      "kind": "repo",
+      "by": "Yusuke710",
+      "teaches": "A film with the Kokoro voice and Manim, at about 2.5 words a second. We took the idea and the number, no code."
+    },
+    {
+      "title": "Share of electricity from solar",
+      "url": "https://ourworldindata.org/grapher/share-electricity-solar",
+      "kind": "docs",
+      "by": "Ember and others, processed by Our World in Data",
+      "teaches": "The numbers of the example, from 2008 to 2025, and how their source has to be named."
+    },
+    {
+      "title": "Questions about Our World in Data",
+      "url": "https://ourworldindata.org/faqs",
+      "kind": "docs",
+      "by": "Our World in Data",
+      "teaches": "Their own work is CC BY. Numbers by others keep the licence of their maker, and must be cited."
+    },
+    {
+      "title": "Creative Commons at Ember",
+      "url": "https://ember-energy.org/creative-commons/",
+      "kind": "docs",
+      "by": "Ember",
+      "teaches": "The electricity numbers may be used and changed under CC BY 4.0 when Ember is named."
+    },
+    {
+      "title": "Kepler conjecture",
+      "url": "https://en.wikipedia.org/wiki/Kepler_conjecture",
+      "kind": "docs",
+      "by": "Wikipedia",
+      "teaches": "The facts of the example with oranges: 1611, 1998 and 74 percent. We worked out 52 and 74 percent again."
+    }
+  ],
+  "tested": {
+    "on": "2026-12-23",
+    "how": "On a Mac. Manim 0.22.1 was installed with setup.sh, and circles-draw-a-heart was rendered to the end (34 seconds, 1080 by 1920, 30 frames a second). The four browser examples were rendered too, and frames of each were looked at. Every number on the screen was worked out again or taken from the source: the heart formula, the leaders of every year, the steps of the search, the packing of spheres.",
+    "not": "Windows and Linux. The kinds lines and swarm of moving-chart, and the shapes axes, curve, path, arrow, circle and circles of thin-lines, were looked at as pictures, not as films. Nobody has listened to the films from start to end. The four finished pages were also looked at as pictures only."
+  }
+}

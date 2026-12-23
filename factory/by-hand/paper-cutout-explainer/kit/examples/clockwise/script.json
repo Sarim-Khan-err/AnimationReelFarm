@@ -1,0 +1,17 @@
+{
+  "title": "Why do clock hands turn this way?",
+  "voice": "af_bella",
+  "speed": 1.03,
+  "start": 0.6,
+  "gap": 0.3,
+  "end": 1.2,
+  "lines": [
+    { "id": "ask", "say": "Why do clock hands turn this way, and not the other way?", "after": 0.45 },
+    { "id": "before", "say": "Before clocks, people read the time from a shadow.", "after": 0.4 },
+    { "id": "north", "say": "In the north, the sun crosses the southern sky." },
+    { "id": "turn", "say": "So the shadow on a sundial turns like this.", "after": 0.45 },
+    { "id": "copy", "say": "The first clock makers probably copied it.", "after": 0.45 },
+    { "id": "south", "say": "South of the equator, the shadow turns the other way.", "after": 0.45 },
+    { "id": "end", "say": "If clocks had started there, yours might run backwards." }
+  ]
+}

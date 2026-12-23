@@ -1,0 +1,15 @@
+{
+  "title": "Drink a glass of water first",
+  "style": "big-words",
+  "look": "ink",
+  "voice": "am_fenrir",
+  "speed": 1.05,
+  "music": "steady",
+  "scenes": [
+    { "say": "Before your *coffee*," },
+    { "say": "drink *water*." },
+    { "say": "You just slept *eight hours*" },
+    { "say": "without *one sip*." },
+    { "say": "One glass. *Then* coffee." }
+  ]
+}

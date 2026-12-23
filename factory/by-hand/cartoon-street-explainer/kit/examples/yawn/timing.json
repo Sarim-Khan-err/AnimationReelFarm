@@ -1,0 +1,1354 @@
+{
+ "script": "d54e9925d6b9",
+ "duration": 22.025,
+ "lines": [
+  {
+   "id": "ask",
+   "who": "omar",
+   "say": "Why do I yawn every time you yawn?",
+   "start": 1.4,
+   "end": 3.565
+  },
+  {
+   "id": "catch",
+   "who": null,
+   "say": "Yawns are contagious. You see one, and your own mouth starts to open.",
+   "start": 4.065,
+   "end": 8.705
+  },
+  {
+   "id": "close",
+   "who": null,
+   "say": "It happens most between family and friends.",
+   "start": 9.405,
+   "end": 12.406
+  },
+  {
+   "id": "dog",
+   "who": null,
+   "say": "Dogs may even catch a yawn from people.",
+   "start": 12.806,
+   "end": 15.416
+  },
+  {
+   "id": "why",
+   "who": null,
+   "say": "Nobody knows the full reason yet.",
+   "start": 16.116,
+   "end": 18.359
+  },
+  {
+   "id": "you",
+   "who": "mina",
+   "say": "So, did you yawn just now?",
+   "start": 18.639,
+   "end": 20.645
+  }
+ ],
+ "words": [
+  {
+   "text": "Why",
+   "start": 1.45,
+   "end": 1.645,
+   "line": 0,
+   "who": "omar"
+  },
+  {
+   "text": "do",
+   "start": 1.635,
+   "end": 1.758,
+   "line": 0,
+   "who": "omar"
+  },
+  {
+   "text": "I",
+   "start": 1.748,
+   "end": 1.876,
+   "line": 0,
+   "who": "omar"
+  },
+  {
+   "text": "yawn",
+   "start": 1.866,
+   "end": 2.118,
+   "line": 0,
+   "who": "omar"
+  },
+  {
+   "text": "every",
+   "start": 2.108,
+   "end": 2.401,
+   "line": 0,
+   "who": "omar"
+  },
+  {
+   "text": "time",
+   "start": 2.391,
+   "end": 2.646,
+   "line": 0,
+   "who": "omar"
+  },
+  {
+   "text": "you",
+   "start": 2.636,
+   "end": 2.786,
+   "line": 0,
+   "who": "omar"
+  },
+  {
+   "text": "yawn?",
+   "start": 2.776,
+   "end": 3.514,
+   "line": 0,
+   "who": "omar"
+  },
+  {
+   "text": "Yawns",
+   "start": 4.115,
+   "end": 4.493,
+   "line": 1,
+   "who": null
+  },
+  {
+   "text": "are",
+   "start": 4.483,
+   "end": 4.641,
+   "line": 1,
+   "who": null
+  },
+  {
+   "text": "contagious.",
+   "start": 4.631,
+   "end": 5.676,
+   "line": 1,
+   "who": null
+  },
+  {
+   "text": "You",
+   "start": 5.666,
+   "end": 5.829,
+   "line": 1,
+   "who": null
+  },
+  {
+   "text": "see",
+   "start": 5.819,
+   "end": 6.001,
+   "line": 1,
+   "who": null
+  },
+  {
+   "text": "one,",
+   "start": 5.991,
+   "end": 6.458,
+   "line": 1,
+   "who": null
+  },
+  {
+   "text": "and",
+   "start": 6.448,
+   "end": 6.579,
+   "line": 1,
+   "who": null
+  },
+  {
+   "text": "your",
+   "start": 6.569,
+   "end": 6.76,
+   "line": 1,
+   "who": null
+  },
+  {
+   "text": "own",
+   "start": 6.75,
+   "end": 6.934,
+   "line": 1,
+   "who": null
+  },
+  {
+   "text": "mouth",
+   "start": 6.924,
+   "end": 7.213,
+   "line": 1,
+   "who": null
+  },
+  {
+   "text": "starts",
+   "start": 7.203,
+   "end": 7.541,
+   "line": 1,
+   "who": null
+  },
+  {
+   "text": "to",
+   "start": 7.531,
+   "end": 7.725,
+   "line": 1,
+   "who": null
+  },
+  {
+   "text": "open.",
+   "start": 7.715,
+   "end": 8.585,
+   "line": 1,
+   "who": null
+  },
+  {
+   "text": "It",
+   "start": 9.455,
+   "end": 9.636,
+   "line": 2,
+   "who": null
+  },
+  {
+   "text": "happens",
+   "start": 9.626,
+   "end": 10.137,
+   "line": 2,
+   "who": null
+  },
+  {
+   "text": "most",
+   "start": 10.127,
+   "end": 10.47,
+   "line": 2,
+   "who": null
+  },
+  {
+   "text": "between",
+   "start": 10.46,
+   "end": 10.825,
+   "line": 2,
+   "who": null
+  },
+  {
+   "text": "family",
+   "start": 10.815,
+   "end": 11.213,
+   "line": 2,
+   "who": null
+  },
+  {
+   "text": "and",
+   "start": 11.203,
+   "end": 11.354,
+   "line": 2,
+   "who": null
+  },
+  {
+   "text": "friends.",
+   "start": 11.344,
+   "end": 12.286,
+   "line": 2,
+   "who": null
+  },
+  {
+   "text": "Dogs",
+   "start": 12.856,
+   "end": 13.221,
+   "line": 3,
+   "who": null
+  },
+  {
+   "text": "may",
+   "start": 13.211,
+   "end": 13.393,
+   "line": 3,
+   "who": null
+  },
+  {
+   "text": "even",
+   "start": 13.383,
+   "end": 13.669,
+   "line": 3,
+   "who": null
+  },
+  {
+   "text": "catch",
+   "start": 13.659,
+   "end": 13.919,
+   "line": 3,
+   "who": null
+  },
+  {
+   "text": "a",
+   "start": 13.909,
+   "end": 13.999,
+   "line": 3,
+   "who": null
+  },
+  {
+   "text": "yawn",
+   "start": 13.989,
+   "end": 14.293,
+   "line": 3,
+   "who": null
+  },
+  {
+   "text": "from",
+   "start": 14.283,
+   "end": 14.508,
+   "line": 3,
+   "who": null
+  },
+  {
+   "text": "people.",
+   "start": 14.498,
+   "end": 15.354,
+   "line": 3,
+   "who": null
+  },
+  {
+   "text": "Nobody",
+   "start": 16.166,
+   "end": 16.58,
+   "line": 4,
+   "who": null
+  },
+  {
+   "text": "knows",
+   "start": 16.57,
+   "end": 16.867,
+   "line": 4,
+   "who": null
+  },
+  {
+   "text": "the",
+   "start": 16.857,
+   "end": 16.994,
+   "line": 4,
+   "who": null
+  },
+  {
+   "text": "full",
+   "start": 16.984,
+   "end": 17.214,
+   "line": 4,
+   "who": null
+  },
+  {
+   "text": "reason",
+   "start": 17.204,
+   "end": 17.558,
+   "line": 4,
+   "who": null
+  },
+  {
+   "text": "yet.",
+   "start": 17.548,
+   "end": 18.291,
+   "line": 4,
+   "who": null
+  },
+  {
+   "text": "So,",
+   "start": 18.689,
+   "end": 18.963,
+   "line": 5,
+   "who": "mina"
+  },
+  {
+   "text": "did",
+   "start": 18.953,
+   "end": 19.113,
+   "line": 5,
+   "who": "mina"
+  },
+  {
+   "text": "you",
+   "start": 19.103,
+   "end": 19.255,
+   "line": 5,
+   "who": "mina"
+  },
+  {
+   "text": "yawn",
+   "start": 19.245,
+   "end": 19.521,
+   "line": 5,
+   "who": "mina"
+  },
+  {
+   "text": "just",
+   "start": 19.511,
+   "end": 19.742,
+   "line": 5,
+   "who": "mina"
+  },
+  {
+   "text": "now?",
+   "start": 19.732,
+   "end": 20.619,
+   "line": 5,
+   "who": "mina"
+  }
+ ],
+ "mouths": [
+  {
+   "shape": "F",
+   "start": 1.45,
+   "end": 1.506,
+   "who": "omar"
+  },
+  {
+   "shape": "B",
+   "start": 1.496,
+   "end": 1.603,
+   "who": "omar"
+  },
+  {
+   "shape": "B",
+   "start": 1.635,
+   "end": 1.67,
+   "who": "omar"
+  },
+  {
+   "shape": "F",
+   "start": 1.66,
+   "end": 1.726,
+   "who": "omar"
+  },
+  {
+   "shape": "B",
+   "start": 1.748,
+   "end": 1.836,
+   "who": "omar"
+  },
+  {
+   "shape": "B",
+   "start": 1.866,
+   "end": 1.918,
+   "who": "omar"
+  },
+  {
+   "shape": "E",
+   "start": 1.908,
+   "end": 2.019,
+   "who": "omar"
+  },
+  {
+   "shape": "B",
+   "start": 2.009,
+   "end": 2.065,
+   "who": "omar"
+  },
+  {
+   "shape": "C",
+   "start": 2.108,
+   "end": 2.198,
+   "who": "omar"
+  },
+  {
+   "shape": "G",
+   "start": 2.188,
+   "end": 2.234,
+   "who": "omar"
+  },
+  {
+   "shape": "C",
+   "start": 2.224,
+   "end": 2.261,
+   "who": "omar"
+  },
+  {
+   "shape": "E",
+   "start": 2.251,
+   "end": 2.308,
+   "who": "omar"
+  },
+  {
+   "shape": "B",
+   "start": 2.298,
+   "end": 2.353,
+   "who": "omar"
+  },
+  {
+   "shape": "B",
+   "start": 2.391,
+   "end": 2.448,
+   "who": "omar"
+  },
+  {
+   "shape": "B",
+   "start": 2.438,
+   "end": 2.571,
+   "who": "omar"
+  },
+  {
+   "shape": "A",
+   "start": 2.561,
+   "end": 2.601,
+   "who": "omar"
+  },
+  {
+   "shape": "B",
+   "start": 2.636,
+   "end": 2.673,
+   "who": "omar"
+  },
+  {
+   "shape": "F",
+   "start": 2.663,
+   "end": 2.739,
+   "who": "omar"
+  },
+  {
+   "shape": "B",
+   "start": 2.776,
+   "end": 2.834,
+   "who": "omar"
+  },
+  {
+   "shape": "E",
+   "start": 2.824,
+   "end": 3.014,
+   "who": "omar"
+  },
+  {
+   "shape": "B",
+   "start": 3.004,
+   "end": 3.346,
+   "who": "omar"
+  },
+  {
+   "shape": "B",
+   "start": 4.115,
+   "end": 4.173,
+   "who": null
+  },
+  {
+   "shape": "E",
+   "start": 4.163,
+   "end": 4.341,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 4.331,
+   "end": 4.412,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 4.402,
+   "end": 4.452,
+   "who": null
+  },
+  {
+   "shape": "D",
+   "start": 4.483,
+   "end": 4.563,
+   "who": null
+  },
+  {
+   "shape": "E",
+   "start": 4.553,
+   "end": 4.594,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 4.631,
+   "end": 4.671,
+   "who": null
+  },
+  {
+   "shape": "C",
+   "start": 4.661,
+   "end": 4.717,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 4.707,
+   "end": 4.788,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 4.778,
+   "end": 4.842,
+   "who": null
+  },
+  {
+   "shape": "C",
+   "start": 4.832,
+   "end": 4.98,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 4.97,
+   "end": 5.056,
+   "who": null
+  },
+  {
+   "shape": "C",
+   "start": 5.046,
+   "end": 5.144,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 5.134,
+   "end": 5.51,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 5.666,
+   "end": 5.706,
+   "who": null
+  },
+  {
+   "shape": "F",
+   "start": 5.696,
+   "end": 5.774,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 5.819,
+   "end": 5.867,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 5.857,
+   "end": 5.954,
+   "who": null
+  },
+  {
+   "shape": "F",
+   "start": 5.991,
+   "end": 6.046,
+   "who": null
+  },
+  {
+   "shape": "D",
+   "start": 6.036,
+   "end": 6.189,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 6.179,
+   "end": 6.356,
+   "who": null
+  },
+  {
+   "shape": "C",
+   "start": 6.448,
+   "end": 6.486,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 6.476,
+   "end": 6.51,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 6.5,
+   "end": 6.534,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 6.569,
+   "end": 6.603,
+   "who": null
+  },
+  {
+   "shape": "E",
+   "start": 6.593,
+   "end": 6.697,
+   "who": null
+  },
+  {
+   "shape": "E",
+   "start": 6.687,
+   "end": 6.727,
+   "who": null
+  },
+  {
+   "shape": "E",
+   "start": 6.75,
+   "end": 6.854,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 6.844,
+   "end": 6.887,
+   "who": null
+  },
+  {
+   "shape": "A",
+   "start": 6.924,
+   "end": 6.968,
+   "who": null
+  },
+  {
+   "shape": "F",
+   "start": 6.958,
+   "end": 7.12,
+   "who": null
+  },
+  {
+   "shape": "H",
+   "start": 7.11,
+   "end": 7.167,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 7.203,
+   "end": 7.261,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 7.251,
+   "end": 7.286,
+   "who": null
+  },
+  {
+   "shape": "D",
+   "start": 7.276,
+   "end": 7.35,
+   "who": null
+  },
+  {
+   "shape": "E",
+   "start": 7.34,
+   "end": 7.39,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 7.38,
+   "end": 7.437,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 7.427,
+   "end": 7.485,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 7.531,
+   "end": 7.584,
+   "who": null
+  },
+  {
+   "shape": "F",
+   "start": 7.574,
+   "end": 7.678,
+   "who": null
+  },
+  {
+   "shape": "E",
+   "start": 7.715,
+   "end": 7.861,
+   "who": null
+  },
+  {
+   "shape": "A",
+   "start": 7.851,
+   "end": 7.936,
+   "who": null
+  },
+  {
+   "shape": "C",
+   "start": 7.926,
+   "end": 8.011,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 8.001,
+   "end": 8.409,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 9.455,
+   "end": 9.56,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 9.55,
+   "end": 9.588,
+   "who": null
+  },
+  {
+   "shape": "D",
+   "start": 9.666,
+   "end": 9.799,
+   "who": null
+  },
+  {
+   "shape": "A",
+   "start": 9.789,
+   "end": 9.869,
+   "who": null
+  },
+  {
+   "shape": "C",
+   "start": 9.859,
+   "end": 9.923,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 9.913,
+   "end": 9.996,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 9.986,
+   "end": 10.056,
+   "who": null
+  },
+  {
+   "shape": "A",
+   "start": 10.127,
+   "end": 10.184,
+   "who": null
+  },
+  {
+   "shape": "E",
+   "start": 10.174,
+   "end": 10.33,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 10.32,
+   "end": 10.378,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 10.368,
+   "end": 10.432,
+   "who": null
+  },
+  {
+   "shape": "A",
+   "start": 10.46,
+   "end": 10.496,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 10.486,
+   "end": 10.544,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 10.534,
+   "end": 10.592,
+   "who": null
+  },
+  {
+   "shape": "F",
+   "start": 10.582,
+   "end": 10.617,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 10.607,
+   "end": 10.712,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 10.702,
+   "end": 10.76,
+   "who": null
+  },
+  {
+   "shape": "G",
+   "start": 10.815,
+   "end": 10.872,
+   "who": null
+  },
+  {
+   "shape": "D",
+   "start": 10.862,
+   "end": 10.993,
+   "who": null
+  },
+  {
+   "shape": "A",
+   "start": 10.983,
+   "end": 11.041,
+   "who": null
+  },
+  {
+   "shape": "C",
+   "start": 11.031,
+   "end": 11.085,
+   "who": null
+  },
+  {
+   "shape": "E",
+   "start": 11.075,
+   "end": 11.139,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 11.129,
+   "end": 11.186,
+   "who": null
+  },
+  {
+   "shape": "C",
+   "start": 11.203,
+   "end": 11.239,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 11.229,
+   "end": 11.263,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 11.253,
+   "end": 11.288,
+   "who": null
+  },
+  {
+   "shape": "G",
+   "start": 11.344,
+   "end": 11.402,
+   "who": null
+  },
+  {
+   "shape": "E",
+   "start": 11.392,
+   "end": 11.446,
+   "who": null
+  },
+  {
+   "shape": "C",
+   "start": 11.436,
+   "end": 11.591,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 11.581,
+   "end": 11.661,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 11.651,
+   "end": 11.724,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 11.714,
+   "end": 12.115,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 12.856,
+   "end": 12.915,
+   "who": null
+  },
+  {
+   "shape": "D",
+   "start": 12.905,
+   "end": 13.08,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 13.07,
+   "end": 13.14,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 13.13,
+   "end": 13.187,
+   "who": null
+  },
+  {
+   "shape": "A",
+   "start": 13.211,
+   "end": 13.246,
+   "who": null
+  },
+  {
+   "shape": "C",
+   "start": 13.236,
+   "end": 13.344,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 13.383,
+   "end": 13.486,
+   "who": null
+  },
+  {
+   "shape": "G",
+   "start": 13.476,
+   "end": 13.534,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 13.524,
+   "end": 13.578,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 13.568,
+   "end": 13.621,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 13.659,
+   "end": 13.716,
+   "who": null
+  },
+  {
+   "shape": "D",
+   "start": 13.706,
+   "end": 13.849,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 13.839,
+   "end": 13.894,
+   "who": null
+  },
+  {
+   "shape": "C",
+   "start": 13.909,
+   "end": 13.951,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 13.989,
+   "end": 14.046,
+   "who": null
+  },
+  {
+   "shape": "E",
+   "start": 14.036,
+   "end": 14.198,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 14.188,
+   "end": 14.245,
+   "who": null
+  },
+  {
+   "shape": "G",
+   "start": 14.283,
+   "end": 14.321,
+   "who": null
+  },
+  {
+   "shape": "E",
+   "start": 14.311,
+   "end": 14.345,
+   "who": null
+  },
+  {
+   "shape": "D",
+   "start": 14.335,
+   "end": 14.419,
+   "who": null
+  },
+  {
+   "shape": "A",
+   "start": 14.409,
+   "end": 14.46,
+   "who": null
+  },
+  {
+   "shape": "A",
+   "start": 14.498,
+   "end": 14.555,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 14.545,
+   "end": 14.672,
+   "who": null
+  },
+  {
+   "shape": "A",
+   "start": 14.662,
+   "end": 14.723,
+   "who": null
+  },
+  {
+   "shape": "C",
+   "start": 14.713,
+   "end": 14.798,
+   "who": null
+  },
+  {
+   "shape": "E",
+   "start": 14.788,
+   "end": 15.179,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 16.166,
+   "end": 16.219,
+   "who": null
+  },
+  {
+   "shape": "E",
+   "start": 16.209,
+   "end": 16.315,
+   "who": null
+  },
+  {
+   "shape": "A",
+   "start": 16.305,
+   "end": 16.359,
+   "who": null
+  },
+  {
+   "shape": "D",
+   "start": 16.349,
+   "end": 16.44,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 16.43,
+   "end": 16.465,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 16.455,
+   "end": 16.531,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 16.57,
+   "end": 16.624,
+   "who": null
+  },
+  {
+   "shape": "E",
+   "start": 16.614,
+   "end": 16.791,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 16.781,
+   "end": 16.839,
+   "who": null
+  },
+  {
+   "shape": "H",
+   "start": 16.857,
+   "end": 16.891,
+   "who": null
+  },
+  {
+   "shape": "C",
+   "start": 16.881,
+   "end": 16.924,
+   "who": null
+  },
+  {
+   "shape": "G",
+   "start": 16.984,
+   "end": 17.027,
+   "who": null
+  },
+  {
+   "shape": "F",
+   "start": 17.017,
+   "end": 17.12,
+   "who": null
+  },
+  {
+   "shape": "E",
+   "start": 17.11,
+   "end": 17.167,
+   "who": null
+  },
+  {
+   "shape": "E",
+   "start": 17.204,
+   "end": 17.247,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 17.237,
+   "end": 17.358,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 17.348,
+   "end": 17.417,
+   "who": null
+  },
+  {
+   "shape": "C",
+   "start": 17.407,
+   "end": 17.465,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 17.455,
+   "end": 17.51,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 17.548,
+   "end": 17.605,
+   "who": null
+  },
+  {
+   "shape": "C",
+   "start": 17.595,
+   "end": 17.769,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 17.759,
+   "end": 18.12,
+   "who": null
+  },
+  {
+   "shape": "B",
+   "start": 18.689,
+   "end": 18.749,
+   "who": "mina"
+  },
+  {
+   "shape": "E",
+   "start": 18.739,
+   "end": 18.91,
+   "who": "mina"
+  },
+  {
+   "shape": "B",
+   "start": 18.953,
+   "end": 18.987,
+   "who": "mina"
+  },
+  {
+   "shape": "B",
+   "start": 18.977,
+   "end": 19.043,
+   "who": "mina"
+  },
+  {
+   "shape": "B",
+   "start": 19.033,
+   "end": 19.069,
+   "who": "mina"
+  },
+  {
+   "shape": "B",
+   "start": 19.103,
+   "end": 19.139,
+   "who": "mina"
+  },
+  {
+   "shape": "F",
+   "start": 19.129,
+   "end": 19.207,
+   "who": "mina"
+  },
+  {
+   "shape": "B",
+   "start": 19.245,
+   "end": 19.302,
+   "who": "mina"
+  },
+  {
+   "shape": "E",
+   "start": 19.292,
+   "end": 19.425,
+   "who": "mina"
+  },
+  {
+   "shape": "B",
+   "start": 19.415,
+   "end": 19.472,
+   "who": "mina"
+  },
+  {
+   "shape": "B",
+   "start": 19.511,
+   "end": 19.551,
+   "who": "mina"
+  },
+  {
+   "shape": "D",
+   "start": 19.541,
+   "end": 19.629,
+   "who": "mina"
+  },
+  {
+   "shape": "B",
+   "start": 19.619,
+   "end": 19.673,
+   "who": "mina"
+  },
+  {
+   "shape": "B",
+   "start": 19.663,
+   "end": 19.699,
+   "who": "mina"
+  },
+  {
+   "shape": "B",
+   "start": 19.732,
+   "end": 19.789,
+   "who": "mina"
+  },
+  {
+   "shape": "F",
+   "start": 19.779,
+   "end": 20.431,
+   "who": "mina"
+  }
+ ]
+}

@@ -5,8 +5,12 @@
 // openCreators   In: { base, id, page, signal }    Out: { creators, more, page }   the next page of accounts
 // openCreator    In: { base, id, signal }          Out: { profile, categories, videos, files, zip, style }
 // openGuide      In: { url, signal }               Out: the text of one file
+// openInside     In: { zip, path }                 Out: the bytes of a file that is only in the ZIP. The ZIP is read once
 // Fails with the code NOT_FOUND or OFFLINE.
+import { unzip } from './unzip.js';
+
 const ID = /^[a-z]{2}_[a-z2-7]{26}$/;
+const INSIDE = /^(?!\.\.?\/)[A-Za-z0-9@+_.-]+(\/(?!\.\.?\/)[A-Za-z0-9@+_.-]+)*$/;
 const FILE = /^([a-z0-9][a-z0-9-]*\/)?[A-Za-z0-9][A-Za-z0-9._-]*$/;
 
 const fail = (code) => Object.assign(new Error(`Catalog: ${code}`), { code });
@@ -80,7 +84,12 @@ async function openPack({ base, id, signal }) {
     url: home + file.path,
     ...(file.film && { film: home + file.film }),
   });
-  return { files: pack.files.filter((file) => FILE.test(file.path)).map(placed), zip: placed(pack.zip), style };
+  return {
+    files: pack.files.filter((file) => FILE.test(file.path)).map(placed),
+    inside: (pack.inside ?? []).filter((file) => INSIDE.test(file.path)),
+    zip: placed(pack.zip),
+    style,
+  };
 }
 
 export async function openCategory({ base, id, signal }) {
@@ -104,3 +113,18 @@ export async function openCreator({ base, id, signal }) {
 }
 
 export const openGuide = ({ url, signal }) => get(url, { signal });
+
+const folders = new Map(); // the ZIP files that somebody looked into
+export async function openInside({ zip, path }) {
+  if (!folders.has(zip)) {
+    const reading = fetch(zip).then(
+      async (answer) => (answer.ok ? unzip(await answer.arrayBuffer()) : Promise.reject(fail('NOT_FOUND'))),
+      () => Promise.reject(fail('OFFLINE')),
+    );
+    folders.set(zip, reading);
+    reading.catch(() => folders.delete(zip)); // so that the next try starts again
+  }
+  const file = (await folders.get(zip)).get(path);
+  if (!file) throw fail('NOT_FOUND');
+  return file();
+}

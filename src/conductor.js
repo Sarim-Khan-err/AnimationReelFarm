@@ -23,6 +23,7 @@ import { timeLines, trimToLimit } from './modules/timing/index.js';
 import { alignOwnAudio, canRead, canSpeak, openOwnAudio, speak, voices } from './modules/voice/index.js';
 import {
   browserAi,
+  computerAi,
   cleanAnswer,
   connect,
   finishConnect,
@@ -35,7 +36,7 @@ export const FRAME = { width: W, height: H };
 export { subtitles } from './modules/save/subtitles.js';
 export { narration } from './modules/save/narration.js';
 export { canDraw, canRead, canSpeak, cleanAnswer, openOwnAudio, prepare, requestText, sceneAt, pathsOf, voices };
-export { browserAi, connect, finishConnect, isIdea, search as searchPictures, writeScript };
+export { browserAi, computerAi, connect, finishConnect, isIdea, search as searchPictures, writeScript };
 
 // ---------- the storyboard ----------
 const loadPictures = (names) => loadShapes(Object.fromEntries(names.map((name) => [name, pathsOf(name)])));
@@ -158,7 +159,7 @@ export const openFront = (signal) => catalog.openFront({ base, signal });
 export const openCategory = (id, signal) => catalog.openCategory({ base, id, signal });
 export const openCreators = (id, page, signal) => catalog.openCreators({ base, id, page, signal });
 export const openCreator = (id, signal) => catalog.openCreator({ base, id, signal });
-export const openGuide = catalog.openGuide;
+export const { openGuide, openInside } = catalog;
 export { draft, find, isSaved, keepDraft, opened, recent, saved, toggle };
 
 export const styleOf = async ({ kind, id }) => (await (kind === 'creator' ? openCreator(id) : openCategory(id))).style;

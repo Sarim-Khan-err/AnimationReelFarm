@@ -1,7 +1,8 @@
 // Job: turn what the other stations know into the files that the site reads.
-// In:  { number, at, categories: [{ category, style, art, samples }], profiles, hash, idOf }
+// In:  { number, at, categories: [{ category, style, art, kit, samples }], profiles, hash, idOf }
 //      samples: how many videos are in the category
 //      art: [{ path, shows, width, height, from, data, film: { path, data }, small: { path, data } }]
+//      kit: [{ path, data }], the working folder. Its guides get a page of their own, and the rest is in the ZIP
 //      art is pictures without words. film and small may be missing
 //      profiles: [{ id, platform, handle, name, url, videos: [{ url, title, likes, posted }],
 //      places: [{ category, share, confidence }], followers, growth, about, says, read }]
@@ -12,7 +13,7 @@
 import { guides } from './guides.js';
 import { zip } from './zip.js';
 
-export const VERSION = '0.3.0';
+export const VERSION = '0.4.0';
 const ON_A_PAGE = 100;
 const ON_THE_FRONT = 100;
 const ART_ON_THE_FRONT = 6;
@@ -53,16 +54,20 @@ function bestVideos(profiles, { most, length }) {
 }
 const byLikes = (a, b) => (b.likes ?? 0) - (a.likes ?? 0) || (b.followers ?? 0) - (a.followers ?? 0);
 
-function pack({ number, hash, idOf, category, style, art = [], accounts }) {
+// The files at the top of a kit that people read. They open on the page, so each one is also there by itself.
+const isGuide = ({ path }) => /^[A-Za-z0-9_-]+\.(md|json)$/.test(path);
+const kindOf = (path) => path.split('.')[0].toLowerCase();
+
+function pack({ number, hash, idOf, category, style, art = [], kit: made = [], accounts }) {
   const facts = ({ path, data }) => ({ path, bytes: data.length, sha256: hash(data) });
   const kit = [
     { path: 'style.json', kind: 'style', data: json(style) },
-    ...Object.entries(guides({ style, category, accounts })).map(([path, text]) => ({
-      path,
-      kind: path.split('.')[0].toLowerCase(),
-      data: Buffer.from(text),
-    })),
+    ...Object.entries(guides({ style, category, accounts, kit: made.map((file) => file.path) })).map(
+      ([path, text]) => ({ path, kind: kindOf(path), data: Buffer.from(text) }),
+    ),
+    ...made.filter(isGuide).map((file) => ({ ...file, kind: kindOf(file.path) })),
   ];
+  const inside = made.filter((file) => !isGuide(file));
   // The pictures stand for the category on the site. They say nothing about how the videos are made, so the ZIP leaves
   // them out.
   const contents = [
@@ -74,9 +79,19 @@ function pack({ number, hash, idOf, category, style, art = [], accounts }) {
     ]),
   ];
   const files = contents.map(({ data, ...about }) => ({ ...about, ...facts({ path: about.path, data }) }));
-  const id = idOf('pack', [category.id, ...files.map((file) => file.sha256).sort()]);
-  const all = { path: 'pack.zip', data: zip(kit) };
-  const list = { schema: 'pack/1', release: number, id, owner: category.id, style: style.id, files, zip: facts(all) };
+  const all = { path: 'pack.zip', data: zip([...kit, ...inside]) };
+  const sums = files.map((file) => file.sha256).sort();
+  const id = idOf('pack', [category.id, ...sums, ...(inside.length ? [hash(all.data)] : [])]);
+  const list = {
+    schema: 'pack/1',
+    release: number,
+    id,
+    owner: category.id,
+    style: style.id,
+    files,
+    inside: inside.length ? inside.map(({ path, data }) => ({ path, bytes: data.length })) : undefined,
+    zip: facts(all),
+  };
   const home = `packs/${folder(id)}`;
   return {
     id,

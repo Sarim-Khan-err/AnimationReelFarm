@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import { writeCatalog } from './factory/conductor.js';
+import { createHelper } from './local/server.mjs';
 import { copyVoice } from './scripts/copy-voice.mjs';
 
 const at = (p) => fileURLToPath(new URL(p, import.meta.url));
@@ -76,9 +77,21 @@ const themeLast = {
   },
 };
 
+// npm run dev has the same helper as the finished app, so that the board can do the same things there.
+const withHelper = {
+  name: 'local-helper',
+  apply: 'serve',
+  configureServer(server) {
+    const help = createHelper();
+    server.middlewares.use(async (req, res, next) => {
+      if (!req.url.startsWith('/local/') || (await help(req, res)) === false) next();
+    });
+  },
+};
+
 const PAGES = ['index', 'browse', 'category', 'creator', 'editor'];
 export default defineConfig({
-  plugins: [editions(), themeLast],
+  plugins: [editions(), themeLast, withHelper],
   base: './', // works on github.io/<repo>/ and on any other host
   resolve: {
     alias: {

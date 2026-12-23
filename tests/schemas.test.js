@@ -13,11 +13,15 @@ const ajv = new Ajv({ allErrors: true, strict: true, strictRequired: false });
 const kinds = fs.readdirSync(root).filter((f) => f.endsWith('.schema.json'));
 for (const file of kinds) ajv.addSchema(read(file));
 
+const KITS = fs
+  .readdirSync(path.join(root, '../factory/by-hand'))
+  .filter((name) => fs.existsSync(path.join(root, '../factory/by-hand', name, 'kit/kit.json')));
 const examples = fs
   .readdirSync(path.join(root, 'examples'), { recursive: true })
   .filter((f) => f.endsWith('.json'))
   .map((f) => read(path.join('examples', f)))
-  .concat(read('../src/modules/route/engines.json')); // the real ones
+  .concat(read('../src/modules/route/engines.json')) // the real ones
+  .concat(KITS.map((name) => read(`../factory/by-hand/${name}/kit/kit.json`)));
 const all = (kind) => examples.filter((e) => e.schema === `${kind}/1`);
 const one = (kind) => structuredClone(all(kind)[0]);
 const fits = (record) => ajv.getSchema(`${record.schema.split('/')[0]}.schema.json`)(record);

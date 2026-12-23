@@ -1,0 +1,3 @@
+https://github.com/doorlessai/explainer-video
+commit 54a75ec737d3f184998b5efeff1e823d6253c048
+MIT, see LICENSE. The demo page of six styles, unchanged. Left out: pictures, previews and descriptions.

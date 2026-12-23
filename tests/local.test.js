@@ -6,6 +6,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { createServer } from '../local/server.mjs';
 
+const writer = { status: () => ({ state: 'ready', mb: 1 }) };
 const listen = (server) => new Promise((done) => server.listen(0, '127.0.0.1', () => done(server.address().port)));
 
 async function start(t, voicebox) {
@@ -14,7 +15,7 @@ async function start(t, voicebox) {
   fs.mkdirSync(folder);
   fs.writeFileSync(path.join(folder, 'index.html'), '<h1>box</h1>');
   fs.writeFileSync(path.join(top, 'secret.txt'), 'private');
-  const server = createServer({ folder, voicebox });
+  const server = createServer({ folder, voicebox, writer });
   const port = await listen(server);
   t.after(() => (server.close(), fs.rmSync(top, { recursive: true })));
   return `http://127.0.0.1:${port}`;
@@ -28,7 +29,11 @@ test('serves the page with the headers that allow threads', async (t) => {
 
 test('works without Voicebox', async (t) => {
   const url = await start(t, 'http://127.0.0.1:9');
-  assert.deepEqual(await (await fetch(`${url}/local/status`)).json(), { voices: [] });
+  assert.deepEqual(await (await fetch(`${url}/local/status`)).json(), {
+    app: 'creativefarmpedia',
+    voices: [],
+    writer: writer.status(),
+  });
   const voice = await fetch(`${url}/local/voice`, { method: 'POST', body: '{"text":"Hi","voice":"a"}' });
   assert.equal(voice.status, 502);
 });

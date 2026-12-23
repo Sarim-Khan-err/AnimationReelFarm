@@ -1,0 +1,21 @@
+{
+  "title": "Why am I here?",
+  "captions": "night",
+  "style": "A frame of a 3D animated short for cinema: glossy vinyl-toy characters with simple round shapes, soft skin shading, a dark room with one warm lamp and pink and turquoise neon light from behind, clear outline of light round the head, shallow depth of field, clean surfaces, rich colours",
+  "motion": "Smooth 3D animation with clear poses: a small move back before every big move, a small bounce after it, breathing all the time, a blink every 2 to 3 seconds",
+  "people": {
+    "Milo": {
+      "look": "a small toy-like boy about two heads tall, a big round head with smooth deep-blue skin, black hair in nine thick spikes, two upright oval cream eyes without pupils that glow a little, a short cream line as mouth, soft pink cheeks, an orange hoodie with two cream strings and one front pocket, dark blue trousers, round cream shoes",
+      "short": "deep-blue round head, nine black hair spikes, glowing cream oval eyes, orange hoodie with two cream strings, dark blue trousers, cream shoes"
+    }
+  },
+  "places": {
+    "living-room": "a purple living room at night, a violet sofa with one yellow and one pink cushion, a floor lamp with warm light at the left, a shelf with coloured books, a window with a dark city at the right, a round pink rug on a wooden floor",
+    "kitchen": "a turquoise kitchen at night, dark green cupboards with a cream top, a red kettle, a yellow ceiling lamp, a wall clock with a pink rim, a floor of white and turquoise tiles"
+  },
+  "shots": [
+    { "people": ["Milo"], "place": "living-room", "frame": "The whole figure of Milo in front of the sofa, eye level, free space above his head", "camera": "The camera moves in slowly", "action": "Milo looks up, lifts one finger and smiles as if he had an idea, then turns to the right and walks out of the picture", "sound": "soft steps on a rug", "seconds": 5, "file": "clips/01.mp4", "to": 3.0 },
+    { "people": ["Milo"], "place": "kitchen", "frame": "Milo from the knees up in the middle of the kitchen, eye level, arms down, empty look", "camera": "The camera moves in slowly to his face", "action": "Milo looks to the left, then to the right, then lifts both hands with open palms", "says": { "who": "Milo", "voice": "a young, puzzled voice", "text": "Why am I here?" }, "sound": "a fridge hums", "seconds": 5, "file": "clips/02.mp4", "to": 3.6 },
+    { "people": ["Milo"], "place": "living-room", "frame": "Close shot of the face of Milo in the living room, eyes half shut", "camera": "The camera stands still", "action": "Milo blinks once, his shoulders sink, his mouth turns down", "says": { "who": "Milo", "voice": "a young, flat voice", "text": "Nothing." }, "sound": "quiet room", "seconds": 4, "file": "clips/03.mp4", "to": 2.6 }
+  ]
+}

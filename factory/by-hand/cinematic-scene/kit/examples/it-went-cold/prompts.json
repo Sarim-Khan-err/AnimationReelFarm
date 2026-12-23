@@ -1,0 +1,38 @@
+{
+  "title": "It went cold",
+  "model": "any",
+  "style": "Realistic film picture, 35 mm film grain, soft contrast, one strong window light and a dark room, thin haze, warm highlights and cool shadows, shallow depth of field.",
+  "characters": [],
+  "places": {
+    "table": "An old dark brown wooden table in front of a plain clay-coloured wall. One tall window outside the picture on the left throws a patch of light with the shadow of its frame on the table. On it stands one grey-white stoneware cup with a round handle, on a saucer of the same clay."
+  },
+  "shots": [
+    {
+      "name": "1-cup", "seconds": 5, "size": "medium shot at table height, 50 mm lens", "place": "table",
+      "starts": "The cup stands a little below the middle of the picture, full of black tea.",
+      "action": "Steam rises from the tea in thin folded sheets.",
+      "air": "Dust drifts slowly through the light.",
+      "light": "Low morning sun from the back left. The front of the cup is in shadow, its edge shines.",
+      "camera": "The camera moves on a slow arc of about 15 degrees to the right.",
+      "ends": "the steam still rises and the light has not changed."
+    },
+    {
+      "name": "2-rim", "seconds": 5, "size": "close-up, 85 mm lens, only the front edge of the cup is sharp", "place": "table",
+      "starts": "The rim of the cup crosses the lower half of the picture.",
+      "action": "Steam moves across the light behind the rim.",
+      "air": "Single specks of dust glow and go dark again.",
+      "light": "The same low sun from behind, so the steam glows.",
+      "camera": "The camera stands still.",
+      "ends": "the steam thins out."
+    },
+    {
+      "name": "3-light-leaves", "seconds": 7, "size": "wide shot of the table, 50 mm lens", "place": "table",
+      "starts": "The cup stands in the patch of light.",
+      "action": "The patch of window light slides to the right across the table and leaves the cup.",
+      "air": "The last thin steam fades.",
+      "light": "Late sun, darker and more orange towards the end.",
+      "camera": "The camera pulls back very slowly.",
+      "ends": "the cup stands in the dark and the light lies beside it."
+    }
+  ]
+}

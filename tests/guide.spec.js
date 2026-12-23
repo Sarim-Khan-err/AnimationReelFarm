@@ -49,7 +49,7 @@ test('the style decides the voice, the writer and the pictures, and the board sa
   await start(page);
   await expect(page.locator('#voice')).toHaveValue('builtin/af_bella');
   await expect(plan(page)).toHaveText(
-    /^We write the script, read it aloud, make every scene and add music and captions\. Free\. The voice is downloaded once, \d+ MB\.$/,
+    /^We write the script, read it aloud, make every scene and add music and captions\. Free\. An AI writes it, so check the facts\. The voice is downloaded once, \d+ MB\.$/,
   );
   await idea(page).fill(script);
   await expect(plan(page)).toHaveText(
@@ -68,7 +68,8 @@ test('the style decides the voice, the writer and the pictures, and the board sa
   await choose(page, 'Paper');
   await expect(plan(page)).toContainText('Free.');
   await idea(page).fill('Why do cats purr?');
-  await expect(plan(page)).toContainText('Type the whole script yourself, or choose “With online tools”.');
+  // These tests open the page without the app behind it. tests/local.spec.js has the app.
+  await expect(plan(page)).toContainText('Open CreativeFarmPedia again');
 
   // Somebody who chose a voice keeps it with every style.
   await useVoice(page, 'builtin/bf_emma');

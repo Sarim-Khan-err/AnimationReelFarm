@@ -1,0 +1,32 @@
+{
+  "id": "engineering-force-diagram",
+  "titleEn": "Engineering Force Diagram",
+  "taglineEn": "Follow a streamline through a narrowing pipe as section cuts, pressure forces and equations explain the flow.",
+  "palette": [
+    "#073782",
+    "#080F28",
+    "#900037",
+    "#49DEFF",
+    "#FFD458",
+    "#FAFCFF"
+  ],
+  "bgm": "editorial_pulse",
+  "demoTitleEn": "Understanding Bernoulli’s Equation",
+  "duration": 24,
+  "supports": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Three.js orthographic projection",
+    "Canvas 2D",
+    "Variable-area flow",
+    "Pressure vectors",
+    "Section plots"
+  ],
+  "bestForEn": [
+    "Fluid mechanics and hydraulics",
+    "Free-body diagrams and force balances",
+    "Worked engineering examples"
+  ]
+}

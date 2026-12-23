@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Choose a breakfast</title>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import { chooseVideo } from "/retro3d/choose.js";
+import { mug, toast, egg, cereal } from "./props.js";
+
+// gives: what you get. but: the catch, in yellow. Each up to about 50 letters.
+chooseVideo({
+  id: "choose-a-breakfast",
+  title: "Choose a breakfast",
+  question: "Which one?",
+  room: "curtain",                       // curtain, fog or stars
+  items: [
+    { name: "Coffee", gives: "You are never tired again.", but: "You also never dream again.", build: mug },
+    { name: "Toast", gives: "It always lands butter side up.", but: "It never stops falling.", build: toast, tilt: [0.12, 0, 0.12] },
+    { name: "Egg", gives: "You understand every bird.", but: "They have opinions about eggs.", build: egg, size: 0.92 },
+    { name: "Cereal", gives: "The bowl is never empty.", but: "You may not leave the table.", build: cereal, tilt: [0.5, 0, 0] },
+  ],
+});
+</script>
+</body>
+</html>

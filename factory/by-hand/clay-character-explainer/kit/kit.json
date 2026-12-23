@@ -1,0 +1,25 @@
+{
+  "schema": "kit/1",
+  "about": "People of clay with very big, tired eyes who act out short true stories in small handmade sets, with thick clay letters. From a script to a finished vertical film.",
+  "shared": ["explainer-engine"],
+  "needs": ["Node.js 20 or newer", "Google Chrome", "ffmpeg", "uv, which gets Python and what the voice needs", "About 330 MB for the voice model and more for PyTorch, downloaded once when you make a new voice", "Only for way 2: an account and credits for an image and video model, for example ImagineArt"],
+  "tools": [
+    { "name": "claymation", "url": "https://github.com/fournarin/claymation", "licence": "MIT", "use": "Sculpts the shapes and gives them fingerprints, dents and a surface that moves from pose to pose.", "commit": "1e39ece87493fc7b0c2a60609d86b2441f632ff4", "copied": "third_party/claymation" },
+    { "name": "explainer-video", "url": "https://github.com/doorlessai/explainer-video", "licence": "MIT", "use": "The shared engine: starts Chrome, serves the files, makes the sounds and the music, mixes to -14 LUFS.", "commit": "54a75ec737d3f184998b5efeff1e823d6253c048" },
+    { "name": "Three.js", "url": "https://github.com/mrdoob/three.js", "licence": "MIT", "use": "Draws the 3D picture in the browser. Version 0.170.0, installed by npm." },
+    { "name": "Kokoro-82M", "url": "https://github.com/hexgrad/kokoro", "licence": "Apache-2.0", "use": "Speaks the story on your own computer and gives the time of every word." },
+    { "name": "Titan One", "url": "https://github.com/google/fonts", "licence": "OFL-1.1", "use": "The thick font of the captions and of the clay letters. It is in engine/fonts with its licence." },
+    { "name": "FFmpeg", "url": "https://ffmpeg.org", "licence": "LGPL-2.1-or-later", "use": "Makes the MP4, joins clips and sets the loudness. You install it yourself." }
+  ],
+  "sources": [
+    { "title": "Claymation for Three.js", "url": "https://github.com/fournarin/claymation", "by": "Narinthon Yangngam", "kind": "repo", "teaches": "How to sculpt with distance functions in a browser, and how fingerprints, dents and small changes in every pose make a surface look like clay." },
+    { "title": "Blender claymation skill", "url": "https://github.com/angrypenguinpng/blender-claymation-skill", "by": "angrypenguinpng", "kind": "repo", "teaches": "Numbers for stop motion: 12 poses a second, holds of 4 to 8 frames, squash of 12 to 18 percent, lamp flicker of 1 to 2 percent. For Blender; we use the numbers only." },
+    { "title": "Lemo Animi", "url": "https://github.com/lemomo-ai/lemo-animi", "by": "Lemomo AI", "kind": "repo", "teaches": "Another clay engine to look at. Its licence is CC BY-NC 4.0, so nothing of it is in this kit." },
+    { "title": "3D claymation AI prompts", "url": "https://lumalabs.ai/news/3d-claymation-ai-prompts", "by": "Luma", "kind": "tutorial", "teaches": "Which words give clay in AI pictures and clips: matt surface, thumbprints, a visible lamp, held poses, and what to forbid." },
+    { "title": "Claymation AI", "url": "https://www.opus.pro/blog/claymation-ai", "by": "Opus", "kind": "tutorial", "teaches": "Two or three texture words are enough, ask for a slightly stuttering movement, make several versions and choose." },
+    { "title": "Ultimate prompting guide for Veo 3.1", "url": "https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-veo-3-1", "by": "Google Cloud", "kind": "docs", "teaches": "The order of a video prompt, how to write speech and sounds, clips of 4, 6 or 8 seconds, first and last frame." },
+    { "title": "Seedance 2.0 prompt guide", "url": "https://docs.byteplus.com/docs/en/modelark/seedance-2-0-prompt-guide.md", "by": "BytePlus", "kind": "docs", "teaches": "How to name reference pictures in a prompt, how many people a clip can hold, and how to cut clips so that joins do not show." },
+    { "title": "Knocker-up", "url": "https://en.wikipedia.org/wiki/Knocker-up", "by": "Wikipedia", "kind": "post", "teaches": "The facts of the example film: the job, the pay, the pea shooter and the sleep in the daytime." }
+  ],
+  "tested": { "on": "2026-12-23", "how": "On a Mac with an Apple chip, in a clean copy of the kit: npm install, voice.py and sound.py with uv, and part of a film. In the work copy: stills, sheets and both films in code from start to end (23 s and 9 s, 1080x1920, 30 pictures a second, sound between -14.3 and -14.8 LUFS), and frames of both finished files looked at. ai.mjs wrote all prompts and joined four stand-in clips with captions and voice.", "not": "The prompts were not tried with a paid image or video model, so nobody has seen how close way 2 comes. Windows, Linux and computers without a graphics card were not tried. Nobody listened to the sound; only its loudness was measured." }
+}

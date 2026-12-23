@@ -25,7 +25,7 @@ const factsOf = ({ recipe, story, look }) => [
 
 // gist: the line with the number that matters, as text and elements
 // item: what Save keeps, { kind, id, name, colours }
-export function showStyle({ name, about, gist, item, style, files, zip }) {
+export function showStyle({ name, about, gist, item, style, files, inside, zip }) {
   document.title = `${name} · CreativeFarmPedia`;
   $('#name').textContent = name;
   $('#about').textContent = about;
@@ -36,7 +36,7 @@ export function showStyle({ name, about, gist, item, style, files, zip }) {
   Object.assign($('#everything'), { href: zip.url, download: `${plain(name)}.zip` });
   $('#everything').title = `ZIP, ${size(zip.bytes)}`;
   showColours(style.look.colours);
-  startGuides({ files, name: plain(name) });
+  startGuides({ files, inside, zip, name: plain(name) });
 
   saveFace($('#save'), reel.isSaved(item));
   $('#save').addEventListener('click', () => {

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Big words</title>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+  // Kinetic type. The words are the picture: each line is as wide as the frame, and each word arrives when it is said.
+  // In film.json a scene has "say" and may have "move": rise, slam, slide or stretch, and "swap": true for changed colours.
+  import { clamp, lerp } from '/core/runtime/motion.js';
+  import { openProject, openStage, outExpo, report } from '/lib/film.js';
+  import { planScenes } from '/lib/things.js';
+
+  const LOOKS = {
+    ink: { ground: '#0E0E10', ink: '#F5F3EC', key: '#F4D03F' },
+    paper: { ground: '#F1EFE8', ink: '#111113', key: '#E5391B' },
+    blue: { ground: '#1F4BFF', ink: '#FFFFFF', key: '#C8FF4D' },
+  };
+  const EDGE = 70; // pixels left and right of the words
+  const MOVES = ['rise', 'slam', 'slide', 'stretch'];
+
+  try {
+    const { film, timing } = await openProject([['Figtree', 'figtree-800.woff2', '800']]);
+    const look = { ...LOOKS[film.look ?? 'ink'], ...film.colours };
+    const stage = openStage(film, timing, { bg: look.ground });
+    const { W, H, ctx } = stage;
+    const room = W - EDGE * 2;
+
+    // Every card is a full picture: 1 to 4 lines, each one sized to the same width
+    const plates = planScenes(film, timing, film.most_words ?? 6).flatMap((scene, i) =>
+      scene.cards.map((card, k) => ({ ...card, move: scene.move ?? MOVES[(i + k) % MOVES.length], swap: scene.swap ?? (i + k) % 3 === 2, lines: layout(card.words) })),
+    );
+    plates.forEach((plate, i) => (plate.end = plates[i + 1]?.start ?? timing.duration + 1));
+    window.EV.push(...plates.map((p) => ({ t: p.start, sfx: p.move === 'slam' ? 'hit' : 'whoosh', gain: 0.5 })));
+
+    function layout(words) {
+      ctx.font = '800 100px Figtree';
+      const upper = words.map((w) => ({ ...w, text: w.text.toUpperCase().replace(/[.,;:]$/, '') }));
+      const lines = [];
+      for (const word of upper) {
+        const line = lines.at(-1);
+        // Short words share a line. A key word gets its own
+        if (line && !line.some((w) => w.key) && !word.key && [...line, word].map((w) => w.text).join(' ').length <= 9) line.push(word);
+        else lines.push([word]);
+      }
+      let y = 0;
+      const made = lines.map((line) => {
+        const text = line.map((w) => w.text).join(' ');
+        const size = Math.min(430, (room / ctx.measureText(text).width) * 100);
+        const top = y;
+        y += size * 0.84;
+        return { words: line, text, size, top };
+      });
+      const all = y;
+      const most = 1150;
+      const s = Math.min(1, most / all);
+      return made.map((l) => ({ ...l, size: l.size * s, top: (l.top - all / 2) * s }));
+    }
+
+    stage.start((t) => {
+      const index = Math.max(0, plates.findLastIndex((p) => t >= p.start - 0.05));
+      const plate = plates[index];
+      const [ground, ink] = plate.swap ? [look.key, look.ground] : [look.ground, look.ink];
+      ctx.fillStyle = ground;
+      ctx.fillRect(0, 0, W, H);
+      // A plate that was swapped in comes as a shutter from below
+      const open = outExpo((t - plate.start + 0.05) / 0.3);
+      if (index && open < 1) {
+        const before = plates[index - 1];
+        ctx.fillStyle = before.swap ? look.key : look.ground;
+        ctx.fillRect(0, 0, W, H * (1 - open));
+      }
+      // The whole picture keeps growing a little, so that a held word is never dead
+      const age = t - plate.start;
+      ctx.save();
+      ctx.translate(W / 2, H * 0.47);
+      const grow = 1 + 0.018 * age;
+      ctx.scale(Math.min(grow, 1.06), Math.min(grow, 1.06));
+      for (const line of plate.lines) {
+        ctx.font = `800 ${line.size}px Figtree`;
+        const space = ctx.measureText(' ').width;
+        const wide = line.words.map((w) => ctx.measureText(w.text).width);
+        let x = -(wide.reduce((a, b) => a + b, 0) + space * (wide.length - 1)) / 2;
+        line.words.forEach((word, i) => {
+          const p = outExpo((t - word.start + 0.05) / 0.34);
+          if (p > 0) {
+            const colour = word.key && !plate.swap ? look.key : ink;
+            const base = line.top + line.size * 0.78;
+            ctx.save();
+            if (plate.move === 'rise' || plate.move === 'slide') {
+              // The word comes out of its own line, as if through a slit
+              ctx.beginPath();
+              ctx.rect(-W, line.top - line.size * 0.02, W * 2, line.size * 0.86);
+              ctx.clip();
+            }
+            const mx = x + wide[i] / 2;
+            ctx.translate(mx, base);
+            if (plate.move === 'rise') ctx.translate(0, lerp(line.size * 0.95, 0, p));
+            if (plate.move === 'slide') ctx.translate(lerp(W * 0.6, 0, p) * (plate.lines.indexOf(line) % 2 ? -1 : 1), 0);
+            if (plate.move === 'slam') ctx.scale(lerp(1.9, 1, p), lerp(1.9, 1, p));
+            if (plate.move === 'stretch') ctx.scale(1, lerp(0.06, 1, p));
+            stage.drawText(word.text, 0, 0, { size: line.size, family: 'Figtree', weight: 800, color: colour, align: 'center', alpha: plate.move === 'slam' ? clamp(p * 1.6) : 1, role: 'stamp' });
+            ctx.restore();
+          }
+          x += wide[i] + space;
+        });
+      }
+      ctx.restore();
+    });
+  } catch (error) {
+    report(error);
+  }
+</script>
+</body>
+</html>

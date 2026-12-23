@@ -1,0 +1,19 @@
+{
+  "title": "While you slept",
+  "look": "gold",
+  "frame": "bars",
+  "ratio": 0.8,
+  "voice": { "name": "fenrir", "speed": 0.86 },
+  "captions": { "style": "cinema", "place": "top-left" },
+  "sound": [
+    { "kind": "wind", "level": -40 },
+    { "kind": "crickets", "seconds": 5, "level": -46 },
+    { "kind": "pad", "mood": "wonder", "beat": 0.9, "level": -33 },
+    { "kind": "birds", "from": 10, "seconds": 9, "level": -42 }
+  ],
+  "shots": [
+    { "clip": "footage/moonlapse.mp4", "from": 9, "seconds": 4.5, "speed": 0.8, "look": "cold", "focus": [0.62, 0.45], "push": [1.02, 1.08], "after": 0.8, "line": "You slept through | *all of this.*" },
+    { "clip": "footage/FoggySunriseInTemagami.mp4", "from": 20, "seconds": 5.5, "speed": 3, "look": "film", "focus": [0.85, 0.5], "push": [1.0, 1.06], "after": 0.9, "line": "The fog came, | and it left again.", "dissolve": 0.8 },
+    { "clip": "footage/ColorfulSunriseInTemagami.mp4", "from": 20, "seconds": 7, "speed": 5, "focus": [0.52, 0.7], "push": [1.0, 1.07], "after": 1.0, "line": "The sun did not wake you. | *It waited.*", "dissolve": 0.8 }
+  ]
+}

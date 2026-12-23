@@ -47,14 +47,14 @@
       }
     ],
     "font": {
-      "family": "Silkscreen",
-      "feel": "an old game menu"
+      "family": "Noto Sans",
+      "feel": "bold and plain, with a hard black shadow"
     },
-    "light": "One hard sun with sharp shadows.",
-    "texture": "Flat faces with few colours, shown in large pixels.",
-    "motion": "Things turn at one speed, like items waiting to be picked up.",
-    "camera": "Circles slowly around the place, a little above it.",
-    "captions": "Game texts in capital letters, with the second line in yellow."
+    "light": "One hard light. Every flat face has a single shade, and the shadow side has one colour.",
+    "texture": "Flat faces and small textures with 16 colours, in a picture of 360 by 640 shown three times larger.",
+    "motion": "Things turn at one speed, about one turn in five seconds, like items waiting to be picked up.",
+    "camera": "Still in front of the things, or a slow walk through a quiet place.",
+    "captions": "A gift in cream, then the catch below it in yellow."
   },
   "design": {
     "canvas": {
@@ -74,35 +74,37 @@
       }
     ],
     "layout": [
-      "Put the place or the object in the middle, like a menu.",
-      "Show a bar at the top with a level name and a number.",
-      "Let fog hide the end of the world.",
-      "Use the same pixel size for everything."
+      "Put four things in two rows of two, with the numbers 01 to 04 below them.",
+      "Then show one thing alone, large and in the middle.",
+      "Set the title a fifth from the top, in cream with a hard black shadow.",
+      "Let fog or a dark curtain hide the end of the room.",
+      "Use the same pixel size for everything except the title."
     ]
   },
   "story": {
     "shape": "vertical",
     "seconds": {
       "min": 10,
-      "usual": 20,
-      "max": 45
+      "usual": 30,
+      "max": 120
     },
     "shot_seconds": 5,
     "words_per_minute": 150,
-    "hook": "Open like a game that starts, with a level name or a choice.",
+    "hook": "Open with a choice between four things, or with one sentence about how a place must feel.",
     "beats": [
-      "Show the level or the choice.",
-      "Look around the place.",
-      "Let something small go wrong.",
-      "End on a button to press."
+      "Show the four things with their numbers.",
+      "Show one thing alone: first the gift, then the catch.",
+      "Do the same with the other three.",
+      "Show all four again and ask which one."
     ],
     "rules": [
-      "Speak to the viewer like a player.",
-      "Keep every text under four words.",
-      "Repeat one sound for one action."
+      "The gift is something everybody wants.",
+      "The catch comes from the same idea as the gift.",
+      "Mix the catches: one sad, one funny, one that is almost fine.",
+      "Keep every text on two short lines."
     ],
     "avoid": ["Smooth, modern looking details", "Real game characters or names"],
-    "example": "Level one, Lighthouse Bay. Seven coins are hidden on this island. The first one is easy. The last one only shows at night, when the lamp turns. You have been here before. You just forgot. Press start."
+    "example": "Choose a breakfast. Coffee. You are never tired again. You also never dream again. Toast. It always lands butter side up. It never stops falling. Which one do you take?"
   },
   "prompts": {},
   "assets": []

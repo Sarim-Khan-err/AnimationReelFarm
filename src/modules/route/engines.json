@@ -13,6 +13,20 @@
   },
   {
     "schema": "engine/1",
+    "id": "computer-ai",
+    "name": "The writer on this computer",
+    "does": ["text"],
+    "where": "device",
+    "editions": ["desktop"],
+    "sign_in": "none",
+    "cost": "free",
+    "hosts": [],
+    "needs": {
+      "download_mb": 3367
+    }
+  },
+  {
+    "schema": "engine/1",
     "id": "deepseek",
     "name": "DeepSeek",
     "does": ["text"],

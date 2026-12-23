@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Thin lines</title>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+  // Mathematics in thin bright lines on a dark ground, drawn by the browser. Nothing to install but Node.
+  import { drawCaption, openProject, openStage, outCubic, report } from '/lib/film.js';
+  import { planScenes, planSounds, planThings } from '/lib/things.js';
+  import { SHAPES } from '/styles/thin-lines/shapes.js';
+
+  const LOOKS = {
+    dark: { ground: '#15171C' },
+    gray: { ground: '#333333' },
+    navy: { ground: '#0B1424' },
+  };
+  const COLOURS = { ink: '#FFFFFF', quiet: '#8A93A3', blue: '#58C4DD', yellow: '#FFD35C', mint: '#5FF0D0', red: '#FC6255', violet: '#B48CF2' };
+
+  try {
+    const project = await openProject([['KaTeX Main', 'katex-main.woff2'], ['KaTeX Math', 'katex-math-italic.woff2', '400', 'italic']]);
+    const { film, timing } = project;
+    const look = { ...COLOURS, ...LOOKS[film.look ?? 'dark'], ...film.colours };
+    const stage = openStage(film, timing, { bg: look.ground });
+    const { ctx, W, H } = stage;
+    const colour = (name) => look[name] ?? name;
+    const scenes = planScenes(film, timing);
+    const at = planThings(scenes, SHAPES);
+    window.EV.push(...planSounds(scenes, 'pop'));
+
+    stage.start((t) => {
+      ctx.fillStyle = look.ground;
+      ctx.fillRect(0, 0, W, H);
+      const { scene, card, things } = at(t);
+      const cy = H * (film.centre ?? 0.4);
+      const texts = Object.assign([], { ctx });
+      for (const state of things) {
+        const [x, y] = [W / 2 + (state.x ?? 0), cy + (state.y ?? 0)];
+        ctx.save();
+        ctx.globalAlpha = state.alpha;
+        ctx.translate(x, y);
+        ctx.rotate(((state.angle ?? 0) * Math.PI) / 180);
+        SHAPES[state.shape].draw({ g: ctx, state, t, colour, look, project, texts, x, y });
+        ctx.restore();
+      }
+      for (const words of texts) stage.drawText(words.text, words.x, words.y, { baseline: 'middle', align: 'left', weight: 400, ...words.opts });
+      if (film.heading) stage.drawText(film.heading, W / 2, 230, { size: 84, weight: 400, family: '"KaTeX Main"', color: look.ink, align: 'center', baseline: 'middle', role: 'title', alpha: outCubic(t / 0.4 + 0.4) });
+      if (card) drawCaption(stage, t, card, { size: 78, family: '"KaTeX Main"', weight: 400, ink: look.ink, key: look.yellow, kind: 'glow', y: H * (scene.words_at ?? film.words_at ?? 0.75) });
+    });
+  } catch (error) {
+    report(error);
+  }
+</script>
+</body>
+</html>

@@ -80,6 +80,16 @@ test('the public site makes, saves and remixes reels without an account or a voi
   await expect(page.getByRole('radio', { name: 'Online' })).toBeChecked();
   await page.getByRole('radio', { name: 'Both' }).check();
   await button('Set it up on my computer').click();
+  const command = page.locator('#command');
+  await page.getByRole('radio', { name: 'Windows' }).check();
+  await expect(command).toHaveText(`irm ${origin}/install.ps1 | iex`);
+  await expect(page.locator('#setup-does')).toContainText('choose Pin to taskbar');
+  await page.getByRole('radio', { name: 'Mac' }).check();
+  await expect(command).toHaveText(`curl -fsSL ${origin}/install.sh | sh`);
+  await button('Copy the command').click();
+  expect(await page.evaluate(() => window.copied)).toBe(`curl -fsSL ${origin}/install.sh | sh`);
+  for (const file of ['install.sh', 'install.ps1']) expect((await request.get(`${origin}/${file}`)).ok()).toBe(true);
+  await page.getByText('Without a command').click();
   const download = page.locator('#download');
   await expect(download).toBeVisible();
   await expect(download).toHaveAttribute('href', './AnimationReelFarm-local.zip');

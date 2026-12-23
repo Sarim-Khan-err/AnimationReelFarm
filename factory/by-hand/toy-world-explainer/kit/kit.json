@@ -1,0 +1,33 @@
+{
+  "schema": "kit/1",
+  "about": "3D videos in a small town of soft, matte toys: round-eyed people, mud-brick houses, tilt-shift like a miniature. From a script to a finished vertical video with voice, captions and sound. Everything is built by code.",
+  "shared": ["explainer-engine"],
+  "needs": [
+    "Node.js 22",
+    "Python 3.10 to 3.12",
+    "ffmpeg",
+    "Google Chrome and a computer with a graphics chip",
+    "About 330 MB for the voice model, downloaded once when you change the script"
+  ],
+  "tools": [
+    { "name": "explainer-video", "url": "https://github.com/doorlessai/explainer-video", "commit": "54a75ec737d3f184998b5efeff1e823d6253c048", "licence": "MIT", "use": "The shared engine: stage, readable text check, sounds and music." },
+    { "name": "three.js", "url": "https://github.com/mrdoob/three.js", "licence": "MIT", "use": "Draws the scenes. The toys, the soft light, the tilt-shift and the cut are our own code in engine/studio." },
+    { "name": "Kokoro-82M", "url": "https://github.com/hexgrad/kokoro", "licence": "Apache-2.0", "use": "The narrator. Runs on your computer and gives the time of every word. Not in the kit, installed by requirements.txt." },
+    { "name": "Montserrat", "url": "https://github.com/JulietaUla/Montserrat", "licence": "OFL-1.1", "use": "The caption font, in engine/studio/fonts with its licence." },
+    { "name": "citygen", "url": "https://github.com/hxtnv/citygen", "commit": "4a3391de7ff913b75f506447eef221a54e24ac49", "licence": "MIT", "use": "Builds whole modern towns for three.js with streets, junctions and blocks. For a video that needs a real city plan. Linked, not copied." },
+    { "name": "Diorama", "url": "https://github.com/sloemo01/diorama", "commit": "a4cb0784a13ee51d00df04f3bc6d4fe461ac6b07", "licence": "MIT", "use": "A skill for small stages in a pixel or cartoon look, with people that move. Another look for the same kind of story. Linked, not copied." }
+  ],
+  "sources": [
+    { "title": "Miniature faking", "url": "https://en.wikipedia.org/wiki/Miniature_faking", "by": "Wikipedia", "kind": "docs", "teaches": "Why a high camera, a narrow sharp band, more contrast and stronger colours make a real place look like a model." },
+    { "title": "How to have a tilt-shift effect on a 3D scene", "url": "https://discourse.threejs.org/t/how-to-have-a-tilt-shift-effect-on-a-3d-scene/40606", "by": "three.js forum", "kind": "post", "teaches": "The simple way in the browser: blur the picture above and below one level band." },
+    { "title": "Shadows", "url": "https://threejs.org/manual/en/shadows.html", "by": "three.js", "kind": "docs", "teaches": "How a lamp makes shadows in three.js, and why its box has to fit the scene." },
+    { "title": "citygen", "url": "https://github.com/hxtnv/citygen", "by": "hxtnv", "kind": "repo", "teaches": "How small towns grow: one main street, back streets, houses that face the street they stand on." },
+    { "title": "Diorama", "url": "https://github.com/sloemo01/diorama", "by": "sloemo01", "kind": "repo", "teaches": "Why every frame should depend only on the time: then you can stop, look at one picture and compare." },
+    { "title": "Windcatcher", "url": "https://en.wikipedia.org/wiki/Windcatcher", "by": "Wikipedia", "kind": "docs", "teaches": "The facts of the example: towers that catch the wind, narrow streets, thick walls, and an Egyptian painting from about 1300 BC." }
+  ],
+  "tested": {
+    "on": "2026-12-23",
+    "how": "Rendered the example to 1080x1920 at 30 frames a second on an Apple M4 Pro with macOS: cool-town, 24 s and 8 shots, about 0.2 s a frame. Looked at every shot and ran the text check of the engine: passed. Installed the kit in an empty folder and rendered pictures of one shot there.",
+    "not": "Windows, Linux and graphics cards of other makers. Other places than the desert town, for example snow or a modern city. The hats bun and hair, the lamp, and the child without a cap are not in the example. Nobody has listened to the sound mix on a phone."
+  }
+}

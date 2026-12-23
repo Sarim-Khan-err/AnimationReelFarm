@@ -1,0 +1,145 @@
+{
+  "schema": "kit/1",
+  "about": "Vertical videos that explain things like an old game: pixel art drawn by code on a fixed grid with a small palette, a sign, a display, screen shake and console sounds. Also a small way to make videos out of letters.",
+  "shared": [
+    "explainer-engine"
+  ],
+  "needs": [
+    "Node.js 20.11 or newer",
+    "Google Chrome, or Chromium from playwright-core",
+    "ffmpeg",
+    "Python 3.10 or newer with numpy and pillow",
+    "Only to repair AI pictures: proper-pixel-art (Python 3.11 or newer)"
+  ],
+  "tools": [
+    {
+      "name": "proper-pixel-art",
+      "url": "https://github.com/KennethJAllen/proper-pixel-art",
+      "commit": "d10e3a07bfbff912e96130512fbd5488cb7bd3b6",
+      "licence": "MIT",
+      "use": "Finds the real grid in an AI picture that only looks like pixel art, and makes it small and clean. You install it with pip."
+    },
+    {
+      "name": "PICO-8 palette",
+      "url": "https://www.lexaloffle.com/pico-8.php?page=faq",
+      "licence": "CC0",
+      "use": "16 colours by Lexaloffle Games, in engine/pixel/palettes.js next to our own 32."
+    },
+    {
+      "name": "Alfa Slab One, VT323, Silkscreen, Press Start 2P, Noto Sans Mono",
+      "url": "https://fonts.google.com/",
+      "licence": "SIL Open Font License 1.1",
+      "use": "The five fonts in engine/fonts, each with its licence file. Noto Sans Mono is cut down to Latin letters in one weight, the others are unchanged."
+    },
+    {
+      "name": "pixelfx",
+      "url": "https://github.com/patch-gg/pixelfx",
+      "commit": "5294518ce7c72e48b6100a744596e0acf57f2826",
+      "licence": "MIT",
+      "use": "244 pixel effects as code: fire, smoke, explosions. For a scene that needs more than our flying bits. Its gallery font is not MIT."
+    },
+    {
+      "name": "pixelcore",
+      "url": "https://github.com/xikhar/pixelcore",
+      "commit": "8c77ab403d5a7bcc9e23e34b65d0e24f82d043ac",
+      "licence": "MIT",
+      "use": "A skill and an engine for pixel art with computed light. For landscapes and rooms with a strong mood."
+    },
+    {
+      "name": "ascii-diorama",
+      "url": "https://github.com/JDhruv14/ascii-diorama",
+      "commit": "3d3278a0f925aebddc574dfb7042eb1eb815f427",
+      "licence": "MIT",
+      "use": "3D worlds drawn as letters in the browser, when a flat picture of letters is not enough."
+    },
+    {
+      "name": "ZzFX",
+      "url": "https://github.com/KilledByAPixel/ZzFX",
+      "licence": "MIT",
+      "use": "Small game sounds from a list of numbers in a browser. Our chip.py does this job for videos."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pixelblog 8: Intro to Animation",
+      "url": "https://www.slynyrd.com/blog/2018/8/19/pixelblog-8-intro-to-animation",
+      "by": "Slynyrd (Raymond Schlitter)",
+      "kind": "tutorial",
+      "teaches": "How many pictures a movement needs and how long each one stays: a run in 8, 6, 4 or 3 pictures."
+    },
+    {
+      "title": "Pixelblog 1: Color Palettes",
+      "url": "https://www.slynyrd.com/blog/2018/1/10/pixelblog-1-color-palettes",
+      "by": "Slynyrd (Raymond Schlitter)",
+      "kind": "tutorial",
+      "teaches": "How to build a palette from ramps, and why the hue turns from shadow to light."
+    },
+    {
+      "title": "Pixel art tutorials",
+      "url": "https://saint11.art/blog/pixel-art-tutorials/",
+      "by": "Pedro Medeiros",
+      "kind": "tutorial",
+      "teaches": "Short free lessons on outlines, impact, smoke, walking and many more small movements."
+    },
+    {
+      "title": "Character representation of grey scale images",
+      "url": "https://paulbourke.net/dataformats/asciiart/",
+      "by": "Paul Bourke",
+      "kind": "docs",
+      "teaches": "The two lists of letters from light to dark that most programs for ASCII pictures use."
+    },
+    {
+      "title": "PICO-8 FAQ",
+      "url": "https://www.lexaloffle.com/pico-8.php?page=faq",
+      "by": "Lexaloffle Games",
+      "kind": "docs",
+      "teaches": "That the PICO-8 palette and font are free for everybody under CC0."
+    },
+    {
+      "title": "Lospec palette list",
+      "url": "https://lospec.com/palette-list",
+      "by": "Lospec",
+      "kind": "assets",
+      "teaches": "Thousands of small palettes with the names of their authors, to download as a list of colours."
+    },
+    {
+      "title": "proper-pixel-art: how the algorithm works",
+      "url": "https://github.com/KennethJAllen/proper-pixel-art",
+      "by": "Kenneth Allen",
+      "kind": "repo",
+      "teaches": "Why AI pixel art has a broken grid, and how edges and lines show where the real pixels are."
+    },
+    {
+      "title": "Codixel",
+      "url": "https://github.com/mankidev/codixel",
+      "kind": "repo",
+      "teaches": "Working with an agent on pixel art: go step by step, look at each frame, dither only where two colours meet."
+    },
+    {
+      "title": "Toasters: how do they work?",
+      "url": "https://www.ifixit.com/Guide/2+-+Toasters+-+How+do+they+work-/132261",
+      "by": "iFixit",
+      "kind": "docs",
+      "teaches": "The facts of our example: the lever closes the circuit, a magnet holds it down, a timer lets it go, a spring lifts the bread."
+    },
+    {
+      "title": "Electric toasters",
+      "url": "https://www.explainthatstuff.com/electrictoasters.html",
+      "by": "Explain that Stuff",
+      "kind": "breakdown",
+      "teaches": "The same facts from a second page, and older ways to stop the heat."
+    },
+    {
+      "title": "Goose bumps",
+      "url": "https://en.wikipedia.org/wiki/Goose_bumps",
+      "by": "Wikipedia",
+      "kind": "docs",
+      "teaches": "The facts of our second example: a small muscle at each hair, cold, and the warm air that stays in fur."
+    }
+  ],
+  "tested": {
+    "on": "2026-12-23",
+    "how": "On macOS we rendered all three examples to MP4 with sound (23, 14 and 12 s, 1080x1920, 30 fps) and looked at frames of each. The text check passed for the two pixel examples. We also ran the bar, the text box, both cuts, the 180x320 grid, to_pixels.py on a clip and a picture, and proper-pixel-art on a blurred copy of our own frame.",
+    "not": "The prompts were not run on an image service, and no real AI picture was repaired. Mixing in a voice ran once for 6 seconds, and nobody listened to it. The text check can't read the letter videos. The other repos in the list were read, not run. Windows and Linux were not tried."
+  }
+}

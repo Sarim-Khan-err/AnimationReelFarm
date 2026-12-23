@@ -1,0 +1,444 @@
+{
+ "duration": 24.477,
+ "shots": [
+  {
+   "start": 0,
+   "end": 2.845,
+   "words": [
+    {
+     "text": "How",
+     "start": 0.01,
+     "end": 0.197
+    },
+    {
+     "text": "did",
+     "start": 0.197,
+     "end": 0.335
+    },
+    {
+     "text": "people",
+     "start": 0.335,
+     "end": 0.685
+    },
+    {
+     "text": "stay",
+     "start": 0.685,
+     "end": 1.035
+    },
+    {
+     "text": "cool",
+     "start": 1.035,
+     "end": 1.56
+    },
+    {
+     "text": "before",
+     "start": 1.56,
+     "end": 1.935
+    },
+    {
+     "text": "electricity?",
+     "start": 1.935,
+     "end": 3.135
+    }
+   ]
+  },
+  {
+   "start": 2.845,
+   "end": 4.981,
+   "words": [
+    {
+     "text": "They",
+     "start": 2.859,
+     "end": 3.009
+    },
+    {
+     "text": "built",
+     "start": 3.009,
+     "end": 3.284
+    },
+    {
+     "text": "whole",
+     "start": 3.284,
+     "end": 3.546
+    },
+    {
+     "text": "towns",
+     "start": 3.546,
+     "end": 4.009
+    },
+    {
+     "text": "to",
+     "start": 4.009,
+     "end": 4.134
+    },
+    {
+     "text": "fight",
+     "start": 4.134,
+     "end": 4.346
+    },
+    {
+     "text": "the",
+     "start": 4.346,
+     "end": 4.446
+    },
+    {
+     "text": "heat.",
+     "start": 4.446,
+     "end": 5.209
+    }
+   ]
+  },
+  {
+   "start": 4.981,
+   "end": 8.32,
+   "words": [
+    {
+     "text": "Streets",
+     "start": 4.981,
+     "end": 5.419
+    },
+    {
+     "text": "were",
+     "start": 5.419,
+     "end": 5.703
+    },
+    {
+     "text": "narrow,",
+     "start": 5.703,
+     "end": 6.219
+    },
+    {
+     "text": "so",
+     "start": 6.219,
+     "end": 6.399
+    },
+    {
+     "text": "one",
+     "start": 6.399,
+     "end": 6.631
+    },
+    {
+     "text": "wall",
+     "start": 6.631,
+     "end": 6.915
+    },
+    {
+     "text": "could",
+     "start": 6.915,
+     "end": 7.25
+    },
+    {
+     "text": "shade",
+     "start": 7.25,
+     "end": 7.585
+    },
+    {
+     "text": "the",
+     "start": 7.585,
+     "end": 7.818
+    },
+    {
+     "text": "next.",
+     "start": 7.818,
+     "end": 8.23
+    }
+   ]
+  },
+  {
+   "start": 8.32,
+   "end": 12.803,
+   "words": [
+    {
+     "text": "Thick",
+     "start": 8.32,
+     "end": 8.656
+    },
+    {
+     "text": "mud",
+     "start": 8.656,
+     "end": 8.889
+    },
+    {
+     "text": "walls",
+     "start": 8.889,
+     "end": 9.225
+    },
+    {
+     "text": "soaked",
+     "start": 9.225,
+     "end": 9.612
+    },
+    {
+     "text": "up",
+     "start": 9.612,
+     "end": 9.793
+    },
+    {
+     "text": "the",
+     "start": 9.793,
+     "end": 10.026
+    },
+    {
+     "text": "sun",
+     "start": 10.026,
+     "end": 10.258
+    },
+    {
+     "text": "all",
+     "start": 10.258,
+     "end": 10.491
+    },
+    {
+     "text": "day,",
+     "start": 10.491,
+     "end": 10.853
+    },
+    {
+     "text": "and",
+     "start": 10.853,
+     "end": 11.085
+    },
+    {
+     "text": "let",
+     "start": 11.085,
+     "end": 11.318
+    },
+    {
+     "text": "the",
+     "start": 11.318,
+     "end": 11.55
+    },
+    {
+     "text": "heat",
+     "start": 11.55,
+     "end": 11.835
+    },
+    {
+     "text": "out",
+     "start": 11.835,
+     "end": 12.067
+    },
+    {
+     "text": "at",
+     "start": 12.067,
+     "end": 12.248
+    },
+    {
+     "text": "night.",
+     "start": 12.248,
+     "end": 12.713
+    }
+   ]
+  },
+  {
+   "start": 12.803,
+   "end": 14.621,
+   "words": [
+    {
+     "text": "But",
+     "start": 12.803,
+     "end": 12.928
+    },
+    {
+     "text": "the",
+     "start": 12.928,
+     "end": 13.078
+    },
+    {
+     "text": "real",
+     "start": 13.078,
+     "end": 13.415
+    },
+    {
+     "text": "trick",
+     "start": 13.415,
+     "end": 13.69
+    },
+    {
+     "text": "was",
+     "start": 13.69,
+     "end": 13.815
+    },
+    {
+     "text": "on",
+     "start": 13.815,
+     "end": 13.915
+    },
+    {
+     "text": "the",
+     "start": 13.915,
+     "end": 14.015
+    },
+    {
+     "text": "roof.",
+     "start": 14.015,
+     "end": 14.828
+    }
+   ]
+  },
+  {
+   "start": 14.621,
+   "end": 18.037,
+   "words": [
+    {
+     "text": "A",
+     "start": 14.621,
+     "end": 14.747
+    },
+    {
+     "text": "tower",
+     "start": 14.747,
+     "end": 15.074
+    },
+    {
+     "text": "caught",
+     "start": 15.074,
+     "end": 15.452
+    },
+    {
+     "text": "the",
+     "start": 15.452,
+     "end": 15.679
+    },
+    {
+     "text": "wind,",
+     "start": 15.679,
+     "end": 16.082
+    },
+    {
+     "text": "and",
+     "start": 16.082,
+     "end": 16.309
+    },
+    {
+     "text": "sent",
+     "start": 16.309,
+     "end": 16.586
+    },
+    {
+     "text": "it",
+     "start": 16.586,
+     "end": 16.763
+    },
+    {
+     "text": "down",
+     "start": 16.763,
+     "end": 17.04
+    },
+    {
+     "text": "into",
+     "start": 17.04,
+     "end": 17.317
+    },
+    {
+     "text": "the",
+     "start": 17.317,
+     "end": 17.544
+    },
+    {
+     "text": "room.",
+     "start": 17.544,
+     "end": 17.947
+    }
+   ]
+  },
+  {
+   "start": 18.037,
+   "end": 20.127,
+   "words": [
+    {
+     "text": "No",
+     "start": 18.037,
+     "end": 18.266
+    },
+    {
+     "text": "motor.",
+     "start": 18.266,
+     "end": 18.857
+    },
+    {
+     "text": "No",
+     "start": 18.857,
+     "end": 19.086
+    },
+    {
+     "text": "power",
+     "start": 19.086,
+     "end": 19.512
+    },
+    {
+     "text": "bill.",
+     "start": 19.512,
+     "end": 20.037
+    }
+   ]
+  },
+  {
+   "start": 20.127,
+   "end": 24.477,
+   "words": [
+    {
+     "text": "And",
+     "start": 20.127,
+     "end": 20.227
+    },
+    {
+     "text": "the",
+     "start": 20.227,
+     "end": 20.352
+    },
+    {
+     "text": "oldest",
+     "start": 20.352,
+     "end": 20.765
+    },
+    {
+     "text": "picture",
+     "start": 20.765,
+     "end": 21.19
+    },
+    {
+     "text": "of",
+     "start": 21.19,
+     "end": 21.315
+    },
+    {
+     "text": "one",
+     "start": 21.315,
+     "end": 21.927
+    },
+    {
+     "text": "is",
+     "start": 21.927,
+     "end": 22.052
+    },
+    {
+     "text": "over",
+     "start": 22.052,
+     "end": 22.327
+    },
+    {
+     "text": "three",
+     "start": 22.327,
+     "end": 22.69
+    },
+    {
+     "text": "thousand",
+     "start": 22.69,
+     "end": 23.14
+    },
+    {
+     "text": "years",
+     "start": 23.14,
+     "end": 23.44
+    },
+    {
+     "text": "old.",
+     "start": 23.44,
+     "end": 24.29
+    }
+   ]
+  }
+ ],
+ "spoken": "[\"af_bella\",0.84,[[\"How did people stay cool before electricity?\",null,null],[\"They built whole towns to fight the heat.\",null,null],[\"Streets were narrow, so one wall could shade the next.\",null,null],[\"Thick mud walls soaked up the sun all day, and let the heat out at night.\",null,null],[\"But the real trick was on the roof.\",null,null],[\"A tower caught the wind, and sent it down into the room.\",null,null],[\"No motor. No power bill.\",null,null],[\"And the oldest picture of one is over three thousand years old.\",null,null]]]"
+}

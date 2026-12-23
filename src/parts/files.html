@@ -1,7 +1,10 @@
 <section aria-labelledby="files-title">
   <h2 id="files-title">Everything to make it</h2>
   <div id="files">
-    <div id="tabs" role="tablist" aria-labelledby="files-title"></div>
+    <div id="paths">
+      <div id="tabs" role="tablist" aria-labelledby="files-title"></div>
+      <ul id="folders" aria-label="Folders" hidden></ul>
+    </div>
     <div id="guide" role="tabpanel" tabindex="0">
       <div class="bar">
         <p id="guide-about"></p>
@@ -9,6 +12,7 @@
         <a class="mid quiet" id="download" download>Download</a>
       </div>
       <pre id="text" dir="auto"></pre>
+      <img id="picture" alt="" hidden />
     </div>
   </div>
   <ul id="others" hidden></ul>

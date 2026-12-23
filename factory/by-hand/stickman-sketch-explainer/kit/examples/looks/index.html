@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Two more looks</title>
+<body>
+<script type="module">
+// Not a video to post: two more looks of this category, three seconds each. Copy the one that you need.
+import { ExplainerStage } from '/core/runtime/stage.js';
+import { figure } from '/stickman/figure.js';
+import { DRAWINGS, Ink, box, curve, draw, line, oval, pen } from '/stickman/ink.js';
+import { grid, night, room, strip, word } from '/stickman/pages.js';
+import { loadProps, prop } from '/stickman/props.js';
+import { grow, loadFont } from '/stickman/show.js';
+
+await Promise.all([loadFont(), loadProps()]);
+const LONG = 3, black = night();
+const stage = new ExplainerStage({ id: 'looks', title: 'Two more looks', aspect: '9:16', duration: LONG * 2, fps: 30, events: [], bgm: 'none' });
+
+// 1. A pastel room, a white strip with the title in capitals, round white heads and coloured shirts
+const mia = figure({ eyes: 'round', body: '#f28c8c', extra: 'bun', scale: 1.5, seed: 3 }, [{ t: 0, x: 300, pose: 'think', feel: 'doubt', look: [0.8, 0] }, { t: 1.2, pose: 'point', feel: 'happy', mouth: ['C', 0.5] }]);
+const leo = figure({ eyes: 'round', body: '#6fa8dc', extra: ['cap'], colour: '#f0b93a', scale: 1.5, seed: 5 }, [{ t: 0, x: 800, dir: -1, pose: 'stand', feel: 'bored', look: [0.6, 0.4] }, { t: 1.4, pose: 'scared', feel: 'shocked', look: [0.9, 0] }]);
+
+// 2. A black page with a white grid, a panel in the middle, a crude host on top of it, a red title, yellow captions.
+// Draw your own host. This one is a lamp with arms, and every creator has their own.
+function host(c, t, x, y) {
+  const o = { ink: '#ffffff', width: 10 }, bob = Math.sin(t * 5) * 5; c.save(); c.translate(x, y + bob); c.rotate(Math.sin(t * 2.5) * 0.05);
+  draw(c, curve([[-96, 0], [-60, -150], [60, -150], [96, 0]], true), { ...o, fill: '#cf3032', seed: 1 }); draw(c, new Ink().moveTo(0, -150).lineTo(4, -186), { ...o, seed: 2 });
+  for (const s of [-1, 1]) { draw(c, oval(s * 30, -92, 22, 26), { ink: '#0d0d0f', width: 7, fill: '#ffffff', seed: 3 + s, shake: 1.4 }); c.fillStyle = '#0d0d0f'; c.beginPath(); c.arc(s * 30 + 8, -88, 9, 0, 7); c.fill(); draw(c, curve([[s * 86, -40], [s * 140, -20], [s * (150 + 10 * Math.sin(t * 9)), 44]]), { ...o, seed: 6 + s }); }
+  draw(c, curve([[-46, -48], [0, -36], [48, -50], [30, -16], [-28, -14]], true), { ink: '#0d0d0f', width: 7, fill: '#ffffff', seed: 9, shake: 1.4 }); c.restore();
+}
+const runner = figure({ extra: null, scale: 1.1, seed: 8 }, [{ t: LONG, x: 200, feel: 'worried' }, { t: LONG, walk: 620, for: 1.8 }, { t: LONG + 1.9, pose: 'cheer', feel: 'happy' }]);
+
+stage.start((t) => {
+  const c = stage.ctx; pen.n = Math.floor(t * DRAWINGS + 1e-6);
+  if (t < LONG) {
+    room(c, { edge: 1420 }); prop(c, 'window', { x: 540, y: 720, size: 380, colour: '#a9d8ef', second: '#ffffff', width: 8 }); prop(c, 'sofa', { x: 540, y: 1330, size: 460, colour: '#b79bd0', width: 9 });
+    leo.draw(c, t, null, 1580); mia.draw(c, t, null, 1580); strip(stage, 'Who ate\nmy sandwich?');
+  } else {
+    const d = t - LONG; c.drawImage(black, 0, 0); grid(c); draw(c, box(90, 640, 900, 760, 10), { ink: '#ffffff', width: 12, fill: '#ffffff', seed: 12 });
+    c.save(); c.beginPath(); c.rect(96, 646, 888, 748); c.clip(); draw(c, line([90, 1290], [990, 1290]), { width: 8, seed: 13 }); prop(c, 'clock', { x: 800, y: 860, size: 200, k: grow(d, 0.2), colour: '#cf3032', width: 9 }); runner.draw(c, t, null, 1290); c.restore();
+    host(c, t, 240, 640); word(stage, 'Always late?', 640, 470, { size: 130, colour: '#e5383b' }); word(stage, 'You leave too late', 540, 1500, { size: 92, colour: '#ffd23e', seed: 4, role: 'caption' });
+  }
+});
+</script>
+</body>
+</html>

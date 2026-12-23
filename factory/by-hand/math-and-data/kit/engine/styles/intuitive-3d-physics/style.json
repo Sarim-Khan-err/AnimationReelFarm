@@ -1,0 +1,32 @@
+{
+  "id": "intuitive-3d-physics",
+  "titleEn": "Intuitive 3D Physics",
+  "taglineEn": "Follow the red arrows around a gold circuit, then look inside the transistor to see what sets the electrons in motion.",
+  "palette": [
+    "#000000",
+    "#FFCA22",
+    "#FF1018",
+    "#173DFF",
+    "#28ED42",
+    "#75E5FF"
+  ],
+  "bgm": "cyber_grid",
+  "demoTitleEn": "How Gate Voltage Controls Current in an N-Channel MOSFET",
+  "duration": 24,
+  "supports": [
+    "16:9",
+    "9:16"
+  ],
+  "tech": [
+    "Three.js",
+    "Orthographic camera",
+    "Phong shading",
+    "Electric field vectors",
+    "Canvas 2D labels"
+  ],
+  "bestForEn": [
+    "Transistors and circuits",
+    "Electric fields and charge transport",
+    "Vector diagrams in three dimensions"
+  ]
+}

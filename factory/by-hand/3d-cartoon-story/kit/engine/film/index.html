@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Film</title>
+    <link rel="icon" href="data:," />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/engine/node_modules/three/build/three.module.js",
+          "three/addons/": "/engine/node_modules/three/examples/jsm/"
+        }
+      }
+    </script>
+    <style>
+      html, body { margin: 0; background: #111; overflow: hidden; }
+      #film { position: relative; width: 1080px; height: 1920px; transform-origin: 0 0; }
+      canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+      #bar { position: fixed; inset: auto 0 0; display: flex; gap: 12px; padding: 12px; background: #000a; color: #fff; font: 14px system-ui; }
+      #bar input { flex: 1; }
+    </style>
+  </head>
+  <body>
+    <div id="film"><canvas id="world" width="1080" height="1920"></canvas><canvas id="words" width="1080" height="1920"></canvas></div>
+    <script type="module">
+      import { openFilm } from './film.js';
+      openFilm(new URLSearchParams(location.search)).catch((e) => { window.FAILED = String(e.stack ?? e); console.error(e); });
+    </script>
+  </body>
+</html>

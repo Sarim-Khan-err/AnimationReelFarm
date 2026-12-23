@@ -27,15 +27,15 @@
     "colours": [
       {
         "role": "background",
-        "value": "#6A3FC4"
+        "value": "#8EC5EE"
       },
       {
         "role": "ink",
-        "value": "#1B1238"
+        "value": "#4A3222"
       },
       {
         "role": "accent",
-        "value": "#F08A4B"
+        "value": "#E0742F"
       },
       {
         "role": "caption",
@@ -50,11 +50,11 @@
       "family": "Gabarito",
       "feel": "round and heavy"
     },
-    "light": "Soft daylight from above, with a round shadow under the hero. Night scenes turn deep blue.",
-    "texture": "Smooth, matte plastic with thick, rounded edges.",
-    "motion": "Smooth at 30 frames a second. Objects pop in with a burst of confetti.",
+    "light": "Warm sun from the side in a blue sky, with soft shadows.",
+    "texture": "Matte and a little lumpy, like figures made of clay, in streets of mud brick.",
+    "motion": "Smooth at 30 frames a second. People nod, point and look at what is being explained.",
     "camera": "Drifts slowly around the set. A fast sideways blur leads into the next place.",
-    "captions": "Up to five words at a time, high in the frame, with the spoken word in the highlight colour."
+    "captions": "Up to four white words at a time, low in the frame, with one word in yellow."
   },
   "design": {
     "canvas": {
@@ -77,25 +77,25 @@
       "Keep the hero in the middle third and let objects float beside the head.",
       "Use at most two objects in a scene.",
       "Change the place when the idea changes.",
-      "Let the round ground fill the bottom quarter, where apps put their buttons."
+      "Fill the background with houses, cloth and palms, and keep it out of focus."
     ]
   },
   "story": {
     "shape": "vertical",
     "seconds": {
       "min": 15,
-      "usual": 20,
+      "usual": 25,
       "max": 60
     },
     "shot_seconds": 3,
     "words_per_minute": 150,
-    "hook": "Open with a question about something people do every day.",
+    "hook": "Open with a question about how people solved something long ago.",
     "beats": [
       "Ask the question.",
-      "Show what happens inside.",
-      "Compare it to a simple object.",
-      "Show what changes it.",
-      "Come back to the everyday moment."
+      "Show the whole place.",
+      "Show two small tricks.",
+      "Show the one clever part and cut it open.",
+      "End with how old it is."
     ],
     "rules": [
       "Put one idea in each sentence.",
@@ -103,7 +103,7 @@
       "Check every fact before you write it."
     ],
     "avoid": ["Words that need a definition", "Sentences longer than twelve words"],
-    "example": "Why does coffee wake you up? As you stay awake, a chemical builds up in your brain. It signals that you need sleep. Imagine a key fitting a lock. Caffeine fits the same lock and blocks that message. When it wears off, you can feel sleepy again."
+    "example": "How did people stay cool before electricity? They built whole towns to fight the heat. Streets were narrow, so one wall could shade the next. Thick mud walls soaked up the sun all day, and let the heat out at night. But the real trick was on the roof. A tower caught the wind, and sent it down into the room. No motor. No power bill."
   },
   "prompts": {},
   "assets": []

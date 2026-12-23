@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Diagram and code</title>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+  // How an algorithm works: a row of boxes with pointers above, the code below, and the line that runs now is lit.
+  // Every scene of film.json says only what changes: "line", "pointers", "lit", "off", "cells", "values", "answer".
+  import { clamp, lerp } from '/core/runtime/motion.js';
+  import { drawCaption, inOut, openProject, openStage, outCubic, report } from '/lib/film.js';
+  import { planScenes } from '/lib/things.js';
+
+  const LOOK = {
+    ground: '#000000', panel: '#101318', edge: '#262C36', ink: '#FFFFFF', soft: '#AEB6C2', quiet: '#6C7683',
+    accent: '#4CC2FF', good: '#5BE38B', warm: '#FFC857', box: '#171C24',
+    word: '#C792EA', number: '#F78C6C', name: '#82AAFF', text: '#C3E88D',
+  };
+  const POINTERS = ['accent', 'warm', 'good', 'word'];
+  const WORDS = /^(def|return|while|for|in|if|elif|else|not|and|or|function|const|let|var|class|import|from|True|False|None|true|false|null|int|void|public|static|new|break|continue)$/;
+
+  try {
+    const { film, timing } = await openProject([['Lato', 'lato-700.woff2', '700'], ['Lato', 'lato-900.woff2', '900'], ['JetBrains Mono', 'jetbrains-mono-500.woff2', '500']]);
+    const look = { ...LOOK, ...film.colours };
+    const stage = openStage(film, timing, { bg: look.ground });
+    const { ctx, W, H } = stage;
+    // What every scene says, on top of what the scenes before it said
+    let known = { cells: [], pointers: {}, lit: [], off: [], values: {}, line: 0, answer: null };
+    const scenes = planScenes(film, timing).map((scene) => {
+      const { cells, pointers, lit, off, values, line, answer } = scene;
+      const before = known;
+      known = { ...known };
+      for (const [key, value] of Object.entries({ cells, pointers, lit, off, values, line, answer })) if (value !== undefined) known[key] = value;
+      return { ...scene, now: known, before };
+    });
+    scenes.forEach((s, i) => i && window.EV.push({ t: s.start, sfx: s.answer ? 'shimmer' : 'click', gain: 0.5 }));
+
+    const code = film.code ?? [];
+    // How a comment starts in this language: "comment": "//" in film.json. In Python // is a division
+    const note = film.comment ?? '#';
+    const parts = new RegExp(`${note}.*$|"[^"]*"|'[^']*'|\\w+|[^\\s\\w]+`, 'g');
+    const most = Math.max(...scenes.map((s) => s.now.cells.length));
+    const panel = { x: 70, y: film.code_at ?? 826, w: 940 };
+    const codeSize = Math.min(34, (panel.w - 130) / (Math.max(1, ...code.map((l) => l.length)) * 0.6));
+    const row = codeSize * 1.5;
+    const say = (text, x, y, size, opts = {}) => stage.drawText(text, x, y, { size, family: 'Lato', weight: 700, color: look.ink, baseline: 'middle', role: 'label', ...opts });
+
+    function pill(text, x, y, colour) {
+      ctx.font = '700 32px Lato';
+      const w = ctx.measureText(text).width + 44;
+      ctx.fillStyle = colour + '22';
+      ctx.strokeStyle = colour;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(x, y - 30, w, 60, 30);
+      ctx.fill();
+      ctx.stroke();
+      say(text, x + 22, y + 1, 32, { color: colour });
+      return x + w + 20;
+    }
+
+    stage.start((t) => {
+      ctx.fillStyle = look.ground;
+      ctx.fillRect(0, 0, W, H);
+      const { now, before, cards, start } = scenes.findLast((s) => t >= s.start) ?? scenes[0];
+      const p = inOut((t - start) / 0.45);
+      const q = outCubic((t - start) / 0.35);
+
+      say(film.heading ?? film.title, 70, 232, 74, { weight: 900, maxWidth: 940, role: 'title' });
+      if (film.subtitle) say(film.subtitle, 70, 304, 38, { color: look.soft, maxWidth: 940, role: 'title' });
+      let x = 70;
+      for (const [i, chip] of (film.chips ?? []).entries()) x = pill(chip, x, 380, i ? look.warm : look.accent);
+
+      // The row of boxes
+      const gap = 12;
+      const side = Math.min(140, (940 - gap * (most - 1)) / most);
+      const left = W / 2 - (now.cells.length * (side + gap) - gap) / 2;
+      const centre = (i) => left + i * (side + gap) + side / 2;
+      const y = 622;
+      now.cells.forEach((value, i) => {
+        const lit = lerp(before.lit.includes(i) ? 1 : 0, now.lit.includes(i) ? 1 : 0, q);
+        const off = lerp(before.off.includes(i) ? 1 : 0, now.off.includes(i) ? 1 : 0, q);
+        const colour = now.answer ? look.good : look.accent;
+        ctx.save();
+        ctx.globalAlpha = 1 - off * 0.72;
+        ctx.fillStyle = look.box;
+        ctx.beginPath();
+        ctx.roundRect(centre(i) - side / 2, y - side / 2 - lit * 8, side, side, 16);
+        ctx.fill();
+        ctx.fillStyle = colour + Math.round(lit * 70).toString(16).padStart(2, '0');
+        ctx.fill();
+        ctx.strokeStyle = lit > 0.5 ? colour : look.edge;
+        ctx.lineWidth = 3 + lit * 2;
+        ctx.stroke();
+        say(String(value), centre(i), y - lit * 8, side * (String(value).length > 2 ? 0.34 : 0.42), { align: 'center', family: '"JetBrains Mono"', weight: 500 });
+        ctx.restore();
+        say(String(i), centre(i), y + side / 2 + 30, 24, { align: 'center', color: look.quiet, family: '"JetBrains Mono"', weight: 500, role: 'scale' });
+      });
+      // Pointers glide from box to box. Names on the same box stand above each other
+      const names = Object.keys(now.pointers);
+      const place = (state, name) => state.pointers[name];
+      names.forEach((name, k) => {
+        const [a, b] = [place(before, name) ?? place(now, name), place(now, name)];
+        const same = names.filter((n) => place(now, n) === b);
+        const px = lerp(centre(a), centre(b), p);
+        const up = same.indexOf(name) * 34;
+        const py = y - side / 2 - 34;
+        const colour = look[POINTERS[k % POINTERS.length]];
+        ctx.save();
+        ctx.globalAlpha = place(before, name) === undefined ? q : 1;
+        ctx.fillStyle = colour;
+        ctx.beginPath();
+        ctx.moveTo(px, py + 18);
+        ctx.lineTo(px - 13, py);
+        ctx.lineTo(px + 13, py);
+        ctx.fill();
+        say(name, px, py - 22 - up, 32, { align: 'center', color: colour, family: '"JetBrains Mono"', weight: 500, role: 'stamp' });
+        ctx.restore();
+      });
+      // The numbers that change, in one quiet line
+      const line = Object.entries(now.values).map(([k, v]) => `${k} = ${v}`).join('     ');
+      if (line) say(line, W / 2, y + side / 2 + 88, 34, { align: 'center', color: look.soft, family: '"JetBrains Mono"', weight: 500, alpha: before.values === now.values ? 1 : q });
+
+      // The code
+      if (code.length) {
+        const high = code.length * row + 48;
+        ctx.fillStyle = look.panel;
+        ctx.strokeStyle = look.edge;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(panel.x, panel.y, panel.w, high, 20);
+        ctx.fill();
+        ctx.stroke();
+        const at = (n) => panel.y + 24 + (n - 0.5) * row;
+        if (now.line) {
+          const ly = lerp(at(before.line || now.line), at(now.line), p);
+          ctx.fillStyle = look.accent + '2E';
+          ctx.fillRect(panel.x + 2, ly - row / 2, panel.w - 4, row);
+          ctx.fillStyle = look.accent;
+          ctx.fillRect(panel.x + 2, ly - row / 2, 6, row);
+        }
+        code.forEach((text, i) => {
+          const cy = at(i + 1);
+          say(String(i + 1), panel.x + 58, cy, codeSize * 0.78, { align: 'right', color: look.quiet, family: '"JetBrains Mono"', weight: 500, role: 'code' });
+          const wide = codeSize * 0.6;
+          for (const m of text.matchAll(parts)) {
+            const token = m[0];
+            const colour = token.startsWith(note) ? look.quiet : /^["']/.test(token) ? look.text : /^\d/.test(token) ? look.number : WORDS.test(token) ? look.word : text[m.index + token.length] === '(' ? look.name : look.ink;
+            say(token, panel.x + 84 + m.index * wide, cy, codeSize, { color: colour, family: '"JetBrains Mono"', weight: 500, letterSpacing: 0.01, role: 'code' });
+          }
+        });
+      }
+      const card = cards.findLast((c) => t >= c.start - 0.06);
+      if (card) drawCaption(stage, t, card, { size: 58, family: 'Lato', weight: 700, ink: look.ink, key: look.accent, kind: 'glow', y: H * (film.words_at ?? 0.756) });
+    });
+  } catch (error) {
+    report(error);
+  }
+</script>
+</body>
+</html>

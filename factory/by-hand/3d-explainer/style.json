@@ -27,7 +27,7 @@
     "colours": [
       {
         "role": "background",
-        "value": "#CFE1FF"
+        "value": "#D9DDE2"
       },
       {
         "role": "ink",
@@ -50,11 +50,11 @@
       "family": "Geist",
       "feel": "bold and clear"
     },
-    "light": "Bright and even, with one soft shadow.",
-    "texture": "Smooth plastic, brushed steel and clear glass.",
+    "light": "Bright and even in a plain, light grey room, with one soft shadow. Inside a body it gets dark and red.",
+    "texture": "Real materials: skin, muscle, bone, brushed steel and brass, with a clean cut through them.",
     "motion": "Parts slide apart along one line, wait, and slide back together.",
     "camera": "A slow turn around the object, always close.",
-    "captions": "Two short lines with a dark edge, low in the frame."
+    "captions": "Two or three words at a time with a dark edge, low in the frame."
   },
   "design": {
     "canvas": {
@@ -81,8 +81,8 @@
     "layout": [
       "Keep the object in the middle and let it fill two thirds of the height.",
       "Use a plain background in one colour.",
-      "Put a label beside the part, joined with a line.",
-      "Show at most four labels at once."
+      "Use a label only when the name matters, beside the part and joined with a line.",
+      "Cut the object open instead of taking it apart, whenever the inside moves."
     ]
   },
   "story": {
@@ -93,13 +93,14 @@
       "max": 60
     },
     "shot_seconds": 3,
-    "words_per_minute": 150,
-    "hook": "Open with something people use every day and have never seen inside.",
+    "words_per_minute": 170,
+    "hook": "Open with something that happens to everybody and that nobody has seen from the inside.",
     "beats": [
-      "Show the whole object.",
-      "Take it apart.",
-      "Follow the one part that matters.",
-      "Put it back together and show it working."
+      "Show the moment from the outside.",
+      "Go inside and show how it normally works.",
+      "But then something changes.",
+      "Follow the one part that causes it.",
+      "But there is one more surprise."
     ],
     "rules": [
       "Name each part when it moves.",

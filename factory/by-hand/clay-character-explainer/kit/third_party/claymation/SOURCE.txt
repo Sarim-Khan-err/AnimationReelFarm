@@ -1,0 +1,4 @@
+https://github.com/fournarin/claymation
+commit 1e39ece87493fc7b0c2a60609d86b2441f632ff4
+MIT, Narinthon Yangngam. Two files, not changed: claykit.js (shapes, sculpting, the clay material) and claytext.js (letters).
+Left out: the lens, the stage, the exporter, the scenes and the games.

@@ -48,7 +48,7 @@ const create = async (page) =>
   page.locator((await studio(page).getAttribute('open')) !== null ? '#usefilm' : '#make').click();
 async function shoot(page) {
   await create(page);
-  await expect(question(page)).toBeVisible();
+  await expect(question(page)).toHaveAttribute('open'); // the one from before can still be seen while it fades away
   const words = await page.locator('#spendtext').textContent();
   await press(page, 'Yes, make the video');
   return Number(words.match(/use (\d+) credits/)[1]);
@@ -59,7 +59,7 @@ test('nothing is spent when the person says no to the price', async ({ page }) =
   await open(page);
   for (const no of [() => press(page, 'No'), () => page.keyboard.press('Escape')]) {
     await create(page);
-    await expect(question(page)).toHaveAttribute('open'); // the one from before can still be seen while it fades away
+    await expect(question(page)).toHaveAttribute('open');
     await expect(page.locator('#spendtext')).toHaveText(
       /^ImagineArt will use \d+ credits \(\$\d+\.\d\d\) from your account\. Make the video\?$/,
     );

@@ -13,7 +13,9 @@ const release = JSON.parse(fs.readFileSync(new URL('../package.json', import.met
 assert.equal(pkg.name, 'animationreelfarm');
 assert.equal(pkg.version, release.version);
 assert.equal(JSON.parse(read('source/package-lock.json')).version, pkg.version);
-assert.deepEqual(read('source/local/server.mjs'), read('local/server.mjs'));
+for (const file of fs.readdirSync(path.join(app, 'local')))
+  assert.deepEqual(read(`source/local/${file}`), read(`local/${file}`), file);
+assert(read('local/setup.mjs').length);
 for (const file of [
   'LICENSE',
   'README.txt',
@@ -32,7 +34,7 @@ const launcher = path.join(app, name);
 const args = windows ? ['/d', '/s', '/c', '""%ARF_START%""'] : [];
 const server = spawn(windows ? 'cmd.exe' : launcher, args, {
   cwd: path.dirname(app), // Each launcher must find its own directory, even with spaces in the path.
-  env: { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, ARF_START: launcher, NO_OPEN: '1' },
+  env: { PATH: process.env.PATH, SystemRoot: process.env.SystemRoot, ARF_START: launcher, NO_OPEN: '1', PORT: '0' },
   windowsVerbatimArguments: windows,
   stdio: ['ignore', 'pipe', 'inherit'],
 });

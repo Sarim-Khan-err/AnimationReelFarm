@@ -1,0 +1,17 @@
+{
+  "title": "Why is yawning contagious?",
+  "voice": "af_bella",
+  "speed": 1.05,
+  "start": 0.3,
+  "gap": 0.28,
+  "end": 1.1,
+  "cast": { "omar": { "voice": "am_fenrir" }, "mina": { "voice": "bf_emma" } },
+  "lines": [
+    { "id": "ask", "who": "omar", "say": "Why do I yawn every time you yawn?", "before": 1.1, "after": 0.5 },
+    { "id": "catch", "say": "Yawns are contagious. You see one, and your own mouth starts to open.", "after": 0.7 },
+    { "id": "close", "say": "It happens most between family and friends.", "after": 0.4 },
+    { "id": "dog", "say": "Dogs may even catch a yawn from people.", "after": 0.7 },
+    { "id": "why", "say": "Nobody knows the full reason yet." },
+    { "id": "you", "who": "mina", "say": "So, did you yawn just now?" }
+  ]
+}

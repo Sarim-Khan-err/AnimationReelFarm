@@ -176,8 +176,16 @@
 /* ---------- the files ---------- */
 #files {
   display: grid;
-  grid-template-columns: 168px minmax(0, 1fr);
+  grid-template-columns: 216px minmax(0, 1fr);
   gap: 32px;
+}
+#paths {
+  max-height: 560px;
+  margin: 0 -8px;
+  padding: 0 8px;
+  overflow: hidden auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
 }
 #tabs {
   position: relative;
@@ -208,6 +216,9 @@
   border-radius: 10px;
   background: var(--quiet);
 }
+#tabs.none::before {
+  opacity: 0;
+}
 #tabs.moves::before {
   transition:
     transform 0.4s var(--glide),
@@ -220,6 +231,76 @@
 #tabs button[aria-selected='true'] {
   color: var(--text);
   font-weight: 500;
+}
+#folders,
+#folders ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#folders {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+#folders ul {
+  margin-left: 17px;
+  padding-left: 6px;
+  border-left: 1px solid var(--line);
+}
+#folders :is(summary, button) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#folders summary {
+  color: var(--text);
+  font-weight: 500;
+  list-style: none;
+}
+#folders summary::-webkit-details-marker {
+  display: none;
+}
+#folders summary::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-right: 2px;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+  transition: transform 0.2s;
+}
+#folders details[open] > summary::before {
+  transform: rotate(45deg);
+}
+#folders :is(summary, button):hover {
+  color: var(--text);
+  background: var(--quieter);
+}
+#folders button[aria-current] {
+  background: var(--quiet);
+  color: var(--text);
+  font-weight: 500;
+}
+#picture {
+  display: block;
+  max-width: 100%;
+  max-height: 480px;
+  margin: 16px 0 0;
+  border-radius: 14px;
 }
 #guide {
   min-width: 0;
@@ -235,7 +316,7 @@
   color: var(--muted);
 }
 #text {
-  height: 360px;
+  height: 500px;
   margin: 12px 0 0;
   padding: 0 0 24px;
   overflow: auto;
@@ -322,6 +403,14 @@
   #files {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
+  }
+  #paths {
+    max-height: none;
+    overflow: visible;
+  }
+  #folders {
+    max-height: 260px;
+    overflow: auto;
   }
   #tabs {
     flex-direction: row;

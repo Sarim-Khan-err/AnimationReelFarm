@@ -283,7 +283,7 @@ test('the built-in AI writes, tells how far its download is, and is closed again
     },
   });
   const script = await writeScript({ topic: 'tea', service: 'browser', onProgress: (k) => steps.push(k) });
-  assert.equal(script, 'Write a script for a 30 second vertical video about: tea.');
+  assert.equal(script, 'Write the spoken script for a 30 second vertical video about: tea.');
   assert.deepEqual(steps, [0.4]);
   assert.equal(closed, 1);
 });

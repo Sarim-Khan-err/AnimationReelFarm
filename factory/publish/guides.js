@@ -1,5 +1,5 @@
 // Job: write the guides in a pack from its style, so that a guide can never disagree with style.json.
-// In:  { style, category, accounts }   Out: { 'SKILL.md': text, 'DESIGN.md': text, 'LOOK.md': text, 'VIDEOS.md': text, 'ACCOUNTS.md': text }
+// In:  { style, category, accounts, kit: the paths of the files in its working folder }   Out: { 'SKILL.md': text, 'DESIGN.md': text, 'LOOK.md': text, 'VIDEOS.md': text, 'ACCOUNTS.md': text }
 const PICTURES = {
   drawn: 'draw them with code',
   stills: 'make still images with AI, then move them with code',
@@ -20,7 +20,27 @@ const cell = (text) =>
     .replace(/\s+/g, ' ');
 const table = (head, rows) => [head, head.map(() => '---'), ...rows].map((row) => `| ${row.join(' | ')} |`).join('\n');
 
-const skill = ({ slug, style: { name, recipe, story, prompts }, category }) => `---
+// What the working folder has, for whoever reads only the skill.
+const FOLDERS = {
+  engine: 'the code that makes the pictures',
+  skills: 'more skills, one folder for each',
+  examples: 'small projects that run as they are',
+  tools: 'scripts that finish a video',
+  third_party: 'work by others, each with its licence',
+};
+const folderPart = (kit) => {
+  if (!kit.includes('README.md')) return '';
+  const has = Object.entries(FOLDERS).filter(([name]) => kit.some((path) => path.startsWith(`${name}/`)));
+  return `
+## The folder
+
+[README.md](README.md) says what to install and which commands make a finished video. [RECIPE.md](RECIPE.md) is how this style is really made, step by step and with numbers. Follow both.
+
+${bullets(has.map(([name, about]) => `\`${name}/\`: ${about}`))}
+`;
+};
+
+const skill = ({ slug, style: { name, recipe, story, prompts }, category, kit = [] }) => `---
 name: ${slug}
 description: ${JSON.stringify(`Write and make a video in the ${name} style. ${category.about}`)}
 ---
@@ -28,7 +48,7 @@ description: ${JSON.stringify(`Write and make a video in the ${name} style. ${ca
 # ${name}
 
 Watch the videos in [VIDEOS.md](VIDEOS.md) first. They are what the result has to match. Read [DESIGN.md](DESIGN.md) and [LOOK.md](LOOK.md) before you make pictures. The exact values are in \`style.json\`.
-
+${folderPart(kit)}
 ## Write the script
 
 Aim for ${story.seconds.usual} seconds, and stay between ${story.seconds.min} and ${story.seconds.max}. The voice reads about ${story.words_per_minute} words a minute. ${story.hook}

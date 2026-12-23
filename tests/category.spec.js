@@ -40,7 +40,7 @@ test('the only videos on the page are the ones by the creators', async ({ page }
     await open(page, addressOf(name));
     await expect(page.locator('.embed.video').first()).toBeAttached();
     await expect(page.locator('#detail :is(video, canvas)')).toHaveCount(0);
-    await expect(page.locator('#detail section:not(#also) img')).toHaveCount(0);
+    await expect(page.locator('#detail section:not(#also) img:not(#picture)')).toHaveCount(0);
   }
 });
 
@@ -70,18 +70,37 @@ test('the pack downloads whole, and its files open on the page', async ({ page }
   expect(bytes.subarray(0, 2).toString()).toBe('PK');
   for (const name of ['SKILL.md', 'DESIGN.md', 'LOOK.md', 'VIDEOS.md', 'ACCOUNTS.md', 'style.json'])
     expect(bytes.includes(name), name).toBe(true);
-  expect(bytes.includes('.webp'), 'the kit holds no pictures of ours').toBe(false);
 
   const text = page.locator('#text');
+  await page.getByRole('tab', { name: 'SKILL.md' }).click();
   await expect(text).toContainText('name: paper-cutouts');
-  await page.getByRole('tab', { name: 'SKILL.md' }).focus();
   await page.keyboard.press('ArrowDown');
   await expect(page.getByRole('tab', { name: 'DESIGN.md' })).toBeFocused();
   await expect(text).toContainText('# Design rules');
   await page.getByRole('tab', { name: 'LOOK.md' }).click();
-  await expect(text).toContainText('#8FCBD6');
+  await expect(text).toContainText(/Background \| `#[0-9A-F]{6}`/);
   await page.getByRole('tab', { name: 'VIDEOS.md' }).click();
   await expect(text).toContainText('https://www.instagram.com/');
+});
+
+test('the whole folder opens on the page, straight out of the ZIP', async ({ page }) => {
+  await open(page, addressOf('Cartoons'));
+  await expect(page.locator('#text')).toContainText('# ');
+  await expect(page.getByRole('tab').first()).toHaveText('README.md');
+  const folder = (name) => page.locator('#folders summary').getByText(name, { exact: true });
+  await folder('engine').click();
+  await folder('cartoon').click();
+  const file = page.locator('#folders').getByRole('button', { name: 'face.js' });
+  await file.click();
+  await expect(page.locator('#text')).toContainText('export');
+  await expect(file).toHaveAttribute('aria-current', 'true');
+  await expect(page.locator('#guide-about')).toHaveText('engine/cartoon/face.js');
+  const download = page.waitForEvent('download');
+  await page.locator('#download').click();
+  expect((await download).suggestedFilename()).toBe('face.js');
+  await page.getByRole('tab', { name: 'LOOK.md' }).click();
+  await expect(file).not.toHaveAttribute('aria-current', 'true');
+  await expect(page.locator('#text')).toContainText('# The look');
 });
 
 test('someone who asked for less movement gets none', async ({ page }) => {

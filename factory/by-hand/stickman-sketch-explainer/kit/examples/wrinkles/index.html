@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Why do your fingers wrinkle in the bath?</title>
+<body>
+<script type="module">
+import { figure } from '/stickman/figure.js';
+import { Ink, box, curve, draw, line, oval } from '/stickman/ink.js';
+import { arrow, circle, cross, squared, word } from '/stickman/pages.js';
+import { prop } from '/stickman/props.js';
+import { grow, loadVoice, show } from '/stickman/show.js';
+import { clamp, lerp, smoothstep } from '/core/runtime/motion.js';
+
+const voice = await loadVoice(), { when } = voice, paper = squared();
+const INK = '#191919', RED = '#cf3032', BLUE = '#7fb9dc', SKIN = '#f6c9a8';
+const HERO = { extra: 'scarf', scale: 1.25, seed: 2 };
+
+// ---- drawings of this video
+// A hand with the fingers up. folds: 0 smooth, 1 wrinkled. It is 460 wide and 640 high at s = 1
+function hand(c, x, y, s, { k = 1, folds = 0, turn = 0, seed = 11 } = {}) {
+  c.save(); c.translate(x, y); c.rotate(turn); c.scale(s, s);
+  const p = new Ink().moveTo(-104, 300).lineTo(-112, 150).quadraticCurveTo(-150, 70, -214, 4).quadraticCurveTo(-262, -52, -222, -76).quadraticCurveTo(-186, -92, -118, -8).lineTo(-128, -250)
+    .quadraticCurveTo(-126, -302, -92, -302).quadraticCurveTo(-58, -302, -57, -250).lineTo(-52, -84).lineTo(-44, -292).quadraticCurveTo(-42, -344, -8, -344).quadraticCurveTo(26, -344, 26, -292).lineTo(24, -84)
+    .lineTo(40, -266).quadraticCurveTo(42, -318, 74, -316).quadraticCurveTo(106, -314, 104, -262).lineTo(92, -66).lineTo(116, -200).quadraticCurveTo(122, -246, 152, -240).quadraticCurveTo(182, -234, 176, -188).lineTo(156, 20).quadraticCurveTo(148, 130, 112, 180).lineTo(114, 300);
+  draw(c, p, { fill: SKIN, k, seed, width: 9 / s, slip: 5 });
+  if (folds > 0) for (const [fx, fy, a] of [[-92, -262, -0.02], [-9, -302, 0], [73, -276, 0.05], [149, -202, 0.14], [-216, -34, -0.8]]) for (const [n, dx] of [-18, 0, 18].entries()) {
+    c.save(); c.translate(fx, fy); c.rotate(a); draw(c, curve([[dx - 3, -24 + Math.abs(dx) * 0.5], [dx + 5, -4], [dx - 5, 16], [dx + 3, 36 - Math.abs(dx) * 0.5]]), { width: 5.5 / s, k: clamp(folds * 3 - n * 0.6, 0, 1), seed: seed + n + fx, shake: 1.6 }); c.restore();
+  }
+  c.restore();
+}
+function duck(c, x, y, s, k) {
+  c.save(); c.translate(x, y); c.scale(s, s);
+  draw(c, curve([[-70, -10], [-88, -44], [-40, -30], [20, -34], [60, -10], [40, 40], [-40, 42]], true), { fill: '#f0b93a', k, seed: 31, width: 9 }); draw(c, oval(40, -62, 40), { fill: '#f0b93a', k, seed: 32, width: 9 });
+  draw(c, curve([[74, -70], [112, -58], [74, -46]], true), { fill: RED, k, seed: 33, width: 8 }); if (k > 0.9) { c.fillStyle = INK; c.beginPath(); c.arc(46, -72, 6, 0, 7); c.fill(); } c.restore();
+}
+function tub(c, t, k) {
+  draw(c, new Ink().moveTo(150, 1130).lineTo(930, 1130).quadraticCurveTo(916, 1410, 780, 1430).lineTo(300, 1430).quadraticCurveTo(164, 1410, 150, 1130), { fill: '#ffffff', k, seed: 21, width: 11, hatch: { colour: '#c9d6de', gap: 26, width: 6, alpha: 0.55 } });
+  draw(c, box(120, 1096, 840, 44, 22), { fill: '#ffffff', k, seed: 22, width: 11 });
+  for (const x of [330, 750]) draw(c, curve([[x - 26, 1430], [x - 40, 1478], [x + 34, 1478], [x + 24, 1430]]), { k, seed: 23 + x, width: 10, fill: '#ffffff' });
+  for (const [x, r, d] of [[200, 40, 0], [262, 56, 1], [340, 38, 2], [700, 44, 3], [776, 60, 4], [858, 42, 5]]) draw(c, oval(x, 1088 + Math.sin(t * 2 + d) * 4, r), { fill: '#eef7fb', k, seed: 40 + d, width: 7 });
+}
+// The skin from the side. squeeze: the vessels get thin. sink: the skin above them goes down
+const BASE = 1010, VESSELS = [250, 540, 830], PORE = 395;
+const surface = (x, sink) => BASE + sink * 96 * Math.max(...VESSELS.map((v) => Math.exp(-(((x - v) / 74) ** 2)))) - sink * 18;
+function skin(c, t, { k = 1, squeeze = 0, sink = 0 }) {
+  const top = []; for (let x = 0; x <= 1080; x += 30) top.push([x, surface(x, sink) + 60 * Math.exp(-(((x - PORE) / 17) ** 2)) * (1 - sink * 0.5)]);
+  const body = new Ink().curve(top); body.lineTo(1080, 1500).lineTo(0, 1500); draw(c, body, { fill: SKIN, ink: null, k: k > 0.5 ? 1 : 0, seed: 51, hatch: { colour: '#e2a57e', gap: 34, width: 6, alpha: 0.35 } });
+  draw(c, new Ink().curve(top), { k, seed: 51, width: 11 });
+  for (const v of VESSELS) { // loops of blood vessel, a wide red line in a wider dark one
+    const wide = lerp(58, 20, squeeze), y = surface(v, sink) + 84, loop = () => new Ink().moveTo(v - 50, 1500).lineTo(v - 50, y + 50).quadraticCurveTo(v - 50, y, v, y).quadraticCurveTo(v + 50, y, v + 50, y + 50).lineTo(v + 50, 1500);
+    draw(c, loop(), { k, seed: v, width: wide + 16 }); draw(c, loop(), { k, seed: v, width: wide, ink: '#e2565a' });
+    for (let i = 0; i < 3; i++) { const p = (t * 0.5 + i / 3) % 1, a = 1500 - p * (1450 - y); if (k > 0.95 && a > y + 50) { c.fillStyle = '#a92c34'; c.beginPath(); c.ellipse(v - 50, a, wide * 0.24, wide * 0.3, 0, 0, 7); c.fill(); } }
+  }
+  c.save(); c.beginPath(); c.rect(0, 1494, 1080, 500); c.clip(); c.drawImage(paper, 0, 0); c.restore(); draw(c, line([-20, 1496], [1100, 1496]), { k, seed: 58, width: 8 });
+}
+function glass(c, x, y, s, k, tilt = 0) {
+  c.save(); c.translate(x, y); c.rotate(tilt); c.scale(s, s);
+  draw(c, new Ink().moveTo(-46, 0).lineTo(-38, 92).lineTo(38, 92).lineTo(46, 0), { ink: null, fill: BLUE, k, seed: 81 }); draw(c, new Ink().moveTo(-56, -60).lineTo(-42, 96).lineTo(42, 96).lineTo(56, -60), { k, seed: 82, width: 9 }); draw(c, oval(0, -60, 56, 12), { k, seed: 83, width: 7 }); c.restore();
+}
+const drop = (c, x, y, s, k = 1, seed = 61) => { c.save(); c.translate(x, y); c.scale(s, s); draw(c, new Ink().moveTo(0, -50).quadraticCurveTo(36, 0, 30, 22).quadraticCurveTo(22, 46, 0, 46).quadraticCurveTo(-22, 46, -30, 22).quadraticCurveTo(-36, 0, 0, -50), { fill: BLUE, k, seed, width: 8 }); c.restore(); };
+
+// ---- the shots
+const s2 = when('not') - 0.12, s3 = when('pores') - 0.12, s6 = when('grip') - 0.12, s8 = when('tyre') - 0.12, s9 = when('you') - 0.12;
+const bather = figure(HERO, [{ t: 0, x: 540, pose: { near: [118, -70], far: [-120, 90] }, feel: 'happy', look: [0.2, 0] }, { t: 0.55, look: [1, -0.3], feel: 'shocked', pose: { near: [150, -96], far: [-120, 90], head: 0.05 } }, { t: when('ask', 'wrinkle'), feel: 'worried' }, { t: when('ask', 'bath'), look: [0, 0.2], feel: 'doubt' }]);
+const sponge = figure({ ...HERO, scale: 1 }, [{ t: s2, x: 830, dir: -1, pose: 'think', feel: 'doubt', look: [0.8, -0.2] }, { t: when('not', 'soaking'), pose: 'point', feel: 'calm' }]);
+const walker = figure({ ...HERO, scale: 0.78 }, [
+  { t: s3, x: 760, dir: -1, pose: 'look', feel: 'calm', look: [0.8, 0.6] }, { t: when('pores', 'sweat'), walk: 540, for: 0.7 }, { t: when('pores', 'sweat') + 0.7, pose: 'look', look: [0.7, 1], feel: 'doubt' },
+  { t: when('shrink', 'squeeze'), pose: 'scared', feel: 'shocked', look: [0, 1] }, { t: when('sink', 'sinks') + 0.1, pose: 'cheer', feel: 'shocked', look: [0, 1] }, { t: when('sink', 'folds') + 0.2, pose: 'shrug', feel: 'bored', look: [0.4, -0.2] }]);
+const strong = figure({ ...HERO, scale: 1.02 }, [{ t: s6, x: 235, pose: { near: [112, -10], far: [96, 14], lean: -0.05 }, feel: 'worried', look: [0.9, 0.1] }, { t: when('grip', 'squeeze'), pose: { near: [104, -4], far: [92, 16], lean: 0.1, crouch: 16 }, feel: 'angry' }]);
+const calm = figure({ ...HERO, scale: 1.02, seed: 6 }, [{ t: when('less') - 0.1, appear: 0.6, x: 690, pose: { near: [118, -34], far: [-46, 172] }, feel: 'happy', look: [0.8, 0] }, { t: when('less', 'force'), pose: { near: [118, -120], far: [-40, 118], out: 0.4 } }]);
+const checker = figure({ ...HERO, scale: 1.25 }, [{ t: s9, x: 330, pose: { near: [150, -86], far: [-50, 172], lean: 0.03 }, feel: 'doubt', look: [1, -0.4], hold: (c) => prop(c, 'magnifier', { x: 34, y: -40, size: 210, width: 9, colour: '#dff0f8', seed: 91 }) }, { t: when('you', 'bath') + 0.25, feel: 'happy', look: [0, 0] }]);
+
+show({
+  title: 'Why do your fingers wrinkle in the bath?', voice, page: paper, look: { y: 330, size: 100 },
+  sounds: [
+    { t: 0.05, sfx: 'marker', gain: 0.5 }, { t: 0.55, sfx: 'pop', gain: 0.4 }, { t: s2, sfx: 'paper', gain: 0.5 }, { t: s2 + 0.05, sfx: 'marker', gain: 0.4 }, { t: when('not', 'soaking'), sfx: 'marker', gain: 0.6 }, { t: s3, sfx: 'paper', gain: 0.5 },
+    { t: when('pores', 'into'), sfx: 'pop', gain: 0.4 }, { t: when('shrink', 'squeeze'), sfx: 'click', gain: 0.5 }, { t: when('sink', 'sinks'), sfx: 'whoosh', gain: 0.35 }, { t: s6, sfx: 'paper', gain: 0.5 }, { t: when('grip', 'harder'), sfx: 'marker', gain: 0.5 }, { t: when('less'), sfx: 'marker', gain: 0.5 },
+    { t: s8, sfx: 'paper', gain: 0.5 }, { t: s8 + 0.05, sfx: 'marker', gain: 0.4 }, { t: s9, sfx: 'paper', gain: 0.5 }, { t: when('you', 'after'), sfx: 'marker', gain: 0.5 },
+  ],
+  shots: [
+    { at: 0, draw(c, t) { // the bath
+        bather.draw(c, t, voice, 1330); tub(c, t, 1); duck(c, 640 + Math.sin(t * 1.1) * 26, 1066 + Math.sin(t * 2.4) * 5, 0.82, 1);
+        for (let i = 0; i < 3; i++) { const p = (t * 0.6 + i / 3) % 1; draw(c, curve([[330 + i * 60, 1010 - p * 120], [344 + i * 60, 985 - p * 120], [330 + i * 60, 960 - p * 120], [344 + i * 60, 935 - p * 120]]), { width: 6, ink: '#9fb3bd', alpha: Math.sin(p * Math.PI), seed: 90 + i }); }
+        circle(c, 728, 792, 86, 78, grow(t, when('ask', 'fingers'), 0.4));
+      } },
+    { at: s2, draw(c, t) { // not a sponge
+        hand(c, 380, 1080, 1.12, { k: grow(t, s2, 0.8), folds: grow(t, s2 + 0.6, 0.6) });
+        sponge.draw(c, t, voice, 1440); const x = when('not', 'soaking');
+        prop(c, 'sponge', { x: 850, y: 780, size: 240, k: grow(t, s2 + 0.35, 0.6), colour: '#f0b93a', second: BLUE }); cross(c, 850, 780, 100, grow(t, x, 0.35));
+      } },
+    { at: s3, draw(c, t, stage) { // under the skin
+        const sq = smoothstep(0, 0.35, t - when('shrink', 'squeeze')), si = smoothstep(0, 0.5, t - when('sink', 'sinks')), k = grow(t, s3, 0.7);
+        for (let i = 0; i < 3; i++) { const at = when('pores', 'slips') + i * 0.42, d = clamp((t - at) / 0.6, 0, 1); if (t > at && d < 1) drop(c, PORE + (i - 1) * 26 * (1 - d), 690 + d * d * 330, 0.8 - 0.35 * d, 1, 61 + i); }
+        skin(c, t, { k, squeeze: sq, sink: si });
+        const x = walker.at(t).x; walker.draw(c, t, voice, surface(x, si) - 4);
+        if (t > when('pores', 'sweat') && t < when('shrink')) { arrow(c, [205, 800], [PORE - 34, BASE - 14], grow(t, when('pores', 'sweat'), 0.4), { bend: -0.2 }); word(stage, 'pore', 175, 760, { size: 78, colour: RED }); }
+        if (sq > 0 && si === 0) for (const v of VESSELS) { const p = 10 * Math.sin(t * 16); arrow(c, [v - 142 + p, 1300], [v - 82 + p, 1300], sq, { bend: 0, width: 9 }); arrow(c, [v + 142 - p, 1300], [v + 82 - p, 1300], sq, { bend: 0, width: 9 }); }
+        const f = grow(t, when('sink', 'folds'), 0.45); if (f > 0) for (const v of [250, 830]) circle(c, v, BASE + 50, 112, 82, f);
+      } },
+    { at: s6, draw(c, t, stage) { // two people with a wet glass
+        const sq = smoothstep(0, 0.25, t - when('grip', 'squeeze')), sh = sq * Math.sin(t * 40) * 4;
+        c.save(); c.translate(sh, 0); strong.draw(c, t, voice, 1300); glass(c, 392, 978, 1.05, 1, 0.05); c.restore();
+        for (const [i, [x, y]] of [[150, 700], [330, 660], [96, 800]].entries()) { const p = (t * 1.3 + i / 3) % 1; if (sq > 0.5) drop(c, x - (i === 1 ? -1 : 1) * p * 26, y + p * 46, 0.34, 1, 65 + i); }
+        if (t > when('less') - 0.1) { calm.draw(c, t, voice, 1300); const up = smoothstep(0, 0.3, t - when('less', 'force')); if (t > when('less') + 0.35) glass(c, 826, 950 - up * 86, 1.05, grow(t, when('less') + 0.35, 0.3)); }
+        // Strain marks show who presses harder. No bars and no numbers: the study compares the two, but this drawing is not a chart
+        const strain = (x, y, long, width, k) => { for (const [i, a] of [-0.6, 0, 0.6].entries()) draw(c, line([x + Math.cos(a) * 24, y + Math.sin(a) * 70], [x + Math.cos(a) * (24 + long), y + Math.sin(a) * (70 + long)]), { ink: RED, width, k, seed: 141 + i }); };
+        strain(462 + sh, 980, 74, 17, grow(t, when('grip', 'harder') - 0.1, 0.3)); strain(892, 868, 24, 7, grow(t, when('less', 'force'), 0.3));
+        word(stage, 'wet', 250, 1400, { size: 84 }); if (t > when('less') + 0.3) word(stage, 'wet, wrinkled', 730, 1400, { size: 84, seed: 2 });
+      } },
+    { at: s8, draw(c, t) { // the tyre and the finger
+        const k = grow(t, s8, 0.7); c.save(); c.translate(330, 1010);
+        draw(c, box(-170, -340, 340, 680, 96), { fill: '#4a4d52', k, seed: 101, width: 11 });
+        for (const y of [-240, -120, 0, 120, 240]) for (const s of [-1, 1]) draw(c, curve([[s * 150, y - 40], [s * 84, y + 10], [s * 26, y + 26]]), { ink: '#fcf8ed', width: 17, k: grow(t, s8 + 0.45, 0.4), seed: 103 + y + s });
+        draw(c, line([0, -330], [0, 330]), { ink: '#fcf8ed', width: 14, k: grow(t, s8 + 0.45, 0.4), seed: 109 }); c.restore();
+        const f = grow(t, when('tyre', 'folds'), 0.7), n = grow(t, when('tyre', 'folds') + 0.3, 0.6); c.save(); c.translate(760, 1010);
+        draw(c, new Ink().moveTo(-150, 340).lineTo(-160, -120).quadraticCurveTo(-156, -340, 0, -340).quadraticCurveTo(156, -340, 160, -120).lineTo(150, 340), { fill: SKIN, k: f, seed: 111, width: 11, slip: 5 });
+        for (const x of [-92, -46, 0, 46, 92]) draw(c, curve([[x, -250 + Math.abs(x) * 0.8], [x + 14, -150], [x - 12, -40], [x + 10, 70], [x, 170 - Math.abs(x) * 0.5]]), { width: 9, k: n, seed: 113 + x }); c.restore();
+        const g = when('tyre', 'grooves'); for (let i = 0; i < 6; i++) { const p = ((t - g) * 1.1 + i / 6) % 1; if (t > g) { drop(c, (i % 2 ? 500 : 160) + (i % 2 ? 1 : -1) * p * 40, 760 + i * 80 + p * 60, 0.42, 1, 120 + i); drop(c, (i % 2 ? 920 : 600) + (i % 2 ? 1 : -1) * p * 34, 740 + i * 84 + p * 60, 0.42, 1, 130 + i); } }
+      } },
+    { at: s9, draw(c, t, stage) { // check yours
+        hand(c, 800, 1120, 0.86, { k: grow(t, s9, 0.7), folds: grow(t, when('you', 'after'), 0.6), turn: 0.06 });
+        checker.draw(c, t, voice, 1440); prop(c, 'drop', { x: 960, y: 640, size: 90, k: grow(t, s9 + 0.3, 0.3), colour: BLUE });
+      } },
+  ],
+});
+</script>
+</body>
+</html>

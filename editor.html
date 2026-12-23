@@ -72,7 +72,13 @@
                   </div>
                   <p id="need" role="alert" hidden></p>
                   <div id="where-title" class="lab">Where should we make it?</div>
-                  <div id="where" role="radiogroup" aria-labelledby="where-title" aria-describedby="where-note"></div>
+                  <div
+                    id="where"
+                    class="switch"
+                    role="radiogroup"
+                    aria-labelledby="where-title"
+                    aria-describedby="where-note"
+                  ></div>
                   <p id="where-note"></p>
                   <button class="big" id="make" type="button">Create video</button>
                   <p id="plan" role="status"></p>
@@ -241,25 +247,32 @@
     <dialog id="desktop" aria-labelledby="desktoptitle">
       <button class="close" type="button">Close</button>
       <h2 id="desktoptitle">Make it on your computer</h2>
-      <p class="about">It’s free. You set it up once, on Windows, Mac or Linux.</p>
+      <p class="about">Free, with one command. After that you open it like any other app.</p>
+      <fieldset class="switch" id="systems">
+        <legend class="offscreen">Your computer</legend>
+      </fieldset>
       <ol>
-        <li>Install <a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a> 22.12 or newer.</li>
-        <li>Download the app, unzip it and open the Start file for your system.</li>
-        <li>Open this video there. Your words and the style come along.</li>
+        <li id="terminal"></li>
+        <li>
+          Paste this and press Enter.
+          <code id="command"></code>
+          <button class="mid" id="copyall" type="button">Copy the command</button>
+        </li>
+        <li>
+          Wait until the app opens. Then open this video there, with your words and the style.
+          <a id="open-there" class="mid quiet" href="http://localhost:4321/" target="_blank" rel="noopener"
+            >Open this video there</a
+          >
+        </li>
       </ol>
-      <div class="choices">
-        <a id="download" class="mid" href="./AnimationReelFarm-local.zip" download>Download the app</a>
-        <a id="open-there" class="mid quiet" href="http://localhost:4321/" target="_blank" rel="noopener"
-          >Open this video there</a
-        >
-      </div>
+      <p class="hint" id="setup-does"></p>
       <details>
-        <summary>Use one command instead (Mac and Linux)</summary>
-        <code id="command"
-          >curl -L https://github.com/imagine-art/AnimationReelFarm/releases/latest/download/AnimationReelFarm-local.zip
-          -o farm.zip && unzip -q farm.zip && node AnimationReelFarm/local/server.mjs</code
-        >
-        <button class="mid quiet" id="copyall" type="button">Copy the command</button>
+        <summary>Without a command</summary>
+        <p class="hint">
+          Install <a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a> 22.12 or newer. Download the
+          app, unzip it and open the Start file for your system.
+        </p>
+        <a id="download" class="mid quiet" href="./AnimationReelFarm-local.zip" download>Download the app</a>
       </details>
     </dialog>
     <!-- end -->

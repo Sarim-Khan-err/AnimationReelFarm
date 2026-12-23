@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Round spheres</title>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+  // Shining spheres in three dimensions, stacked by a rule, on a dark ground. The camera goes round them slowly.
+  // A scene of film.json says only what changes: "layers", "way" (box or gaps), "turn", "tilt", "near", "lit", "label", "number".
+  import * as THREE from 'three';
+  import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+  import { clamp, lerp } from '/core/runtime/motion.js';
+  import { drawCaption, inOut, openProject, openStage, outCubic, report } from '/lib/film.js';
+  import { planScenes } from '/lib/things.js';
+
+  const LOOK = { ground: ['#0E1626', '#05080F'], ink: '#EEF2F8', soft: '#9FB0C8', key: '#F0C35A', sphere: '#5F86B5', lit: '#F0A63C' };
+
+  try {
+    const { film, timing } = await openProject([['Lato', 'lato-700.woff2', '700'], ['Lato', 'lato-900.woff2', '900']]);
+    const look = { ...LOOK, ...film.colours };
+    const stage = openStage(film, timing, { bg: look.ground[1] });
+    const { ctx, W, H } = stage;
+    let known = { layers: 1, way: 'gaps', turn: 0, tilt: 18, near: 18.5, lit: -1, label: null, number: null };
+    const scenes = planScenes(film, timing).map((scene) => {
+      const before = known;
+      known = { ...known };
+      for (const key of Object.keys(known)) if (scene[key] !== undefined) known[key] = scene[key];
+      return { ...scene, before, now: known };
+    });
+    scenes.forEach((s) => (s.layers !== undefined || s.way) && window.EV.push({ t: s.start + 0.1, sfx: 'pop', gain: 0.5 }));
+
+    const canvas = document.createElement('canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+    renderer.setSize(W, H, false);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 0.95;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    const world = new THREE.Scene();
+    world.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+    world.environmentIntensity = 0.42;
+    const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 100);
+    const sun = new THREE.DirectionalLight('#FFF1DC', 2.6);
+    sun.position.set(4, 9, 6);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    sun.shadow.radius = 6;
+    Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6 });
+    const edge = new THREE.DirectionalLight('#7FB4FF', 1.8);
+    edge.position.set(-6, 3, -6);
+    world.add(sun, edge);
+
+    // Every sphere has a place in both ways of stacking, with 4 by 4 at the bottom. The radius is 0.5
+    const FIRST = film.first ?? 4;
+    const most = Math.max(...scenes.map((s) => s.now.layers));
+    const spheres = [];
+    for (let layer = 0; layer < most; layer++)
+      for (let i = 0; i < FIRST; i++)
+        for (let j = 0; j < FIRST; j++) {
+          const n = FIRST - layer;
+          const box = new THREE.Vector3(i - (FIRST - 1) / 2, 0.5 + layer, j - (FIRST - 1) / 2);
+          const inGaps = i < n && j < n;
+          // In the gaps the next layer is only 0.707 higher
+          const gaps = new THREE.Vector3(i - (n - 1) / 2, 0.5 + layer * Math.SQRT1_2, j - (n - 1) / 2);
+          const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.496, 64, 48), new THREE.MeshPhysicalMaterial({ color: look.sphere, roughness: 0.28, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.12 }));
+          mesh.castShadow = mesh.receiveShadow = true;
+          world.add(mesh);
+          spheres.push({ mesh, layer, box, gaps, inGaps, order: (i * 0.6 + j) / (FIRST * 1.6) });
+        }
+    const plain = new THREE.Color(look.sphere);
+    const bright = new THREE.Color(look.lit);
+
+    stage.start((t) => {
+      const s = scenes.findLast((x) => t >= x.start) ?? scenes[0];
+      const { before, now } = s;
+      const long = Math.max(0.9, Math.min(1.8, s.spoken - s.start));
+      const p = inOut((t - s.start) / long);
+      const share = (name) => lerp(before[name], now[name], p);
+      const layers = lerp(before.layers, now.layers, clamp((t - s.start) / long));
+      const inBox = lerp(before.way === 'box' ? 1 : 0, now.way === 'box' ? 1 : 0, p);
+      for (const ball of spheres) {
+        const born = outCubic(clamp((layers - ball.layer) * 1.6 - ball.order * 0.6));
+        const there = ball.inGaps ? 1 : inBox;
+        ball.mesh.visible = born * there > 0.01;
+        ball.mesh.position.lerpVectors(ball.gaps, ball.box, inBox);
+        ball.mesh.position.y += (1 - born) * 2.4;
+        ball.mesh.scale.setScalar(Math.max(0.001, there * Math.min(1, born * 1.4)));
+        const on = lerp(before.lit === ball.layer ? 1 : 0, now.lit === ball.layer ? 1 : 0, p);
+        ball.mesh.material.color.lerpColors(plain, bright, on);
+      }
+      const a = ((share('turn') + t * (film.spin ?? 5)) * Math.PI) / 180;
+      const up = (share('tilt') * Math.PI) / 180;
+      const far = share('near');
+      const target = new THREE.Vector3(0, lerp(1.15, 2.1, inBox), 0);
+      camera.position.set(target.x + far * Math.sin(a) * Math.cos(up), target.y + far * Math.sin(up), target.z + far * Math.cos(a) * Math.cos(up));
+      camera.lookAt(target);
+      // The light goes round with the camera, so the picture never turns dark
+      sun.position.set(4 * Math.cos(a) + 6 * Math.sin(a), 9, 6 * Math.cos(a) - 4 * Math.sin(a));
+      edge.position.set(-6 * Math.cos(a) - 6 * Math.sin(a), 3, 6 * Math.sin(a) - 6 * Math.cos(a));
+      // The picture stands a little above the middle, so the caption has room
+      camera.setViewOffset(W, H, 0, H * 0.035, W, H);
+      renderer.render(world, camera);
+
+      const ground = ctx.createRadialGradient(W / 2, H * 0.42, 0, W / 2, H * 0.42, H * 0.62);
+      ground.addColorStop(0, look.ground[0]);
+      ground.addColorStop(1, look.ground[1]);
+      ctx.fillStyle = ground;
+      ctx.fillRect(0, 0, W, H);
+      ctx.drawImage(canvas, 0, 0, W, H);
+
+      const show = outCubic((t - s.start) / 0.5);
+      const same = before.number === now.number;
+      if (now.number) stage.drawText(now.number, W / 2, 300, { size: 150, family: 'Lato', weight: 900, color: look.key, align: 'center', baseline: 'middle', alpha: same ? 1 : show, role: 'number' });
+      if (now.label) stage.drawText(now.label.toUpperCase(), W / 2, 408, { size: 34, family: 'Lato', weight: 700, color: look.soft, align: 'center', baseline: 'middle', letterSpacing: 5, alpha: same ? 1 : show, role: 'label' });
+      const card = s.cards.findLast((c) => t >= c.start - 0.06);
+      if (card) drawCaption(stage, t, card, { size: 66, family: 'Lato', weight: 700, keyWeight: 900, ink: look.ink, key: look.key, kind: 'glow', y: H * (film.words_at ?? 0.75) });
+    });
+  } catch (error) {
+    report(error);
+  }
+</script>
+</body>
+</html>
