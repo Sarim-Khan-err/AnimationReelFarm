@@ -25,7 +25,11 @@ function Install-CreativeFarmPedia {
 
   function Get-Checked($url, $to, $want) {
     Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $to
-    if ((Get-FileHash -Algorithm SHA256 -LiteralPath $to).Hash -ne $want) { throw "The download of $url was damaged. Run the command again." }
+    # Get-FileHash is missing when Windows PowerShell was started from PowerShell 7, so this does it without.
+    $sha = [Security.Cryptography.SHA256]::Create()
+    $stream = [IO.File]::OpenRead($to)
+    try { $sum = [BitConverter]::ToString($sha.ComputeHash($stream)) -replace '-', '' } finally { $stream.Dispose(); $sha.Dispose() }
+    if ($sum -ne $want) { throw "The download of $url was damaged. Run the command again." }
   }
   function Expand($archive, $to, $only) {
     & $tar -xf $archive -C $to $only
