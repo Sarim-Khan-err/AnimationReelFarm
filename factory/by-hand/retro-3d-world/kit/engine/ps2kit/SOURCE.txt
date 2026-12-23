@@ -1,0 +1,4 @@
+https://github.com/artemnovitckii/claude-animation-skills
+commit e225238a715e5533c0c8f1579eb159a2b849760a
+MIT, (c) 2026 Artem Novitckii. Taken: the part of skills/ps2/template.html between "STYLE KIT" and "END OF THE STYLE KIT".
+Changed: turned into a module (imports at the top, exports at the end). Left out: the police chase scene, the page around it and the HyperFrames renderer.

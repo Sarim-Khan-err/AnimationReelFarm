@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Why is yawning contagious?</title>
+<body>
+<script type="module">
+import { actor } from '/cartoon/rig.js';
+import { street } from '/cartoon/sets.js';
+import { box, shape } from '/cartoon/draw.js';
+import { prop } from '/cartoon/props.js';
+import { loadVoice, pop, show, slide } from '/cartoon/show.js';
+
+const voice = await loadVoice(), { when } = voice;
+const day = street({ seed: 3 }), ground = day.ground;
+
+// ---- the cast. Change colours, hair and clothes here.
+const OMAR = { name: 'omar', kind: 'person', skin: '#c98d63', cheeks: '#d9654f', hair: { style: 'curly', colour: '#33221c' }, top: '#e2703a', outfit: 'hoodie', legs: '#39506b', seed: 2, scale: 1.02 };
+const MINA = { name: 'mina', kind: 'person', skin: '#efbf97', cheeks: '#e2705f', hair: { style: 'bun', colour: '#7a3b2a' }, top: '#3f9c8f', outfit: 'scarf', second: '#f4c542', legs: '#4a3b57', seed: 5, scale: 0.96 };
+const GRAN = { name: 'gran', kind: 'person', skin: '#d9a27c', cheeks: '#d9654f', hair: { style: 'bun', colour: '#cfcad3' }, top: '#8d6bb0', outfit: 'coat', second: '#f6ead2', legs: '#4a3b57', seed: 8, scale: 0.9 };
+const SAMI = { name: 'sami', kind: 'person', skin: '#a86f4b', hair: { style: 'short', colour: '#2a1c1c' }, top: '#f2f0e6', outfit: 'stripes', second: '#4f7fb5', legs: '#5a4636', seed: 9, scale: 0.98 };
+const DOG = { name: 'dog', kind: 'dog', skin: '#e9c188', ears: '#a9683d', muzzle: '#fbf0dc', patch: '#a9683d', collar: '#d9433b', size: { w: 230, h: 238 }, seed: 7, scale: 1.12 };
+
+// ---- 1. at the bus stop: she yawns, he asks, he yawns too
+const ask = when('ask'), cut2 = when('catch') - 0.15;
+const omar1 = actor(OMAR, [
+  { t: 0, x: 300, pose: 'hold', feel: 'bored', look: [0.1, 0.8] },
+  { t: 0.75, look: [1, -0.1], feel: 'doubt' },
+  { t: ask - 0.1, pose: 'explain', feel: 'worried', look: [1, -0.1] },
+  { t: when('ask', 'time'), pose: 'point' },
+  { t: when('ask', 'end') + 0.02, pose: 'cover', feel: 'yawn', mouth: ['YAWN', 1.2] },
+]);
+const mina1 = actor(MINA, [
+  { t: 0, x: 800, dir: -1, pose: 'stretch', feel: 'yawn', mouth: ['YAWN', 1.35] },
+  { t: 1.15, pose: 'stand', feel: 'calm', look: [0.7, 0], mouth: null },
+  { t: when('ask', 'time'), feel: 'shocked', pose: 'recoil' },
+  { t: when('ask', 'end'), feel: 'smug', pose: 'hips' },
+]);
+
+// ---- 2. close to his face: the yawn starts by itself
+const omar2 = actor({ ...OMAR, scale: 1.5 }, [
+  { t: cut2, x: 540, pose: 'stand', feel: 'calm', look: [0, 0], turn: 0.25 },
+  { t: when('catch', 'see'), look: [1, -0.35], feel: 'doubt', turn: 0.7 },
+  { t: when('catch', 'mouth') - 0.1, look: [0, 0.15], feel: 'shocked', turn: 0.15 },
+  { t: when('catch', 'starts'), feel: 'worried', mouth: 'E' },
+  { t: when('catch', 'open') - 0.05, feel: 'yawn', pose: 'stretch', over: 0.5, mouth: ['YAWN', 1.9] },
+]);
+const mina2 = actor({ ...MINA, scale: 0.62 }, [{ t: cut2, x: 0, pose: 'cover', feel: 'yawn', mouth: 'YAWN' }]);
+
+// ---- 3. two comic panels: family, friends
+const cut3 = when('close') - 0.15, family = when('close', 'family'), friends = when('close', 'friends');
+const yawner = (look, x, dir, at) => actor(look, [{ t: cut3, x, dir, pose: 'stand', feel: 'calm', look: [0.8, 0] }, { t: at, pose: 'cover', feel: 'yawn', mouth: ['YAWN', 1.6] }]);
+const panels = [
+  { y: 500, colour: '#f6c667', label: 'family', at: cut3 + 0.05, tag: family, cast: [yawner(GRAN, 300, 1, family - 0.55), yawner({ ...MINA, scale: 0.92 }, 740, -1, family + 0.05)] },
+  { y: 1080, colour: '#8fc9c0', label: 'friends', at: family + 0.2, tag: friends, cast: [yawner(SAMI, 310, 1, friends - 0.35), yawner({ ...OMAR, scale: 0.96 }, 750, -1, friends + 0.2)] },
+];
+
+// ---- 4. the dog walks in, looks up and yawns
+const cut4 = when('dog') - 0.15;
+const dog4 = actor(DOG, [
+  { t: cut4, x: -60, feel: 'happy' }, { t: cut4, walk: 400, for: 1.2 },
+  { t: cut4 + 1.25, pose: { crouch: 60 }, look: [0.8, -0.8], feel: 'calm' },
+  { t: when('dog', 'people') + 0.1, pose: { crouch: 60, head: -0.28 }, feel: 'yawn', mouth: ['YAWN', 1.25] },
+]);
+const omar4 = actor({ ...OMAR, scale: 1.16 }, [{ t: cut4, x: 870, dir: -1, pose: 'stand', feel: 'calm', look: [0.6, 0.6] }, { t: when('dog', 'yawn') - 0.25, pose: 'cover', feel: 'yawn', mouth: ['YAWN', 1.1] }, { t: when('dog', 'people') + 0.35, pose: 'recoil', feel: 'shocked', look: [0.7, 0.8] }]);
+
+// ---- 5. nobody knows
+const cut5 = when('why') - 0.15;
+const omar5 = actor(OMAR, [{ t: cut5, x: 320, pose: 'stand', feel: 'calm', look: [0.8, 0] }, { t: when('why', 'nobody'), pose: 'shrug', feel: 'doubt', look: [0.4, -0.7] }]);
+const mina5 = actor(MINA, [{ t: cut5, x: 790, dir: -1, pose: 'stand', feel: 'calm', look: [0.8, 0] }, { t: when('why', 'knows'), pose: 'think', feel: 'doubt', look: [0.3, -0.8] }]);
+
+// ---- 6. she asks you, and everybody waits for your yawn
+const cut6 = when('you') - 0.12, stare = when('you', 'now') + 0.35;
+const mina6 = actor({ ...MINA, scale: 1.45 }, [{ t: cut6, x: 540, turn: 0.1, pose: 'hips', feel: 'smug', look: [0, 0] }, { t: when('you', 'did'), pose: 'explain', feel: 'happy' }, { t: stare, pose: 'hips', feel: 'doubt' }]);
+const omar6 = actor({ ...OMAR, scale: 1.25 }, [{ t: cut6, x: -300, turn: 0.2, feel: 'doubt', look: [0.1, 0] }, { t: stare - 0.1, walk: 150, for: 0.4 }]);
+const dog6 = actor(DOG, [{ t: cut6, x: 1420, dir: -1, feel: 'calm', look: [0.1, 0] }, { t: stare, walk: 900, for: 0.5 }]);
+
+function stop(c) { // the sign and the bench of the bus stop have outlines, because the characters use them
+  const ink = '#3a2015';
+  shape(c, box(944, ground - 720, 18, 726, 8), '#7f8b99', ink, 8);
+  shape(c, box(870, ground - 800, 166, 150, 24), '#4f7fb5', ink, 9);
+  c.save(); c.translate(953, ground - 727);
+  shape(c, box(-54, -34, 108, 60, 12), '#f4c542', ink, 7); for (const x of [-42, -10, 22]) shape(c, box(x, -22, 22, 24, 4), '#ffffff', ink, 5);
+  for (const x of [-28, 28]) shape(c, box(x - 11, 14, 22, 22, 11), '#5a6470', ink, 6); c.restore();
+}
+
+show({
+  title: 'Why is yawning contagious?', voice,
+  look: { y: 330, size: 92, most: 4 },
+  sounds: [
+    { t: 0.05, sfx: 'whoosh', gain: 0.25 }, { t: when('ask', 'time'), sfx: 'pop', gain: 0.5 }, { t: cut2, sfx: 'whoosh', gain: 0.35 }, { t: when('catch', 'see'), sfx: 'pop', gain: 0.5 },
+    { t: cut3, sfx: 'whoosh', gain: 0.4 }, { t: family, sfx: 'pop', gain: 0.5 }, { t: panels[1].at, sfx: 'whoosh', gain: 0.4 }, { t: friends, sfx: 'pop', gain: 0.5 },
+    { t: cut4 + 1.25, sfx: 'click', gain: 0.4 }, { t: when('why', 'reason'), sfx: 'pop', gain: 0.5 }, { t: cut6, sfx: 'whoosh', gain: 0.35 }, { t: stare, sfx: 'stomp', gain: 0.3 },
+  ],
+  shots: [
+    { at: 0, set: day, cam: [{ x: 545, y: 1010, zoom: 1.06 }, { t: 0.7, x: 545, y: 990, zoom: 1.02, for: 0.8 }, { t: when('ask', 'end') - 0.1, x: 500, y: 1010, zoom: 1.16, for: 0.45 }],
+      draw(c, t) {
+        stop(c); mina1.draw(c, t, voice, ground); omar1.draw(c, t, voice, ground + 24);
+      } },
+    { at: cut2, set: day, cam: [{ x: 540, y: 985, zoom: 1 }, { t: when('catch', 'mouth') - 0.15, x: 540, y: 960, zoom: 1.24, for: 0.5 }],
+      draw(c, t) {
+        omar2.draw(c, t, voice, ground + 330);
+        const k = pop(t, when('catch', 'see')) * (1 - slide(t, when('catch', 'your') - 0.1, 0.15));
+        if (k > 0.01) { // what he sees
+          c.save(); c.translate(862, 760); c.scale(k, k);
+          for (const [x, y, r] of [[-206, 66, 14], [-172, 26, 23]]) shape(c, box(x - r, y - r, r * 2, r * 2, r), '#ffffff', '#3a2015', 8);
+          const cloud = box(-150, -210, 300, 330, 120); shape(c, cloud, '#ffffff', '#3a2015', 9);
+          c.clip(cloud); mina2.draw(c, t, voice, 250); c.restore();
+        }
+      } },
+    { at: cut3, draw(c, t) {
+        c.fillStyle = '#fff6e6'; c.fillRect(0, 0, 1080, 1920);
+        panels.forEach((p, i) => {
+          const k = slide(t, p.at, 0.34), x = (1 - k) * (i ? 1100 : -1100), frame = box(60, p.y, 960, 540, 26);
+          c.save(); c.translate(x, 0); shape(c, frame, p.colour); c.save(); c.clip(frame);
+          c.fillStyle = '#ffffff30'; for (let r = 0; r < 9; r++) { c.beginPath(); c.moveTo(540, p.y + 300); c.arc(540, p.y + 300, 900, r * 0.7, r * 0.7 + 0.35); c.fill(); }
+          p.cast.forEach((a) => a.draw(c, t, voice, p.y + 752)); c.restore();
+          shape(c, frame, null, '#3a2015', 12);
+          const tag = pop(t, p.tag);
+          if (tag > 0.01) { c.save(); c.translate(540, p.y + 484); c.scale(tag, tag); c.font = '800 66px Gabarito'; const w = c.measureText(p.label).width + 64; shape(c, box(-w / 2, -48, w, 96, 20), '#fffaf0', '#3a2015', 9); c.fillStyle = '#3a2015'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(p.label, 0, 4); c.restore(); }
+          c.restore();
+        });
+      } },
+    { at: cut4, set: day, cam: [{ x: 1020, y: 1090, zoom: 1.12 }, { t: when('dog', 'people') - 0.1, x: 1030, y: 1070, zoom: 1.16, for: 0.45 }],
+      draw(c, t) { c.translate(400, 0); omar4.draw(c, t, voice, ground); dog4.draw(c, t, voice, ground + 40); } },
+    { at: cut5, set: day, cam: [{ x: 545, y: 990, zoom: 1.04 }],
+      draw(c, t) {
+        stop(c); mina5.draw(c, t, voice, ground); omar5.draw(c, t, voice, ground + 24);
+        const k = pop(t, when('why', 'reason') - 0.1);
+        if (k > 0.01) prop(c, 'question', { x: 555, y: ground - 760 - Math.sin(t * 5) * 8, size: 230 * k, turn: Math.sin(t * 4) * 0.08, colour: '#6e4df2', line: 9 });
+      } },
+    { at: cut6, set: day, cam: [{ x: 540, y: 1000, zoom: 1.02 }, { t: stare, x: 540, y: 985, zoom: 1.1, for: 0.6 }],
+      draw(c, t) { omar6.draw(c, t, voice, ground + 250); mina6.draw(c, t, voice, ground + 330); dog6.draw(c, t, voice, ground + 190); } },
+  ],
+});
+</script>
+</body>
+</html>
