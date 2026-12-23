@@ -1,9 +1,11 @@
-// The page of one creator: who they are, which categories they fall into, and Create video in their style.
+// The page of one creator: who they are, their videos on the platform, and Create video in their style.
 import * as reel from '../conductor.js';
-import { $, element } from './page.js';
+import { profileFrame } from './embeds.js';
+import { $, element, icon } from './page.js';
+import { startRail } from './rail.js';
 import { showPage, showProblem, startShell } from './shell.js';
-import { factsOf, showStyle, startCreate } from './style-page.js';
-import { addressOf, change, creatorRow, face, platformName, short } from './tiles.js';
+import { showStyle, startCreate } from './style-page.js';
+import { chip, creatorCard, isSafe, platformName, short, videoCard } from './tiles.js';
 
 const OTHERS = 6;
 
@@ -16,70 +18,42 @@ export async function startCreator(id) {
     front.catch(() => {}); // it fails for the same reason
     return showProblem(error);
   }
-  const { profile, categories, links, files, style } = found;
-  const { name, handle, platform, url, followers, growth, sample } = profile;
-  const colours = style.look.colours.map((colour) => colour.value);
+  const { profile, categories, videos, style } = found;
+  const { name, handle, platform, url, about, frame } = profile;
+  const [main] = categories;
+  const best = Math.max(0, ...videos.map((video) => video.likes ?? 0));
+  const item = { kind: 'creator', id, name, colours: style.look.colours.map((colour) => colour.value) };
   showStyle({
     ...found,
     name,
-    about: `@${handle}`,
-    picture: face({ id, name, colours }),
-    facts: [
-      ['Platform', platformName(platform)],
-      ...(followers === undefined ? [] : [['Followers', short(followers)]]),
-      ...(growth === undefined ? [] : [['Views this week', change(growth)]]),
-      ...factsOf(style).slice(0, 2),
-    ],
-    item: { kind: 'creator', id, name, colours },
+    about: about ?? '',
+    gist: best ? [element('b', {}, `${short(best)} likes`), ' on the best video'] : [],
+    item,
   });
-  if (sample) {
-    $('#name').after(element('p', { className: 'tag' }, 'Sample creator'));
-  } else {
-    const videos = links.map((link, i) => [`Video ${i + 1}`, link]);
-    const outside = [[`Open on ${platformName(platform)}`, url], ...videos].filter(([, link]) =>
-      /^https:\/\//.test(link),
-    );
-    $('.lead').append(
-      ...outside.map(([text, href]) =>
-        element('a', { className: 'out', href, target: '_blank', rel: 'noopener' }, text),
-      ),
-    );
-  }
-  $('#create-hint').textContent = `Your words, in the style of ${categories[0].name}. It's free.`;
-  showPlaces(categories);
+  $('#profile').append(profileFrame({ platform, handle, name, frame }));
+  showHandle({ url, text: handle === name ? platformName(platform) : `@${handle}` });
+  const some = videos.map((video) => ({ video, by: { platform, name } })).filter(isSafe);
+  $('#videos').append(...some.map(videoCard));
+  $('#videos').closest('section').hidden = !some.length;
+  $('#in').append(...categories.map(chip));
+  $('#placed').hidden = false;
+  startCreate({ style, item });
   showPage();
+  startRail($('#videos'));
   front.then(
     ({ creators }) => {
-      const others = creators.filter((other) => other.id !== id && other.category.id === categories[0].id);
-      $('#creators').append(
-        ...others.slice(0, OTHERS).map((creator) => creatorRow({ creator, about: platformName(creator.platform) })),
-      );
+      const others = creators.filter((other) => other.id !== id && other.category.id === main.id);
+      $('#creators').append(...others.slice(0, OTHERS).map(({ category, ...creator }) => creatorCard(creator)));
       $('#also').hidden = !others.length;
     },
     (error) => console.error(error),
   );
-  await startCreate({ style, files });
 }
 
-// How much of their work sits in each category.
-function showPlaces(categories) {
-  $('#in').append(
-    ...categories.map(({ id, name, share }) => {
-      const bar = element('i');
-      bar.style.setProperty('--share', share);
-      const percent = `${Math.round(share * 100)}%`;
-      return element(
-        'li',
-        {},
-        element(
-          'a',
-          { href: addressOf({ kind: 'category', id }) },
-          element('span', {}, name),
-          element('b', {}, percent),
-          bar,
-        ),
-      );
-    }),
-  );
-  $('#placed').hidden = false;
+function showHandle({ url, text }) {
+  $('#handle').hidden = false;
+  if (!/^https:\/\//.test(url)) return $('#handle').append(text);
+  const link = element('a', { href: url, target: '_blank', rel: 'noopener' }, text, icon('out'));
+  link.append(element('span', { className: 'offscreen' }, '(opens a new tab)'));
+  $('#handle').append(link);
 }

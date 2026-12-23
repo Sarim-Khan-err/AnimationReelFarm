@@ -55,7 +55,7 @@
             },
             "fit": {
               "$ref": "common.schema.json#/$defs/share",
-              "description": "How close this renderer gets to the real thing."
+              "description": "How close this renderer gets to the real thing. 0: nobody has written it yet."
             }
           },
           "required": ["id", "settings", "fit"],

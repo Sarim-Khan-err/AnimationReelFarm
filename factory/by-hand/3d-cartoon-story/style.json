@@ -1,0 +1,105 @@
+{
+  "schema": "style/1",
+  "id": "st_emaxflggjkzipacv4otqg6pt4e",
+  "made": {
+    "at": "2026-12-23T10:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["ct_hq4phccisdlxibebevp3xrrkry"]
+  },
+  "owner": "ct_hq4phccisdlxibebevp3xrrkry",
+  "name": "3D cartoons",
+  "recipe": {
+    "pictures": ["generated"],
+    "voice": "narration",
+    "captions": true,
+    "music": true
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#150B33"
+      },
+      {
+        "role": "ink",
+        "value": "#1A0D3D"
+      },
+      {
+        "role": "accent",
+        "value": "#FF6DBD"
+      },
+      {
+        "role": "caption",
+        "value": "#FFFFFF"
+      },
+      {
+        "role": "highlight",
+        "value": "#FFDF3D"
+      }
+    ],
+    "font": {
+      "family": "Gabarito",
+      "feel": "round and heavy"
+    },
+    "light": "A warm light on the face, with pink and blue light behind.",
+    "texture": "Glossy, like a new toy.",
+    "motion": "Big, springy movements with a short stop before each one.",
+    "camera": "At eye level, moving in slowly.",
+    "captions": "Two or three words at a time with a dark edge, low in the frame."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "caption",
+        "size": 92,
+        "weight": 800
+      }
+    ],
+    "layout": [
+      "Fill half the frame with the head and shoulders.",
+      "Use two light colours that differ from the character.",
+      "Keep the background simple and out of focus.",
+      "Leave the lower third for the captions."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 15,
+      "usual": 30,
+      "max": 60
+    },
+    "shot_seconds": 2.5,
+    "words_per_minute": 150,
+    "hook": "Open on a face that reacts to something we cannot see yet.",
+    "beats": [
+      "Show the face.",
+      "Show what it reacts to.",
+      "Explain it in one sentence.",
+      "Turn the question to the viewer."
+    ],
+    "rules": [
+      "Show the feeling before you name it.",
+      "Give every shot one action.",
+      "Use the same character to the end."
+    ],
+    "avoid": ["More than two characters in a shot", "Long explanations over a still face"],
+    "example": "Did you just yawn too? You saw someone open their mouth, and now you feel it coming. Your brain copies the people around you. It does this most with the people you love. Even dogs catch a yawn from their owner. So if a friend yawns back, take it as a compliment."
+  },
+  "prompts": {
+    "clip": "Charming 3D animated film style, round glossy characters with big eyes, soft key light with pink and blue rim light. Vertical video. {scene} One clear action, slow camera, the same character in every shot. No text, no captions, no logos."
+  },
+  "assets": []
+}

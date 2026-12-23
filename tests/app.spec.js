@@ -1,21 +1,22 @@
 import fs from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { board, choose } from './directory.js';
 
 const SHORT = 'Coffee has a fake key. It jams the lock.';
 
 test('layout: nothing is wider than the screen and nothing breaks', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto('/editor.html');
+  await page.goto(board());
   await page.locator('#voice').selectOption('');
-  await page.getByRole('button', { name: 'Make my reel' }).click();
+  await page.getByRole('button', { name: 'Create video' }).click();
   await expect(page.getByRole('button', { name: 'Save video' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   expect(errors).toEqual([]);
 });
 
 test('layout: the arrow of every menu has room on its right and never covers the words', async ({ page }) => {
-  await page.goto('/editor.html');
+  await page.goto(board());
   for (const menu of ['#voice', '#filmstyle']) {
     const style = await page.locator(menu).evaluate((el) => {
       const { appearance, backgroundImage, backgroundPositionX, paddingRight } = getComputedStyle(el);
@@ -29,7 +30,7 @@ test('layout: the arrow of every menu has room on its right and never covers the
 });
 
 test('layout: the voice menu opens upwards in our own style, inside the screen', async ({ page }) => {
-  await page.goto('/editor.html');
+  await page.goto(board());
   const menu = page.locator('#voice');
   await expect(menu.locator('option')).toHaveCount(5);
   await menu.selectOption('');
@@ -55,7 +56,7 @@ test('layout: the voice menu opens upwards in our own style, inside the screen',
   expect(list.right, 'the list is not wider than the button').toBeLessThanOrEqual(closed.x + closed.width);
   expect(list.right).toBeLessThanOrEqual(list.width);
   expect(Math.min(...list.heights), 'every row is easy to hit').toBeGreaterThanOrEqual(40);
-  expect(list.backgroundColor).toBe('rgb(251, 250, 255)');
+  expect(list.backgroundColor).toBe('rgb(255, 255, 255)');
   expect(list.borderRadius).toBe('18px');
 
   await menu.locator('option', { hasText: 'Fenrir' }).click();
@@ -64,7 +65,7 @@ test('layout: the voice menu opens upwards in our own style, inside the screen',
 });
 
 test('layout: choosing a voice never squeezes the button or moves the link beside the menu', async ({ page }) => {
-  await page.goto('/editor.html');
+  await page.goto(board());
   const menu = page.locator('#voice');
   await expect(menu.locator('option')).toHaveCount(5);
   for (const width of [390, 768, 900, 1024, 1180, 1280]) {
@@ -83,7 +84,7 @@ test('layout: choosing a voice never squeezes the button or moves the link besid
 });
 
 test('the voice menu works from the keyboard', async ({ page }) => {
-  await page.goto('/editor.html');
+  await page.goto(board());
   const menu = page.locator('#voice');
   await expect(menu.locator('option')).toHaveCount(5);
   await menu.selectOption('');
@@ -100,7 +101,7 @@ test('the voice menu works from the keyboard', async ({ page }) => {
 });
 
 test('the footer leads to ImagineArt on GitHub', async ({ page }) => {
-  await page.goto('/editor.html');
+  await page.goto(board());
   const link = page.locator('footer').getByRole('link', { name: 'ImagineArt' });
   await expect(link).toHaveAttribute('href', 'https://github.com/imagine-art');
 });
@@ -108,41 +109,40 @@ test('the footer leads to ImagineArt on GitHub', async ({ page }) => {
 test('no request leaves the site while making a reel', async ({ page, baseURL }) => {
   const outside = [];
   page.on('request', (r) => /^https?:/.test(r.url()) && !r.url().startsWith(baseURL) && outside.push(r.url()));
-  await page.goto('/editor.html');
+  await page.goto(board());
   await page.locator('#voice').selectOption('');
   await page.getByLabel('Your script').fill(SHORT);
-  await page.getByRole('button', { name: 'Make my reel' }).click();
+  await page.getByRole('button', { name: 'Create video' }).click();
   await expect(page.getByRole('button', { name: 'Save video' })).toBeVisible();
   expect(outside).toEqual([]);
 });
 
 test('text from a script is never run as HTML', async ({ page }) => {
-  await page.goto('/editor.html');
+  await page.goto(board());
   await page.locator('#voice').selectOption('');
   await page.getByLabel('Your script').fill('<img src=x onerror=alert(1)> Buy now.');
-  await page.getByRole('button', { name: 'Make my reel' }).click();
+  await page.getByRole('button', { name: 'Create video' }).click();
   await expect(page.getByRole('button', { name: 'Save video' })).toBeVisible();
   await expect(page.locator('#scenes img')).toHaveCount(0);
 });
 
 test('all six looks can be picked', async ({ page }) => {
-  await page.goto('/editor.html');
-  await expect(page.getByRole('radio')).toHaveCount(6);
+  await page.goto(board());
   await page.locator('#voice').selectOption('');
   await page.getByLabel('Your script').fill(SHORT);
-  await page.getByRole('button', { name: 'Make my reel' }).click();
-  for (const look of ['Clay', 'Paper', 'Cartoon', 'Stickman', 'Pixel', 'Toy']) {
+  await page.getByRole('button', { name: 'Create video' }).click();
+  for (const look of ['Claymation', 'Paper cutouts', 'Cartoons', 'Stickman', 'Pixel art', 'Toy worlds']) {
     await page.locator('#swap').getByRole('button', { name: look }).click();
     await expect(page.locator('#swap').getByRole('button', { name: look })).toHaveAttribute('aria-pressed', 'true');
   }
 });
 
 test('Save video downloads a real MP4', async ({ page }) => {
-  await page.goto('/editor.html');
+  await page.goto(board());
   await page.locator('#voice').selectOption('');
   await page.getByLabel('Your script').fill(SHORT);
-  await page.getByRole('radio', { name: 'Stickman' }).click();
-  await page.getByRole('button', { name: 'Make my reel' }).click();
+  await choose(page, 'Stickman');
+  await page.getByRole('button', { name: 'Create video' }).click();
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Save video' }).click();
   expect((await download).suggestedFilename()).toBe('animationreelfarm-coffee-has-a-fake.mp4');

@@ -39,8 +39,21 @@
         "growth": {
           "$ref": "common.schema.json#/$defs/growth"
         },
-        "sample": {
-          "$ref": "common.schema.json#/$defs/invented"
+        "frame": {
+          "$ref": "common.schema.json#/$defs/frame"
+        },
+        "about": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "How their videos look, in one or two sentences."
+        },
+        "says": {
+          "$ref": "common.schema.json#/$defs/says"
+        },
+        "read": {
+          "$ref": "common.schema.json#/$defs/date",
+          "description": "The day we read the numbers."
         }
       },
       "required": ["id", "platform", "handle", "name", "url"],
@@ -86,15 +99,14 @@
       "required": ["id", "from"],
       "additionalProperties": false
     },
-    "links": {
+    "videos": {
       "type": "array",
       "items": {
-        "$ref": "common.schema.json#/$defs/url"
+        "$ref": "common.schema.json#/$defs/video"
       },
-      "maxItems": 12,
-      "description": "Videos to watch on the platform itself."
+      "maxItems": 12
     }
   },
-  "required": ["schema", "release", "profile", "categories", "pack", "links"],
+  "required": ["schema", "release", "profile", "categories", "pack", "videos"],
   "additionalProperties": false
 }

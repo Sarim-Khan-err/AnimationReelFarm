@@ -170,8 +170,9 @@ export function startWriter({ box, voice, music }) {
   $('#openrouter').addEventListener('click', async () => {
     try {
       const address = await reel.connect({ back: location.origin + location.pathname });
-      const { board, look } = box;
-      pack({ script: $('#script').value, board, look, voice: $('#voice').value, mood: music.mood, topic: topic.value });
+      const { board, look, from } = box;
+      const [script, chosen] = [$('#script').value, $('#voice').value];
+      pack({ script, board, look, from, voice: chosen, mood: music.mood, topic: topic.value });
       location.assign(address);
     } catch (error) {
       explain(error);
@@ -183,7 +184,7 @@ export function startWriter({ box, voice, music }) {
     const board = reel.readDraft(work.board);
     if (board && typeof work.script === 'string') {
       box.board = board; // first, so that swapped pictures stay
-      box.pick(work.look);
+      if (work.look) box.pick(work.look, work.from);
       box.setScript(work.script);
       voice.restore(work.voice);
       music.restore(work.mood);

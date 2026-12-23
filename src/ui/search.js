@@ -1,18 +1,19 @@
 // The search at the top of every page. Results open under it while you type. The arrow keys move through them.
 import * as reel from '../conductor.js';
-import { $, element } from './page.js';
-import { addressOf, face, platformName, tintOf } from './tiles.js';
+import { $, element, icon } from './page.js';
+import { addressOf, count, thumb } from './tiles.js';
 
 const MOST = 5; // of each kind
-const MAC = /Mac|iPhone|iPad/.test(navigator.platform);
 
-export function startSearch({ front }) {
+const allOf = (words) => `./browse.html?show=results&find=${encodeURIComponent(words)}`;
+
+export function startSearch({ front, words: before }) {
   const field = $('#find');
   const panel = $('#found');
   let known = { categories: [], creators: [] };
   let options = [];
   let at = -1;
-  $('#hot').textContent = MAC ? '\u2318K' : 'Ctrl K';
+  field.value = before;
 
   front.then(
     (loaded) => {
@@ -22,13 +23,10 @@ export function startSearch({ front }) {
     () => {},
   );
 
-  function option({ kind, id, name, about, picture }) {
-    const link = element(
-      'a',
-      { id: `found-${options.length}`, href: addressOf({ kind, id }), tabIndex: -1 },
-      picture,
-      element('span', { className: 'who' }, element('b', { dir: 'auto' }, name), element('small', {}, about)),
-    );
+  function option({ href, name, about, picture, className = '' }) {
+    const text = element('span', { className: 'who' }, element('b', { dir: 'auto' }, name));
+    if (about) text.append(element('small', {}, about));
+    const link = element('a', { id: `found-${options.length}`, className, href, tabIndex: -1 }, picture, text);
     link.setAttribute('role', 'option');
     link.setAttribute('aria-selected', 'false');
     link.addEventListener('pointermove', () => choose(options.indexOf(link)));
@@ -42,19 +40,23 @@ export function startSearch({ front }) {
     made.setAttribute('aria-label', title);
     return [made];
   }
-  const ofCategory = ({ id, name, colours, shots }) => {
-    const picture = shots[0]
-      ? element('img', { className: 'thumb', src: shots[0], alt: '' })
-      : element('i', { className: 'dot' });
-    picture.style.setProperty('--tint', tintOf(colours));
-    return { kind: 'category', id, name, about: 'Category', picture };
-  };
+  const ofCategory = (category) => ({
+    href: addressOf({ kind: 'category', id: category.id }),
+    name: category.name,
+    about: count(category.profiles, 'creator'),
+    picture: thumb(category),
+  });
   const ofCreator = (creator) => ({
-    kind: 'creator',
-    id: creator.id,
+    href: addressOf({ kind: 'creator', id: creator.id }),
     name: creator.name,
-    about: `${creator.sample ? 'Sample creator' : platformName(creator.platform)} · ${creator.category.name}`,
-    picture: face(creator),
+    about: `@${creator.handle} \u00b7 ${creator.category.name}`,
+    picture: element('span', { className: 'sign' }, icon('person')),
+  });
+  const every = (words) => ({
+    href: allOf(words),
+    name: `See all results for \u201c${words}\u201d`,
+    picture: element('span', { className: 'sign' }, icon('search')),
+    className: 'every',
   });
 
   function show() {
@@ -66,14 +68,17 @@ export function startSearch({ front }) {
     panel.hidden = !parts.length;
     field.setAttribute('aria-expanded', String(!panel.hidden));
     field.removeAttribute('aria-activedescendant');
-    if (words) $('#heard').textContent = options.length ? `${options.length} results` : 'Nothing found';
-    if (words && options.length) choose(0);
+    if (words) $('#heard').textContent = options.length ? `${options.length - 1} results` : 'Nothing found';
   }
   function results(words) {
     const { categories, creators } = reel.find({ words, ...known, most: MOST });
     if (!categories.length && !creators.length)
       return [element('p', {}, `Nothing found for \u201c${words}\u201d. Try a shorter word.`)];
-    return [...group('Categories', categories.map(ofCategory)), ...group('Creators', creators.map(ofCreator))];
+    return [
+      ...group('Categories', categories.map(ofCategory)),
+      ...group('Creators', creators.map(ofCreator)),
+      option(every(words)),
+    ];
   }
   function start() {
     const ids = new Set(reel.recent().map((item) => item.id));
@@ -111,11 +116,13 @@ export function startSearch({ front }) {
     if (step && options.length) {
       e.preventDefault();
       if (panel.hidden) show();
-      choose((at + step + options.length) % options.length);
+      choose(at < 0 ? (step > 0 ? 0 : options.length - 1) : (at + step + options.length) % options.length);
       options[at].scrollIntoView({ block: 'nearest' });
-    } else if (e.key === 'Enter' && options[at] && !panel.hidden) {
+    } else if (e.key === 'Enter' && !e.isComposing) {
       e.preventDefault();
-      options[at].click();
+      const words = field.value.trim();
+      if (options[at] && !panel.hidden) options[at].click();
+      else if (words) location.assign(allOf(words));
     } else if (e.key === 'Escape') {
       if (field.value) field.value = '';
       close();

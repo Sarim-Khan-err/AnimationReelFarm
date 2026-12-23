@@ -1,32 +1,34 @@
 // The complete box: every word, the limits, swapped pictures, links and the closing line.
 import { expect, test } from '@playwright/test';
+import { board, choose, copies } from './directory.js';
 
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 async function open(page, script = 'Coffee has a fake key. It jams the lock.', look = 'Stickman') {
-  await page.goto('/editor.html');
+  await page.goto(board());
   await page.waitForFunction(() => window.ready);
   await page.locator('#voice').selectOption('');
   if (script) await page.getByLabel('Your script').fill(script);
-  await page.getByRole('radio', { name: look }).click();
+  await choose(page, look);
 }
 async function make(page) {
-  await button(page, 'Make my reel').click();
+  await button(page, 'Create video').click();
   await expect(button(page, 'Save video')).toBeVisible();
 }
 
 test('screen 1 uses the exact words', async ({ page }) => {
-  await page.goto('/editor.html');
+  await page.goto(board());
   await page.waitForFunction(() => window.ready);
-  await expect(page.locator('h1')).toHaveText('Paste a script.Get an animated reel.');
-  await expect(page.locator('.sub')).toHaveText('Free, with no sign-up. Your video is made on your own device.');
+  await expect(page.locator('h1')).toHaveText('Copy any creator’s style');
+  await expect(page.locator('.sub')).toHaveText('Choose who to copy, write what the video says, and make it.');
   await expect(page.getByLabel('Your script')).toHaveAttribute(
     'placeholder',
-    'Paste or type what the reel should say. Short sentences work best.',
+    'What should your video say? Short sentences work best.',
   );
-  for (const name of ['Help me write one', 'Use an example', 'Get more voices', 'Make my reel'])
+  for (const name of ['Help me write one', 'Use an example', 'Get more voices', 'Create video'])
     await expect(button(page, name)).toBeVisible();
   await expect(page.locator('#count')).toHaveText('Example shown');
-  await expect(page.getByRole('radio')).toHaveText(['Toy', 'Clay', 'Paper', 'Cartoon', 'Stickman', 'Pixel']);
+  await copies(page, 'Toy');
+  await expect(page.locator('#ll')).toHaveText('You’re copying');
   await expect(page.locator('#film')).toHaveText('AI videoMade by ImagineArt, with your account');
   await expect(page.locator('#voice option')).toHaveText([
     'No voice, music only',
@@ -47,7 +49,14 @@ test('screen 3 uses the exact words', async ({ page }) => {
   await expect(page.locator('#say')).toHaveText('Your reel is ready.');
   for (const name of ['Save video', 'Copy a link to this reel', 'Change the words'])
     await expect(button(page, name)).toBeVisible();
-  await expect(page.locator('#swap button')).toHaveText(['Toy', 'Clay', 'Paper', 'Cartoon', 'Stickman', 'Pixel']);
+  await expect(page.locator('#swap button')).toHaveText([
+    'Toy worlds',
+    'Claymation',
+    'Paper cutouts',
+    'Cartoons',
+    'Stickman',
+    'Pixel art',
+  ]);
   await expect(page.getByLabel('Show "Made free with AnimationReelFarm" at the end')).toBeChecked();
   await expect(page.locator('.right h2')).toHaveText('Want to change a picture?');
   await expect(page.locator('.right > p')).toHaveText("Click a line to jump to it. Swap any picture you don't like.");
@@ -76,15 +85,12 @@ test('the buttons under the reel line up, are easy to press and stay on one line
   await expect(button(page, 'Link copied').locator('svg')).toBeVisible();
 });
 
-test('new words can bring in the other 3D character while the previews move', async ({ page }) => {
+test('new words can bring in the other 3D character, and the reel still plays', async ({ page }) => {
   const broken = [];
   page.on('pageerror', (error) => broken.push(error.message));
   const heroes = new Set();
   page.on('response', (r) => /hero-/.test(r.url()) && heroes.add(r.url().match(/hero-\w+/)[0]));
-  await open(page);
-  await page.mouse.move(200, 200);
-  await expect.poll(() => heroes.size, { timeout: 20_000 }).toBe(2); // one for Toy and one for Clay
-  await page.waitForTimeout(1500);
+  await open(page, '', 'Toy');
   for (const words of [
     'The moon pulls the sea.',
     'Bees dance to talk.',
@@ -92,10 +98,10 @@ test('new words can bring in the other 3D character while the previews move', as
     'Gold never rusts.',
   ]) {
     await page.getByLabel('Your script').fill(words);
-    await page.waitForTimeout(600);
+    await make(page);
+    await button(page, 'Change the words').click();
   }
-  await expect.poll(() => heroes.size).toBeGreaterThan(2);
-  await page.waitForTimeout(1000);
+  expect(heroes.size).toBeGreaterThan(1);
   expect(broken).toEqual([]);
 });
 
@@ -165,7 +171,7 @@ test('a copied link opens the same reel somewhere else', async ({ page, context,
   for (const name of ['Change the words', 'Copy a link to this reel']) await expect(button(friend, name)).toBeHidden();
   await button(friend, 'Make your own').click();
   await expect(friend.getByLabel('Your script')).toHaveValue('Coffee has a fake key. <b>The dog</b> ran home.');
-  await expect(friend.getByRole('radio', { name: 'Paper' })).toBeChecked();
+  await copies(friend, 'Paper');
   expect(friend.url()).not.toContain('#');
   await friend.locator('#voice').selectOption('');
   await make(friend);
@@ -178,7 +184,7 @@ test('a damaged link opens the normal box', async ({ page }) => {
   for (const hash of ['#r=AAAA', '#r=', '#r=%3Cscript%3E']) {
     await page.goto('about:blank');
     await page.goto(`/editor.html${hash}`);
-    await expect(button(page, 'Make my reel')).toBeVisible();
+    await expect(button(page, 'Create video')).toBeVisible();
     await expect(page.locator('#count')).toHaveText('Example shown');
   }
 });
@@ -219,10 +225,16 @@ test('when the 3D look cannot load, there is still a reel and a reason', async (
   await open(page, 'The dog ran home.', 'Toy');
   await make(page);
   await expect(page.locator('#say')).toHaveText('The 3D look did not load. Check your connection and pick it again.');
-  await expect(page.locator('#swap').getByRole('button', { name: 'Paper' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#swap').getByRole('button', { name: 'Paper cutouts' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
   await page.unroute(/hero-|places/);
-  await page.locator('#swap').getByRole('button', { name: 'Toy' }).click();
-  await expect(page.locator('#swap').getByRole('button', { name: 'Toy' })).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#swap').getByRole('button', { name: 'Toy worlds' }).click();
+  await expect(page.locator('#swap').getByRole('button', { name: 'Toy worlds' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
 });
 
 test('leaving while a video is being saved stops the save and gives a clean box', async ({ page }) => {
@@ -231,7 +243,7 @@ test('leaving while a video is being saved stops the save and gives a clean box'
   await button(page, 'Save video').click();
   await expect(page.getByRole('button', { name: /^Saving/ })).toBeVisible();
   await button(page, 'Change the words').click();
-  await expect(button(page, 'Make my reel')).toBeVisible();
+  await expect(button(page, 'Create video')).toBeVisible();
   await make(page);
   const download = page.waitForEvent('download');
   await button(page, 'Save video').click();

@@ -1,6 +1,7 @@
 // AI video, with a pretend ImagineArt. No test ever talks to the real one.
 import fs from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { board } from './directory.js';
 
 const CLIP = fs.readFileSync(new URL('./clip.mp4', import.meta.url));
 const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' };
@@ -30,7 +31,7 @@ async function pretend(page, { answer = () => 200, wait = 0 } = {}) {
 }
 const TWO = 'Coffee has a fake key that jams the little lock. The dog ran all the way home in the rain.';
 async function open(page, script = TWO) {
-  await page.goto('/editor.html');
+  await page.goto(board());
   await page.waitForFunction(() => window.ready);
   await page.locator('#voice').selectOption('');
   await page.getByLabel('Your script').fill(script);
@@ -43,7 +44,7 @@ async function open(page, script = TWO) {
 const press = (page, name) => page.getByRole('button', { name, exact: true }).click();
 const question = (page) => page.locator('#spend');
 async function shoot(page) {
-  await press(page, 'Make my reel');
+  await press(page, 'Create video');
   await expect(question(page)).toBeVisible();
   const words = await page.locator('#spendtext').textContent();
   await press(page, 'Yes, make the video');
@@ -54,12 +55,13 @@ test('nothing is spent when the person says no to the price', async ({ page }) =
   const sent = await pretend(page);
   await open(page);
   for (const no of [() => press(page, 'No'), () => page.keyboard.press('Escape')]) {
-    await press(page, 'Make my reel');
+    await press(page, 'Create video');
+    await expect(question(page)).toHaveAttribute('open'); // the one from before can still be seen while it fades away
     await expect(page.locator('#spendtext')).toHaveText(
       /^ImagineArt will use \d+ credits \(\$\d+\.\d\d\) from your account\. Make the video\?$/,
     );
     await no();
-    await expect(page.getByRole('button', { name: 'Make my reel' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Create video' })).toBeVisible();
   }
   expect(sent).toEqual([]);
 });
@@ -136,7 +138,7 @@ test('a script that grew past 60 seconds is refused before anything is spent', a
   const sent = await pretend(page);
   await open(page);
   await page.getByLabel('Your script').fill('The dog ran all the way home because it was very hungry. '.repeat(20));
-  await press(page, 'Make my reel');
+  await press(page, 'Create video');
   await expect(page.locator('#cost')).toHaveText(/^AI video works up to 60 seconds\. Your script is about \d+\.$/);
   expect(sent).toEqual([]);
 });

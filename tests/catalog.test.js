@@ -57,27 +57,70 @@ test('from the release, every file can be found, and it is what the list says', 
   }
 });
 
-test('every creator has a card that leads to a pack, and invented ones are marked and stay out of packs', () => {
+test('every creator has a card that leads to a pack, and the most liked new videos come first', () => {
   const { all, json } = open(makeCatalog());
   const front = json('front.json');
   assert.ok(front.categories.length >= 6);
+  const likes = front.creators.map((creator) => creator.likes ?? 0);
   assert.deepEqual(
-    front.creators.map((creator) => creator.growth),
-    front.creators.map((creator) => creator.growth).sort((a, b) => b - a),
+    likes,
+    [...likes].sort((a, b) => b - a),
   );
-  for (const { id, name, sample, handle } of front.creators) {
+  for (const { id, name, likes: best, category } of front.creators) {
     const card = json(`cards/${folder(id)}.json`);
     assert.equal(card.profile.name, name);
+    assert.equal(card.categories[0].id, category.id);
     assert.ok(all.has(`packs/${folder(card.pack.id)}/pack.json`));
     assert.ok(Math.abs(card.categories.reduce((sum, place) => sum + place.share, 0) - 1) < 1e-9);
-    if (!sample) continue;
-    assert.match(handle, /^sample-/);
-    for (const [file, data] of all)
-      if (file.startsWith('packs/')) assert.ok(!data.includes(name), `${name} in ${file}`);
+    if (best !== undefined) assert.ok(card.videos.some((video) => video.likes === best && video.posted, name));
   }
-  for (const { pack, shots } of front.categories)
-    for (const shot of shots) assert.ok(all.has(`packs/${folder(pack)}/${shot}`), shot);
-  assert.equal(front.counts.profiles, front.creators.filter((creator) => !creator.sample).length);
+  for (const { pack, art, profiles } of front.categories) {
+    for (const { path: file } of art) assert.ok(all.has(`packs/${folder(pack)}/${file}`), file);
+    const videos = String(all.get(`packs/${folder(pack)}/VIDEOS.md`));
+    assert.ok(profiles, 'every category has a creator to match');
+    for (const kind of ['screenshot', 'clip'])
+      assert.ok(!json(`packs/${folder(pack)}/pack.json`).files.some((file) => file.kind === kind), `a ${kind} of ours`);
+    assert.match(videos, /https:\/\/www\.instagram\.com\//);
+  }
+  assert.equal(front.counts.profiles, front.creators.length);
+});
+
+test('the list of creators links to their own pages and videos, and names only categories that exist', () => {
+  const { creators } = JSON.parse(fs.readFileSync(path.join(root, 'factory/creators.json'), 'utf8'));
+  const folders = new Set(fs.readdirSync(HAND));
+  const seen = new Set();
+  for (const { platform, handle, places, videos } of creators) {
+    const key = `${platform}/${handle.toLowerCase()}`;
+    assert.ok(!seen.has(key), `${key} is there twice`);
+    seen.add(key);
+    assert.ok(places.length && places.every((place) => folders.has(place)), `${handle}: ${places}`);
+    for (const { url } of videos) assert.match(url, /^https:\/\/www\.instagram\.com\//, handle);
+  }
+});
+
+test('likes count for 90 days, so an old hit does not lead the list', () => {
+  const [old, now, none] = accounts(3).map((account) => ({ ...account, followers: 10 }));
+  const video = (likes, posted) => ({ url: 'https://exampletube.example/v', title: 'A video', likes, posted });
+  old.videos = [video(900, '2026-01-05'), video(5, '2026-12-01')];
+  now.videos = [video(40, '2026-12-20'), video(7, '2026-12-21')];
+  none.videos = [video(700)]; // nobody knows when it was posted
+  const { creators } = run(entry(), [old, now, none]).json('front.json');
+  assert.deepEqual(
+    creators.map(({ handle, likes }) => [handle, likes]),
+    [
+      ['maker1', 40],
+      ['maker0', 5],
+      ['maker2', undefined],
+    ],
+  );
+});
+
+test('a style that nobody can draw yet says so on the front page', () => {
+  const rendererOf = (style) => run(entry({ style })).json('front.json').categories[0].renderer;
+  const { style } = entry();
+  const later = { ...style.recipe.renderer, id: 'motion', fit: 0 };
+  assert.equal(rendererOf(style), 'paper');
+  assert.equal(rendererOf({ ...style, recipe: { ...style.recipe, renderer: later } }), undefined);
 });
 
 test('the same input gives the same bytes', () => {
@@ -87,11 +130,9 @@ test('the same input gives the same bytes', () => {
 
 const entry = (more = {}) => {
   const name = 'paper-cutout-explainer';
-  const shot = { path: 'screenshots/01.webp', shows: 'A test', from: 'our_reel', data: Buffer.from('picture') };
   return {
     category: hand(name, 'category.json'),
     style: hand(name, 'style.json'),
-    screenshots: [shot],
     samples: 0,
     ...more,
   };
@@ -103,7 +144,7 @@ const accounts = (count) =>
     handle: `maker${i}`,
     name: `Maker ${i}`,
     url: `https://exampletube.example/@maker${i}`,
-    links: [],
+    videos: [],
     places: [{ category: entry().category.id, share: 1, confidence: i / count }],
   }));
 const run = (category, profiles = []) =>

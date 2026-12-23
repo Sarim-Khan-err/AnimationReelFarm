@@ -13,25 +13,40 @@ const HAND = path.join(import.meta.dirname, 'by-hand');
 const RELEASE = { number: 1, at: '2026-12-23T10:00:00Z' }; // a fixed time, so the same input gives the same files
 
 const read = (...names) => JSON.parse(fs.readFileSync(path.join(HAND, ...names), 'utf8'));
+const bytes = (...names) => fs.readFileSync(path.join(...names));
+const smallOf = (file) => file.replace(/\.webp$/, '-small.webp'); // scripts/build-art.mjs makes it
 const byHand = (name) => ({
   category: read(name, 'category.json'),
   style: read(name, 'style.json'),
-  screenshots: read(name, 'screenshots.json').map((shot) => ({
-    ...shot,
-    data: fs.readFileSync(path.join(HAND, name, shot.path)),
-  })),
+  art: read(name, 'art.json')
+    .filter(({ path: file }) => fs.existsSync(path.join(HAND, name, file)))
+    .map(({ path: file, video, shows, width, height }) => ({
+      path: file,
+      shows,
+      width,
+      height,
+      from: 'our_reel',
+      data: bytes(HAND, name, file),
+      film: video && { path: video, data: bytes(HAND, name, video) },
+      small: { path: smallOf(file), data: bytes(HAND, name, smallOf(file)) },
+    })),
   samples: 0, // fetching brings these
 });
-// Until fetching brings real creators, invented ones show how the pages look. Every page marks them as samples.
-const invented = (idByName) =>
-  JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'samples.json'), 'utf8')).map(({ places, ...about }) => ({
-    ...about,
-    id: idOf('profile', [about.platform, about.handle]),
-    url: `https://example.com/${about.handle}`,
-    sample: true,
-    links: [],
-    places: Object.entries(places).map(([name, share]) => ({ category: idByName[name], share, confidence: 1 })),
-  }));
+// Until fetching exists, creators.json holds the accounts that people picked and sorted by hand. read is the day they
+// looked. An account in more than one category counts the same in each.
+function pickedByHand(idByName) {
+  const { read: day, creators } = JSON.parse(bytes(import.meta.dirname, 'creators.json'));
+  // The platform does not let other pages show every profile. framed: false says that somebody has seen an empty frame.
+  return creators
+    .filter(({ framed }) => framed !== false)
+    .map(({ places, framed, ...about }) => ({
+      ...about,
+      read: day,
+      id: idOf('profile', [about.platform, about.handle]),
+      url: `https://www.instagram.com/${about.handle}/`,
+      places: places.map((name) => ({ category: idByName[name], share: 1 / places.length, confidence: 1 })),
+    }));
+}
 
 export function makeCatalog() {
   const names = fs.readdirSync(HAND, { withFileTypes: true }).filter((entry) => entry.isDirectory());
@@ -40,7 +55,7 @@ export function makeCatalog() {
   return publish({
     ...RELEASE,
     categories: Object.values(found),
-    profiles: invented(idByName),
+    profiles: pickedByHand(idByName),
     hash: (data) => createHash('sha256').update(data).digest('hex'),
     idOf,
   });

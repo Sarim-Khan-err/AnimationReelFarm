@@ -3,8 +3,8 @@ import { $, element, screen } from './page.js';
 import { startSteps } from './steps.js';
 
 const setup = {
+  style: ['Choose whose style to copy', 'Pick a category or a creator. You can change it later.'],
   script: ['Write your script', 'Use a short sentence for each scene, or start with the example.'],
-  style: ['Choose a style', 'Pick the look you want. You can change it again after the preview.'],
   voice: ['Choose your voice', 'Preview a free English voice, add your own recording or skip narration.'],
   music: ['Pick your soundtrack', 'Listen to a sample or turn off the backing track.'],
   create: ['Create your video', 'Check your choices. Select a row to change it.'],
@@ -12,7 +12,7 @@ const setup = {
 const order = Object.keys(setup);
 const title = (step) => step[0].toUpperCase() + step.slice(1);
 
-export function startGuide({ box, music, voice }) {
+export function startGuide({ box, music, voice, source }) {
   const body = document.body;
   const steps = $('#steps');
   const summary = $('#summary');
@@ -21,6 +21,8 @@ export function startGuide({ box, music, voice }) {
   const update = startSteps(choose);
   const busy = () => $('#save').getAttribute('aria-disabled') === 'true';
   let current;
+  const chosen = () => Boolean(box.look || box.filming);
+  const first = () => (chosen() ? 'script' : 'style'); // what the whole board asks for next
 
   function mark(step) {
     current = step;
@@ -31,8 +33,8 @@ export function startGuide({ box, music, voice }) {
 
   function showSummary() {
     const rows = {
+      style: box.filming ? 'AI video' : (source.name ?? 'Not chosen yet'),
       script: box.script,
-      style: box.filming ? 'AI video' : title(box.look),
       voice:
         voice.opened === true
           ? (voice.chosen?.name ?? $('#voice').selectedOptions[0].textContent)
@@ -70,7 +72,7 @@ export function startGuide({ box, music, voice }) {
   function settings(step) {
     music.stop();
     voice.stopSample();
-    mark(step || 'script');
+    mark(step || first());
     body.classList.toggle('guided', Boolean(step));
     controls.hidden = heading.hidden = !step;
     summary.hidden = step !== 'create';
@@ -81,7 +83,7 @@ export function startGuide({ box, music, voice }) {
     $('#step-hint').textContent =
       step === 'voice' && location.protocol === 'file:' ? 'Add a recording or skip narration in this demo.' : hint;
     const next = order[order.indexOf(step) + 1];
-    $('#previous').hidden = step === 'script';
+    $('#previous').hidden = step === order[0];
     $('#next').hidden = !next;
     if (next) $('#next').textContent = 'Next · ' + title(next);
     $('#step-title').focus({ preventScroll: true });
@@ -105,7 +107,10 @@ export function startGuide({ box, music, voice }) {
   }
 
   $('#previous').onclick = () => choose(order[order.indexOf(current) - 1]);
-  $('#next').onclick = () => choose(order[order.indexOf(current) + 1]);
+  $('#next').onclick = () => {
+    if (current === 'style' && !chosen()) return source.ask();
+    choose(order[order.indexOf(current) + 1]);
+  };
   $('#overview').onclick = () => {
     settings();
     $('#script').focus();
@@ -144,9 +149,12 @@ export function startGuide({ box, music, voice }) {
     body.classList.remove('guided');
     heading.hidden = controls.hidden = summary.hidden = true;
     steps.inert = screen() === 'making';
-    mark(screen() === 'done' ? 'watch' : screen() === 'making' ? 'create' : 'script');
+    mark(screen() === 'done' ? 'watch' : screen() === 'making' ? 'create' : first());
   }
   document.addEventListener('reelscreen', showScreen);
+  document.addEventListener('stylechosen', () => {
+    if (screen() === 'write' && !body.classList.contains('guided')) mark(first());
+  });
   showScreen();
   return { choose };
 }

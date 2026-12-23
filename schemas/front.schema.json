@@ -20,8 +20,7 @@
         },
         "profiles": {
           "type": "integer",
-          "minimum": 0,
-          "description": "Real ones only. Invented creators are not counted."
+          "minimum": 0
         }
       },
       "required": ["categories", "profiles"],
@@ -30,7 +29,7 @@
     "categories": {
       "type": "array",
       "maxItems": 100,
-      "description": "The largest first.",
+      "description": "The most liked new videos first.",
       "items": {
         "type": "object",
         "properties": {
@@ -77,24 +76,61 @@
             "minItems": 1,
             "maxItems": 8
           },
-          "shots": {
+          "renderer": {
+            "$ref": "common.schema.json#/$defs/slug",
+            "description": "The code that draws it. The site offers Create video when it has that code."
+          },
+          "art": {
             "type": "array",
+            "maxItems": 6,
+            "description": "Pictures in the pack that stand for the category, the best one first. They have no words on them.",
             "items": {
-              "type": "string",
-              "pattern": "^screenshots/[A-Za-z0-9._-]+$"
-            },
-            "maxItems": 3,
-            "description": "Files in the pack."
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^art/[A-Za-z0-9._-]+$"
+                },
+                "film": {
+                  "type": "string",
+                  "pattern": "^art/[A-Za-z0-9._-]+$",
+                  "description": "The same picture, moving."
+                },
+                "small": {
+                  "type": "string",
+                  "pattern": "^art/[A-Za-z0-9._-]+$",
+                  "description": "A small square version, for menus and lists."
+                },
+                "shows": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "description": "What is in the picture, for people who cannot see it."
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 8000
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 8000
+                }
+              },
+              "required": ["path", "shows", "width", "height"],
+              "additionalProperties": false
+            }
           }
         },
-        "required": ["id", "name", "about", "pack", "profiles", "seconds", "colours", "shots"],
+        "required": ["id", "name", "about", "pack", "profiles", "seconds", "colours"],
         "additionalProperties": false
       }
     },
     "creators": {
       "type": "array",
       "maxItems": 100,
-      "description": "The fastest growing first.",
+      "description": "The most liked new videos first.",
       "items": {
         "type": "object",
         "properties": {
@@ -144,11 +180,53 @@
           "growth": {
             "$ref": "common.schema.json#/$defs/growth"
           },
-          "sample": {
-            "$ref": "common.schema.json#/$defs/invented"
+          "frame": {
+            "$ref": "common.schema.json#/$defs/frame"
+          },
+          "likes": {
+            "$ref": "common.schema.json#/$defs/likes"
           }
         },
         "required": ["id", "platform", "handle", "name", "category", "colours"],
+        "additionalProperties": false
+      }
+    },
+    "videos": {
+      "type": "array",
+      "maxItems": 24,
+      "description": "The most liked new videos, one of each creator.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "video": {
+            "$ref": "common.schema.json#/$defs/video"
+          },
+          "by": {
+            "type": "object",
+            "description": "The creator. A page shows whose video it is.",
+            "properties": {
+              "id": {
+                "$ref": "common.schema.json#/$defs/profile_id"
+              },
+              "platform": {
+                "$ref": "common.schema.json#/$defs/slug"
+              },
+              "handle": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            },
+            "required": ["id", "platform", "handle", "name"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["video", "by"],
         "additionalProperties": false
       }
     }

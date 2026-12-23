@@ -25,7 +25,7 @@ start it before opening the page to see its voices in the menu.
 The app opens on the homepage. Search for a category or a creator and open it, or
 press New video to start with your own script.
 
-There, choose Script for the step-by-step guide or press Make my reel to try the example.
+There, choose Script for the step-by-step guide or press Create video to try the example.
 In Export, drag the slider to pick a cover. You can save that frame as a PNG,
 timed captions as an SRT file, and any narration as a separate WAV file.
 

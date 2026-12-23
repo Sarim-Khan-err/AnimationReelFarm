@@ -1,12 +1,13 @@
-// The homepage: one style that plays, the top categories and the creators who grow fastest.
-import * as reel from '../conductor.js';
-import { $, element } from './page.js';
+// The homepage: a box to start a video, the creators whose new videos people like most, the top categories and videos.
+import { startComposer } from './composer.js';
+import { $ } from './page.js';
+import { startRail } from './rail.js';
 import { showPage, showProblem, startShell } from './shell.js';
-import { startPreview } from './style-preview.js';
-import { addressOf, categoryTile, chip, creatorRow, SAMPLES, tintOf } from './tiles.js';
+import { count, cover, creatorCard, isSafe, videoCard } from './tiles.js';
 
+const RISING = 9;
 const TOP = 6;
-const RISING = 12;
+const VIDEOS = 8;
 
 export async function startHome() {
   let front;
@@ -15,51 +16,15 @@ export async function startHome() {
   } catch (error) {
     return showProblem(error);
   }
-  const { categories, creators } = front;
-  const again = reel.recent();
-  $('#recent').append(...again.map(chip));
-  $('#again').hidden = !again.length;
-  $('#categories').append(...categories.slice(0, TOP).map(categoryTile));
-  $('#rising').append(
-    ...creators
-      .slice(0, RISING)
-      .map((creator, i) => creatorRow({ creator, about: creator.category.name, rank: i + 1 })),
-  );
-  const order = 'Ordered by how much their views grew this week.';
-  $('#rising-note').textContent = creators.some((creator) => creator.sample) ? `${order} ${SAMPLES}` : order;
-  $('#schemes').append(...categories.slice(0, TOP).map(scheme));
-  showFeature(categories[0]);
+  const { counts, categories, creators, videos } = front;
+  $('#how-many').textContent =
+    `${count(counts.profiles, 'creator')} in ${count(counts.categories, 'style')}. Pick one and copy how it looks.`;
+  $('#rising').append(...creators.slice(0, RISING).map(creatorCard));
+  $('#categories').append(...categories.slice(0, TOP).map(cover));
+  const some = videos.filter(isSafe).slice(0, VIDEOS);
+  $('#videos').append(...some.map(videoCard));
+  $('#videos').closest('section').hidden = !some.length;
   showPage();
-  await play(categories[0]).catch((error) => console.error(error)); // the still picture stays
-}
-
-function scheme({ id, name, colours }) {
-  const strip = element(
-    'span',
-    { className: 'strip' },
-    ...colours.map((colour) => {
-      const part = element('i');
-      part.style.background = colour;
-      return part;
-    }),
-  );
-  return element('li', {}, element('a', { href: addressOf({ kind: 'category', id }) }, strip, element('b', {}, name)));
-}
-
-function showFeature({ id, name, about, colours, shots }) {
-  $('#feature-name').textContent = name;
-  $('#feature-about').textContent = about;
-  $('#feature-open').href = addressOf({ kind: 'category', id });
-  $('#feature').style.setProperty('--tint', tintOf(colours));
-  $('#poster').src = shots[0] ?? '';
-  $('#left').src = shots[1] ?? shots[0] ?? '';
-  $('#right').src = shots[2] ?? shots[0] ?? '';
-}
-async function play({ id, name }) {
-  const { style } = await reel.openCategory(id);
-  const look = reel.lookOf(style);
-  if (!look) return ($('#play').hidden = true);
-  const preview = await startPreview({ look });
-  $('#preview').setAttribute('aria-label', `A video in the style of ${name}`);
-  await preview.show(reel.makeBoard(style.story.example).board);
+  startRail($('#rising'));
+  startComposer({ categories, creators });
 }

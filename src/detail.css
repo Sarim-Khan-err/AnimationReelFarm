@@ -1,159 +1,134 @@
-/* The full page of one category or creator: a preview to try, and the details at the side. */
+/* The full page of one category or creator: pictures and a style to try, and the details at the side. */
+.app main#detail {
+  max-width: 1360px;
+}
 #detail #page {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 316px;
+  grid-template-columns: minmax(0, 1fr) 296px;
   align-items: start;
-  gap: 28px;
-}
-#details {
-  position: sticky;
-  top: 76px;
-  grid-area: 1 / 2;
-  max-height: calc(100vh - 88px);
-  overflow-y: auto;
-  scrollbar-width: none;
-  padding: 22px;
-  border: 1px solid var(--rim);
-  border-radius: 28px;
-  background: var(--glass);
-  -webkit-backdrop-filter: var(--frost);
-  backdrop-filter: var(--frost);
-  box-shadow: var(--shadow);
+  gap: 64px;
+  padding-top: 16px;
 }
 .body {
   grid-area: 1 / 1;
   min-width: 0;
 }
-.body .creators {
-  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
-}
-.body .tiles {
-  grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr));
-}
-.body .tile {
-  height: 224px;
-  padding: 16px;
-}
-.body .words b {
-  font-size: 16px;
-}
-.body .fan img {
-  bottom: -24px;
-}
-.body section > h2 {
-  margin-bottom: 16px;
-}
-.body section:first-child {
+.body section:first-child,
+.body section[hidden]:first-child + section {
   margin-top: 0;
 }
-#picture :is(img, .face) {
-  display: block;
-  width: 84px;
-  height: 84px;
-  border-radius: 24px;
-  object-fit: cover;
-  object-position: 50% 62%;
-  box-shadow: 0 8px 22px rgba(48, 32, 110, 0.2);
+.body section > h2 {
+  margin-bottom: 20px;
 }
-#picture .face {
-  display: grid;
-  border-radius: 50%;
-  font-size: 28px;
+.body .covers {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+#more {
+  margin-top: 24px;
+}
+
+/* ---------- the details ---------- */
+#details {
+  position: sticky;
+  top: 76px;
+  grid-area: 1 / 2;
+  max-height: calc(100vh - 92px);
+  overflow-y: auto;
+  scrollbar-width: none;
 }
 #details h1 {
-  margin: 16px 0 0;
-  font-size: 27px;
-  line-height: 1.12;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
+#handle {
+  margin: 2px 0 0;
+}
+#handle a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+#handle svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+#handle a:hover {
+  color: var(--text);
+}
 #details #about {
   margin: 8px 0 0;
-  color: #3d3757;
   font-size: 15px;
-  line-height: 1.5;
+  line-height: 22px;
+  color: var(--muted);
   overflow-wrap: anywhere;
 }
-.tag {
-  display: inline-block;
-  margin: 10px 0 0;
-  padding: 3px 11px;
-  border-radius: 999px;
-  background: #ffe9b8;
-  color: #5b3b00;
-  font-size: 13px;
+#gist {
+  margin: 12px 0 0;
+  color: var(--muted);
 }
-#create {
-  position: relative;
-  width: 100%;
-  margin: 20px 0 0;
-  overflow: hidden;
-}
-/* A light that passes over the button now and then. */
-#create::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.34) 50%, transparent 60%);
-  transform: translateX(-100%);
-  animation: gleam 6s 1.4s var(--glide) infinite;
-}
-@keyframes gleam {
-  18%,
-  to {
-    transform: translateX(100%);
-  }
-}
-.pair {
-  display: flex;
-  gap: 8px;
-  margin-top: 10px;
-}
-.pair .mid {
-  flex: auto;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 6px;
-  padding: 9px 12px;
-  font-size: 14px;
-  white-space: nowrap;
-}
-#save svg {
-  width: 17px;
-  transition: transform 0.5s var(--spring);
-}
-#save[aria-pressed='true'] svg {
-  fill: currentColor;
-  transform: scale(1.12);
-}
-.hint {
+#copy-with {
   margin: 12px 0 0;
   color: var(--muted);
   font-size: 14px;
-  line-height: 1.45;
+  line-height: 20px;
 }
-.out {
-  display: block;
-  margin-top: 10px;
-  color: var(--deep);
-  font-size: 15px;
+#copy-with[hidden] {
+  display: none;
+}
+#gist b {
+  color: var(--text);
+}
+:is(#about, #gist):empty {
+  display: none;
+}
+#details .big {
+  width: 100%;
+  margin-top: 24px;
+}
+.pair {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+.pair .mid {
+  padding: 0 12px;
+}
+#save svg {
+  width: 16px;
+  height: 16px;
+}
+#save[aria-pressed='true'] svg {
+  fill: currentColor;
 }
 .facts {
-  margin-top: 20px;
-  padding-top: 6px;
-  border-top: 1px solid var(--line);
+  margin-top: 32px;
+}
+#details h2 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 20px;
+}
+#placed {
+  margin-bottom: 24px;
+}
+#in {
+  flex-wrap: wrap;
 }
 #info {
-  margin: 0;
+  margin: 0 0 24px;
 }
 #info div {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 15px;
+  padding: 4px 0;
 }
 #info dt {
   color: var(--muted);
@@ -162,216 +137,66 @@
   margin: 0;
   text-align: right;
 }
-#details h2 {
-  margin: 18px 0 8px;
-  font-size: 16px;
-  letter-spacing: -0.01em;
-}
-#in a {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 6px 12px;
-  padding: 6px 0 10px;
-  color: inherit;
-  font-size: 15px;
-  text-decoration: none;
-}
-#in a:hover span {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-#in b {
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-#in i {
-  flex: 0 0 100%;
-  height: 6px;
-  border-radius: 6px;
-  background: linear-gradient(var(--deep) 0 0) 0 / calc(var(--share) * 100%) no-repeat rgba(58, 40, 120, 0.12);
-}
 #colours {
   display: flex;
-  flex-wrap: wrap;
   gap: 8px;
 }
 #colours button {
-  flex: 1 1 40px;
-  max-width: 60px;
-  height: 46px;
-  border: 0;
-  border-radius: 14px;
-  box-shadow:
-    inset 0 0 0 1px rgba(26, 22, 48, 0.16),
-    0 4px 12px rgba(48, 32, 110, 0.12);
-  transition: transform 0.5s var(--spring);
-}
-
-/* ---------- try it ---------- */
-/* The style's own colour stands behind its preview, so each page looks like its style. */
-.stage {
-  display: grid;
-  grid-template-columns: 232px minmax(0, 1fr);
-  align-items: center;
-  gap: 32px;
-  padding: 28px 32px;
-  border: 1px solid var(--rim);
-  border-radius: 30px;
-  background: linear-gradient(
-    115deg,
-    color-mix(in oklab, var(--tint) 58%, rgba(255, 255, 255, 0.55)),
-    color-mix(in oklab, var(--tint) 12%, rgba(255, 255, 255, 0.7))
-  );
-  box-shadow: var(--shadow);
-}
-.try label {
-  display: block;
-  margin: 0 0 10px;
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-}
-#words {
-  display: block;
-  width: 100%;
-  min-height: 200px;
-  padding: 15px 17px;
-  border: 1px solid var(--field-line);
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.84);
-  font-size: 17px;
-  line-height: 1.5;
-  resize: vertical;
-}
-#words:focus {
-  outline: 0;
-  border-color: var(--deep);
-  box-shadow: 0 0 0 4px rgba(106, 69, 240, 0.18);
-}
-#words::placeholder {
-  color: #5c5476;
-}
-#length {
-  margin: 8px 0 0;
-  min-height: 2lh;
-  color: #3d3757;
-  font-size: 15px;
-  line-height: 1.45;
-}
-.closed .try {
-  display: none;
-}
-
-/* ---------- the pictures ---------- */
-#shots {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-}
-#shots button {
-  display: block;
-  width: 100%;
+  width: 32px;
+  height: 32px;
   padding: 0;
   border: 0;
-  border-radius: 16px;
-  background: none;
-  cursor: zoom-in;
-  transition: transform 0.55s var(--spring);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  transition: transform 0.4s var(--glide);
 }
-#shots img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 16px;
-  box-shadow: 0 10px 28px rgba(48, 32, 110, 0.16);
+#colours button:hover {
+  transform: scale(1.12);
 }
-/* The large picture grows out of the small one, like Quick Look on a Mac. */
-#large {
-  width: fit-content;
-  max-width: none;
-  padding: 12px;
-  border-radius: 30px;
-  background: var(--glass);
-  -webkit-backdrop-filter: var(--frost);
-  backdrop-filter: var(--frost);
+#copied {
+  min-height: 20px;
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--muted);
 }
-/* The picture itself moves, so the window doesn't. */
-#large,
-#large[open] {
-  transform: none;
+
+/* ---------- the profile and the videos ---------- */
+.body .cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-#large.now,
-#large.now::backdrop {
-  transition: none;
+.app .body .rail > .cards {
+  grid-template-columns: none;
+  grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
 }
-#large img {
-  display: block;
-  width: min(78vh * 9 / 16, 484px, 100vw - 58px); /* 58px is the edge of the page and of the window */
-  height: auto;
-  aspect-ratio: 9/16;
-  object-fit: contain;
-  border-radius: 20px;
-}
-#large .bar {
-  max-width: min(78vh * 9 / 16, 484px, 100vw - 58px);
-  padding: 12px 4px 2px;
-  border: 0;
-}
-#large .bar p {
-  flex: 1 1 0;
-  min-height: 2lh;
-  color: var(--text);
-}
-#large .bar button {
-  padding: 8px 13px;
-}
-#large .bar svg {
-  display: block;
-  width: 18px;
-  height: 18px;
-}
-::view-transition-group(shot) {
-  animation-duration: 0.42s;
-  animation-timing-function: var(--glide);
-}
-::view-transition-old(shot),
-::view-transition-new(shot) {
-  height: 100%;
-  border-radius: 20px;
+
+.app .bar .mid {
+  height: 36px;
+  padding: 0 14px;
 }
 /* ---------- the files ---------- */
 #files {
   display: grid;
   grid-template-columns: 168px minmax(0, 1fr);
-  border: 1px solid var(--rim);
-  border-radius: 20px;
-  background: var(--glass);
-  -webkit-backdrop-filter: var(--frost);
-  backdrop-filter: var(--frost);
-  box-shadow: var(--shadow);
-  overflow: hidden;
+  gap: 32px;
 }
 #tabs {
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 12px;
-  border-right: 1px solid var(--line);
 }
 #tabs button {
+  position: relative;
+  height: 36px;
+  padding: 0 12px;
   border: 0;
   border-radius: 10px;
   background: none;
-  padding: 9px 12px;
-  position: relative;
   color: var(--muted);
-  font-size: 15px;
   text-align: left;
   transition: color 0.2s;
 }
-/* One highlight that slides to the open file. category-files.js tells it where that is. */
+/* One highlight that slides to the open file. style-files.js tells it where that is. */
 #tabs::before {
   content: '';
   position: absolute;
@@ -381,12 +206,11 @@
   height: var(--h, 0);
   transform: translate(var(--x, 0), var(--y, 0));
   border-radius: 10px;
-  background: #fff;
-  box-shadow: 0 1px 5px rgba(48, 32, 110, 0.16);
+  background: var(--quiet);
 }
 #tabs.moves::before {
   transition:
-    transform 0.55s var(--spring),
+    transform 0.4s var(--glide),
     width 0.35s var(--glide),
     height 0.35s var(--glide);
 }
@@ -394,174 +218,144 @@
   color: var(--text);
 }
 #tabs button[aria-selected='true'] {
-  color: var(--deeper);
+  color: var(--text);
   font-weight: 500;
+}
+#guide {
+  min-width: 0;
 }
 .bar {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 12px 12px 22px;
-  border-bottom: 1px solid var(--line);
 }
 .bar p {
   flex: 1;
   margin: 0;
   color: var(--muted);
-  font-size: 15px;
-  line-height: 1.4;
-}
-.bar .mid {
-  flex: none;
-  padding: 7px 16px;
-  font-size: 14px;
 }
 #text {
-  height: 340px;
-  margin: 0;
-  padding: 20px 22px;
+  height: 360px;
+  margin: 12px 0 0;
+  padding: 0 0 24px;
   overflow: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
   font:
-    14px/1.65 ui-monospace,
+    13px/22px ui-monospace,
     SFMono-Regular,
     Menlo,
     Consolas,
     monospace;
+  letter-spacing: 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   scrollbar-color: var(--line-strong) transparent;
 }
 #others {
-  margin-top: 14px;
-}
-#others a {
-  color: var(--deep);
-}
-
-#more {
   margin-top: 16px;
 }
-
-/* ---------- motion ---------- */
-#details,
-.stage {
-  animation: settle 0.6s var(--glide) backwards;
-}
-.stage {
-  animation-delay: 0.06s;
-}
-@media (hover: hover) {
-  #shots button:hover {
-    transform: translateY(-5px) scale(1.02);
-  }
-  #colours button:hover {
-    transform: translateY(-3px) scale(1.06);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  #create::after {
-    display: none;
-  }
-  :is(#shots, #colours) button:hover {
-    transform: none;
-  }
+#others a {
+  color: var(--text);
 }
 
 /* ---------- smaller windows ---------- */
-@media (max-width: 960px) {
-  .stage {
-    grid-template-columns: 180px minmax(0, 1fr);
-    gap: 22px;
-    padding: 22px;
+/* The profile of one creator is large, so the platform draws it with its larger head. */
+@media (min-width: 761px) {
+  #profile .embed {
+    --width: 760;
+    --head: 158;
+    --x: 68;
+    --y: 78.5;
+    --size: 44;
+    --lower: 0;
+    --height: calc(158 + 2 * var(--post) + 1);
   }
-  #detail #page {
-    grid-template-columns: minmax(0, 1fr) 270px;
-    gap: 20px;
+  #profile .embed[data-lines='0'] {
+    --head: 137;
+    --y: 68;
+    --lower: 21;
   }
 }
-/* One column: who it is, then the preview and the pictures, then the facts. */
-@media (max-width: 860px) {
+@media (max-width: 1400px) {
+  .body .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .app .body .rail > .cards {
+    grid-auto-columns: calc((100% - var(--gap)) / 2);
+  }
+}
+@media (max-width: 1180px) {
+  #detail #page {
+    grid-template-columns: minmax(0, 1fr) 264px;
+    gap: 40px;
+  }
+  .body .covers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* One column: who it is, then the videos and the style, then the facts. */
+@media (max-width: 1010px) {
   #detail #page {
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 36px;
+    gap: 56px;
   }
-  #details {
-    display: contents;
-  }
+  #details,
   .body {
     display: contents;
   }
-  .body > section {
+  .body > * {
     order: 3;
+  }
+  .app .body > section {
     margin: 0;
   }
-  .body > :is(.stage, .stage + section) {
+  .body > :is(#profile, section:has(#videos)) {
     order: 1;
   }
   .facts {
     order: 2;
     margin: 0;
   }
-  #shots {
-    display: flex;
-    gap: 12px;
-    margin: 0 -18px -36px;
-    padding: 6px 18px 36px; /* room for the shadows, which scrolling would cut off */
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scroll-padding: 18px;
-    scrollbar-width: none;
-  }
-  #shots li {
-    flex: 0 0 min(200px, 56vw);
-    scroll-snap-align: start;
-  }
   #files {
     grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
   }
   #tabs {
-    flex-flow: row wrap;
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .bar {
-    flex-wrap: wrap;
-    padding: 12px 16px;
-  }
-  .bar p {
-    flex-basis: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 }
 /* On a phone, Create video stays under the thumb in place of the places. Back and the search lead away. */
 @media (max-width: 760px) {
-  .app:has(#detail #page:not([hidden]) #create:not([hidden])) #side {
+  .app:has(#detail #page:not([hidden])) #side {
     display: none;
   }
-  #create {
+  #details .lead .big {
     position: fixed;
-    z-index: 3;
-    inset: auto 14px calc(14px + env(safe-area-inset-bottom));
+    z-index: 25;
+    inset: auto 16px calc(16px + env(safe-area-inset-bottom));
     width: auto;
+    height: 48px;
     margin: 0;
-    box-shadow: 0 14px 40px rgba(48, 32, 110, 0.4);
+    font-size: 16px;
   }
   .pair {
-    margin-top: 18px;
+    margin-top: 20px;
   }
-  .stage {
+  .body .cards {
     grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    padding: 24px 20px;
   }
-  .stage .screen {
-    width: min(236px, 100%);
+  .app .body .rail > .cards {
+    grid-auto-columns: min(320px, 82%);
   }
-  .try {
-    width: 100%;
+  .bar {
+    flex-wrap: wrap;
   }
-  #words {
-    min-height: 150px;
+  .bar p {
+    flex-basis: 100%;
   }
 }

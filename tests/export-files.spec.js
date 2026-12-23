@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { board, choose } from './directory.js';
 
 const recording = 'tests/audio/spoken.wav';
 const line = 'The cat sleeps all day long.';
@@ -7,11 +8,11 @@ const script = line + ' The dog runs home. A small bird sings a very long song.'
 
 async function open(page, words = script) {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/editor.html');
+  await page.goto(board());
   await page.waitForFunction(() => window.ready);
   await page.locator('#voice').selectOption('');
   await page.locator('#script').fill(words);
-  await page.getByRole('radio', { name: 'Stickman' }).click();
+  await choose(page, 'Stickman');
 }
 
 async function showExport(page) {

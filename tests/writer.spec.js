@@ -1,6 +1,7 @@
 // "Help me write one", with pretend AI services. No test ever talks to a real one.
 import { createHash } from 'node:crypto';
 import { expect, test } from '@playwright/test';
+import { board, choose, copies } from './directory.js';
 
 const KEY = 'sk-secret-key-123';
 const MINE = 'My own words about tea. They must never get lost.';
@@ -16,7 +17,7 @@ const script = (page) => page.getByLabel('Your script');
 const answer = (page) => page.getByLabel('Paste the answer here');
 const white = (page) => dialog(page).locator('.mid:not(.quiet):visible');
 
-async function open(page, path = '/editor.html') {
+async function open(page, path = board()) {
   await page.goto(path);
   await page.waitForFunction(() => window.ready);
   await page.locator('#voice').selectOption('');
@@ -259,6 +260,14 @@ test('no answer in 60 seconds, and closing the dialog stops the writing', async 
   await expect(script(page)).toHaveValue(MINE);
 });
 
+// What the browser still keeps, apart from the draft of the words and what the side shows, which are there on purpose.
+const leftovers = (page) =>
+  page.evaluate(() =>
+    [...Object.keys(sessionStorage), ...Object.keys(localStorage)].filter(
+      (name) => !['pedia.draft', 'cfp-frame'].includes(name),
+    ),
+  );
+
 for (const folder of ['/editor.html', '/AnimationReelFarm/editor.html'])
   test(`OpenRouter connects and the box is as it was, at ${folder}`, async ({ page, baseURL }) => {
     if (folder !== '/editor.html')
@@ -269,7 +278,7 @@ for (const folder of ['/editor.html', '/AnimationReelFarm/editor.html'])
     const seen = await pretendOpenRouter(page);
     await open(page, folder);
     await page.keyboard.press('Escape');
-    await page.getByRole('radio', { name: 'Stickman' }).click();
+    await choose(page, 'Stickman');
     await page.locator('#voice').selectOption({ label: 'Emma, British' });
     await page.locator('#music').selectOption('none');
     await press(page, 'Help me write one');
@@ -279,7 +288,7 @@ for (const folder of ['/editor.html', '/AnimationReelFarm/editor.html'])
     await page.getByText('Authorize').click();
 
     await expect(white(page)).toHaveText(['Write it for me']);
-    expect(page.url()).toBe(baseURL + folder);
+    await expect(page).toHaveURL(new RegExp(`^${baseURL}${folder}\\?category=ct_\\w+$`)); // the code is gone
     // The dialog opens while the code exchange is still in flight.
     await expect.poll(() => seen.codes.length).toBe(1);
     const { code, code_verifier: verifier } = seen.codes[0];
@@ -291,11 +300,11 @@ for (const folder of ['/editor.html', '/AnimationReelFarm/editor.html'])
     await expect(page.locator('#sample')).toBeDisabled();
     await expect(page.locator('#voice option[value=""]')).toHaveText('No voice');
     await expect(page.getByLabel('What is it about?')).toHaveValue('coffee');
-    await expect(page.locator('#looks [aria-checked=true]')).toHaveText('Stickman');
+    await copies(page, 'Stickman');
     await expect(page.locator('#account')).toBeHidden();
     const left = await kept();
     for (const secret of [KEY, verifier, 'one-time-code']) expect(left).not.toContain(secret);
-    expect(await page.evaluate(() => sessionStorage.length + localStorage.length)).toBe(0);
+    expect(await leftovers(page)).toEqual([]);
 
     await press(page, 'Write it for me');
     await expect(answer(page)).toHaveValue(CLEAN);
@@ -316,11 +325,11 @@ for (const [what, options, words] of [
     await goToOpenRouter(page);
     await page.getByText('Authorize').click();
     await expect(page.locator('#writersay')).toHaveText(words);
-    expect(page.url()).toBe(`${baseURL}/editor.html`);
+    await expect(page).toHaveURL(new RegExp(`^${baseURL}/editor.html\\?category=ct_\\w+$`));
     await expect(script(page)).toHaveValue(MINE);
     await expect(white(page)).toHaveText(['Copy request']);
     await expect(page.getByRole('button', { name: 'Connect OpenRouter (free)' })).toBeVisible();
-    expect(await page.evaluate(() => sessionStorage.length)).toBe(0);
+    expect(await leftovers(page)).toEqual([]);
     if (options.change) expect(seen.codes).toEqual([]);
   });
 
@@ -333,8 +342,8 @@ test('saying no to OpenRouter, or pressing Back, keeps the words and shows no er
     await expect(script(page)).toHaveValue(MINE);
     await expect(white(page)).toHaveText(['Copy request']);
     await expect(page.locator('#writersay')).toHaveText('');
-    expect(await page.evaluate(() => sessionStorage.length)).toBe(0);
-    await page.goto('/editor.html');
+    expect(await leftovers(page)).toEqual([]);
+    await page.goto(board());
     await page.waitForFunction(() => window.ready);
     await script(page).fill(MINE);
     await press(page, 'Help me write one');
@@ -360,7 +369,7 @@ test.describe('with the helper for several processor cores', () => {
       Object.defineProperty(navigator, 'gpu', { value: { requestAdapter } });
     });
     await pretendOpenRouter(page);
-    await page.goto('/editor.html');
+    await page.goto(board());
     await page.waitForFunction(() => window.ready);
     await press(page, 'Help me write one');
     await goToOpenRouter(page);
@@ -381,7 +390,7 @@ test.describe('with the helper for several processor cores', () => {
 const LINES = 'Why does coffee wake you up?\nThe dog ran home.\nThat is the end of it.';
 const icons = (page, line) => page.locator('#scenes li').nth(line).locator('.pic[aria-label^=Change]');
 async function makeReel(page) {
-  await press(page, 'Make my reel');
+  await press(page, 'Create video');
   await expect(page.getByRole('button', { name: 'Save video' })).toBeVisible();
 }
 
@@ -396,7 +405,7 @@ test('a connected AI picks the pictures for the script it wrote, and unknown nam
   expect(asked).toContain('2. The dog ran home.');
   expect(asked).not.toContain('My own words'); // only words that came from this service go back to it
   await press(page, 'Use this script');
-  await page.getByRole('radio', { name: 'Pixel' }).click();
+  await choose(page, 'Pixel');
   await makeReel(page);
   await expect(icons(page, 0)).toHaveCount(1);
   await expect(icons(page, 0)).toHaveAttribute('aria-label', 'Change the brain picture');
@@ -413,7 +422,7 @@ test('a connected AI picks the pictures for the script it wrote, and unknown nam
   await expect(icons(page, 1)).toHaveAttribute('aria-label', 'Change the moon picture');
 });
 
-test('Make my reel never waits for the pictures, and a late answer does not touch what was swapped', async ({
+test('Create video never waits for the pictures, and a late answer does not touch what was swapped', async ({
   page,
 }) => {
   let finish;
@@ -423,7 +432,7 @@ test('Make my reel never waits for the pictures, and a late answer does not touc
   await useDeepSeek(page);
   await press(page, 'Write it for me');
   await press(page, 'Use this script');
-  await page.getByRole('radio', { name: 'Pixel' }).click();
+  await choose(page, 'Pixel');
   await makeReel(page);
   const first = await icons(page, 1).first().getAttribute('aria-label');
   await icons(page, 0).first().click();
@@ -442,6 +451,8 @@ test('layout: the dialog fits the screen in each state', async ({ page }) => {
   await pretendWriter(page, 'api.deepseek.com', () => 401);
   await open(page);
   const fits = async (state) => {
+    // It grows a little while it opens, so its size counts only once it stands still.
+    await dialog(page).evaluate((el) => Promise.allSettled(el.getAnimations({ subtree: true }).map((a) => a.finished)));
     const { left, right, width, inner } = await dialog(page).evaluate((el) => {
       const { left, right } = el.getBoundingClientRect();
       return { left, right, width: innerWidth, inner: el.scrollWidth - el.clientWidth };
@@ -494,10 +505,10 @@ test('an invalid draft cannot break the box on the way back from OpenRouter', as
   await page.addInitScript(() => {
     sessionStorage.setItem('arf-draft', JSON.stringify({ board: {}, look: 'missing', script: 'Hello.' }));
   });
-  await page.goto('/editor.html');
+  await page.goto(board());
   await page.waitForFunction(() => window.ready, null, { timeout: 5000 });
-  await expect(page.getByRole('radio', { checked: true })).toHaveCount(1);
-  await expect(page.getByRole('button', { name: 'Make my reel' })).toBeVisible();
+  await copies(page, 'Toy'); // the one in the address
+  await expect(page.getByRole('button', { name: 'Create video' })).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -507,7 +518,7 @@ test('a remix keeps the music and one chosen picture when the original line had 
   await useDeepSeek(page);
   await press(page, 'Write it for me');
   await press(page, 'Use this script');
-  await page.getByRole('radio', { name: 'Pixel' }).click();
+  await choose(page, 'Pixel');
   await page.locator('#music').selectOption('calm');
   await makeReel(page);
   await expect(icons(page, 0)).toHaveAttribute('aria-label', 'Change the brain picture');

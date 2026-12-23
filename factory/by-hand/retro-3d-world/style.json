@@ -1,0 +1,108 @@
+{
+  "schema": "style/1",
+  "id": "st_oei72ixpakmvvnb433isdaamnu",
+  "made": {
+    "at": "2026-12-23T10:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["ct_r5qpx5hopkfkyjxed3ne23wbhu"]
+  },
+  "owner": "ct_r5qpx5hopkfkyjxed3ne23wbhu",
+  "name": "Retro 3D",
+  "recipe": {
+    "pictures": ["drawn"],
+    "renderer": {
+      "id": "console",
+      "settings": {},
+      "fit": 0
+    },
+    "voice": "narration",
+    "captions": true,
+    "music": true
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#7EC6E8"
+      },
+      {
+        "role": "ink",
+        "value": "#16060D"
+      },
+      {
+        "role": "accent",
+        "value": "#D8413C"
+      },
+      {
+        "role": "caption",
+        "value": "#FFFFFF"
+      },
+      {
+        "role": "highlight",
+        "value": "#FFE26B"
+      }
+    ],
+    "font": {
+      "family": "Silkscreen",
+      "feel": "an old game menu"
+    },
+    "light": "One hard sun with sharp shadows.",
+    "texture": "Flat faces with few colours, shown in large pixels.",
+    "motion": "Things turn at one speed, like items waiting to be picked up.",
+    "camera": "Circles slowly around the place, a little above it.",
+    "captions": "Game texts in capital letters, with the second line in yellow."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "caption",
+        "size": 62,
+        "weight": 400
+      }
+    ],
+    "layout": [
+      "Put the place or the object in the middle, like a menu.",
+      "Show a bar at the top with a level name and a number.",
+      "Let fog hide the end of the world.",
+      "Use the same pixel size for everything."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 10,
+      "usual": 20,
+      "max": 45
+    },
+    "shot_seconds": 5,
+    "words_per_minute": 150,
+    "hook": "Open like a game that starts, with a level name or a choice.",
+    "beats": [
+      "Show the level or the choice.",
+      "Look around the place.",
+      "Let something small go wrong.",
+      "End on a button to press."
+    ],
+    "rules": [
+      "Speak to the viewer like a player.",
+      "Keep every text under four words.",
+      "Repeat one sound for one action."
+    ],
+    "avoid": ["Smooth, modern looking details", "Real game characters or names"],
+    "example": "Level one, Lighthouse Bay. Seven coins are hidden on this island. The first one is easy. The last one only shows at night, when the lamp turns. You have been here before. You just forgot. Press start."
+  },
+  "prompts": {},
+  "assets": []
+}

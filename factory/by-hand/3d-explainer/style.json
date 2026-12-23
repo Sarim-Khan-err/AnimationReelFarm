@@ -1,0 +1,113 @@
+{
+  "schema": "style/1",
+  "id": "st_eb22al4qtse3czztl7gaidhndq",
+  "made": {
+    "at": "2026-12-23T10:00:00Z",
+    "by": {
+      "station": "describe",
+      "version": "0.1.0"
+    },
+    "from": ["ct_jem7felyblxcclfslhi4ten2ay"]
+  },
+  "owner": "ct_jem7felyblxcclfslhi4ten2ay",
+  "name": "3D explainers",
+  "recipe": {
+    "pictures": ["drawn"],
+    "renderer": {
+      "id": "model",
+      "settings": {},
+      "fit": 0
+    },
+    "voice": "narration",
+    "captions": true,
+    "music": true
+  },
+  "look": {
+    "colours": [
+      {
+        "role": "background",
+        "value": "#CFE1FF"
+      },
+      {
+        "role": "ink",
+        "value": "#0B1F5C"
+      },
+      {
+        "role": "accent",
+        "value": "#2F6BFF"
+      },
+      {
+        "role": "caption",
+        "value": "#FFFFFF"
+      },
+      {
+        "role": "highlight",
+        "value": "#FFE14D"
+      }
+    ],
+    "font": {
+      "family": "Geist",
+      "feel": "bold and clear"
+    },
+    "light": "Bright and even, with one soft shadow.",
+    "texture": "Smooth plastic, brushed steel and clear glass.",
+    "motion": "Parts slide apart along one line, wait, and slide back together.",
+    "camera": "A slow turn around the object, always close.",
+    "captions": "Two short lines with a dark edge, low in the frame."
+  },
+  "design": {
+    "canvas": {
+      "width": 1080,
+      "height": 1920
+    },
+    "keep_clear": {
+      "top": 0.1,
+      "bottom": 0.2,
+      "sides": 0.06
+    },
+    "type": [
+      {
+        "role": "caption",
+        "size": 86,
+        "weight": 700
+      },
+      {
+        "role": "label",
+        "size": 40,
+        "weight": 600
+      }
+    ],
+    "layout": [
+      "Keep the object in the middle and let it fill two thirds of the height.",
+      "Use a plain background in one colour.",
+      "Put a label beside the part, joined with a line.",
+      "Show at most four labels at once."
+    ]
+  },
+  "story": {
+    "shape": "vertical",
+    "seconds": {
+      "min": 20,
+      "usual": 35,
+      "max": 60
+    },
+    "shot_seconds": 3,
+    "words_per_minute": 150,
+    "hook": "Open with something people use every day and have never seen inside.",
+    "beats": [
+      "Show the whole object.",
+      "Take it apart.",
+      "Follow the one part that matters.",
+      "Put it back together and show it working."
+    ],
+    "rules": [
+      "Name each part when it moves.",
+      "Keep the real order of the parts.",
+      "Slow down at the important moment."
+    ],
+    "avoid": ["Parts that are never explained", "Cuts in the middle of a movement"],
+    "example": "What's inside a pen? Press the button and a spring gets shorter. The ink tube slides down and locks. At its tip sits a tiny metal ball. It rolls over the paper and carries the ink with it. Press again. The spring pushes everything back. That click is a small machine."
+  },
+  "prompts": {},
+  "assets": []
+}

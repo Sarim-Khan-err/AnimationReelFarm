@@ -1,5 +1,5 @@
 // Job: write the guides in a pack from its style, so that a guide can never disagree with style.json.
-// In:  { style, category, accounts }   Out: { 'SKILL.md': text, 'DESIGN.md': text, 'LOOK.md': text, 'ACCOUNTS.md': text }
+// In:  { style, category, accounts }   Out: { 'SKILL.md': text, 'DESIGN.md': text, 'LOOK.md': text, 'VIDEOS.md': text, 'ACCOUNTS.md': text }
 const PICTURES = {
   drawn: 'draw them with code',
   stills: 'make still images with AI, then move them with code',
@@ -7,7 +7,7 @@ const PICTURES = {
   filmed: "use the person's own footage",
 };
 const VOICES = { none: 'no voice', narration: 'one narrator', dialogue: 'characters who talk to each other' };
-const SOME = 100; // accounts in the file. The page has all of them
+const SOME = 100; // accounts or videos in a file. The page has all the accounts
 
 const title = (word) => word[0].toUpperCase() + word.slice(1);
 const percent = (share) => `${Math.round(share * 100)}%`;
@@ -27,7 +27,7 @@ description: ${JSON.stringify(`Write and make a video in the ${name} style. ${ca
 
 # ${name}
 
-Read [DESIGN.md](DESIGN.md) and [LOOK.md](LOOK.md) before you make pictures. The exact values are in \`style.json\`.
+Watch the videos in [VIDEOS.md](VIDEOS.md) first. They are what the result has to match. Read [DESIGN.md](DESIGN.md) and [LOOK.md](LOOK.md) before you make pictures. The exact values are in \`style.json\`.
 
 ## Write the script
 
@@ -47,7 +47,7 @@ ${bullets(story.avoid)}
 
 ## Make the video
 
-- **Pictures:** ${recipe.pictures.map((kind) => PICTURES[kind]).join(', then ')}${recipe.renderer ? `. AnimationReelFarm has this look built in as \`${recipe.renderer.id}\`` : ''}.
+- **Pictures:** ${recipe.pictures.map((kind) => PICTURES[kind]).join(', then ')}${recipe.renderer?.fit ? `. AnimationReelFarm has this look built in as \`${recipe.renderer.id}\`` : ''}.
 - **Voice:** ${VOICES[recipe.voice]}.
 - **Captions:** ${recipe.captions ? 'on' : 'off'}.
 - **Music:** ${recipe.music ? 'on, quieter than the voice' : 'off'}.
@@ -91,6 +91,26 @@ ${table(
 - **Captions:** ${look.captions}
 `;
 
+// Also the ones that the platform doesn't show on other sites. The links open them there.
+const videosPage = ({ category, accounts }) => {
+  const videos = accounts
+    .flatMap(({ name, videos: all }) => all.map((v) => ({ ...v, name })))
+    .sort((a, b) => (b.likes ?? 0) - (a.likes ?? 0));
+  return `# Videos to match: ${category.name}
+
+${
+  videos.length
+    ? `The creators' own videos, most liked first.\n\n${table(
+        ['Video', 'Creator', 'Likes', 'Link'],
+        videos
+          .slice(0, SOME)
+          .map((v) => [cell(v.title), cell(v.name), v.likes?.toLocaleString('en') ?? '', `<${encodeURI(v.url)}>`]),
+      )}`
+    : 'No videos are listed yet.'
+}
+`;
+};
+
 const accountsPage = ({ category, accounts }) => `# Creators: ${category.name}
 
 ${
@@ -112,6 +132,7 @@ export function guides(input) {
     'SKILL.md': skill({ ...input, slug }),
     'DESIGN.md': design(input),
     'LOOK.md': lookPage(input),
+    'VIDEOS.md': videosPage(input),
     'ACCOUNTS.md': accountsPage(input),
   };
 }

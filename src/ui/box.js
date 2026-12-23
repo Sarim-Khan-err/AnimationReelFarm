@@ -1,9 +1,16 @@
-// Screen 1. The script, the six looks and the counter.
+// Screen 1. The script, the counter, and the look that was chosen.
 import * as reel from '../conductor.js';
 import { $, element, screen, show } from './page.js';
-import { startPreviews } from './previews.js';
 
-const NAMES = { toy: 'Toy', clay: 'Clay', paper: 'Paper', cartoon: 'Cartoon', stickman: 'Stickman', pixel: 'Pixel' };
+// The names of their categories in the directory.
+const NAMES = {
+  toy: 'Toy worlds',
+  clay: 'Claymation',
+  paper: 'Paper cutouts',
+  cartoon: 'Cartoons',
+  stickman: 'Stickman',
+  pixel: 'Pixel art',
+};
 export const LOOKS = Object.keys(NAMES)
   .filter(reel.canDraw)
   .map((id) => ({ id, name: NAMES[id] }));
@@ -13,8 +20,8 @@ const LIMIT = 180; // seconds
 
 export function startBox({ onMake, onChange, audio }) {
   const field = $('#script');
-  let look = LOOKS[0].id;
-  let chosen = false; // true once the person has picked a look. Then nothing else may change it
+  let look = null; // until somebody chooses a category or a creator
+  let from = null; // that choice: { kind, id, look }
   let filming = false; // true while AI video is chosen instead of a look
   let board;
   let clips; // only with the person's own audio
@@ -28,10 +35,10 @@ export function startBox({ onMake, onChange, audio }) {
     const made = reel.makeBoard(typed || EXAMPLE, board, audio());
     ({ board, clips } = made);
     if (better && reel.usePictures(board, better)) better = null;
-    previews.restart();
     const counted = typed ? count(typed, made.seconds) : 'Example shown';
     if (made.seconds > LIMIT && counted !== $('#count').textContent) $('#heard').textContent = counted;
     $('#count').textContent = counted;
+    $('#clear').hidden = !typed;
     onChange();
   }
   function count(typed, seconds) {
@@ -47,24 +54,22 @@ export function startBox({ onMake, onChange, audio }) {
     clearTimeout(timer);
     timer = setTimeout(refresh, 250);
   });
+  $('#clear').addEventListener('click', () => {
+    setScript('');
+    field.focus();
+  });
   $('#example').addEventListener('click', () => {
     setScript(EXAMPLE);
     field.focus();
   });
 
-  // ---------- the looks ----------
-  const tiles = LOOKS.map(({ id, name }) => {
-    const canvas = element('canvas', { width: 270, height: 360 });
-    canvas.setAttribute('aria-hidden', 'true');
-    const tile = element('button', { className: 'look', onclick: () => pick(id) }, canvas, element('span', {}, name));
-    tile.setAttribute('role', 'radio');
-    $('#looks').append(tile);
-    return { id, tile, pen: canvas.getContext('2d') };
-  });
-  function pick(id) {
+  // ---------- the look ----------
+  // choice: the category or creator that it belongs to. Somebody who only tries another look beside the finished reel
+  // still has that choice when they come back to its look.
+  function pick(id, choice = null) {
     if (!LOOKS.some((entry) => entry.id === id)) return;
+    if (choice) from = { kind: choice.kind, id: choice.id, look: id };
     look = id;
-    chosen = true;
     filming = false;
     mark();
   }
@@ -72,33 +77,10 @@ export function startBox({ onMake, onChange, audio }) {
     filming = true;
     mark();
   }
-  // One stop for the Tab key, as in any group of round buttons. The arrow keys move inside it.
   function mark() {
-    for (const { id, tile } of tiles) {
-      tile.setAttribute('aria-checked', String(!filming && id === look));
-      tile.tabIndex = id === look ? 0 : -1;
-    }
     $('#film')?.setAttribute('aria-pressed', String(filming));
+    document.dispatchEvent(new Event('stylechosen'));
   }
-  $('#looks').addEventListener('keydown', (e) => {
-    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-    if (!step) return;
-    e.preventDefault();
-    const at = tiles.findIndex((t) => t.id === look);
-    const next = tiles[(at + step + tiles.length) % tiles.length];
-    pick(next.id);
-    next.tile.focus();
-  });
-
-  const previews = startPreviews({
-    tiles,
-    board: () => board,
-    onSlow() {
-      if (chosen || filming) return;
-      look = 'paper';
-      mark();
-    },
-  });
 
   $('#make').addEventListener('click', () => {
     refresh();
@@ -124,14 +106,11 @@ export function startBox({ onMake, onChange, audio }) {
       if (screen() === 'write') refresh();
     },
     begin() {
-      mark();
       refresh();
-      previews.start();
     },
     // Back to this screen, with everything kept.
     open() {
       show('write');
-      previews.restart();
       field.focus();
     },
     get script() {
@@ -139,6 +118,9 @@ export function startBox({ onMake, onChange, audio }) {
     },
     get look() {
       return look;
+    },
+    get from() {
+      return from?.look === look ? from : null;
     },
     get filming() {
       return filming;
@@ -158,7 +140,6 @@ export function startBox({ onMake, onChange, audio }) {
     // A reel that was made keeps its own storyboard. The box continues from it, so swapped pictures stay.
     set board(next) {
       board = next;
-      previews.restart();
     },
   };
 }

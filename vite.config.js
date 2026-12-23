@@ -70,9 +70,22 @@ function editions() {
   };
 }
 
+// The build puts its stylesheets at the end of the head. The theme goes after them again: see public/theme.js.
+const themeLast = {
+  name: 'theme-last',
+  apply: 'build',
+  transformIndexHtml: {
+    order: 'post',
+    handler(html) {
+      const [script] = /[ \t]*<script src="\.\/theme\.js"><\/script>\n/.exec(html) ?? [];
+      return script ? html.replace(script, '').replace('</head>', `${script}</head>`) : html;
+    },
+  },
+};
+
 const PAGES = ['index', 'browse', 'category', 'creator', 'editor'];
 export default defineConfig({
-  plugins: [editions()],
+  plugins: [editions(), themeLast],
   base: './', // works on github.io/<repo>/ and on any other host
   resolve: {
     alias: {

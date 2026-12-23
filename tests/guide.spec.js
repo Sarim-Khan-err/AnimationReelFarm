@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { addressOf, board, choose, copies } from './directory.js';
 
 const script = 'A cat taps a mug. It falls off the table.';
 const step = (page, id) => page.locator(`#steps [data-step="${id}"]`);
@@ -6,25 +7,25 @@ const current = (page, id) => expect(page.locator('#steps [aria-current="step"]'
 
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/editor.html');
+  await page.goto(board());
   await page.waitForFunction(() => window.ready);
   await page.locator('#voice').selectOption('');
 });
 
 test('the guide keeps the script, style, voice and music through editing and export', async ({ page }) => {
-  for (const id of ['script', 'style', 'voice', 'music', 'create']) await expect(step(page, id)).toBeEnabled();
+  for (const id of ['style', 'script', 'voice', 'music', 'create']) await expect(step(page, id)).toBeEnabled();
   for (const id of ['watch', 'edit', 'export']) await expect(step(page, id)).toBeDisabled();
-  for (const id of ['script', 'looks', 'voice', 'music', 'make']) await expect(page.locator(`#${id}`)).toBeVisible();
+  for (const id of ['source', 'script', 'voice', 'music', 'make']) await expect(page.locator(`#${id}`)).toBeVisible();
 
-  await step(page, 'script').click();
-  await current(page, 'script');
-  await expect(page.locator('#looks')).toBeHidden();
-  await page.locator('#script').fill(script);
+  await step(page, 'style').click();
+  await current(page, 'style');
+  await expect(page.locator('#script')).toBeHidden();
+  await choose(page, 'Stickman');
   const next = page.locator('#next');
   await next.click();
-  await current(page, 'style');
-  const stickman = page.getByRole('radio', { name: 'Stickman' });
-  await stickman.click();
+  await current(page, 'script');
+  await expect(page.locator('#source')).toBeHidden();
+  await page.locator('#script').fill(script);
   await next.click();
   await current(page, 'voice');
   await page.locator('#voice').selectOption('');
@@ -71,10 +72,61 @@ test('the guide keeps the script, style, voice and music through editing and exp
   await expect(page.locator('#script')).toBeHidden();
   await page.locator('#overview').click();
   await expect(page.locator('#script')).toHaveValue(script);
-  await expect(stickman).toBeChecked();
+  await copies(page, 'Stickman');
   await expect(page.locator('#voice')).toHaveValue('');
   await expect(page.locator('#music')).toHaveValue('calm');
   await expect(page.locator('#make')).toBeVisible();
+});
+
+test('nothing is made before a category or a creator is chosen', async ({ page }) => {
+  await page.goto('/editor.html');
+  await page.waitForFunction(() => window.ready);
+  await expect(page.locator('#chosen')).toBeHidden();
+  await expect(page.locator('#picker').getByRole('option', { selected: true })).toHaveCount(0);
+  const need = page.locator('#choose-first');
+  await expect(need).toBeHidden();
+  await page.locator('#script').fill(script);
+  await page.locator('#make').click();
+  await expect(need).toHaveText('Choose a category or a creator first.');
+  await expect(page.locator('body')).toHaveAttribute('data-state', 'write');
+
+  // The same, one step at a time.
+  await step(page, 'create').click();
+  await expect(page.locator('#summary')).toContainText('Not chosen yet');
+  await page.locator('#make').click();
+  await current(page, 'style');
+  await page.locator('#next').click();
+  await current(page, 'style');
+  await expect(need).toBeVisible();
+  await page.getByRole('option', { name: 'Clayrified' }).click();
+  await expect(need).toBeHidden();
+  await copies(page, 'Clayrified');
+  await page.locator('#next').click();
+  await current(page, 'script');
+  await expect(page.locator('#script')).toHaveValue(script);
+});
+
+test('the board shows the real profile of the creator, and the address keeps the choice', async ({ page }) => {
+  await page.goto('/editor.html');
+  await page.waitForFunction(() => window.ready);
+  await page.getByRole('option', { name: 'Clayrified' }).click();
+  const clayrified = addressOf('Clayrified').split('id=')[1];
+  expect(new URL(page.url()).search).toBe(`?creator=${clayrified}`);
+  await page.reload();
+  await page.waitForFunction(() => window.ready);
+  await copies(page, 'Clayrified');
+  const frame = page.locator('#chosen iframe');
+  await expect(frame).toHaveAttribute('src', 'https://www.instagram.com/clayrified_/embed/');
+
+  // Escape keeps the choice, and the search goes through creators and categories.
+  await page.locator('#change').click();
+  await page.getByLabel('Find a category or creator').fill('pixel');
+  await expect(page.locator('#picker').getByRole('option', { name: 'Pixel art' }).first()).toBeVisible();
+  await page.keyboard.press('Escape');
+  await copies(page, 'Clayrified');
+  await choose(page, 'Pixel');
+  await copies(page, 'Pixel');
+  expect(new URL(page.url()).search).toMatch(/^\?category=ct_/);
 });
 
 test('layout: the guide and all eight steps fit on narrow and wide screens', async ({ page }) => {

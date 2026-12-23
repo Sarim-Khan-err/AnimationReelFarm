@@ -1,0 +1,19 @@
+{
+  "schema": "category/1",
+  "id": "ct_fvt4q26dd7cz6rbcpxe4xniigm",
+  "made": {
+    "at": "2026-12-23T10:00:00Z",
+    "by": {
+      "station": "group",
+      "version": "0.1.0"
+    },
+    "from": []
+  },
+  "state": "new",
+  "parent": null,
+  "founder": "sa_o6srpudohbia7k3pjbrqyzbvyq",
+  "name": "Cinematic",
+  "about": "Realistic light, depth and slow camera moves around one object or one person.",
+  "picture": "generated",
+  "voice": "narration"
+}

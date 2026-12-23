@@ -51,23 +51,23 @@ Save [SHA256SUMS](https://github.com/imagine-art/AnimationReelFarm/releases/late
 
 ## Make your first reel
 
-The app opens on the homepage of the directory. Choose **New video** to open the editor, leave the script box empty and press **Make my reel**. You'll get a short explanation of why coffee wakes you up. Switch from Toy to Paper while it plays to see the same story in a different style.
+The app opens on the homepage of the directory. Choose **New video** to open the board, pick a category or a creator to copy, leave the script box empty and press **Create video**. You'll get a short explanation of why coffee wakes you up. Switch to another style while it plays to see the same story in it.
 
 For your own reel, paste a few sentences or choose **Help me write one**. Give each line something to draw. "A cat taps a mug" works better than "Something happened."
 
-To start from a style instead, search for a category or a creator, open the page and press **Create video**. The creators are samples for now.
+To start from a creator instead, search for them or for a category, open the page and press **Create video**. The board opens with that one already chosen. Nothing is chosen for you anywhere else, and a video can't be made without a choice. The creators are samples for now.
 
 ### Make a reel in eight steps
 
-Both the web and desktop builds open with all the settings together. Select **Script** to work through them one at a time. **All settings** takes you back to the full view.
+Both the web and desktop builds open with all the settings together. Select **Style** to work through them one at a time. **All settings** takes you back to the full view.
 
 | Step      | What to do                                                                                                                                                |
 | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1. Script | Type a short sentence for each scene or choose **Use an example**.                                                                                        |
-| 2. Style  | Pick a look. You can change it during playback.                                                                                                           |
+| 1. Style  | Choose the category or creator whose style you want to copy. You can switch styles during playback.                                                       |
+| 2. Script | Type a short sentence for each scene or choose **Use an example**.                                                                                        |
 | 3. Voice  | Preview a free English voice, add your own recording or skip narration.                                                                                   |
 | 4. Music  | Keep **Match the style** or choose **Curious**, **Calm** or **Quest**. **Play sample** plays six seconds. **No music** keeps narration and sound effects. |
-| 5. Create | Select a row to change it, then press **Make my reel**.                                                                                                   |
+| 5. Create | Select a row to change it, then press **Create video**.                                                                                                   |
 | 6. Watch  | Tap the reel to pause or resume. If you chose a voice, the reel starts again when the narration is ready.                                                 |
 | 7. Edit   | Jump to a line and swap a picture. Use **Undo** or **Redo** on that line to compare versions. You can turn off the closing credit too.                    |
 | 8. Export | Press **Save video** and keep the tab open until the download starts.                                                                                     |
@@ -97,7 +97,7 @@ These are smaller MP4 copies of reels we made with the built-in voices. [Get the
 
 Bella, Fenrir and Emma are free English voices. They're available in the desktop app and the web build. **Preview voice** plays a short MP3 that comes with the app. It won't read your script or download the voice model.
 
-The first time you press **Make my reel** with a built-in voice, your browser gets code from jsDelivr and voice files from Hugging Face. The model is about 86 MB with compatible WebGPU graphics or 178 MB on the CPU. If the graphics version fails, the browser may download the CPU model too. Your device reads the script.
+The first time you press **Create video** with a built-in voice, your browser gets code from jsDelivr and voice files from Hugging Face. The model is about 86 MB with compatible WebGPU graphics or 178 MB on the CPU. If the graphics version fails, the browser may download the CPU model too. Your device reads the script.
 
 All three voices share the model. The browser can reuse it in the same profile on the same site. Switching between the web and desktop apps, clearing site data or running low on storage can mean another download. [More on voice speed and caching](docs/speed.md#built-in-voices).
 

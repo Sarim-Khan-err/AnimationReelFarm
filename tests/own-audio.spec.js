@@ -2,6 +2,7 @@
 // The files in tests/audio are made-up speech: three sentences at 0.5, 2.6 and 4.3 seconds, and the last one ends at 6.2.
 import fs from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { board, choose } from './directory.js';
 
 const FILE = (kind) => `tests/audio/spoken.${kind}`;
 const SCRIPT = 'The cat sleeps all day long. The dog runs home. A small bird sings a very long song.';
@@ -10,12 +11,12 @@ const note = (page) => page.locator('#voicenote');
 const menu = (page) => page.locator('#voice');
 
 async function open(page, script = SCRIPT) {
-  await page.goto('/editor.html');
+  await page.goto(board());
   await page.waitForFunction(() => window.ready);
   await expect(menu(page).locator('option')).toHaveCount(5);
   await menu(page).selectOption('');
   await page.getByLabel('Your script').fill(script);
-  await page.getByRole('radio', { name: 'Stickman' }).click();
+  await choose(page, 'Stickman');
 }
 // Chooses it the way a person does, with a click in the open list.
 async function pick(page, files) {
@@ -26,7 +27,7 @@ async function pick(page, files) {
   if (files) await chooser.setFiles(files);
 }
 async function make(page) {
-  await button(page, 'Make my reel').click();
+  await button(page, 'Create video').click();
   await expect(button(page, 'Save video')).toBeVisible();
 }
 // A silent WAV, for files that are too long or too big to keep in the repo.
@@ -189,6 +190,18 @@ test('a file that cannot be used says why, and the choice from before stays', as
   await make(page); // the choice from before still makes a reel
 });
 
+test('what is wrong with a file stays on the page while the person writes on', async ({ page }) => {
+  await open(page);
+  await pick(page, { name: 'notes.mp3', mimeType: 'audio/mpeg', buffer: Buffer.from('this is no sound at all') });
+  const words = 'That file could not be opened. Try an MP3, WAV or M4A.';
+  await expect(note(page)).toHaveText(words);
+  await page.getByLabel('Your script').fill('The dog runs home.');
+  await expect(page.locator('#count')).toHaveText(/^4 words/); // the box has taken the new words
+  await expect(note(page)).toHaveText(words);
+  await pick(page, FILE('mp3'));
+  await expect(note(page)).toHaveText('Your reel uses spoken.mp3.');
+});
+
 test('own audio may be in any language, and longer or shorter than the script', async ({ page }) => {
   await open(page, 'چائے کیوں اچھی ہے؟ یہ بہت پرانی ہے۔');
   await pick(page, FILE('mp3'));
@@ -228,9 +241,9 @@ test('pressing Make while the file is still being opened waits for it', async ({
   });
   await pick(page, FILE('mp3'));
   await expect(note(page)).toHaveText('Opening your file');
-  await button(page, 'Make my reel').click();
+  await button(page, 'Create video').click();
   await page.waitForTimeout(300);
-  await expect(button(page, 'Make my reel')).toBeVisible();
+  await expect(button(page, 'Create video')).toBeVisible();
   await page.evaluate(() => window.letItOpen());
   await expect(page.locator('#scenes li')).toHaveCount(3);
 });

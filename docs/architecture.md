@@ -103,19 +103,27 @@ An ID has 128 bits. With a trillion records, the chance of any two clashing is a
 
 ## The site
 
-| Page            | What it shows                                                                        | What it loads              |
-| --------------- | ------------------------------------------------------------------------------------ | -------------------------- |
-| `index.html`    | A playing style, the top categories, the trending creators and the colour schemes    | front, one shelf, one pack |
-| `browse.html`   | Every category. `?show=creators` and `?show=saved` show the other two lists          | front                      |
-| `category.html` | The details at the side, a preview to type into, the screenshots, files and creators | front, shelf, pack         |
-| `creator.html`  | The same page for one creator, with the share of their work in each category         | front, card, pack          |
-| `editor.html`   | The video editor. `#r=` and `#m=` links open a shared reel or an idea                | nothing from the catalog   |
+| Page            | What it shows                                                                               | What it loads      |
+| --------------- | ------------------------------------------------------------------------------------------- | ------------------ |
+| `index.html`    | A box to start a video, the trending creators, the top categories and the most liked videos | front              |
+| `browse.html`   | Every category. `?show=creators`, `?show=saved` and `?show=results&find=` show other lists  | front              |
+| `category.html` | The details at the side, the creators' videos, the creators and the files                   | front, shelf, pack |
+| `creator.html`  | The same page for one creator, with the share of their work in each category                | front, card, pack  |
+| `editor.html`   | The board, where every video is made. `#r=` and `#m=` links open a shared reel or an idea   | front              |
 
-The pages share pieces of HTML from `src/parts/`, which the build puts in place. A link from before the homepage existed still opens the editor.
+Every page has the same frame: the places at the side and the search at the top. It is `src/parts/shell.html` with `src/shell.css`. `public/frame.js` draws it from memory before anything else is on the screen, so it stands still while the page beside it changes. The pages share more pieces of HTML from `src/parts/`, which the build puts in place. A link from before the homepage existed still opens the editor.
 
-The search runs in the browser over the front file, which holds the 100 largest categories and the 100 fastest growing creators. Beyond that, a handle needs the lookup files. What someone saves or opens stays in their browser.
+The search runs in the browser over the front file, which holds the 100 largest categories and the 100 creators with the most liked videos. Beyond that, a handle needs the lookup files. What someone saves, opens or was writing in the editor stays in their browser.
 
-Only the editor may load anything from another host. The other pages have a stricter security policy.
+Every video is made on the board, and only after somebody has chosen a category or a creator. Nothing is chosen for them. [picker.js](../src/ui/picker.js) is the one list for that choice, on the homepage and on the board. The other pages lead to the board with `?category=` or `?creator=` in the address, and [source.js](../src/ui/source.js) keeps that address up to date. A style that the app can't draw yet is a link to its page, where its files are.
+
+Every colour comes from [light.css](../src/design/light.css) or [dark.css](../src/design/dark.css). Both have the same names, so switching the theme swaps the file and nothing else. A test fails when a colour stands anywhere else.
+
+Creators and their videos appear in Instagram's own embed, which shows the real picture, name and numbers. We keep the link, never a copy. The embed loads when it is about to come into sight, and Instagram sees that visit. Set `"framed": false` on a video that Instagram lays out wrong, or on a creator whose profile it doesn't show on other sites, and the pages leave them out.
+
+Instagram's embed is always light. In the dark design, `.veil` in [embeds.css](../src/embeds.css) turns the colours of its head around. It has to know where everything in the embed is, so the embed always gets the same width and is then scaled to the card. A profile that Instagram draws in another way, with no display name or fewer than six posts, says so in `frame`.
+
+No page loads anything from another host except those embeds. The editor may also reach the voice and AI services in its security policy.
 
 ## Categories
 
@@ -150,16 +158,16 @@ The scores are `null` until that test set exists. Don't show an accuracy number 
 
 Every category has a pack. A profile with enough videos can have its own. Otherwise its card points to the pack of its main category. The [example pack](../schemas/examples/pack/) is complete.
 
-| File           | What it holds                                                           |
-| -------------- | ----------------------------------------------------------------------- |
-| `style.json`   | Every value, including the colour scheme. The other guides come from it |
-| `SKILL.md`     | How to write and make the video, ready for an AI agent                  |
-| `DESIGN.md`    | Where things go: frame, safe areas, type sizes, layout rules            |
-| `LOOK.md`      | What you see: colours, light, texture, motion, camera                   |
-| `ACCOUNTS.md`  | The best-matching accounts. The full list is on the shelves             |
-| `screenshots/` | Frames that show the style                                              |
-| `assets/`      | Fonts, sounds and artwork that we made or that are openly licensed      |
-| `pack.zip`     | All of it in one download                                               |
+| File          | What it holds                                                           |
+| ------------- | ----------------------------------------------------------------------- |
+| `style.json`  | Every value, including the colour scheme. The other guides come from it |
+| `SKILL.md`    | How to write and make the video, ready for an AI agent                  |
+| `DESIGN.md`   | Where things go: frame, safe areas, type sizes, layout rules            |
+| `LOOK.md`     | What you see: colours, light, texture, motion, camera                   |
+| `VIDEOS.md`   | The creators' own videos, as links. The result has to match them        |
+| `ACCOUNTS.md` | The best-matching accounts. The full list is on the shelves             |
+| `assets/`     | Fonts, sounds and artwork that we made or that are openly licensed      |
+| `pack.zip`    | All of it in one download                                               |
 
 The list of file kinds is open. To add a `STORYBOARD.md`, `publish` writes it from the style and lists it in `pack.json`. No schema changes, and an older page shows it as a plain download.
 
@@ -172,7 +180,7 @@ Two limits protect creators and us:
 
 ## Create video
 
-The person types an idea and picks one of three modes. They never see how the pictures are made. The style's `recipe` already decided it:
+The person chooses a category or a creator, types an idea and picks one of three modes. They never see how the pictures are made. The style's `recipe` already decided it:
 
 | `pictures`                             | What it means                     | Steps                                    |
 | -------------------------------------- | --------------------------------- | ---------------------------------------- |
@@ -259,18 +267,20 @@ schemas/            the contracts, their examples and id.js
 factory/
   conductor.js      the only file that knows the stations
   by-hand/          categories that a person wrote
-  samples.json      invented creators, until fetching brings real ones
+  creators.json     creators that a person picked, until fetching brings them
   publish/          writes public/catalog/
   measure/ group/ describe/        later
 index.html          the homepage. browse, category, creator and editor.html sit beside it
 src/
+  design/           light.css and dark.css, the only files with colours
+  shell.css         the frame around every page
   parts/            HTML that several pages share
   ui/               what the pages do. It talks only to the conductor
   conductor.js      the only file that knows the modules
   modules/
     catalog/        browse
     find/           the search
-    keep/           what someone saved and opened
+    keep/           what someone saved, opened and was writing
     accounts/       later, takes over sign-in from writer
     route/          later
     writer/ plan/ pictures/ timing/ draw/ voice/ clips/ sound/ save/ share/

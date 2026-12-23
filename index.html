@@ -4,21 +4,21 @@
     <meta charset="utf-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src 'self' blob: data:; connect-src 'self' blob:"
+      content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src 'self' blob: data:; connect-src 'self' blob:; frame-src https://www.instagram.com"
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>CreativeFarmPedia</title>
     <meta
       name="description"
-      content="See how creators make their videos, then make your own the same way. Free, in your browser."
+      content="Copy any creator’s style. Type your idea, get the video. Free, in your browser."
     />
-    <meta name="theme-color" content="#ECEEFB" />
+    <meta name="theme-color" content="#FFFFFF" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="CreativeFarmPedia" />
     <meta
       property="og:description"
-      content="See how creators make their videos, then make your own the same way. Free, in your browser."
+      content="Copy any creator’s style. Type your idea, get the video. Free, in your browser."
     />
     <meta property="og:image" content="https://imagine-art.github.io/AnimationReelFarm/social.png" />
     <meta property="og:image:width" content="1280" />
@@ -27,49 +27,62 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/mark.svg" />
     <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/shell.css" />
     <link rel="stylesheet" href="/src/app.css" />
+    <link rel="stylesheet" href="/src/embeds.css" />
+    <link rel="stylesheet" href="/src/picker.css" />
+    <link rel="expect" href="#framed" blocking="render" />
+    <script src="/theme.js"></script>
   </head>
-  <body class="app" data-state="loading" data-place="home">
+  <body class="shell app" data-state="loading" data-place="home">
     <!-- part shell -->
     <main id="home">
       <!-- part problem -->
       <div id="page" hidden>
-        <h1>Discover</h1>
-        <p class="sub">See how creators make their videos, then make your own the same way.</p>
-        <section id="feature" aria-labelledby="feature-name">
-          <div class="say">
-            <h2 id="feature-name"></h2>
-            <p id="feature-about"></p>
-            <a class="big" id="feature-open">Make one like this</a>
+        <div class="hero">
+          <h1>Copy any creator’s style</h1>
+          <p class="sub">Type your idea, get the video.</p>
+          <form id="composer" hidden aria-label="Make a video">
+            <textarea
+              id="idea"
+              rows="1"
+              maxlength="4000"
+              dir="auto"
+              aria-label="What should your video say?"
+              placeholder="What should your video say?"
+            ></textarea>
+            <p id="need" role="alert" hidden></p>
+            <div class="tools">
+              <button id="pick" type="button" aria-haspopup="dialog" popovertarget="styles"></button>
+              <button class="big" id="make">Create video</button>
+            </div>
+            <div id="styles" popover role="dialog" aria-label="Whose style to copy"></div>
+          </form>
+        </div>
+        <ul id="powers">
+          <li>
+            <b>Any style you like</b><span id="how-many">Pick a creator and copy the way their videos look.</span>
+          </li>
+          <li><b>One idea is enough</b>Pictures, captions and music come with it. Add a voice if you want one.</li>
+          <li><b>Ready to post</b>Save the video and post it anywhere. Free, with no sign-up.</li>
+        </ul>
+        <section aria-labelledby="rising-title">
+          <div class="row">
+            <h2 id="rising-title">Trending creators</h2>
+            <a href="./browse.html?show=creators">See all<span class="offscreen"> creators</span></a>
           </div>
-          <div class="trio">
-            <img id="left" alt="" width="540" height="960" />
-            <!-- part screen -->
-            <img id="right" alt="" width="540" height="960" />
-          </div>
-        </section>
-        <section id="again" aria-labelledby="again-title" hidden>
-          <h2 id="again-title">Recently opened</h2>
-          <ul id="recent" class="chips"></ul>
+          <div class="rail"><ol id="rising" class="cards"></ol></div>
         </section>
         <section aria-labelledby="top-title">
           <div class="row">
             <h2 id="top-title">Top categories</h2>
-            <a href="./browse.html">See all categories</a>
+            <a href="./browse.html">See all<span class="offscreen"> categories</span></a>
           </div>
-          <ul id="categories" class="tiles"></ul>
+          <ul id="categories" class="covers"></ul>
         </section>
-        <section aria-labelledby="rising-title">
-          <div class="row">
-            <h2 id="rising-title">Trending creators</h2>
-            <a href="./browse.html?show=creators">See all creators</a>
-          </div>
-          <p class="remark" id="rising-note"></p>
-          <ol id="rising" class="creators"></ol>
-        </section>
-        <section aria-labelledby="schemes-title">
-          <h2 id="schemes-title">Colour schemes</h2>
-          <ul id="schemes"></ul>
+        <section aria-labelledby="videos-title">
+          <div class="row"><h2 id="videos-title">Most liked videos</h2></div>
+          <ol id="videos" class="cards"></ol>
         </section>
       </div>
     </main>

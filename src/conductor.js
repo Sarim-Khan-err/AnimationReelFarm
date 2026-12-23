@@ -4,7 +4,7 @@ import * as catalog from './modules/catalog/index.js';
 import { FILM_STYLES, makeClips, openFilm, planShots, price, unmade } from './modules/clips/index.js';
 import { canDraw, draw, drawEndLine, drawOver, FPS, H, loadShapes, prepare, sceneAt, W } from './modules/draw/index.js';
 import { find } from './modules/find/index.js';
-import { isSaved, opened, recent, saved, toggle } from './modules/keep/index.js';
+import { draft, isSaved, keepDraft, opened, recent, saved, toggle } from './modules/keep/index.js';
 import { hasPicture, pathsOf, search, vocabulary } from './modules/pictures/index.js';
 import {
   carryPictures,
@@ -170,19 +170,17 @@ export const openCategory = (id, signal) => catalog.openCategory({ base, id, sig
 export const openCreators = (id, page, signal) => catalog.openCreators({ base, id, page, signal });
 export const openCreator = (id, signal) => catalog.openCreator({ base, id, signal });
 export const openGuide = catalog.openGuide;
-export { find, isSaved, opened, recent, saved, toggle };
+export { draft, find, isSaved, keepDraft, opened, recent, saved, toggle };
 
 // The look in this app that draws a style, or null when there is none yet.
 export function lookOf({ recipe }) {
   const look = recipe.renderer?.id;
   return Object.hasOwn(TURN, look ?? '') && canDraw(look) ? look : null;
 }
-// The address of the editor, with this script and style already chosen.
-export async function editorFor({ script, style }) {
-  const look = lookOf(style);
-  const mood = style.recipe.music ? 'auto' : 'none';
-  return `${base}editor.html${await makeLink({ script, look, board: makeBoard(script).board, mood, start: true })}`;
-}
+export const canMake = ({ renderer }) => lookOf({ recipe: { renderer: { id: renderer } } }) !== null;
+// The part of an address that brings words along to the board.
+export const startLink = ({ script, look }) =>
+  makeLink({ script, look, board: makeBoard(script).board, mood: 'auto', start: true });
 
 // ---------- one frame ----------
 const END = 1.5; // seconds that the closing line shows

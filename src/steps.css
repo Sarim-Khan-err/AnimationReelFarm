@@ -1,6 +1,6 @@
 #steps {
-  --done: #0f5e39;
-  --active: #5530d2;
+  --done: var(--good);
+  --active: var(--link);
   container-type: inline-size;
   width: min(100%, 920px);
   margin-inline: auto;
@@ -63,7 +63,7 @@
   width: var(--size);
   height: var(--size);
   border: 1px solid var(--field-line);
-  background: var(--card);
+  background: var(--raised);
   border-radius: 50%;
   font-size: clamp(11px, 3cqi, 14px);
   line-height: 1;
@@ -71,7 +71,7 @@
   font-variant-numeric: tabular-nums;
 }
 #steps button:disabled span {
-  background: rgba(58, 40, 120, 0.08);
+  background: var(--louder);
   border-color: transparent;
 }
 #steps button.complete {
@@ -89,15 +89,15 @@
   content: '';
   width: 34%;
   height: 17%;
-  border: solid #fff;
+  border: solid var(--on-brand);
   border-width: 0 0 2px 2px;
   transform: translateY(-15%) rotate(-45deg);
 }
 #steps [aria-current='step'] span {
   background: var(--active);
   border-color: var(--active);
-  color: #fff;
-  box-shadow: 0 0 0 4px rgb(106 69 240 / 18%);
+  color: var(--on-brand);
+  box-shadow: 0 0 0 4px var(--brand-quiet);
 }
 #steps button:focus-visible {
   outline: 2px solid var(--text);

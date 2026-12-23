@@ -4,28 +4,65 @@
     <meta charset="utf-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src 'self' blob: data:; connect-src 'self' blob:"
+      content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src 'self' blob: data:; connect-src 'self' blob:; frame-src https://www.instagram.com"
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Categories · CreativeFarmPedia</title>
     <meta name="description" content="Every category and creator in CreativeFarmPedia." />
-    <meta name="theme-color" content="#ECEEFB" />
+    <meta name="theme-color" content="#FFFFFF" />
     <link rel="icon" type="image/svg+xml" href="/mark.svg" />
     <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/shell.css" />
     <link rel="stylesheet" href="/src/app.css" />
+    <link rel="stylesheet" href="/src/embeds.css" />
+    <link rel="expect" href="#framed" blocking="render" />
+    <script src="/theme.js"></script>
   </head>
-  <body class="app" data-state="loading" data-place="categories">
+  <body class="shell app" data-state="loading" data-place="categories">
     <!-- part shell -->
     <main id="browse">
       <!-- part problem -->
       <div id="page" hidden>
         <h1 id="title"></h1>
         <p class="sub" id="sub"></p>
-        <div id="sieve" class="chips" role="group" aria-label="Platform" hidden></div>
-        <p id="none" hidden></p>
-        <ul id="categories" class="tiles" hidden></ul>
-        <ol id="rising" class="creators" hidden></ol>
+        <div id="tools" hidden>
+          <div class="field">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+              <path d="M21 21l-6 -6" />
+            </svg>
+            <input
+              id="who"
+              type="search"
+              aria-label="Search creators"
+              placeholder="Search creators by name"
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="200"
+            />
+          </div>
+          <label for="order">Sort by</label>
+          <div class="pick">
+            <select id="order"></select>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6l6 -6" /></svg>
+          </div>
+          <div class="rail"><div id="sieve" class="chips" role="group" aria-label="Category"></div></div>
+        </div>
+        <div id="none" hidden>
+          <h2></h2>
+          <p></p>
+          <a class="mid" href="./browse.html"></a>
+          <button class="mid" type="button"></button>
+        </div>
+        <section hidden>
+          <h2>Categories</h2>
+          <ul id="categories" class="covers all"></ul>
+        </section>
+        <section hidden>
+          <h2 id="people-title">Creators</h2>
+          <ol id="people" class="cards"></ol>
+        </section>
       </div>
     </main>
     <p id="heard" role="status" class="offscreen"></p>

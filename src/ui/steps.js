@@ -1,4 +1,4 @@
-const labels = ['Script', 'Style', 'Voice', 'Music', 'Create', 'Watch', 'Edit', 'Export'];
+const labels = ['Style', 'Script', 'Voice', 'Music', 'Create', 'Watch', 'Edit', 'Export'];
 const ids = labels.map((label) => label.toLowerCase());
 
 // A previous step can be revisited without losing access to later work.
@@ -42,6 +42,6 @@ export function startSteps(onChoose) {
     });
   }
 
-  update('script');
+  update('style');
   return update;
 }

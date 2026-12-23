@@ -49,3 +49,21 @@ test('files stay short, apart from the drawing code', () => {
     .filter((f) => fs.readFileSync(path.join(root, 'src', f), 'utf8').split('\n').length > 310);
   assert.deepEqual(long, []);
 });
+
+// A colour that stands anywhere else would stay the same when somebody switches between light and dark.
+test('every colour comes from the two design files, and both have the same names', () => {
+  const read = (file) => fs.readFileSync(path.join(root, 'src', file), 'utf8');
+  const names = (file) => [...read(file).matchAll(/^\s*(--[\w-]+):/gm)].map((found) => found[1]).sort();
+  const dark = names('design/dark.css');
+  assert.deepEqual(
+    dark.filter((name) => !names('design/light.css').includes(name)),
+    [],
+  );
+  assert.ok(dark.length > 20);
+  for (const file of fs.readdirSync(path.join(root, 'src')).filter((name) => name.endsWith('.css'))) {
+    const rest = read(file)
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/^\s*(-webkit-)?mask: .*$/gm, ''); // a mask uses black for what stays
+    assert.deepEqual(rest.match(/#[0-9a-f]{3,8}\b(?=[^{]*;)|\b(?:rgb|hsl)a?\([^)]*\)/gi) ?? [], [], file);
+  }
+});

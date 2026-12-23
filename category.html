@@ -4,40 +4,46 @@
     <meta charset="utf-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src 'self' blob: data:; connect-src 'self' blob:"
+      content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src 'self' blob: data:; connect-src 'self' blob:; frame-src https://www.instagram.com"
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Category · CreativeFarmPedia</title>
-    <meta name="description" content="See how a video style works, get its files and make your own video in it." />
-    <meta name="theme-color" content="#ECEEFB" />
+    <meta name="description" content="Copy this style. Type your idea, get the video." />
+    <meta name="theme-color" content="#FFFFFF" />
     <link rel="icon" type="image/svg+xml" href="/mark.svg" />
     <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/shell.css" />
     <link rel="stylesheet" href="/src/app.css" />
+    <link rel="stylesheet" href="/src/embeds.css" />
     <link rel="stylesheet" href="/src/detail.css" />
+    <link rel="expect" href="#framed" blocking="render" />
+    <script src="/theme.js"></script>
   </head>
-  <body class="app" data-state="loading" data-place="categories">
+  <body class="shell app" data-state="loading" data-place="categories">
     <!-- part shell -->
     <main id="detail">
       <!-- part problem -->
       <article id="page" hidden>
         <!-- part details -->
         <div class="body">
-          <!-- part style -->
+          <section aria-labelledby="videos-title" hidden>
+            <h2 id="videos-title">Most liked in this style</h2>
+            <div class="rail"><ol id="videos" class="cards"></ol></div>
+          </section>
           <section aria-labelledby="creators-title">
             <h2 id="creators-title">Creators</h2>
-            <p class="remark" id="creators-note"></p>
-            <ul id="creators" class="creators"></ul>
+            <ul id="creators" class="cards"></ul>
             <button class="mid quiet" id="more" type="button" hidden>Show more</button>
           </section>
+          <!-- part files -->
           <section id="also" aria-labelledby="also-title" hidden>
             <h2 id="also-title">More categories</h2>
-            <ul id="categories" class="tiles"></ul>
+            <ul id="categories" class="covers"></ul>
           </section>
         </div>
       </article>
     </main>
-    <!-- part large -->
     <p id="heard" role="status" class="offscreen"></p>
     <script type="module" src="/src/category.js"></script>
   </body>

@@ -4,6 +4,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
 import { createServer } from '../local/server.mjs';
+import { board, choose } from './directory.js';
 
 const DIST = path.resolve(import.meta.dirname, '../dist'); // built by playwright.config.js before the tests
 const LINES = ['Coffee has a fake key.', 'It jams the lock.', 'Then you stay awake.'];
@@ -68,14 +69,14 @@ test.afterEach(() => running.splice(0).forEach(stop));
 async function openLocal(page, box) {
   const helper = createServer({ folder: DIST, voicebox: box?.url ?? 'http://127.0.0.1:9' });
   running.push(helper, ...(box ? [box.server] : []));
-  await page.goto(`http://localhost:${await listen(helper)}/editor.html`);
+  await page.goto(`http://localhost:${await listen(helper)}${board()}`);
   await page.waitForFunction(() => window.ready);
 }
 async function make(page, voice) {
   await page.locator('#voice').selectOption(voice);
   await page.getByLabel('Your script').fill(LINES.join(' '));
-  await page.getByRole('radio', { name: 'Paper' }).click();
-  await page.getByRole('button', { name: 'Make my reel' }).click();
+  await choose(page, 'Paper');
+  await page.getByRole('button', { name: 'Create video' }).click();
 }
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 const say = (page) => page.locator('#say');
@@ -206,7 +207,7 @@ test('a scene cut by the 3-minute narration limit keeps its picture when narrati
   await expect(button(page, 'Play the reel')).toBeVisible();
   await button(page, 'Change the words').click();
   await page.locator('#voice').selectOption('');
-  await button(page, 'Make my reel').click();
+  await button(page, 'Create video').click();
   await expect(page.locator('#scenes li')).toHaveCount(3);
   await expect(button(last, 'Change the rocket picture')).toBeVisible();
 });
@@ -271,13 +272,16 @@ test('a static copy of the full app works in a subfolder and never asks for the 
     missing.push(url);
     return route.fulfill({ status: 404 });
   });
-  await page.goto(SITE + 'editor.html');
+  await page.goto(SITE + board().slice(1));
   await page.waitForFunction(() => window.ready);
   await expect(page.locator('#voice option')).toHaveText([...BUILTIN, 'Use my own audio']);
   await make(page, '');
   await expect(button(page, 'Save video')).toBeVisible();
-  await page.locator('#swap').getByRole('button', { name: 'Toy' }).click();
-  await expect(page.locator('#swap').getByRole('button', { name: 'Toy' })).toHaveAttribute('aria-pressed', 'true');
+  await page.locator('#swap').getByRole('button', { name: 'Toy worlds' }).click();
+  await expect(page.locator('#swap').getByRole('button', { name: 'Toy worlds' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
   expect(asked.filter((url) => url.includes('/local/'))).toEqual([]);
   expect(missing).toEqual([]);
   expect(asked.some((url) => url.endsWith('.glb'))).toBe(true);

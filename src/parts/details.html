@@ -1,23 +1,25 @@
 <aside id="details" aria-label="Details">
   <div class="lead">
-    <div id="picture"></div>
     <h1 id="name" dir="auto"></h1>
+    <p id="handle" hidden></p>
     <p id="about"></p>
-    <button class="big" id="create" type="button">Create video</button>
+    <p id="gist"></p>
+    <p id="copy-with" hidden>Give the files to any AI assistant to copy this style.</p>
+    <a class="big" id="create" href="./editor.html">Create video</a>
     <div class="pair">
       <button class="mid quiet" id="save" type="button" aria-pressed="false"></button>
       <a class="mid quiet" id="everything" download>Get the files</a>
     </div>
-    <p class="hint" id="create-hint">It's free, and your video is made on your device.</p>
   </div>
   <div class="facts">
     <div id="placed" hidden>
-      <h2>Categories</h2>
-      <ul id="in"></ul>
+      <h2>Style</h2>
+      <ul id="in" class="chips"></ul>
     </div>
+    <h2>At a glance</h2>
     <dl id="info"></dl>
-    <h2 id="colours-title">Colours</h2>
-    <div id="colours" role="group" aria-labelledby="colours-title"></div>
-    <p class="hint" id="copied" role="status">Select a colour to copy it.</p>
+    <h2>Colours</h2>
+    <div id="colours" role="group" aria-label="Colours"></div>
+    <p id="copied" role="status"></p>
   </div>
 </aside>

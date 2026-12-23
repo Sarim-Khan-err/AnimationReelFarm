@@ -1,0 +1,19 @@
+{
+  "schema": "category/1",
+  "id": "ct_jem7felyblxcclfslhi4ten2ay",
+  "made": {
+    "at": "2026-12-23T10:00:00Z",
+    "by": {
+      "station": "group",
+      "version": "0.1.0"
+    },
+    "from": []
+  },
+  "state": "new",
+  "parent": null,
+  "founder": "sa_ocbixzgh63h3zdi5fzpuvig2q4",
+  "name": "3D explainers",
+  "about": "Real objects and machines in clean 3D, opened up to show how something works.",
+  "picture": "drawn",
+  "voice": "narration"
+}

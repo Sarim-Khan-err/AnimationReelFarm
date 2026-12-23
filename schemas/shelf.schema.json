@@ -115,8 +115,11 @@
           "growth": {
             "$ref": "common.schema.json#/$defs/growth"
           },
-          "sample": {
-            "$ref": "common.schema.json#/$defs/invented"
+          "frame": {
+            "$ref": "common.schema.json#/$defs/frame"
+          },
+          "likes": {
+            "$ref": "common.schema.json#/$defs/likes"
           }
         },
         "required": ["id", "platform", "handle", "name", "url", "confidence"],
@@ -130,6 +133,45 @@
     },
     "more": {
       "type": "boolean"
+    },
+    "videos": {
+      "type": "array",
+      "maxItems": 12,
+      "description": "The most liked videos in the category, at most three of each creator. Only the first page has them.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "video": {
+            "$ref": "common.schema.json#/$defs/video"
+          },
+          "by": {
+            "type": "object",
+            "description": "The creator. A page shows whose video it is.",
+            "properties": {
+              "id": {
+                "$ref": "common.schema.json#/$defs/profile_id"
+              },
+              "platform": {
+                "$ref": "common.schema.json#/$defs/slug"
+              },
+              "handle": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            },
+            "required": ["id", "platform", "handle", "name"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["video", "by"],
+        "additionalProperties": false
+      }
     }
   },
   "required": ["schema", "release", "category", "counts", "children", "profiles", "page", "more"],

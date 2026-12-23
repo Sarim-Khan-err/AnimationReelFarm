@@ -24,7 +24,7 @@ Pick a short ID such as `woodcut`. Links save this ID, so keep it stable. Use up
 1. Add the ID to `FLAT` in [tests/frames.spec.js](tests/frames.spec.js). Run the frame tests below to see what the new look needs to do.
 2. Put your drawing code in `src/modules/draw/`. Follow [cartoon.js](src/modules/draw/cartoon.js) for the background and character. In [draw/index.js](src/modules/draw/index.js), add the colours and caption settings to `STYLES`, then call your drawing functions from `setting()` and `picture()`. Check `prop()` if the pictures need a different treatment.
 3. Choose a transition and its duration in seconds in `EFFECTS` and `LENGTH` in [transitions.js](src/modules/draw/transitions.js). Add a matching sound to `TURN` in [conductor.js](src/conductor.js). The app also checks that table when it opens a shared link.
-4. Add the ID and display name to `NAMES` in [box.js](src/ui/box.js). The preview tiles and the buttons beside the finished reel use that list. Check the extra row at phone width and update tests that list or count the looks.
+4. Add the ID and display name to `NAMES` in [box.js](src/ui/box.js). Use the name of its category in the directory. The buttons beside the finished reel use that list, and so does the board when the directory isn't there. Check the extra row at phone width and update tests that list or count the looks.
 
 The canvas is 1080 by 1920. The same moment must look identical when the viewer jumps back to it or saves the video. Use the supplied time and scene data. Load any assets in `prepare()` before drawing. Keep the clock, network requests and `Math.random()` out of frame drawing.
 
@@ -34,10 +34,10 @@ A category explains a style and offers its files as a pack. Copy [factory/by-han
 
 1. In `category.json`, write the name and a one-sentence description. Get a new ID with `idOf` in [schemas/id.js](schemas/id.js), as the tests explain when it's wrong.
 2. In `style.json`, set `recipe.renderer.id` to a look in this app. Fill in the colours, layout rules, story and an example script. `SKILL.md`, `DESIGN.md` and `LOOK.md` are written from this file.
-3. Add vertical screenshots from a reel we made. Say what each one shows in `screenshots.json`.
+3. In `art.json`, say what stands for the category. Write the drawing in [scripts/art](scripts/art/), without words or characters, and run `node scripts/build-art.mjs <name>`.
 4. Run `node factory/conductor.js`, then `npm test`. The category is now on the homepage, in the search and on its own page.
 
-The creators in [factory/samples.json](factory/samples.json) are invented. Keep `sample-` at the start of their handles, and never put a real person in that file.
+Real creators are in [factory/creators.json](factory/creators.json), with the day somebody last looked at their numbers. Add the address of a public profile and its videos. Never copy their pictures or videos into this project.
 
 [The architecture](docs/architecture.md) explains how the parts fit together.
 

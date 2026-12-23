@@ -19,6 +19,7 @@ export function startVoice({ script, onChange }) {
   let used = ''; // the choice in use. The menu goes back to it when no file is chosen
   let touched = false;
   let turn = 0;
+  let problem = ''; // why the last file cannot be used. It stays until something else is chosen
   let opened = true; // a promise while a file is being opened. It answers whether that worked
 
   const chosen = () => choices.get(used);
@@ -53,6 +54,7 @@ export function startVoice({ script, onChange }) {
     stopSample();
     used = menu.value = id;
     turn++;
+    problem = '';
     opened = true;
     onChange(); // the reel follows the length of someone's own audio, so it is timed again. This also calls explain()
     document.dispatchEvent(new Event('voiceopened'));
@@ -62,6 +64,7 @@ export function startVoice({ script, onChange }) {
     preview.hidden = voice?.kind !== 'builtin' || opened !== true;
     $('#otherfile').hidden = voice?.kind !== OWN;
     if (opened !== true) note.textContent = 'Opening your file';
+    else if (problem) note.textContent = problem;
     else if (voice?.kind === OWN) note.replaceChildren('Your reel uses ', element('bdi', {}, voice.name), '.');
     else if (voice && !reel.canRead({ text: script(), voice })) note.textContent = wordsFor({ code: 'NOT_ENGLISH' });
     else if (voice?.kind === 'builtin') {
@@ -82,6 +85,7 @@ export function startVoice({ script, onChange }) {
     explain();
   }
   document.addEventListener('reelscreen', async () => {
+    if (screen() !== 'write') problem = '';
     if (screen() !== 'write' || chosen()?.kind !== 'builtin') return;
     able = await reel.canSpeak();
     if (chosen()?.kind === 'builtin') explain();
@@ -107,6 +111,7 @@ export function startVoice({ script, onChange }) {
     touched = true;
     dialog.close();
     const mine = ++turn;
+    problem = '';
     opened = reel.openOwnAudio(file).then(
       (audio) => {
         if (mine !== turn) return false;
@@ -118,8 +123,8 @@ export function startVoice({ script, onChange }) {
         if (mine !== turn) return false;
         console.error(error);
         opened = true;
+        problem = wordsFor(error, 'AUDIO_UNREADABLE');
         explain();
-        note.textContent = wordsFor(error, 'AUDIO_UNREADABLE');
         document.dispatchEvent(new Event('voiceerror'));
         return false;
       },

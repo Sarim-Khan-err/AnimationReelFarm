@@ -10,8 +10,7 @@ import { MeshoptEncoder } from 'meshoptimizer/encoder';
 
 const root = path.resolve(process.argv[2] ?? '../reference');
 const out = path.resolve(import.meta.dirname, '../src/modules/draw/models');
-const MOVES =
-  'Idle Unarmed_Idle Walking_A Cheer Spellcast_Raise Spellcast_Shoot Sit_Floor_Down Sit_Floor_Idle';
+const MOVES = 'Idle Unarmed_Idle Walking_A Cheer Spellcast_Raise Spellcast_Shoot Sit_Floor_Down Sit_Floor_Idle';
 const PLACES = {
   'KayKit-Medieval-Hexagon-Pack-1.0':
     'tree_single_A tree_single_B trees_A_medium trees_B_medium hill_single_A hills_A_trees hills_B mountain_A_grass_trees mountain_B_grass mountain_C_grass cloud_big cloud_small rock_single_A rock_single_C building_windmill_blue building_home_A_blue building_castle_blue tent target building_church_blue building_home_B_blue building_market_blue building_tower_B_blue resource_lumber',

@@ -143,9 +143,15 @@ test('a schema refuses what must never be stored', () => {
     (r) => (r.assets = [{ path: 'assets/../../x', use: 'x', licence: 'x', source: 'x' }]),
     'a path that leaves the pack',
   );
-  const screenshot = (files) => files.find((f) => f.kind === 'screenshot');
-  refuse(one('pack'), (r) => delete screenshot(r.files).from, 'a screenshot from nowhere');
-  refuse(one('pack'), (r) => (screenshot(r.files).from = 'sample'), 'a screenshot of a sample that is not named');
+  const withShot = (more) => {
+    const record = one('pack');
+    const { bytes, sha256 } = record.files[0];
+    record.files.push({ path: 'screenshots/01.webp', kind: 'screenshot', shows: 'A test', bytes, sha256, ...more });
+    return record;
+  };
+  assert.ok(fits(withShot({ from: 'sample', sample: one('sample').id })), 'a screenshot that the creator allows');
+  refuse(withShot(), () => {}, 'a screenshot from nowhere');
+  refuse(withShot({ from: 'sample' }), () => {}, 'a screenshot of a sample that is not named');
   refuse(one('pack'), (r) => (r.files = r.files.filter((f) => f.kind !== 'design')), 'a pack without DESIGN.md');
   const more = one('pack');
   more.files.push({ ...more.files[1], path: 'STORYBOARD.md', kind: 'storyboard' });

@@ -46,7 +46,7 @@
           },
           "kind": {
             "$ref": "common.schema.json#/$defs/slug",
-            "description": "Known today: style, skill, design, look, accounts, screenshot, asset. This list is open. A page that does not know a kind offers it as a plain download."
+            "description": "Known today: style, skill, design, look, videos, accounts, art, film, small, screenshot, asset. This list is open. A page that does not know a kind offers it as a plain download."
           },
           "shows": {
             "type": "string",
@@ -60,6 +60,29 @@
           },
           "sample": {
             "$ref": "common.schema.json#/$defs/sample_id"
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8000,
+            "description": "Of the picture, in pixels, so that a page can leave room for it."
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8000
+          },
+          "film": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "The file with the moving version of a piece of art. It has the same shape and no sound."
+          },
+          "small": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "The file with a small square version of a piece of art, for menus and lists."
           }
         },
         "required": ["path", "bytes", "sha256", "kind"],
@@ -92,6 +115,19 @@
             "then": {
               "type": "object",
               "required": ["sample"]
+            }
+          },
+          {
+            "if": {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "art"
+                }
+              }
+            },
+            "then": {
+              "required": ["shows", "from", "width", "height"]
             }
           }
         ]
@@ -159,7 +195,7 @@
             "type": "object",
             "properties": {
               "kind": {
-                "const": "screenshot"
+                "const": "videos"
               }
             },
             "required": ["kind"]

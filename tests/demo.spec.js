@@ -27,14 +27,15 @@ test('the demo is one file, and it makes a reel in 3D without asking for anythin
   await expect(page.locator('#voicenote')).toHaveText(
     'The voice works in the full app. This demo file has music only.',
   );
-  const toy = page.locator('.look canvas').first();
-  const painted = () => toy.evaluate((c) => c.getContext('2d').getImageData(135, 180, 1, 1).data[3]);
-  await expect.poll(painted, 'the still picture of Toy, before anything is touched').toBe(255);
+  await page.getByRole('option', { name: 'Toy worlds' }).click(); // the directory is not in this file, its styles are
 
   await page.getByLabel('Your script').fill('Coffee has a fake key. It jams the lock.');
-  await page.getByRole('button', { name: 'Make my reel' }).click();
+  await page.getByRole('button', { name: 'Create video' }).click();
   await expect(page.getByRole('button', { name: 'Save video' })).toBeVisible();
-  await expect(page.locator('#swap').getByRole('button', { name: 'Toy' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#swap').getByRole('button', { name: 'Toy worlds' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
 
   const download = page.waitForEvent('download');
   await page.getByRole('link', { name: 'Licenses' }).click();

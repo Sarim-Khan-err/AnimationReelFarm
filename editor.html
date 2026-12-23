@@ -4,21 +4,21 @@
     <meta charset="utf-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: data: https://huggingface.co https://*.hf.co https://cdn.jsdelivr.net https://api.imagine.art https://asset.imagine.art https://openrouter.ai https://api.deepseek.com"
+      content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src 'self' blob: data:; frame-src https://www.instagram.com; media-src 'self' blob:; connect-src 'self' blob: data: https://huggingface.co https://*.hf.co https://cdn.jsdelivr.net https://api.imagine.art https://asset.imagine.art https://openrouter.ai https://api.deepseek.com"
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>AnimationReelFarm</title>
+    <title>New video · CreativeFarmPedia</title>
     <meta
       name="description"
-      content="Paste a script and get an animated reel. Free, no sign-up, made on your own device."
+      content="Choose a creator, write what your video says, and get it in their style. Free, with no sign-up."
     />
-    <meta name="theme-color" content="#ECEEFB" />
+    <meta name="theme-color" content="#FFFFFF" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="AnimationReelFarm" />
+    <meta property="og:title" content="CreativeFarmPedia" />
     <meta
       property="og:description"
-      content="Paste a script and make a vertical animated reel in your browser. Six looks, music and captions, free."
+      content="Choose a creator, write what your video says, and get it in their style. Free, in your browser."
     />
     <meta property="og:image" content="https://imagine-art.github.io/AnimationReelFarm/social.png" />
     <meta property="og:image:width" content="1280" />
@@ -29,15 +29,14 @@
     <link rel="stylesheet" href="/src/style.css" />
     <link rel="stylesheet" href="/src/steps.css" />
     <link rel="stylesheet" href="/src/workflow.css" />
+    <link rel="stylesheet" href="/src/shell.css" />
+    <link rel="stylesheet" href="/src/embeds.css" />
+    <link rel="stylesheet" href="/src/picker.css" />
+    <link rel="expect" href="#framed" blocking="render" />
+    <script src="/theme.js"></script>
   </head>
-  <body data-state="write">
-    <header>
-      <b><img src="/mark.svg" alt="" width="28" height="28" />AnimationReelFarm</b>
-      <nav class="places" aria-label="Site">
-        <a href="./">Home</a>
-        <a class="gh" href="https://github.com/imagine-art/AnimationReelFarm" target="_blank" rel="noopener">GitHub</a>
-      </nav>
-    </header>
+  <body class="shell" data-state="write" data-place="editor">
+    <!-- part shell -->
     <main>
       <nav id="steps" aria-label="Video steps"></nav>
       <div class="step-heading" hidden>
@@ -45,8 +44,8 @@
         <p id="step-hint"></p>
       </div>
       <div class="head">
-        <h1>Paste a script.<span>Get an animated reel.</span></h1>
-        <p class="sub">Free, with no sign-up. Your video is made on your own device.</p>
+        <h1>Copy any creator’s style</h1>
+        <p class="sub">Choose who to copy, write what the video says, and make it.</p>
       </div>
       <div class="stage">
         <div class="left">
@@ -58,26 +57,15 @@
             </button>
           </div>
           <div class="holder">
-            <div class="flap l"></div>
-            <div class="flap r"></div>
             <div class="box">
               <div class="write">
-                <div class="in">
-                  <label for="script">Your script</label
-                  ><textarea
-                    id="script"
-                    dir="auto"
-                    placeholder="Paste or type what the reel should say. Short sentences work best."
-                  ></textarea>
-                  <div class="under">
-                    <button class="link" id="write" type="button">Help me write one</button
-                    ><button class="link" id="example" type="button">Use an example</button
-                    ><span id="count">Example shown</span>
+                <div class="styles" id="source">
+                  <h2 class="lab" id="ll">Whose style do you want to copy?</h2>
+                  <p id="choose-first" role="alert" hidden></p>
+                  <div class="panel">
+                    <div id="chosen" hidden></div>
+                    <div id="picker"></div>
                   </div>
-                </div>
-                <div class="styles">
-                  <span class="lab" id="ll">Pick a look</span>
-                  <div id="looks" role="radiogroup" aria-labelledby="ll"></div>
                   <!-- local -->
                   <button class="extra" id="film" type="button" aria-pressed="false">
                     <b>AI video</b><span>Made by ImagineArt, with your account</span>
@@ -99,6 +87,20 @@
                     <b>Desktop version</b><span>Voices, AI video</span>
                   </button>
                   <!-- end -->
+                </div>
+                <div class="in">
+                  <label for="script">Your script</label
+                  ><textarea
+                    id="script"
+                    dir="auto"
+                    placeholder="What should your video say? Short sentences work best."
+                  ></textarea>
+                  <div class="under">
+                    <button class="link" id="write" type="button">Help me write one</button
+                    ><button class="link" id="example" type="button">Use an example</button
+                    ><button class="link" id="clear" type="button" hidden>Clear</button
+                    ><span id="count">Example shown</span>
+                  </div>
                 </div>
               </div>
               <div class="summary" id="summary" hidden></div>
@@ -130,7 +132,7 @@
                   <button class="link" id="sample" type="button">Play sample</button>
                 </div>
                 <div class="primary-actions">
-                  <button class="big" id="make" type="button">Make my reel</button>
+                  <button class="big" id="make" type="button">Create video</button>
                   <button class="link" id="review" type="button">Review settings</button>
                 </div>
               </div>

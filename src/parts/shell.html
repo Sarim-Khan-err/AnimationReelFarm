@@ -1,5 +1,5 @@
 <aside id="side" aria-label="CreativeFarmPedia">
-  <a class="brand" href="./"><img src="/mark.svg" alt="" width="30" height="30" /><b>CreativeFarmPedia</b></a>
+  <a class="brand" href="./"><img src="/mark.svg" alt="" width="32" height="32" /><b>CreativeFarmPedia</b></a>
   <nav id="places" aria-label="Main">
     <a href="./" data-place="home"
       ><svg viewBox="0 0 24 24" aria-hidden="true">
@@ -16,6 +16,13 @@
         <path d="M14 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" /></svg
       ><span>Categories</span></a
     >
+    <a href="./editor.html" data-place="editor"
+      ><svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4z" />
+        <path d="M12 8.5v7" />
+        <path d="M8.5 12h7" /></svg
+      ><span>New video</span></a
+    >
     <a href="./browse.html?show=creators" data-place="creators"
       ><svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
@@ -29,17 +36,9 @@
         <path d="M18 7v14l-6 -4l-6 4v-14a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4" /></svg
       ><span>Saved</span><i id="saved-count"></i
     ></a>
-    <a href="./editor.html" data-place="editor"
-      ><svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M15 10l4.553 -2.276a1 1 0 0 1 1.447 .894v6.764a1 1 0 0 1 -1.447 .894l-4.553 -2.276v-4" />
-        <path d="M3 8a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2l0 -8" />
-        <path d="M7 12l4 0" />
-        <path d="M9 10l0 4" /></svg
-      ><span>New video</span></a
-    >
   </nav>
   <div id="shelf">
-    <h2 id="shelf-title">Top categories</h2>
+    <p id="shelf-title">Top categories</p>
     <ul id="side-categories" aria-labelledby="shelf-title"></ul>
   </div>
   <p id="small">
@@ -64,7 +63,7 @@
       aria-controls="found"
       aria-expanded="false"
       aria-autocomplete="list"
-      placeholder="Search categories and creators"
+      placeholder="Search creators and styles"
       autocomplete="off"
       spellcheck="false"
       maxlength="200"
@@ -72,4 +71,21 @@
     <kbd id="hot" aria-hidden="true"></kbd>
     <div id="found" role="listbox" aria-label="Results" hidden></div>
   </div>
+  <button class="round" id="theme" type="button">
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008" />
+    </svg>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
+      <path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7" />
+    </svg>
+  </button>
+  <a class="mid" id="new" href="./editor.html">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 5l0 14" />
+      <path d="M5 12l14 0" /></svg
+    >New video
+  </a>
 </header>
+<script src="/frame.js"></script>
+<span id="framed" hidden></span>

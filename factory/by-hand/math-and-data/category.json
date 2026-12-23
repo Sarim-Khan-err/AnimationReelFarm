@@ -1,0 +1,19 @@
+{
+  "schema": "category/1",
+  "id": "ct_xdgdh6yp5xfibshoxsvy52gbue",
+  "made": {
+    "at": "2026-12-23T10:00:00Z",
+    "by": {
+      "station": "group",
+      "version": "0.1.0"
+    },
+    "from": []
+  },
+  "state": "new",
+  "parent": null,
+  "founder": "sa_fql553thziebmtgrzi3ubaskai",
+  "name": "Math and data",
+  "about": "Exact diagrams, simulations and charts on a dark background, where one picture carries the whole idea.",
+  "picture": "drawn",
+  "voice": "narration"
+}

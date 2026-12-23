@@ -4,9 +4,10 @@ import { openGuide } from '../conductor.js';
 import { $, copy, element, still } from './page.js';
 
 const ABOUT = {
-  skill: 'Give this file to an AI assistant. It explains how to write and make the video.',
+  skill: 'Give this file to an AI assistant, and it writes and makes videos in this style.',
   design: 'Where things go in the frame, and how big the words are.',
   look: 'Colours, light, texture and motion.',
+  videos: 'The videos to match, by the creators themselves.',
   accounts: 'The creators in this style.',
   style: 'Every value in one file, for programs.',
 };
@@ -16,7 +17,7 @@ export function startGuides({ files, name }) {
   const guides = files
     .filter((file) => /\.(md|json)$/.test(file.path))
     .sort((a, b) => (FIRST.indexOf(a.kind) + 1 || 99) - (FIRST.indexOf(b.kind) + 1 || 99));
-  const others = files.filter((file) => !guides.includes(file) && file.kind !== 'screenshot');
+  const others = files.filter((file) => !guides.includes(file) && !['art', 'film', 'small'].includes(file.kind));
   const panel = $('#guide');
   const text = $('#text');
   let open;

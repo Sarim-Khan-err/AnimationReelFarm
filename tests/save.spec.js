@@ -1,16 +1,17 @@
 // Saving: the order of the formats, what happens when it fails, the screen that stays on, a hidden tab, and Share.
 import fs from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { board, choose } from './directory.js';
 
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 const say = (page) => page.locator('#say');
 async function make(page) {
-  await page.goto('/editor.html');
+  await page.goto(board());
   await page.waitForFunction(() => window.ready);
   await page.locator('#voice').selectOption('');
   await page.getByLabel('Your script').fill('Coffee has a fake key.');
-  await page.getByRole('radio', { name: 'Stickman' }).click();
-  await button(page, 'Make my reel').click();
+  await choose(page, 'Stickman');
+  await button(page, 'Create video').click();
   await expect(button(page, 'Save video')).toBeVisible();
 }
 async function save(page) {

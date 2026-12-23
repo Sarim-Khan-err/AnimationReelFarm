@@ -20,19 +20,20 @@ const inlinePublic = {
   enforce: 'pre',
   load(id) {
     if (id.endsWith('modules/voice/builtin.js')) return 'export const open = () => {};'; // no voice in the demo
+    if (id.endsWith('src/ui/shell.js')) return 'export const startShell = async () => {};'; // and no directory
   },
   transform(code, id) {
     if (id.endsWith('style.css')) return code.replace(/\/fonts\/([\w-]+\.woff2)/g, (_, f) => data(`fonts/${f}`));
-    if (id.endsWith('src/ui/previews.js')) {
-      const posters = JSON.stringify({ toy: data('posters/toy.webp'), clay: data('posters/clay.webp') });
-      return swap(code, '`${import.meta.env.BASE_URL}posters/${tile.id}.webp`', `${posters}[tile.id]`);
-    }
   },
   transformIndexHtml: {
     order: 'pre',
     handler: (html) => {
       const notices = `"${data('THIRD-PARTY-NOTICES.txt')}" download="THIRD-PARTY-NOTICES.txt"`; // they travel with the file
-      const alone = swap(html, '<a href="./">Home</a>', ''); // the directory is not in this file
+      // The directory is not in this file, so the frame around the page goes and only the name stays.
+      const name =
+        '<header class="alone"><img src="/mark.svg" alt="" width="28" height="28" />CreativeFarmPedia</header>';
+      const plain = swap(swap(html, '<!-- part shell -->', name), '<body class="shell"', '<body');
+      const alone = swap(plain, '<script src="/theme.js"></script>', ''); // it is light, because the switch is gone too
       const page = swap(swap(alone, '"/mark.svg"', `"${data('mark.svg')}"`), '"./THIRD-PARTY-NOTICES.txt"', notices);
       // The website's list of allowed addresses would block the code and pictures that are inside this file.
       return page.replace(/<meta[^>]*http-equiv="Content-Security-Policy"[^>]*>/i, '');

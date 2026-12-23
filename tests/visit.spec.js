@@ -1,7 +1,8 @@
 import { gzipSync } from 'node:zlib';
 import { expect, test } from '@playwright/test';
 
-test('a first visit fits in 350 KB before the person touches the page', async ({ page, baseURL }) => {
+// About 30 KB of it is the frame: the list behind the search and the six small pictures at the side.
+test('a first visit fits in 390 KB before the person touches the page', async ({ page, baseURL }) => {
   const files = [];
   page.on('response', (response) => {
     const url = response.url();
@@ -20,7 +21,7 @@ test('a first visit fits in 350 KB before the person touches the page', async ({
   expect(sizes.some((file) => file.path.endsWith('.woff2'))).toBe(true);
   const total = sizes.reduce((sum, row) => sum + row.bytes, 0);
   test.info().annotations.push({ type: 'First visit', description: `${total} bytes compressed` });
-  expect(total, JSON.stringify(sizes)).toBeLessThan(350_000);
+  expect(total, JSON.stringify(sizes)).toBeLessThan(390_000);
 });
 
 test('the security policy blocks requests to an unlisted host', async ({ page }) => {
@@ -41,7 +42,7 @@ test('the security policy blocks requests to an unlisted host', async ({ page })
   await expect.poll(() => page.evaluate(() => window.blocked.sort())).toEqual(['connect-src', 'img-src']);
 });
 
-test('layout: the script field and Make my reel stay in place while the previews load', async ({ page }) => {
+test('layout: the script field and Create video stay in place while the list loads', async ({ page }) => {
   let release;
   const ready = new Promise((done) => (release = done));
   await page.route('**/assets/editor-*.js', async (route) => {

@@ -168,6 +168,24 @@
     "shape": {
       "enum": ["vertical", "square", "wide"]
     },
+    "frame": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "description": "What is unusual about the way the platform draws this profile in its own frame. Missing for most. Pages need it to match the colours of the frame to theirs.",
+      "properties": {
+        "lines": {
+          "enum": [0, 2],
+          "description": "How many lines the display name takes in a frame that is 380 pixels wide. Usually one."
+        },
+        "posts": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5,
+          "description": "How many posts there are, when they are too few to fill the six places."
+        }
+      }
+    },
     "followers": {
       "type": "integer",
       "minimum": 0,
@@ -178,9 +196,58 @@
       "minimum": -1,
       "description": "How much the views changed in the last 7 days. 0.12 is 12% up. Only from a source that lets us show it."
     },
-    "invented": {
-      "const": true,
-      "description": "An invented creator that shows how the page looks. It is always marked on the page and never goes into a pack."
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "likes": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "On the best video of the last 90 days. The lists are ordered by it."
+    },
+    "video": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "$ref": "common.schema.json#/$defs/url"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "likes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "posted": {
+          "$ref": "common.schema.json#/$defs/date"
+        },
+        "framed": {
+          "const": false,
+          "description": "Set when the platform's own frame lays this video out wrong. Lists leave it out then."
+        }
+      },
+      "required": ["url", "title"],
+      "additionalProperties": false,
+      "description": "A video to watch on the platform itself. We keep the link, never a copy."
+    },
+    "says": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": ["uses_ai", "uses_code", "no_ai", "credits_animators"]
+        },
+        "words": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "What they wrote, or where they said it."
+        }
+      },
+      "required": ["kind", "words"],
+      "additionalProperties": false,
+      "description": "How the creator says they make their videos. Missing when they say nothing, which proves nothing."
     }
   }
 }

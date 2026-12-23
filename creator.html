@@ -4,34 +4,42 @@
     <meta charset="utf-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src 'self' blob: data:; connect-src 'self' blob:"
+      content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src 'self' blob: data:; connect-src 'self' blob:; frame-src https://www.instagram.com"
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Creator · CreativeFarmPedia</title>
-    <meta name="description" content="See how a creator makes their videos and make your own the same way." />
-    <meta name="theme-color" content="#ECEEFB" />
+    <meta name="description" content="Copy this creator’s style. Type your idea, get the video." />
+    <meta name="theme-color" content="#FFFFFF" />
     <link rel="icon" type="image/svg+xml" href="/mark.svg" />
     <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/shell.css" />
     <link rel="stylesheet" href="/src/app.css" />
+    <link rel="stylesheet" href="/src/embeds.css" />
     <link rel="stylesheet" href="/src/detail.css" />
+    <link rel="expect" href="#framed" blocking="render" />
+    <script src="/theme.js"></script>
   </head>
-  <body class="app" data-state="loading" data-place="creators">
+  <body class="shell app" data-state="loading" data-place="creators">
     <!-- part shell -->
     <main id="detail">
       <!-- part problem -->
       <article id="page" hidden>
         <!-- part details -->
         <div class="body">
-          <!-- part style -->
+          <div id="profile"></div>
+          <section aria-labelledby="videos-title" hidden>
+            <h2 id="videos-title">Best videos</h2>
+            <div class="rail"><ol id="videos" class="cards"></ol></div>
+          </section>
+          <!-- part files -->
           <section id="also" aria-labelledby="also-title" hidden>
             <h2 id="also-title">Creators with a similar style</h2>
-            <ul id="creators" class="creators"></ul>
+            <ul id="creators" class="cards"></ul>
           </section>
         </div>
       </article>
     </main>
-    <!-- part large -->
     <p id="heard" role="status" class="offscreen"></p>
     <script type="module" src="/src/creator.js"></script>
   </body>

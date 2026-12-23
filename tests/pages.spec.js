@@ -1,5 +1,6 @@
 // Check the files that would go on GitHub Pages. The rest of the suite tests the full local app.
 import { expect, test } from '@playwright/test';
+import { board, choose, copies } from './directory.js';
 
 let server;
 const origin = 'http://127.0.0.1:41739';
@@ -54,7 +55,7 @@ test('the public site makes, saves and remixes reels without an account or a voi
     navigator.clipboard.writeText = async (text) => (window.copied = text);
   });
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto(origin + '/editor.html');
+  await page.goto(origin + board());
   await page.waitForFunction(() => window.ready);
   const button = (name) => page.getByRole('button', { name, exact: true });
   const policy = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');
@@ -66,7 +67,7 @@ test('the public site makes, saves and remixes reels without an account or a voi
     "script-src 'self' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2",
   );
   await expect(page.locator('input[type=password], #film, #studio, #account')).toHaveCount(0);
-  await expect(page.getByRole('radio')).toHaveCount(6);
+  await copies(page, 'Toy');
   await expect(page.locator('#voice option')).toHaveText([
     'No voice, music only',
     'Bella',
@@ -95,8 +96,8 @@ test('the public site makes, saves and remixes reels without an account or a voi
   await checkWidths(page, 'the writer');
   await page.getByLabel('Paste the answer here').fill(words);
   await button('Use this script').click();
-  await page.getByRole('radio', { name: 'Stickman' }).click();
-  await button('Make my reel').click();
+  await choose(page, 'Stickman');
+  await button('Create video').click();
   await expect(button('Save video')).toBeVisible();
   await checkWidths(page, 'the reel');
   const file = page.waitForEvent('download');
@@ -105,15 +106,16 @@ test('the public site makes, saves and remixes reels without an account or a voi
   await button('Copy a link to this reel').click();
   await expect(button('Link copied')).toBeVisible();
   const link = await page.evaluate(() => window.copied);
-  expect(link.startsWith(origin + '/editor.html#r=')).toBe(true);
+  expect(link.startsWith(origin + '/editor.html?category=')).toBe(true);
+  expect(link).toMatch(/\?category=ct_\w+#r=/);
   await page.goto('about:blank');
   await page.goto(link);
   await button('Make your own').click();
   await expect(page.getByLabel('Your script')).toHaveValue(words);
-  await expect(page.getByRole('radio', { name: 'Stickman' })).toBeChecked();
+  await copies(page, 'Stickman');
   await page.locator('#ownfile').setInputFiles('tests/audio/spoken.mp3');
   await expect(page.locator('#voice')).toHaveValue('own');
-  await button('Make my reel').click();
+  await button('Create video').click();
   await expect(button('Save video')).toBeVisible();
   expect(issues).toEqual([]);
 });
@@ -149,7 +151,7 @@ test('a free voice loads only on request and reuses its files on the next visit'
   await page.addInitScript(() => Object.defineProperty(navigator, 'gpu', { value: undefined }));
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const visit of [1, 2]) {
-    await page.goto(origin + '/editor.html');
+    await page.goto(origin + board());
     await page.waitForFunction(() => window.ready);
     await expect(page.locator('#voice')).toHaveValue('');
     await page.locator('#voice').selectOption('builtin/af_bella');
@@ -157,7 +159,7 @@ test('a free voice loads only on request and reuses its files on the next visit'
     // The main screen never uses these words. The list is a rule in the product plan.
     expect(await page.locator('main').innerText()).not.toMatch(/\b(API|model|CPU|WebGPU|codec|render|token)s?\b/i);
     expect(loaded).toHaveLength(visit - 1);
-    await page.getByRole('radio', { name: 'Paper' }).click();
+    await choose(page, 'Paper');
     await page.locator('#script').fill('Hello.');
     await page.locator('#make').click();
     await expect(page.locator('#say')).toHaveText('Your reel is ready.');

@@ -1,19 +1,20 @@
-// The page for everyone: every browser, the keyboard, screen readers, less movement and slow devices.
+// The page for everyone: every browser, the keyboard, screen readers, less movement and devices without 3D.
 import { expect, test } from '@playwright/test';
 import { toLink } from '../src/modules/share/index.js';
+import { board, choose, copies } from './directory.js';
 
 const SHORT = 'Coffee has a fake key. It jams the lock.';
 const NO_SAVE = 'This browser cannot save video. Open this page in Chrome, Edge or Safari 26.';
 const button = (page, name) => page.getByRole('button', { name, exact: true });
-async function open(page, { script = SHORT, look = 'Stickman', address = '/editor.html' } = {}) {
+async function open(page, { script = SHORT, look = 'Stickman', address = board() } = {}) {
   await page.goto(address);
   await page.waitForFunction(() => window.ready);
   await page.locator('#voice').selectOption('');
   if (script) await page.getByLabel('Your script').fill(script);
-  if (look) await page.getByRole('radio', { name: look }).click();
+  if (look) await choose(page, look);
 }
 async function make(page) {
-  await button(page, 'Make my reel').click();
+  await button(page, 'Create video').click();
   await expect(button(page, 'Save video')).toBeVisible();
 }
 // Encoding in software can outlast the default 30s assertion timeout, especially beside other tests or on a shared runner.
@@ -37,9 +38,8 @@ test('every browser: the box opens with its looks and voices, and nothing breaks
     'Emma, British',
     'Use my own audio',
   ]);
-  await expect(page.getByRole('radio', { name: 'Paper' })).toBeVisible();
-  const before = await picture(page, '.look:nth-child(4) canvas');
-  await expect.poll(() => picture(page, '.look:nth-child(4) canvas')).not.toBe(before);
+  await copies(page, 'Stickman');
+  await expect(button(page, 'Change')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   expect(broken).toEqual([]);
 });
@@ -60,25 +60,14 @@ test('every browser: a reel plays, and is saved or the page says why not', async
 });
 
 test('every browser: a shared link plays the same reel', async ({ page }) => {
-  // The editor's Paper preview takes a long time to decode in WebKit. Cartoon playback needs none of it.
-  await page.addInitScript(() => {
-    window.previewDecodes = 0;
-    const decode = HTMLImageElement.prototype.decode;
-    HTMLImageElement.prototype.decode = function (...args) {
-      if (this.src.startsWith('blob:')) window.previewDecodes++;
-      return decode.apply(this, args);
-    };
-  });
   const link = await toLink({ script: SHORT, look: 'cartoon', swaps: [] });
   await page.goto(`/editor.html${link}`);
   await expect(button(page, 'Make your own')).toBeVisible();
-  expect(await page.evaluate(() => window.previewDecodes)).toBe(0);
   const before = await picture(page);
   await expect.poll(() => picture(page)).not.toBe(before);
   await button(page, 'Make your own').click();
-  await expect.poll(() => page.evaluate(() => window.previewDecodes)).toBeGreaterThan(0);
   await expect(page.getByLabel('Your script')).toHaveValue(SHORT);
-  await expect(page.getByRole('radio', { name: 'Cartoon' })).toBeChecked();
+  await copies(page, 'Cartoon');
 });
 
 // ---------- the keyboard ----------
@@ -98,7 +87,7 @@ const watchFocus = (page) =>
 
 test('the whole flow works with the keyboard alone, and the focus is never lost', async ({ page }) => {
   await watchFocus(page);
-  await page.goto('/editor.html');
+  await page.goto(board());
   await page.waitForFunction(() => window.ready);
   const press = (...keys) =>
     keys.reduce((before, key) => before.then(() => page.keyboard.press(key)), Promise.resolve());
@@ -109,6 +98,17 @@ test('the whole flow works with the keyboard alone, and the focus is never lost'
     }
     throw new Error(`the Tab key never reached ${target}`);
   };
+  await tabTo(button(page, 'Change'));
+  await press('Enter');
+  const stickman = page.getByRole('option', { name: 'Stickman' });
+  for (let i = 0; i < 8 && !(await stickman.evaluate((el) => el === document.activeElement)); i++)
+    await press('ArrowDown');
+  await expect(stickman).toBeFocused();
+  await press('Enter');
+  await copies(page, 'Stickman');
+  await expect(button(page, 'Change')).toBeFocused();
+  await press('Tab');
+  await expect(page.locator('#film')).toBeFocused();
   await tabTo(page.getByLabel('Your script'));
   await page.keyboard.type('The dog ran home. The cat slept.');
   for (const name of ['Help me write one', 'Get more voices']) {
@@ -118,18 +118,9 @@ test('the whole flow works with the keyboard alone, and the focus is never lost'
     await press('Escape');
     await expect(button(page, name)).toBeFocused();
   }
-  await page.getByLabel('Your script').focus();
-  // A slow computer may already have moved from Toy to Paper, so start from whichever look is chosen.
-  await tabTo(page.getByRole('radio', { checked: true }));
-  for (let i = 0; i < 6 && !(await page.getByRole('radio', { name: 'Stickman' }).isChecked()); i++)
-    await press('ArrowLeft');
-  await expect(page.getByRole('radio', { name: 'Stickman' })).toBeFocused();
-  await expect(page.getByRole('radio', { name: 'Stickman' })).toBeChecked();
-  await press('Tab');
-  await expect(page.locator('#film')).toBeFocused(); // one stop for all six looks
   await tabTo(page.locator('#voice'));
   await page.locator('#voice').selectOption('');
-  await tabTo(button(page, 'Make my reel'));
+  await tabTo(button(page, 'Create video'));
   await press('Enter');
   await expect(page.locator('#say')).toBeFocused(); // while the box is closed
   await expect(button(page, 'Save video')).toBeFocused();
@@ -245,24 +236,10 @@ test('progress is told politely and only at each quarter', async ({ page }) => {
 test('with less movement asked for, nothing moves by itself', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await open(page, { look: 'Paper' });
-  await page.waitForTimeout(1500);
-  const all = async () => {
-    const seen = [];
-    for (const i of [3, 4, 5, 6]) seen.push(await picture(page, `.look:nth-child(${i}) canvas`));
-    return seen;
-  };
-  const before = await all();
-  expect(new Set(before).size).toBe(4);
-  await page.waitForTimeout(1200);
-  expect(await all()).toEqual(before);
-
   await page.evaluate(() => {
     window.moved = [];
     const look = () => {
       for (const a of document.getAnimations()) moved.push(a.animationName ?? a.transitionProperty);
-      if (document.body.dataset.state === 'making')
-        for (const flap of document.querySelectorAll('.flap'))
-          if (getComputedStyle(flap).transform !== 'none') moved.push(flap.className);
       requestAnimationFrame(look);
     };
     look();
@@ -281,74 +258,24 @@ test('with less movement asked for, nothing moves by itself', async ({ page }) =
   await expect.poll(() => picture(page)).not.toBe(held);
 });
 
-// ---------- slow devices ----------
-// Simulate a 60 Hz display and charge each 3D picture its specified time. A busy test machine
-// must not make the simulated fast device slow, especially when other tests are encoding video.
-const slow3d = (page, cost) =>
-  page.addInitScript(({ large, small }) => {
-    window.widths = new Set();
-    const schedule = window.requestAnimationFrame.bind(window);
-    let frameTime = performance.now();
-    let last;
-    window.requestAnimationFrame = (draw) =>
-      schedule((now) => {
-        if (now !== last) {
-          last = now;
-          frameTime += 1000 / 60;
-        }
-        draw(frameTime);
-      });
-    const real = CanvasRenderingContext2D.prototype.drawImage;
-    CanvasRenderingContext2D.prototype.drawImage = function (source, ...rest) {
-      if (source instanceof HTMLCanvasElement && !source.getContext('2d')) {
-        widths.add(this.canvas.width);
-        frameTime += this.canvas.width > 600 ? large : small;
-      }
-      return real.call(this, source, ...rest);
-    };
-  }, cost);
-const widths = (page) => page.evaluate(() => [...window.widths]);
-
-test('when 3D is slow, the previews get smaller first and Toy stays', async ({ page }) => {
-  await slow3d(page, { large: 120, small: 0 });
-  await open(page, { look: null });
-  await page.mouse.move(200, 200);
-  await expect.poll(() => widths(page), { timeout: 40_000 }).toContain(540);
-  await page.waitForTimeout(2500);
-  expect(await widths(page)).toEqual([1080, 540]);
-  await expect(page.getByRole('radio', { name: 'Toy' })).toBeChecked();
-});
-
-test('when 3D stays slow, the box starts with Paper and stops drawing 3D', async ({ page }) => {
-  await slow3d(page, { large: 100, small: 100 });
-  await open(page, { look: null });
-  await page.mouse.move(200, 200);
-  await expect(page.getByRole('radio', { name: 'Paper' })).toBeChecked({ timeout: 40_000 });
-  await page.evaluate(() => window.widths.clear());
-  await page.mouse.move(300, 300);
-  await page.waitForTimeout(1500);
-  expect(await widths(page)).toEqual([]);
-  await expect(page.getByRole('radio')).toHaveCount(6); // they can still be chosen
-});
-
-test('a look that the person chose is never changed, also on a slow device', async ({ page }) => {
-  await slow3d(page, { large: 100, small: 100 });
-  await open(page, { look: 'Clay' });
-  await expect.poll(() => widths(page), { timeout: 40_000 }).toContain(270);
-  await page.waitForTimeout(4000);
-  await expect(page.getByRole('radio', { name: 'Clay' })).toBeChecked();
-});
-
-test('without 3D support the box starts with Paper and leaves Toy and Clay out', async ({ page }) => {
+// ---------- a device without 3D ----------
+test('without 3D support the styles that need it are only there as files', async ({ page }) => {
   await page.addInitScript(() => {
     const real = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (kind, ...rest) {
       return kind.startsWith('webgl') ? null : real.call(this, kind, ...rest);
     };
   });
-  await open(page, { look: null });
-  await expect(page.getByRole('radio')).toHaveText(['Paper', 'Cartoon', 'Stickman', 'Pixel']);
-  await expect(page.getByRole('radio', { name: 'Paper' })).toBeChecked();
+  await page.goto(board('Clay'));
+  await page.waitForFunction(() => window.ready);
+  await expect(page.locator('#chosen')).toBeHidden(); // the one in the address can't be made here
+  await button(page, 'Categories').click();
+  const names = page.locator('#picker').getByRole('option').locator('b');
+  await expect(names).toHaveCount(4);
+  expect((await names.allTextContents()).sort()).toEqual(['Cartoons', 'Paper cutouts', 'Pixel art', 'Stickman']);
+  await expect(page.locator('#picker').getByRole('link', { name: 'Claymation' })).toBeVisible();
+  await page.locator('#voice').selectOption('');
+  await choose(page, 'Paper');
   await make(page);
 });
 
