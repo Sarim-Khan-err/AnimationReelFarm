@@ -16,7 +16,7 @@ const NEVER = [
   [/voice.?clon|clon\w* (the |their |his |her )?voice/i, "copying a person's voice"],
 ];
 
-const ajv = new Ajv({ allErrors: true, strict: true, strictRequired: false, validateFormats: false });
+const ajv = new Ajv({ allErrors: true, strict: true, strictRequired: false });
 for (const name of ['common', 'kit'])
   ajv.addSchema(JSON.parse(fs.readFileSync(path.join(root, 'schemas', `${name}.schema.json`), 'utf8')));
 

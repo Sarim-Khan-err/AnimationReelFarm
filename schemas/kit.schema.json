@@ -60,7 +60,7 @@
     "tested": {
       "type": "object",
       "properties": {
-        "on": { "type": "string", "format": "date" },
+        "on": { "type": "string", "pattern": "^20\\d{2}-\\d{2}-\\d{2}$" },
         "how": { "type": "string", "minLength": 20, "maxLength": 600 },
         "not": { "type": "string", "maxLength": 600, "description": "What nobody has tried yet." }
       },
