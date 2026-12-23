@@ -18,14 +18,14 @@ You can also run node local/server.mjs from this folder on any of these systems.
 If the browser stays closed, open the address in the terminal in Chrome.
 Keep the terminal open while you make your reel. Press Ctrl+C there to stop.
 
-For offline use, paste a script, choose No voice or Use my own audio, and
-pick a drawn look. Built-in voices need a download. If you have Voicebox,
+For offline use, write the whole script and choose Only this computer. Under Voice and
+music, choose No voice or your own audio. Built-in voices need a download. If you have Voicebox,
 start it before opening the page to see its voices in the menu.
 
-The app opens on the homepage. Search for a category or a creator and open it, or
-press New video to start with your own script.
+The app opens on the homepage of CreativeFarmPedia. Press a creator's card, then Create a
+video like this, or press New video and choose a creator or category there. Say what your
+video is about and press Create video.
 
-There, choose Script for the step-by-step guide or press Create video to try the example.
 In Export, drag the slider to pick a cover. You can save that frame as a PNG,
 timed captions as an SRT file, and any narration as a separate WAV file.
 
