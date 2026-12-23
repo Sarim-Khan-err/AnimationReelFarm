@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Anime town: night rain in a wide picture</title>
+<style>html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+<script type="module">
+  // A wide picture for a black frame ("frame": "bars", "ratio": 1.78 in film.json). Two shots, 7 seconds
+  import { startFilm } from '../film.js';
+  const clouds = [{ kind: 'bank', at: [30, 0], size: [90, 24], haze: 0.5 }, { kind: 'bank', at: [-30, 2], size: [80, 20], flip: true, haze: 0.4 }];
+  startFilm({ width: 1920, height: 1080, shots: [
+    { name: 'rain-1', seconds: 4, look: 'rain', town: 18, wind: 1.4, clouds, hero: { at: [-12.6, -31.6], facing: 2, look: [0, -8] },
+      from: { at: [-10.6, 0.9, -26.6], yaw: 14, pitch: 6, fov: 40 }, to: { at: [-10.9, 0.9, -27.3] } },
+    { name: 'rain-2', seconds: 3, look: 'rain', town: 50, wind: 1.5, clouds, hero: { at: [1.2, 26], facing: 0, pose: 'walk', speed: 0.9 },
+      from: { at: [0.2, 1.9, 32], yaw: -4, pitch: 6, fov: 36 }, to: { at: [0.3, 1.9, 31.2] } },
+  ] });
+</script>
+</html>

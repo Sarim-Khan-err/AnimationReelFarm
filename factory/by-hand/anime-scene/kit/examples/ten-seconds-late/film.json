@@ -1,0 +1,25 @@
+{
+  "title": "Ten seconds late",
+  "look": "none",
+  "frame": "full",
+  "voice": { "name": "bella", "speed": 0.88 },
+  "captions": { "style": "anime", "place": "sky" },
+  "sound": [
+    { "kind": "piano", "mood": "wonder", "from": 1, "level": -31 },
+    { "kind": "wind", "level": -40 },
+    { "kind": "train", "seconds": 4.6, "level": -27 },
+    { "kind": "bell", "seconds": 3.4, "level": -40 },
+    { "kind": "birds", "from": 5, "seconds": 11, "level": -44 },
+    { "kind": "steps", "from": 5, "seconds": 5, "every": 0.53, "level": -38 },
+    { "kind": "river", "from": 10, "seconds": 16, "level": -43 },
+    { "kind": "leaves", "from": 15.6, "seconds": 5, "level": -36 },
+    { "kind": "crickets", "from": 19.6, "seconds": 6.4, "level": -45 }
+  ],
+  "shots": [
+    { "clip": "out/clips/1-crossing.mp4", "seconds": 5, "after": 1.2, "line": "I missed the train | by *ten seconds.*" },
+    { "clip": "out/clips/2-north-road.mp4", "seconds": 5, "after": 0.5, "line": "The next one was an hour away. | So I walked." },
+    { "clip": "out/clips/3-river-path.mp4", "seconds": 6, "after": 1.0, "line": "The river smelled of rain | and warm stone." },
+    { "clip": "out/clips/4-branches.mp4", "seconds": 4 },
+    { "clip": "out/clips/5-first-stars.mp4", "seconds": 6, "after": 1.0, "line": "Now I miss that train | *every Friday.*", "dissolve": 0.6 }
+  ]
+}

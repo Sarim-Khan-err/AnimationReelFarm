@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What happens inside you when you hiccup?</title>
+<style>@font-face { font-family: Captions; font-weight: 800; src: url(/studio/fonts/montserrat-800.woff2) format('woff2'); }</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+</head>
+<body>
+<script type="module">
+import { film } from '/studio/film.js';
+import scenes from './scene.js';
+const read = async (name) => (await fetch(name)).json();
+film({ story: await read('./story.json'), timing: await read('./timing.json'), scenes });
+</script>
+</body>
+</html>

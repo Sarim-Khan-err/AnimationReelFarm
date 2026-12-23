@@ -1,0 +1,161 @@
+{
+  "schema": "kit/1",
+  "about": "Vertical anime scenes with painted skies, clean lines, wind and a calm voice. A whole anime town in code makes the pictures for free, or AI clips do. One script adds the voice, captions and sound.",
+  "shared": [
+    "explainer-engine"
+  ],
+  "needs": [
+    "Node.js 20 or newer",
+    "Google Chrome",
+    "ffmpeg",
+    "Python 3.10 to 3.12 with numpy and pillow",
+    "For the voice: kokoro and soundfile (free, about 330 MB), or the voice of your system, or your own recording"
+  ],
+  "tools": [
+    {
+      "name": "sakuragaoka-station",
+      "url": "https://github.com/Kenton-GMI/sakuragaoka-station",
+      "commit": "4112f57208b7e29998344ca71fef74202c2b2bdd",
+      "licence": "MIT",
+      "use": "The town: station, trains, level crossing, houses, cherry trees, river and people, all in Three.js code. We wrote our own sky, clouds, light, main person and film code around it.",
+      "copied": "engine/third_party/sakuragaoka-station"
+    },
+    {
+      "name": "three.js",
+      "url": "https://github.com/mrdoob/three.js",
+      "licence": "MIT",
+      "use": "Draws the town with toon shading in the browser."
+    },
+    {
+      "name": "Gelasio and Manrope",
+      "url": "https://github.com/google/fonts",
+      "commit": "ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9",
+      "licence": "SIL Open Font License 1.1",
+      "use": "The caption fonts, each with its licence file.",
+      "copied": "tools/fonts"
+    },
+    {
+      "name": "Kokoro",
+      "url": "https://github.com/hexgrad/kokoro",
+      "licence": "Apache 2.0, code and model",
+      "use": "A free voice that runs on your own computer. The script uses it when it is installed. It is not in the kit."
+    },
+    {
+      "name": "ffmpeg",
+      "url": "https://ffmpeg.org/",
+      "licence": "LGPL or GPL, depending on the build",
+      "use": "Joins the clips, applies the colour table, glow and grain, and sets the loudness. You install it yourself."
+    },
+    {
+      "name": "AniSora",
+      "url": "https://github.com/bilibili/Index-anisora",
+      "commit": "6cdce3a17548d7ff0f2e05978469f134da25e68e",
+      "licence": "Apache 2.0 text with extra rules, read it first",
+      "use": "An open video model made for anime, for people with a strong graphics card. We did not run it."
+    },
+    {
+      "name": "threejs-anime-dioramas",
+      "url": "https://github.com/iamdevindeng/threejs-anime-dioramas",
+      "licence": "none, so look at it but do not copy it",
+      "use": "More examples of small anime places in Three.js."
+    }
+  ],
+  "sources": [
+    {
+      "title": "sakuragaoka-station",
+      "url": "https://github.com/Kenton-GMI/sakuragaoka-station",
+      "kind": "repo",
+      "by": "Sakuragaoka Station contributors",
+      "teaches": "How a whole anime place is built in code: the shading ramp, the lines from depth and surface, the petals and one wind for all things."
+    },
+    {
+      "title": "An Introduction to Framerate Modulation",
+      "url": "https://wavemotioncannon.com/2016/12/31/an-introduction-to-framerate-modulation/",
+      "kind": "breakdown",
+      "by": "Wave Motion Cannon",
+      "teaches": "What it means to animate on ones, twos and threes, and when to slow down, speed up or hold a drawing."
+    },
+    {
+      "title": "Dangerous Light",
+      "url": "https://animationobsessive.substack.com/p/dangerous-light",
+      "kind": "breakdown",
+      "by": "Animation Obsessive",
+      "teaches": "How films made light glow with a sharp and a soft exposure, why the glow on film is red, and why grain belongs to it."
+    },
+    {
+      "title": "Painting skies and clouds",
+      "url": "https://tips.clip-studio.com/en-us/articles/3570",
+      "kind": "tutorial",
+      "by": "Clip Studio Tips",
+      "teaches": "Blue and violet shade in clouds, yellow light on them, the order of the colours at sunset, and weaker colours far away."
+    },
+    {
+      "title": "vocaloid-style-mv-pipeline",
+      "url": "https://github.com/EGSECDA/vocaloid-style-mv-pipeline",
+      "kind": "repo",
+      "by": "NikusonP",
+      "teaches": "People on twos or threes while the camera and light move on every picture, a sheet for each character, and one style block for every prompt."
+    },
+    {
+      "title": "awesome-seedance",
+      "url": "https://github.com/LearnPrompt/awesome-seedance",
+      "kind": "repo",
+      "by": "LearnPrompt",
+      "teaches": "Working with the end of one shot as the start of the next, a list of references, and points for checking a clip. Its example prompts belong to other people."
+    },
+    {
+      "title": "AI filmmaking: camera control",
+      "url": "https://github.com/sirioberati/ai-filmmaking-camera-control-seedance-2-5",
+      "kind": "repo",
+      "by": "Sirio Berati",
+      "teaches": "Speeds in metres a second for a creep, a push and a crane, how long the slow start and end should be, and how strong a second move may get."
+    },
+    {
+      "title": "Seedance 2.0 prompt guide",
+      "url": "https://docs.byteplus.com/docs/en/modelark/seedance-2-0-prompt-guide.md",
+      "kind": "docs",
+      "by": "BytePlus",
+      "teaches": "The order of a prompt, one camera move for each shot, a head picture plus a whole body picture for a character, and turning a photo into the drawn look before you use it."
+    },
+    {
+      "title": "Seedance 2.5 prompt guide",
+      "url": "https://docs.byteplus.com/docs/en/modelark/seedance-2-5-prompt-guide.md",
+      "kind": "docs",
+      "by": "BytePlus",
+      "teaches": "Clips up to 30 seconds, how many reference pictures and films fit, times in whole seconds, storyboards, and a rough 3D clip as a camera reference."
+    },
+    {
+      "title": "Kling Video 3 multi-shot guide",
+      "url": "https://kling.ai/blog/kling-video-3-multi-shot-guide",
+      "kind": "docs",
+      "by": "Kling AI",
+      "teaches": "Up to 6 shots in one clip of 3 to 15 seconds, with a label for each shot and pictures for the people in it."
+    },
+    {
+      "title": "Ultimate prompting guide for Veo 3.1",
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-veo-3-1",
+      "kind": "docs",
+      "by": "Google Cloud",
+      "teaches": "Camera, subject, action, place and style as the parts of a prompt, clips of 4, 6 or 8 seconds, first and last frame, and writing what you want instead of what you do not want."
+    },
+    {
+      "title": "MeshToonMaterial",
+      "url": "https://threejs.org/docs/pages/MeshToonMaterial.html",
+      "kind": "docs",
+      "by": "three.js",
+      "teaches": "The Three.js material that shades in steps, with a small picture that sets the steps."
+    },
+    {
+      "title": "AniSora",
+      "url": "https://github.com/bilibili/Index-anisora",
+      "kind": "repo",
+      "by": "bilibili",
+      "teaches": "An open anime video model: its versions, the memory it needs, and the extra rules in its licence."
+    }
+  ],
+  "tested": {
+    "on": "2026-12-23",
+    "how": "We made the example on a Mac with Chrome and ffmpeg 9: five clips from the town, a Kokoro voice, captions and sound, 26 seconds at 1080 x 1920 and 30 pictures a second. We looked at pictures from every shot, at the walk step by step, and at both night rain shots. prompts.py ran on the example list.",
+    "not": "We did not make clips with a paid AI video model or with AniSora. We measured the loudness but nobody listened to the sound. The system voice and an own recording were only tried on one short clip on a Mac. We did not test Windows or Linux."
+  }
+}

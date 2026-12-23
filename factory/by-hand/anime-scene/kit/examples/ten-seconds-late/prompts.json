@@ -1,0 +1,41 @@
+{
+  "title": "Ten seconds late",
+  "model": "any",
+  "style": "2D hand-drawn anime look: thin, even, dark violet outlines, flat cel shading with two tones and one hard shadow edge, soft painted background like gouache, bright saturated sky, warm light and blue-violet shadows, light film grain.",
+  "characters": [
+    { "name": "Mina", "sheet": "A young woman of about 24, slim, 1.62 m. Dark blue-black hair to the shoulder blades with a straight fringe. Green-grey eyes. Mustard yellow cardigan over a white shirt, long pine-green skirt to the calf, brown leather shoes, a cream cloth bag in her left hand." }
+  ],
+  "places": {
+    "crossing": "A small level crossing in a quiet Japanese town: yellow and black barriers, two tracks, wires across the sky, low houses with tiled roofs, pink cherry trees, far blue hills.",
+    "river path": "A narrow path on top of a green river bank under two rows of old cherry trees in full blossom, petals on the ground, wooden houses on the left, a wide shallow river on the right."
+  },
+  "shots": [
+    {
+      "name": "1-crossing", "seconds": 5, "size": "wide shot from behind, camera at hip height", "who": ["Mina"], "place": "crossing",
+      "starts": "Mina stands at the closed barrier in the lower third of the picture, her back to us.",
+      "action": "A cream train with a pink stripe passes from left to right behind the barrier. Mina stands and watches it.",
+      "air": "The wind of the train lifts her hair and skirt, and petals fly after it.",
+      "light": "Early afternoon in summer, high sun from the left, a tall white cloud in a deep blue sky.",
+      "camera": "The camera pushes in very slowly, about one step in five seconds.",
+      "ends": "the last carriage has left the picture and her hair falls back."
+    },
+    {
+      "name": "2-river-path", "seconds": 6, "size": "full shot from behind, camera above head height", "who": ["Mina"], "place": "river path",
+      "starts": "Mina walks away from us on the path, small in the picture.",
+      "action": "Mina walks at an easy pace, one step every half second.",
+      "air": "Petals fall across the path at different speeds.",
+      "light": "Late afternoon, low orange sun ahead of her, light shafts between the branches, long violet shadows towards us.",
+      "camera": "The camera tracks behind her more slowly than she walks, so she gets smaller.",
+      "ends": "she is a small figure under the last trees."
+    },
+    {
+      "name": "3-first-stars", "seconds": 6, "size": "very wide shot from behind", "who": ["Mina"], "place": "river path",
+      "starts": "Mina stands at the edge of the river in the lower quarter of the picture. The sky fills two thirds.",
+      "action": "Mina lifts her head to the sky. One shooting star crosses it.",
+      "air": "Her skirt moves in a light wind, the river glitters.",
+      "light": "Dusk, violet sky with a pink and orange edge over dark hills, the first stars.",
+      "camera": "The camera stands still.",
+      "ends": "she stands and looks up, and the sky is quiet again."
+    }
+  ]
+}

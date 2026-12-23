@@ -1,0 +1,7 @@
+https://github.com/Kenton-GMI/sakuragaoka-station
+commit 4112f57208b7e29998344ca71fef74202c2b2bdd
+MIT, (c) 2026 Sakuragaoka Station contributors.
+A whole anime town in Three.js code: station, trains, level crossing, shops, houses, cherry trees, river, people.
+Copied: src/, only the 133 files that our film loads. Left out: main.js, core/audio.js, core/player.js, core/batch.js,
+core/renderer.js, core/sky.js, world/_ground.js (the walking game, and the parts that we replaced). The files here are
+not changed. Our own film code is in ../../styles/anime-town/. Its pipeline.js started from core/renderer.js.

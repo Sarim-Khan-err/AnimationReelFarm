@@ -1,0 +1,16 @@
+{
+  "id": "lock",
+  "title": "Why does only your key open your door?",
+  "look": "black-brass",
+  "voice": "am_fenrir",
+  "speed": 0.84,
+  "music": "docu_drone",
+  "sources": ["https://en.wikipedia.org/wiki/Pin_tumbler_lock"],
+  "shots": [
+    { "id": "door", "say": "Why does only your key open your door?", "sfx": [["click", "key"]] },
+    { "id": "pins", "say": "Inside the lock, springs push five pairs of pins down.", "sfx": [["pop", "springs"]] },
+    { "id": "blocked", "say": "They stick into the cylinder, so it cannot turn.", "sfx": [["stamp", "cannot"]] },
+    { "id": "key", "say": "But your key lifts every pair to exactly the right height.", "sfx": [["click", 0.5], ["click", 0.8], ["click", 1.1], ["chime", "right"]] },
+    { "id": "turn", "say": "Now all the gaps line up, and the lock turns.", "sfx": [["pop", "gaps"], ["whoosh", "turns"]] }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+ "duration": 14.435,
+ "shots": [
+  {
+   "start": 0,
+   "end": 1.982,
+   "words": [
+    {
+     "text": "Why",
+     "start": 0.001,
+     "end": 0.138
+    },
+    {
+     "text": "does",
+     "start": 0.138,
+     "end": 0.301
+    },
+    {
+     "text": "only",
+     "start": 0.301,
+     "end": 0.576
+    },
+    {
+     "text": "your",
+     "start": 0.576,
+     "end": 0.738
+    },
+    {
+     "text": "key",
+     "start": 0.738,
+     "end": 1.014
+    },
+    {
+     "text": "open",
+     "start": 1.014,
+     "end": 1.314
+    },
+    {
+     "text": "your",
+     "start": 1.314,
+     "end": 1.426
+    },
+    {
+     "text": "door?",
+     "start": 1.426,
+     "end": 2.101
+    }
+   ]
+  },
+  {
+   "start": 1.982,
+   "end": 5.41,
+   "words": [
+    {
+     "text": "Inside",
+     "start": 1.982,
+     "end": 2.379
+    },
+    {
+     "text": "the",
+     "start": 2.379,
+     "end": 2.618
+    },
+    {
+     "text": "lock,",
+     "start": 2.618,
+     "end": 3.042
+    },
+    {
+     "text": "springs",
+     "start": 3.042,
+     "end": 3.492
+    },
+    {
+     "text": "push",
+     "start": 3.492,
+     "end": 3.784
+    },
+    {
+     "text": "five",
+     "start": 3.784,
+     "end": 4.075
+    },
+    {
+     "text": "pairs",
+     "start": 4.075,
+     "end": 4.42
+    },
+    {
+     "text": "of",
+     "start": 4.42,
+     "end": 4.605
+    },
+    {
+     "text": "pins",
+     "start": 4.605,
+     "end": 4.896
+    },
+    {
+     "text": "down.",
+     "start": 4.896,
+     "end": 5.32
+    }
+   ]
+  },
+  {
+   "start": 5.41,
+   "end": 8.111,
+   "words": [
+    {
+     "text": "They",
+     "start": 5.41,
+     "end": 5.665
+    },
+    {
+     "text": "stick",
+     "start": 5.665,
+     "end": 5.965
+    },
+    {
+     "text": "into",
+     "start": 5.965,
+     "end": 6.219
+    },
+    {
+     "text": "the",
+     "start": 6.219,
+     "end": 6.427
+    },
+    {
+     "text": "cylinder,",
+     "start": 6.427,
+     "end": 6.982
+    },
+    {
+     "text": "so",
+     "start": 6.982,
+     "end": 7.143
+    },
+    {
+     "text": "it",
+     "start": 7.143,
+     "end": 7.305
+    },
+    {
+     "text": "cannot",
+     "start": 7.305,
+     "end": 7.652
+    },
+    {
+     "text": "turn.",
+     "start": 7.652,
+     "end": 8.021
+    }
+   ]
+  },
+  {
+   "start": 8.111,
+   "end": 11.501,
+   "words": [
+    {
+     "text": "But",
+     "start": 8.111,
+     "end": 8.204
+    },
+    {
+     "text": "your",
+     "start": 8.204,
+     "end": 8.417
+    },
+    {
+     "text": "key",
+     "start": 8.417,
+     "end": 8.654
+    },
+    {
+     "text": "lifts",
+     "start": 8.654,
+     "end": 9.029
+    },
+    {
+     "text": "every",
+     "start": 9.029,
+     "end": 9.367
+    },
+    {
+     "text": "pair",
+     "start": 9.367,
+     "end": 9.729
+    },
+    {
+     "text": "to",
+     "start": 9.729,
+     "end": 9.879
+    },
+    {
+     "text": "exactly",
+     "start": 9.879,
+     "end": 10.529
+    },
+    {
+     "text": "the",
+     "start": 10.529,
+     "end": 10.654
+    },
+    {
+     "text": "right",
+     "start": 10.654,
+     "end": 10.954
+    },
+    {
+     "text": "height.",
+     "start": 10.954,
+     "end": 11.679
+    }
+   ]
+  },
+  {
+   "start": 11.501,
+   "end": 14.435,
+   "words": [
+    {
+     "text": "Now",
+     "start": 11.501,
+     "end": 11.7
+    },
+    {
+     "text": "all",
+     "start": 11.7,
+     "end": 11.9
+    },
+    {
+     "text": "the",
+     "start": 11.9,
+     "end": 12.099
+    },
+    {
+     "text": "gaps",
+     "start": 12.099,
+     "end": 12.343
+    },
+    {
+     "text": "line",
+     "start": 12.343,
+     "end": 12.587
+    },
+    {
+     "text": "up,",
+     "start": 12.587,
+     "end": 12.853
+    },
+    {
+     "text": "and",
+     "start": 12.853,
+     "end": 13.053
+    },
+    {
+     "text": "the",
+     "start": 13.053,
+     "end": 13.252
+    },
+    {
+     "text": "lock",
+     "start": 13.252,
+     "end": 13.496
+    },
+    {
+     "text": "turns.",
+     "start": 13.496,
+     "end": 13.895
+    }
+   ]
+  }
+ ],
+ "spoken": "[\"am_fenrir\",0.84,[[\"Why does only your key open your door?\",null,null],[\"Inside the lock, springs push five pairs of pins down.\",null,null],[\"They stick into the cylinder, so it cannot turn.\",null,null],[\"But your key lifts every pair to exactly the right height.\",null,null],[\"Now all the gaps line up, and the lock turns.\",null,null]]]"
+}

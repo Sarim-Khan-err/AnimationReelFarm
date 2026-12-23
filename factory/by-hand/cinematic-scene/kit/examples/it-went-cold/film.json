@@ -1,0 +1,22 @@
+{
+  "title": "It went cold",
+  "look": "film",
+  "frame": "full",
+  "voice": { "name": "fenrir", "speed": 0.86 },
+  "captions": { "style": "clean", "place": "top-left" },
+  "sound": [
+    { "kind": "room", "level": -46 },
+    { "kind": "clock", "level": -45 },
+    { "kind": "drone", "level": -38, "note": 38 },
+    { "kind": "piano", "mood": "sad", "beat": 0.95, "from": 0.3, "level": -34 },
+    { "kind": "phone", "from": 10.7, "seconds": 3.6, "level": -33 },
+    { "kind": "birds", "from": 22, "seconds": 5, "level": -44 }
+  ],
+  "shots": [
+    { "clip": "out/clips/1-cup.mp4", "seconds": 5, "after": 1.2, "line": "It went *cold.*" },
+    { "clip": "out/clips/2-rim.mp4", "seconds": 5, "after": 0.7, "line": "You made it | for one minute of quiet." },
+    { "clip": "out/clips/3-phone.mp4", "seconds": 5, "after": 1.9, "line": "Then the phone rang." },
+    { "clip": "out/clips/4-light-leaves.mp4", "seconds": 7, "after": 0.7, "line": "The heat left the way | all things leave. | *Slowly, and upward.*" },
+    { "clip": "out/clips/5-tomorrow.mp4", "seconds": 5, "after": 0.8, "line": "Tomorrow, | drink it *first.*" }
+  ]
+}

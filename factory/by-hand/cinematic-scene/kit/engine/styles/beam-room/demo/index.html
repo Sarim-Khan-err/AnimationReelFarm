@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Beam room: a column, a bottle, a chess king</title>
+<style>html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js" } }</script>
+<script type="module">
+  // Three single things in the dark, 4 seconds each. Copy one of these shots when your story has one object
+  import { startFilm } from '../film.js';
+  const gold = { cookie: 'round', color: '#ffe3b4', soft: 0.6 };
+  startFilm({ shots: [
+    { name: 'column', seconds: 4, room: { floor: 'darkStone' }, things: [{ what: 'column' }],
+      key: { ...gold, from: [-14, 26, -8], to: [0, 2.5, 0], spread: 11, power: 7 }, fill: { power: 0.025 }, air: { haze: 0.0025, wisps: 0.02, dust: 0.6 },
+      camera: { around: [12, -8], up: 5, far: 24, to: [0, 4.6, 0], lens: 50, blur: 0.14 } },
+    { name: 'bottle', seconds: 4, room: { floor: 'darkStone' }, things: [{ what: 'bottle' }],
+      key: { ...gold, from: [-12, 18, -16], to: [0, 1.5, 0], spread: 9, power: 8 }, fill: { power: 0.04 }, air: { haze: 0.002, wisps: 0.01, dust: 0.6 },
+      camera: { around: [12, -8], up: 5, far: 13, to: [0, 2.5, 0], lens: 50, blur: 0.12 } },
+    { name: 'king', seconds: 4, room: { floor: 'blackWood' }, things: [{ what: 'king' }, { what: 'candle', at: [-2, 0, -2.5] }],
+      key: { from: [18, 16, -12], to: [0, 1.2, 0], cookie: 'blind', spread: 12, power: 8, color: '#cfdcff', soft: 0.5 }, fill: { power: 0.1 }, shine: 1.2, air: { haze: 0.003, dust: 0.6 },
+      camera: { around: [10, -10], up: 7, far: 12, to: [0, 2, 0], lens: 60, blur: 0.14 } },
+  ] });
+</script>
+</html>

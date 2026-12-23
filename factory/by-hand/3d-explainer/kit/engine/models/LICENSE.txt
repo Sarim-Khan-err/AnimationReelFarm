@@ -1,0 +1,12 @@
+man.glb
+  Made with MakeHuman assets. CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+  https://static.makehumancommunity.org/about/license.html
+
+skin-male, lung-male, heart-male, trachea-male, larynx-male, mouth-male
+  Human Reference Atlas, 3D Reference Object Library (https://humanatlas.io). CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+  Changed: fewer triangles, materials removed, packed.
+
+diaphragm, stomach, esophagus, rib, vertebra, intervertebral-disk, costal-cartilage, body-of-sternum, zone-of-sternum
+  BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution 4.0 International.
+  https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+  Changed: fewer triangles, turned upright, scaled and moved, packed.
